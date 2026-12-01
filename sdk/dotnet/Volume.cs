@@ -107,6 +107,7 @@ namespace Pulumi.DigitalOcean
         /// Filesystem type (`Xfs` or `Ext4`) for the block storage volume.
         /// </summary>
         [Output("filesystemType")]
+        [Obsolete(@"This fields functionality has been replaced by `InitialFilesystemType`. The property will still remain as a computed attribute representing the current volumes filesystem type.")]
         public Output<string> FilesystemType { get; private set; } = null!;
 
         /// <summary>
@@ -213,6 +214,7 @@ namespace Pulumi.DigitalOcean
         /// Filesystem type (`Xfs` or `Ext4`) for the block storage volume.
         /// </summary>
         [Input("filesystemType")]
+        [Obsolete(@"This fields functionality has been replaced by `InitialFilesystemType`. The property will still remain as a computed attribute representing the current volumes filesystem type.")]
         public Input<string>? FilesystemType { get; set; }
 
         /// <summary>
@@ -299,6 +301,7 @@ namespace Pulumi.DigitalOcean
         /// Filesystem type (`Xfs` or `Ext4`) for the block storage volume.
         /// </summary>
         [Input("filesystemType")]
+        [Obsolete(@"This fields functionality has been replaced by `InitialFilesystemType`. The property will still remain as a computed attribute representing the current volumes filesystem type.")]
         public Input<string>? FilesystemType { get; set; }
 
         /// <summary>

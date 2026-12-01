@@ -52,8 +52,8 @@ import javax.annotation.Nullable;
  *             .name("example-postgres-cluster")
  *             .engine("pg")
  *             .version("15")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 
@@ -98,16 +98,16 @@ import javax.annotation.Nullable;
  *             .name("example-postgres-cluster")
  *             .engine("pg")
  *             .version("15")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 
  *         var replica_example = new DatabaseReplica("replica-example", DatabaseReplicaArgs.builder()
  *             .clusterId(postgres_example.id())
  *             .name("replica-example")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .build());
  * 
  *         var user_example = new DatabaseUser("user-example", DatabaseUserArgs.builder()
@@ -154,7 +154,7 @@ import javax.annotation.Nullable;
  *             .engine("kafka")
  *             .version("3.5")
  *             .size("db-s-2vcpu-2gb")
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(3)
  *             .build());
  * 

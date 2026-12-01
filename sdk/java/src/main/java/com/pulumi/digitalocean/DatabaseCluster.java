@@ -51,8 +51,8 @@ import javax.annotation.Nullable;
  *             .name("example-postgres-cluster")
  *             .engine("pg")
  *             .version("15")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 
@@ -88,8 +88,8 @@ import javax.annotation.Nullable;
  *             .name("example-mysql-cluster")
  *             .engine("mysql")
  *             .version("8")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 
@@ -125,8 +125,8 @@ import javax.annotation.Nullable;
  *             .name("example-valkey-cluster")
  *             .engine("valkey")
  *             .version("8")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 
@@ -163,7 +163,7 @@ import javax.annotation.Nullable;
  *             .engine("kafka")
  *             .version("3.5")
  *             .size("db-s-2vcpu-2gb")
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(3)
  *             .build());
  * 
@@ -199,8 +199,8 @@ import javax.annotation.Nullable;
  *             .name("example-mongo-cluster")
  *             .engine("mongodb")
  *             .version("6")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc3")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .nodeCount(1)
  *             .build());
  * 
@@ -236,8 +236,8 @@ import javax.annotation.Nullable;
  *             .name("example-opensearch-cluster")
  *             .engine("opensearch")
  *             .version("2")
- *             .size("db-s-1vcpu-2gb")
- *             .region("nyc3")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU2GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .nodeCount(1)
  *             .build());
  * 
@@ -276,8 +276,8 @@ import javax.annotation.Nullable;
  *             .name("dobydb")
  *             .engine("pg")
  *             .version("15")
- *             .size("db-s-1vcpu-2gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU2GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .tags("production")
  *             .build());
@@ -286,8 +286,8 @@ import javax.annotation.Nullable;
  *             .name("dobydupe")
  *             .engine("pg")
  *             .version("15")
- *             .size("db-s-1vcpu-2gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU2GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .tags("production")
  *             .backupRestore(DatabaseClusterBackupRestoreArgs.builder()

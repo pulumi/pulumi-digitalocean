@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  *             .engine("advanced_pg")
  *             .version("16")
  *             .size("gd-2vcpu-8gb-intel")
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 

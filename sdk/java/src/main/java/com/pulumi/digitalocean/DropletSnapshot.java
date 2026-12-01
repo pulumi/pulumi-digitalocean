@@ -47,9 +47,9 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var web = new Droplet("web", DropletArgs.builder()
  *             .name("web-01")
- *             .size("s-1vcpu-1gb")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .image("ubuntu-22-04-x64")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .build());
  * 
  *         var web_snapshot = new DropletSnapshot("web-snapshot", DropletSnapshotArgs.builder()
@@ -60,8 +60,8 @@ import javax.annotation.Nullable;
  *         var from_snapshot = new Droplet("from-snapshot", DropletArgs.builder()
  *             .image(web_snapshot.id())
  *             .name("web-02")
- *             .region("nyc3")
- *             .size("s-2vcpu-4gb")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS2VCPU4GB)
  *             .build());
  * 
  *     }

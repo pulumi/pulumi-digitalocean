@@ -20,6 +20,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// <summary>
         /// Prefix-based match.
         /// </summary>
+        [Obsolete(@"Prefix-based matching has been deprecated in favor of regex-based matching.")]
         public readonly string? Prefix;
         /// <summary>
         /// RE2 style regex-based match.
@@ -35,7 +36,9 @@ namespace Pulumi.DigitalOcean.Outputs
             string? regex)
         {
             Exact = exact;
+#pragma warning disable CS0618
             Prefix = prefix;
+#pragma warning restore CS0618
             Regex = regex;
         }
     }

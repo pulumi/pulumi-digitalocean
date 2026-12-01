@@ -22,6 +22,7 @@ namespace Pulumi.DigitalOcean.Inputs
         /// The `Access-Control-Allow-Origin` header will be set to the client's origin if the beginning of the client's origin matches the value you provide.
         /// </summary>
         [Input("prefix")]
+        [Obsolete(@"Prefix-based matching has been deprecated in favor of regex-based matching.")]
         public Input<string>? Prefix { get; set; }
 
         /// <summary>

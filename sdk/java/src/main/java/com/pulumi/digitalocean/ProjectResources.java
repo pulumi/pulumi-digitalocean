@@ -66,9 +66,9 @@ import javax.annotation.Nullable;
  * 
  *         var foobar = new Droplet("foobar", DropletArgs.builder()
  *             .name("example")
- *             .size("s-1vcpu-1gb")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .image("ubuntu-22-04-x64")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .build());
  * 
  *         var barfoo = new ProjectResources("barfoo", ProjectResourcesArgs.builder()

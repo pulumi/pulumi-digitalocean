@@ -55,7 +55,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var foo = new KubernetesCluster("foo", KubernetesClusterArgs.builder()
  *             .name("foo")
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .version("1.22.8-do.1")
  *             .nodePool(KubernetesClusterNodePoolArgs.builder()
  *                 .name("front-end-pool")
@@ -67,7 +67,7 @@ import javax.annotation.Nullable;
  *         var bar = new KubernetesNodePool("bar", KubernetesNodePoolArgs.builder()
  *             .clusterId(foo.id())
  *             .name("backend-pool")
- *             .size("c-2")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletC2)
  *             .nodeCount(2)
  *             .tags("backend")
  *             .labels(Map.ofEntries(
@@ -116,7 +116,7 @@ import javax.annotation.Nullable;
  *         var autoscale_pool_01 = new KubernetesNodePool("autoscale-pool-01", KubernetesNodePoolArgs.builder()
  *             .clusterId(foo.get("id"))
  *             .name("autoscale-pool-01")
- *             .size("s-1vcpu-2gb")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU2GB)
  *             .autoScale(true)
  *             .minNodes(1)
  *             .maxNodes(5)

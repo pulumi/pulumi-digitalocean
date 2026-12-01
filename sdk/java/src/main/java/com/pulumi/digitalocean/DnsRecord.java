@@ -51,7 +51,7 @@ import javax.annotation.Nullable;
  *         // Add an A record to the domain for www.example.com.
  *         var www = new DnsRecord("www", DnsRecordArgs.builder()
  *             .domain(default_.id())
- *             .type("A")
+ *             .type(com.pulumi.digitalocean.enums.RecordType.A)
  *             .name("www")
  *             .value("192.168.0.11")
  *             .build());
@@ -59,7 +59,7 @@ import javax.annotation.Nullable;
  *         // Add a MX record for the example.com domain itself.
  *         var mx = new DnsRecord("mx", DnsRecordArgs.builder()
  *             .domain(default_.id())
- *             .type("MX")
+ *             .type(com.pulumi.digitalocean.enums.RecordType.MX)
  *             .name("}{@literal @}{@code ")
  *             .priority(10)
  *             .value("mail.example.com.")

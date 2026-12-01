@@ -28,6 +28,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// <summary>
         /// The [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) policies of the app.
         /// </summary>
+        [Obsolete(@"Service level CORS rules are deprecated in favor of ingresses")]
         public readonly Outputs.GetAppSpecStaticSiteCorsResult? Cors;
         /// <summary>
         /// The path to a Dockerfile relative to the root of the repo. If set, overrides usage of buildpacks.
@@ -69,6 +70,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// An optional path to where the built assets will be located, relative to the build context. If not set, App Platform will automatically scan for these directory names: `_static`, `Dist`, `Public`.
         /// </summary>
         public readonly string? OutputDir;
+        [Obsolete(@"Service level routes are deprecated in favor of ingresses")]
         public readonly ImmutableArray<Outputs.GetAppSpecStaticSiteRouteResult> Routes;
         /// <summary>
         /// An optional path to the working directory to use for the build.
@@ -112,7 +114,9 @@ namespace Pulumi.DigitalOcean.Outputs
             Bitbucket = bitbucket;
             BuildCommand = buildCommand;
             CatchallDocument = catchallDocument;
+#pragma warning disable CS0618
             Cors = cors;
+#pragma warning restore CS0618
             DockerfilePath = dockerfilePath;
             EnvironmentSlug = environmentSlug;
             Envs = envs;
@@ -123,7 +127,9 @@ namespace Pulumi.DigitalOcean.Outputs
             IndexDocument = indexDocument;
             Name = name;
             OutputDir = outputDir;
+#pragma warning disable CS0618
             Routes = routes;
+#pragma warning restore CS0618
             SourceDir = sourceDir;
         }
     }

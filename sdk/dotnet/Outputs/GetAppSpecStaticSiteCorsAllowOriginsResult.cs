@@ -20,6 +20,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// <summary>
         /// The `Access-Control-Allow-Origin` header will be set to the client's origin if the beginning of the client's origin matches the value you provide.
         /// </summary>
+        [Obsolete(@"Prefix-based matching has been deprecated in favor of regex-based matching.")]
         public readonly string? Prefix;
         /// <summary>
         /// The `Access-Control-Allow-Origin` header will be set to the client's origin if the client’s origin matches the regex you provide, in [RE2 style syntax](https://github.com/google/re2/wiki/Syntax).
@@ -35,7 +36,9 @@ namespace Pulumi.DigitalOcean.Outputs
             string? regex)
         {
             Exact = exact;
+#pragma warning disable CS0618
             Prefix = prefix;
+#pragma warning restore CS0618
             Regex = regex;
         }
     }

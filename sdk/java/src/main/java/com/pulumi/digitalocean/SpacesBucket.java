@@ -92,7 +92,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var foobar = new SpacesBucket("foobar", SpacesBucketArgs.builder()
  *             .name("foobar")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .build());
  * 
  *     }
@@ -127,7 +127,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var foobar = new SpacesBucket("foobar", SpacesBucketArgs.builder()
  *             .name("foobar")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .corsRules(            
  *                 SpacesBucketCorsRuleArgs.builder()
  *                     .allowedHeaders("*")

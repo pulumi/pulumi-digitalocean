@@ -87,12 +87,12 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var assets = new SpacesBucket("assets", SpacesBucketArgs.builder()
  *             .name("assets")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .build());
  * 
  *         var logs = new SpacesBucket("logs", SpacesBucketArgs.builder()
  *             .name("logs")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .build());
  * 
  *         var example = new SpacesBucketLogging("example", SpacesBucketLoggingArgs.builder()

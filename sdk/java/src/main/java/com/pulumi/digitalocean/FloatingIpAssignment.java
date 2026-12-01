@@ -55,9 +55,9 @@ import javax.annotation.Nullable;
  * 
  *         var foobarDroplet = new Droplet("foobarDroplet", DropletArgs.builder()
  *             .name("baz")
- *             .size("s-1vcpu-1gb")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .image("ubuntu-18-04-x64")
- *             .region("sgp1")
+ *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
  *             .ipv6(true)
  *             .privateNetworking(true)
  *             .build());

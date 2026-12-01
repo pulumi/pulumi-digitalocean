@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var cert = new Certificate("cert", CertificateArgs.builder()
  *             .name("custom-terraform-example")
- *             .type("custom")
+ *             .type(com.pulumi.digitalocean.enums.CertificateType.Custom)
  *             .privateKey(StdFunctions.file(FileArgs.builder()
  *                 .input("/Users/terraform/certs/privkey.pem")
  *                 .build()).result())
@@ -96,7 +96,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var cert = new Certificate("cert", CertificateArgs.builder()
  *             .name("le-terraform-example")
- *             .type("lets_encrypt")
+ *             .type(com.pulumi.digitalocean.enums.CertificateType.LetsEncrypt)
  *             .domains("example.com")
  *             .build());
  * 
@@ -137,14 +137,14 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var cert = new Certificate("cert", CertificateArgs.builder()
  *             .name("le-terraform-example")
- *             .type("lets_encrypt")
+ *             .type(com.pulumi.digitalocean.enums.CertificateType.LetsEncrypt)
  *             .domains("example.com")
  *             .build());
  * 
  *         // Create a new Load Balancer with TLS termination
  *         var public_ = new LoadBalancer("public", LoadBalancerArgs.builder()
  *             .name("secure-loadbalancer-1")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .dropletTag("backend")
  *             .forwardingRules(LoadBalancerForwardingRuleArgs.builder()
  *                 .entryPort(443)

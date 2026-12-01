@@ -81,6 +81,7 @@ namespace Pulumi.DigitalOcean
         /// or `LeastConnections`. The default value is `RoundRobin`.
         /// </summary>
         [Output("algorithm")]
+        [Obsolete(@"This field has been deprecated. You can no longer specify an algorithm for load balancers.")]
         public Output<string?> Algorithm { get; private set; } = null!;
 
         /// <summary>
@@ -309,6 +310,7 @@ namespace Pulumi.DigitalOcean
         /// or `LeastConnections`. The default value is `RoundRobin`.
         /// </summary>
         [Input("algorithm")]
+        [Obsolete(@"This field has been deprecated. You can no longer specify an algorithm for load balancers.")]
         public InputUnion<string, Pulumi.DigitalOcean.Algorithm>? Algorithm { get; set; }
 
         /// <summary>
@@ -511,6 +513,7 @@ namespace Pulumi.DigitalOcean
         /// or `LeastConnections`. The default value is `RoundRobin`.
         /// </summary>
         [Input("algorithm")]
+        [Obsolete(@"This field has been deprecated. You can no longer specify an algorithm for load balancers.")]
         public InputUnion<string, Pulumi.DigitalOcean.Algorithm>? Algorithm { get; set; }
 
         /// <summary>

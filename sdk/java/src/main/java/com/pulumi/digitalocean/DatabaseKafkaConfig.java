@@ -51,8 +51,8 @@ import javax.annotation.Nullable;
  *             .name("example-kafka-cluster")
  *             .engine("kafka")
  *             .version("3.7")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc3")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .nodeCount(3)
  *             .build());
  * 

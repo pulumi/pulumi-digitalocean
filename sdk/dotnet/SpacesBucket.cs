@@ -149,6 +149,7 @@ namespace Pulumi.DigitalOcean
         /// A rule of Cross-Origin Resource Sharing (documented below).
         /// </summary>
         [Output("corsRules")]
+        [Obsolete(@"Terraform will only perform drift detection if a configuration value is provided. Use the resource `digitalocean.SpacesBucketCorsConfiguration` instead.")]
         public Output<ImmutableArray<Outputs.SpacesBucketCorsRule>> CorsRules { get; private set; } = null!;
 
         /// <summary>

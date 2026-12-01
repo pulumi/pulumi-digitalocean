@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  *             .engine("kafka")
  *             .version("3.5")
  *             .size("db-s-2vcpu-2gb")
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(3)
  *             .tags("production")
  *             .build());

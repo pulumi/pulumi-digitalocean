@@ -16,6 +16,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// <summary>
         /// **Deprecated** The ID of the TLS certificate to be used for SSL termination. Use `CertificateName` instead.
         /// </summary>
+        [Obsolete(@"Certificate IDs may change, for example when a Let's Encrypt certificate is auto-renewed. Please specify 'certificate_name' instead.")]
         public readonly string? CertificateId;
         /// <summary>
         /// The unique name of the TLS certificate to be used for SSL termination.
@@ -58,7 +59,9 @@ namespace Pulumi.DigitalOcean.Outputs
 
             bool? tlsPassthrough)
         {
+#pragma warning disable CS0618
             CertificateId = certificateId;
+#pragma warning restore CS0618
             CertificateName = certificateName;
             EntryPort = entryPort;
             EntryProtocol = entryProtocol;

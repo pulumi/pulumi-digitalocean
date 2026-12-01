@@ -216,6 +216,7 @@ namespace Pulumi.DigitalOcean
     [OutputType]
     public sealed class GetLoadBalancerResult
     {
+        [Obsolete(@"This field has been deprecated. You can no longer specify an algorithm for load balancers.")]
         public readonly string Algorithm;
         public readonly bool DisableLetsEncryptDnsRecords;
         public readonly ImmutableArray<Outputs.GetLoadBalancerDomainResult> Domains;
@@ -306,7 +307,9 @@ namespace Pulumi.DigitalOcean
 
             string vpcUuid)
         {
+#pragma warning disable CS0618
             Algorithm = algorithm;
+#pragma warning restore CS0618
             DisableLetsEncryptDnsRecords = disableLetsEncryptDnsRecords;
             Domains = domains;
             DropletIds = dropletIds;

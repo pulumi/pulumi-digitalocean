@@ -43,8 +43,7 @@ namespace Pulumi.DigitalOcean
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["assignedByoipIps"] = .Select(addr =&gt; 
-        ///         {
+        ///         ["assignedByoipIps"] = .Select(addr =&gt; {
         ///             return 
         ///             {
         ///                 { "ip", addr.IpAddress },
@@ -91,8 +90,7 @@ namespace Pulumi.DigitalOcean
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["assignedByoipIps"] = .Select(addr =&gt; 
-        ///         {
+        ///         ["assignedByoipIps"] = .Select(addr =&gt; {
         ///             return 
         ///             {
         ///                 { "ip", addr.IpAddress },
@@ -139,8 +137,7 @@ namespace Pulumi.DigitalOcean
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["assignedByoipIps"] = .Select(addr =&gt; 
-        ///         {
+        ///         ["assignedByoipIps"] = .Select(addr =&gt; {
         ///             return 
         ///             {
         ///                 { "ip", addr.IpAddress },

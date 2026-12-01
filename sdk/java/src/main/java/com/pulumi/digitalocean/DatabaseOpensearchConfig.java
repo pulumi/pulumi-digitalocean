@@ -53,8 +53,8 @@ import javax.annotation.Nullable;
  *             .name("example-opensearch-cluster")
  *             .engine("opensearch")
  *             .version("2")
- *             .size("db-s-1vcpu-2gb")
- *             .region("nyc3")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU2GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .nodeCount(1)
  *             .build());
  * 

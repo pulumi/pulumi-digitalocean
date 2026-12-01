@@ -53,9 +53,9 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var web = new Droplet("web", DropletArgs.builder()
  *             .name("web-1")
- *             .size("s-1vcpu-1gb")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .image("ubuntu-18-04-x64")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .build());
  * 
  *         var webFirewall = new Firewall("webFirewall", FirewallArgs.builder()
