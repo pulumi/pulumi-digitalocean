@@ -30,6 +30,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// Describes a domain where the application will be made available.
         /// </summary>
         public readonly ImmutableArray<Outputs.AppSpecDomainName> DomainNames;
+        [Obsolete(@"This attribute has been replaced by `Domain` which supports additional functionality.")]
         public readonly ImmutableArray<string> Domains;
         /// <summary>
         /// Specification for app egress configurations.
@@ -120,7 +121,9 @@ namespace Pulumi.DigitalOcean.Outputs
             DisableEdgeCache = disableEdgeCache;
             DisableEmailObfuscation = disableEmailObfuscation;
             DomainNames = domainNames;
+#pragma warning disable CS0618
             Domains = domains;
+#pragma warning restore CS0618
             Egresses = egresses;
             EnhancedThreatControlEnabled = enhancedThreatControlEnabled;
             Envs = envs;

@@ -188,6 +188,7 @@ namespace Pulumi.DigitalOcean
         /// is enabled. This parameter has been deprecated. Use `VpcUuid` instead to specify a VPC network for the Droplet. If no `VpcUuid` is provided, the Droplet will be placed in your account's default VPC for the region.
         /// </summary>
         [Output("privateNetworking")]
+        [Obsolete(@"This parameter has been deprecated. Use `VpcUuid` instead to specify a VPC network for the Droplet. If no `VpcUuid` is provided, the Droplet will be placed in your account's default VPC for the region.")]
         public Output<bool> PrivateNetworking { get; private set; } = null!;
 
         /// <summary>
@@ -398,6 +399,7 @@ namespace Pulumi.DigitalOcean
         /// is enabled. This parameter has been deprecated. Use `VpcUuid` instead to specify a VPC network for the Droplet. If no `VpcUuid` is provided, the Droplet will be placed in your account's default VPC for the region.
         /// </summary>
         [Input("privateNetworking")]
+        [Obsolete(@"This parameter has been deprecated. Use `VpcUuid` instead to specify a VPC network for the Droplet. If no `VpcUuid` is provided, the Droplet will be placed in your account's default VPC for the region.")]
         public Input<bool>? PrivateNetworking { get; set; }
 
         /// <summary>
@@ -624,6 +626,7 @@ namespace Pulumi.DigitalOcean
         /// is enabled. This parameter has been deprecated. Use `VpcUuid` instead to specify a VPC network for the Droplet. If no `VpcUuid` is provided, the Droplet will be placed in your account's default VPC for the region.
         /// </summary>
         [Input("privateNetworking")]
+        [Obsolete(@"This parameter has been deprecated. Use `VpcUuid` instead to specify a VPC network for the Droplet. If no `VpcUuid` is provided, the Droplet will be placed in your account's default VPC for the region.")]
         public Input<bool>? PrivateNetworking { get; set; }
 
         /// <summary>

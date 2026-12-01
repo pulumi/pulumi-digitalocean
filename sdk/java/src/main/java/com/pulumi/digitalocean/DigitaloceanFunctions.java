@@ -10081,8 +10081,8 @@ public final class DigitaloceanFunctions {
      *         var from_snapshot = new Droplet("from-snapshot", DropletArgs.builder()
      *             .image(web_snapshot.id())
      *             .name("web-02")
-     *             .region("nyc3")
-     *             .size("s-2vcpu-4gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS2VCPU4GB)
      *             .build());
      * 
      *     }
@@ -10171,8 +10171,8 @@ public final class DigitaloceanFunctions {
      *         var from_snapshot = new Droplet("from-snapshot", DropletArgs.builder()
      *             .image(web_snapshot.id())
      *             .name("web-02")
-     *             .region("nyc3")
-     *             .size("s-2vcpu-4gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS2VCPU4GB)
      *             .build());
      * 
      *     }
@@ -10261,8 +10261,8 @@ public final class DigitaloceanFunctions {
      *         var from_snapshot = new Droplet("from-snapshot", DropletArgs.builder()
      *             .image(web_snapshot.id())
      *             .name("web-02")
-     *             .region("nyc3")
-     *             .size("s-2vcpu-4gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS2VCPU4GB)
      *             .build());
      * 
      *     }
@@ -10351,8 +10351,8 @@ public final class DigitaloceanFunctions {
      *         var from_snapshot = new Droplet("from-snapshot", DropletArgs.builder()
      *             .image(web_snapshot.id())
      *             .name("web-02")
-     *             .region("nyc3")
-     *             .size("s-2vcpu-4gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS2VCPU4GB)
      *             .build());
      * 
      *     }
@@ -10441,8 +10441,8 @@ public final class DigitaloceanFunctions {
      *         var from_snapshot = new Droplet("from-snapshot", DropletArgs.builder()
      *             .image(web_snapshot.id())
      *             .name("web-02")
-     *             .region("nyc3")
-     *             .size("s-2vcpu-4gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS2VCPU4GB)
      *             .build());
      * 
      *     }
@@ -10531,8 +10531,8 @@ public final class DigitaloceanFunctions {
      *         var from_snapshot = new Droplet("from-snapshot", DropletArgs.builder()
      *             .image(web_snapshot.id())
      *             .name("web-02")
-     *             .region("nyc3")
-     *             .size("s-2vcpu-4gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS2VCPU4GB)
      *             .build());
      * 
      *     }
@@ -10621,8 +10621,8 @@ public final class DigitaloceanFunctions {
      *         var from_snapshot = new Droplet("from-snapshot", DropletArgs.builder()
      *             .image(web_snapshot.id())
      *             .name("web-02")
-     *             .region("nyc3")
-     *             .size("s-2vcpu-4gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS2VCPU4GB)
      *             .build());
      * 
      *     }
@@ -12658,8 +12658,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image(example.id())
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .build());
      * 
      *     }
@@ -12780,8 +12780,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image(example.id())
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .build());
      * 
      *     }
@@ -12902,8 +12902,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image(example.id())
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .build());
      * 
      *     }
@@ -13024,8 +13024,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image(example.id())
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .build());
      * 
      *     }
@@ -13146,8 +13146,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image(example.id())
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .build());
      * 
      *     }
@@ -13268,8 +13268,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image(example.id())
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .build());
      * 
      *     }
@@ -13390,8 +13390,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image(example.id())
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .build());
      * 
      *     }
@@ -14427,7 +14427,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -14474,7 +14474,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -14562,7 +14562,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -14609,7 +14609,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -14697,7 +14697,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -14744,7 +14744,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -14832,7 +14832,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -14879,7 +14879,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -14967,7 +14967,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -15014,7 +15014,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -15102,7 +15102,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -15149,7 +15149,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -15237,7 +15237,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -15284,7 +15284,7 @@ public final class DigitaloceanFunctions {
      * 
      *         var example_cluster = new KubernetesCluster("example-cluster", KubernetesClusterArgs.builder()
      *             .name("example-cluster")
-     *             .region("lon1")
+     *             .region(com.pulumi.digitalocean.enums.Region.LON1)
      *             .version(example.latestVersion())
      *             .nodePool(KubernetesClusterNodePoolArgs.builder()
      *                 .name("default")
@@ -21571,7 +21571,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -21629,7 +21629,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -21728,7 +21728,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -21786,7 +21786,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -21885,7 +21885,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -21943,7 +21943,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -22042,7 +22042,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -22100,7 +22100,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -22199,7 +22199,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -22257,7 +22257,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -22356,7 +22356,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -22414,7 +22414,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -22513,7 +22513,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -22571,7 +22571,7 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("sgp1")
+     *             .region(com.pulumi.digitalocean.enums.Region.SGP1)
      *             .size(main.sizes()[0].get("slug"))
      *             .build());
      * 
@@ -22897,8 +22897,8 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .userData(bootstrapScript.body())
      *             .build());
      * 
@@ -22957,8 +22957,8 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .userData(bootstrapScript.body())
      *             .build());
      * 
@@ -23017,8 +23017,8 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .userData(bootstrapScript.body())
      *             .build());
      * 
@@ -23077,8 +23077,8 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .userData(bootstrapScript.body())
      *             .build());
      * 
@@ -23137,8 +23137,8 @@ public final class DigitaloceanFunctions {
      *         var web = new Droplet("web", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("web-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .userData(bootstrapScript.body())
      *             .build());
      * 
@@ -24110,8 +24110,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .sshKeys(example.id())
      *             .build());
      * 
@@ -24167,8 +24167,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .sshKeys(example.id())
      *             .build());
      * 
@@ -24224,8 +24224,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .sshKeys(example.id())
      *             .build());
      * 
@@ -24281,8 +24281,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .sshKeys(example.id())
      *             .build());
      * 
@@ -24338,8 +24338,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .sshKeys(example.id())
      *             .build());
      * 
@@ -25031,8 +25031,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .tags(example.name())
      *             .build());
      * 
@@ -25087,8 +25087,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .tags(example.name())
      *             .build());
      * 
@@ -25143,8 +25143,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .tags(example.name())
      *             .build());
      * 
@@ -25199,8 +25199,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .tags(example.name())
      *             .build());
      * 
@@ -25255,8 +25255,8 @@ public final class DigitaloceanFunctions {
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .image("ubuntu-18-04-x64")
      *             .name("example-1")
-     *             .region("nyc2")
-     *             .size("s-1vcpu-1gb")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC2)
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .tags(example.name())
      *             .build());
      * 
@@ -26195,9 +26195,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("foo")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .build());
      * 
      *         var foobar = new VolumeAttachment("foobar", VolumeAttachmentArgs.builder()
@@ -26293,9 +26293,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("foo")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .build());
      * 
      *         var foobar = new VolumeAttachment("foobar", VolumeAttachmentArgs.builder()
@@ -26391,9 +26391,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("foo")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .build());
      * 
      *         var foobar = new VolumeAttachment("foobar", VolumeAttachmentArgs.builder()
@@ -26489,9 +26489,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("foo")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .build());
      * 
      *         var foobar = new VolumeAttachment("foobar", VolumeAttachmentArgs.builder()
@@ -26587,9 +26587,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("foo")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .build());
      * 
      *         var foobar = new VolumeAttachment("foobar", VolumeAttachmentArgs.builder()
@@ -26681,7 +26681,7 @@ public final class DigitaloceanFunctions {
      *             .build());
      * 
      *         var foobar = new Volume("foobar", VolumeArgs.builder()
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .name("baz")
      *             .size(100)
      *             .snapshotId(snapshot.id())
@@ -26771,7 +26771,7 @@ public final class DigitaloceanFunctions {
      *             .build());
      * 
      *         var foobar = new Volume("foobar", VolumeArgs.builder()
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .name("baz")
      *             .size(100)
      *             .snapshotId(snapshot.id())
@@ -26861,7 +26861,7 @@ public final class DigitaloceanFunctions {
      *             .build());
      * 
      *         var foobar = new Volume("foobar", VolumeArgs.builder()
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .name("baz")
      *             .size(100)
      *             .snapshotId(snapshot.id())
@@ -26951,7 +26951,7 @@ public final class DigitaloceanFunctions {
      *             .build());
      * 
      *         var foobar = new Volume("foobar", VolumeArgs.builder()
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .name("baz")
      *             .size(100)
      *             .snapshotId(snapshot.id())
@@ -27041,7 +27041,7 @@ public final class DigitaloceanFunctions {
      *             .build());
      * 
      *         var foobar = new Volume("foobar", VolumeArgs.builder()
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .name("baz")
      *             .size(100)
      *             .snapshotId(snapshot.id())
@@ -27131,7 +27131,7 @@ public final class DigitaloceanFunctions {
      *             .build());
      * 
      *         var foobar = new Volume("foobar", VolumeArgs.builder()
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .name("baz")
      *             .size(100)
      *             .snapshotId(snapshot.id())
@@ -27221,7 +27221,7 @@ public final class DigitaloceanFunctions {
      *             .build());
      * 
      *         var foobar = new Volume("foobar", VolumeArgs.builder()
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .name("baz")
      *             .size(100)
      *             .snapshotId(snapshot.id())
@@ -27313,9 +27313,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.id())
      *             .build());
      * 
@@ -27405,9 +27405,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.id())
      *             .build());
      * 
@@ -27497,9 +27497,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.id())
      *             .build());
      * 
@@ -27589,9 +27589,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.id())
      *             .build());
      * 
@@ -27681,9 +27681,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.id())
      *             .build());
      * 
@@ -27773,9 +27773,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.id())
      *             .build());
      * 
@@ -27865,9 +27865,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.id())
      *             .build());
      * 
@@ -28509,9 +28509,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -28585,9 +28585,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -28676,9 +28676,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -28752,9 +28752,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -28843,9 +28843,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -28919,9 +28919,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -29010,9 +29010,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -29086,9 +29086,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -29177,9 +29177,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -29253,9 +29253,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -29344,9 +29344,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -29420,9 +29420,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -29511,9 +29511,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 
@@ -29587,9 +29587,9 @@ public final class DigitaloceanFunctions {
      * 
      *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
      *             .name("example-01")
-     *             .size("s-1vcpu-1gb")
+     *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
      *             .image("ubuntu-18-04-x64")
-     *             .region("nyc3")
+     *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
      *             .vpcUuid(example.vpcIds()[0])
      *             .build());
      * 

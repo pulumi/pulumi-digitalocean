@@ -59,8 +59,8 @@ import javax.annotation.Nullable;
  *             .name("st01")
  *             .engine("mysql")
  *             .version("8")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .tags("production")
  *             .build());
@@ -69,8 +69,8 @@ import javax.annotation.Nullable;
  *             .name("dt01")
  *             .engine("mysql")
  *             .version("8")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .tags("production")
  *             .build());

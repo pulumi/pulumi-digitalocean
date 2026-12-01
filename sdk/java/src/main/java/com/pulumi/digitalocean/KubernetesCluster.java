@@ -67,7 +67,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var foo = new KubernetesCluster("foo", KubernetesClusterArgs.builder()
  *             .name("foo")
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .version("latest")
  *             .nodePool(KubernetesClusterNodePoolArgs.builder()
  *                 .name("worker-pool")
@@ -116,7 +116,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var foo = new KubernetesCluster("foo", KubernetesClusterArgs.builder()
  *             .name("foo")
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .version("1.22.8-do.1")
  *             .nodePool(KubernetesClusterNodePoolArgs.builder()
  *                 .name("autoscale-worker-pool")
@@ -172,7 +172,7 @@ import javax.annotation.Nullable;
  * 
  *         var foo = new KubernetesCluster("foo", KubernetesClusterArgs.builder()
  *             .name("foo")
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .autoUpgrade(true)
  *             .version(example.latestVersion())
  *             .maintenancePolicy(KubernetesClusterMaintenancePolicyArgs.builder()
@@ -224,7 +224,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var foo = new KubernetesCluster("foo", KubernetesClusterArgs.builder()
  *             .name("foo")
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .version("latest")
  *             .isolatedWorkers(true)
  *             .vpcUuid(example.get("id"))

@@ -46,6 +46,7 @@ namespace Pulumi.DigitalOcean.Inputs
         /// The [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) policies of the app.
         /// </summary>
         [Input("cors")]
+        [Obsolete(@"Service level CORS rules are deprecated in favor of ingresses")]
         public Input<Inputs.AppSpecServiceCorsGetArgs>? Cors { get; set; }
 
         /// <summary>

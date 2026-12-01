@@ -55,8 +55,8 @@ import javax.annotation.Nullable;
  *             .name("example-postgresql-cluster")
  *             .engine("pg")
  *             .version("15")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 

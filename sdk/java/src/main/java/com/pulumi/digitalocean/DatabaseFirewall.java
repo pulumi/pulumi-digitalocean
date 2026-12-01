@@ -53,8 +53,8 @@ import javax.annotation.Nullable;
  *             .name("example-postgres-cluster")
  *             .engine("pg")
  *             .version("15")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 
@@ -107,17 +107,17 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var web = new Droplet("web", DropletArgs.builder()
  *             .name("web-01")
- *             .size("s-1vcpu-1gb")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .image("ubuntu-22-04-x64")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .build());
  * 
  *         var postgres_example = new DatabaseCluster("postgres-example", DatabaseClusterArgs.builder()
  *             .name("example-postgres-cluster")
  *             .engine("pg")
  *             .version("15")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 
@@ -167,16 +167,16 @@ import javax.annotation.Nullable;
  *             .name("example-postgres-cluster")
  *             .engine("pg")
  *             .version("15")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 
  *         var replica_example = new DatabaseReplica("replica-example", DatabaseReplicaArgs.builder()
  *             .clusterId(postgres_example.id())
  *             .name("replica-example")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .build());
  * 
  *         // Create firewall rule for database replica

@@ -16,6 +16,7 @@ namespace Pulumi.DigitalOcean.Inputs
         /// **Deprecated** The ID of the TLS certificate to be used for SSL termination. Use `CertificateName` instead.
         /// </summary>
         [Input("certificateId")]
+        [Obsolete(@"Certificate IDs may change, for example when a Let's Encrypt certificate is auto-renewed. Please specify 'certificate_name' instead.")]
         public Input<string>? CertificateId { get; set; }
 
         /// <summary>

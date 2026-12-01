@@ -22,6 +22,7 @@ namespace Pulumi.DigitalOcean.Inputs
         /// Prefix-based match.
         /// </summary>
         [Input("prefix")]
+        [Obsolete(@"Prefix-based matching has been deprecated in favor of regex-based matching.")]
         public Input<string>? Prefix { get; set; }
 
         /// <summary>

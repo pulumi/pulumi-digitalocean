@@ -59,8 +59,8 @@ import javax.annotation.Nullable;
  *         var web = new Droplet("web", DropletArgs.builder()
  *             .image("ubuntu-18-04-x64")
  *             .name("web-1")
- *             .region("nyc3")
- *             .size("s-1vcpu-1gb")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .sshKeys(default_.fingerprint())
  *             .build());
  * 

@@ -48,18 +48,18 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var foobar = new Volume("foobar", VolumeArgs.builder()
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .name("baz")
  *             .size(100)
- *             .initialFilesystemType("ext4")
+ *             .initialFilesystemType(com.pulumi.digitalocean.enums.FileSystemType.EXT4)
  *             .description("an example volume")
  *             .build());
  * 
  *         var foobarDroplet = new Droplet("foobarDroplet", DropletArgs.builder()
  *             .name("baz")
- *             .size("s-1vcpu-1gb")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .image("ubuntu-18-04-x64")
- *             .region("nyc1")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .build());
  * 
  *         var foobarVolumeAttachment = new VolumeAttachment("foobarVolumeAttachment", VolumeAttachmentArgs.builder()
@@ -103,7 +103,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var foobarVolume = new Volume("foobarVolume", VolumeArgs.builder()
- *             .region("lon1")
+ *             .region(com.pulumi.digitalocean.enums.Region.LON1)
  *             .name("foo")
  *             .size(foobar.minDiskSize())
  *             .snapshotId(foobar.id())

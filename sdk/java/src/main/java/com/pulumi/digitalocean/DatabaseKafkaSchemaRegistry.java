@@ -48,7 +48,7 @@ import javax.annotation.Nullable;
  *             .engine("kafka")
  *             .version("3.5")
  *             .size("gd-2vcpu-8gb")
- *             .region("blr1")
+ *             .region(com.pulumi.digitalocean.enums.Region.BLR1)
  *             .nodeCount(3)
  *             .tags("production")
  *             .build());

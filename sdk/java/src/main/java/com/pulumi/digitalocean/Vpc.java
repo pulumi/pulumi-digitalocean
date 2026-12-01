@@ -93,9 +93,9 @@ import javax.annotation.Nullable;
  * 
  *         var exampleDroplet = new Droplet("exampleDroplet", DropletArgs.builder()
  *             .name("example-01")
- *             .size("s-1vcpu-1gb")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .image("ubuntu-18-04-x64")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .vpcUuid(example.id())
  *             .build());
  * 

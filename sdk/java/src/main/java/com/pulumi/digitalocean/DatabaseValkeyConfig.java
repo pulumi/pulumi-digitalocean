@@ -51,8 +51,8 @@ import javax.annotation.Nullable;
  *             .name("example-valkey-cluster")
  *             .engine("valkey")
  *             .version("8")
- *             .size("db-s-1vcpu-1gb")
- *             .region("nyc1")
+ *             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC1)
  *             .nodeCount(1)
  *             .build());
  * 

@@ -100,6 +100,7 @@ namespace Pulumi.DigitalOcean
         /// **Deprecated** The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is provided.
         /// </summary>
         [Output("certificateId")]
+        [Obsolete(@"Certificate IDs may change, for example when a Let's Encrypt certificate is auto-renewed. Please specify 'certificate_name' instead.")]
         public Output<string> CertificateId { get; private set; } = null!;
 
         /// <summary>
@@ -188,6 +189,7 @@ namespace Pulumi.DigitalOcean
         /// **Deprecated** The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is provided.
         /// </summary>
         [Input("certificateId")]
+        [Obsolete(@"Certificate IDs may change, for example when a Let's Encrypt certificate is auto-renewed. Please specify 'certificate_name' instead.")]
         public Input<string>? CertificateId { get; set; }
 
         /// <summary>
@@ -226,6 +228,7 @@ namespace Pulumi.DigitalOcean
         /// **Deprecated** The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is provided.
         /// </summary>
         [Input("certificateId")]
+        [Obsolete(@"Certificate IDs may change, for example when a Let's Encrypt certificate is auto-renewed. Please specify 'certificate_name' instead.")]
         public Input<string>? CertificateId { get; set; }
 
         /// <summary>

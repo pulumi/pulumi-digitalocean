@@ -27,6 +27,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly bool? DisableEmailObfuscation;
         public readonly ImmutableArray<Outputs.GetAppSpecDomainResult> Domain;
+        [Obsolete(@"This attribute has been replaced by `Domain` which supports additional functionality.")]
         public readonly ImmutableArray<string> Domains;
         public readonly ImmutableArray<Outputs.GetAppSpecEgressResult> Egresses;
         /// <summary>
@@ -108,7 +109,9 @@ namespace Pulumi.DigitalOcean.Outputs
             DisableEdgeCache = disableEdgeCache;
             DisableEmailObfuscation = disableEmailObfuscation;
             Domain = domain;
+#pragma warning disable CS0618
             Domains = domains;
+#pragma warning restore CS0618
             Egresses = egresses;
             EnhancedThreatControlEnabled = enhancedThreatControlEnabled;
             Envs = envs;

@@ -66,8 +66,8 @@ import javax.annotation.Nullable;
  *         var example = new Droplet("example", DropletArgs.builder()
  *             .image(flatcar.id())
  *             .name("example-01")
- *             .region("nyc3")
- *             .size("s-1vcpu-1gb")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .sshKeys("12345")
  *             .build());
  * 

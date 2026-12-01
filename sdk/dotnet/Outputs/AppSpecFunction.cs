@@ -24,6 +24,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// <summary>
         /// The [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) policies of the app.
         /// </summary>
+        [Obsolete(@"Service level CORS rules are deprecated in favor of ingresses")]
         public readonly Outputs.AppSpecFunctionCors? Cors;
         /// <summary>
         /// Describes an environment variable made available to an app competent.
@@ -52,6 +53,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// <summary>
         /// An HTTP paths that should be routed to this component.
         /// </summary>
+        [Obsolete(@"Service level routes are deprecated in favor of ingresses")]
         public readonly ImmutableArray<Outputs.AppSpecFunctionRoute> Routes;
         /// <summary>
         /// An optional path to the working directory to use for the build.
@@ -84,14 +86,18 @@ namespace Pulumi.DigitalOcean.Outputs
         {
             Alerts = alerts;
             Bitbucket = bitbucket;
+#pragma warning disable CS0618
             Cors = cors;
+#pragma warning restore CS0618
             Envs = envs;
             Git = git;
             Github = github;
             Gitlab = gitlab;
             LogDestinations = logDestinations;
             Name = name;
+#pragma warning disable CS0618
             Routes = routes;
+#pragma warning restore CS0618
             SourceDir = sourceDir;
         }
     }

@@ -106,17 +106,17 @@ import javax.annotation.Nullable;
  * 
  *         var example1 = new Droplet("example1", DropletArgs.builder()
  *             .name("example1")
- *             .size("s-1vcpu-1gb")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .image("ubuntu-18-04-x64")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .vpcUuid(vpc1.id())
  *             .build());
  * 
  *         var example2 = new Droplet("example2", DropletArgs.builder()
  *             .name("example2")
- *             .size("s-1vcpu-1gb")
+ *             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
  *             .image("ubuntu-18-04-x64")
- *             .region("nyc3")
+ *             .region(com.pulumi.digitalocean.enums.Region.NYC3)
  *             .vpcUuid(vpc2.id())
  *             .build());
  * 
