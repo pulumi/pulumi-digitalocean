@@ -1291,6 +1291,34 @@
                 "current": "digitalocean:index/floatingIpAssignment:FloatingIpAssignment",
                 "majorVersion": 4
             },
+            "digitalocean_insights_log_export_destination": {
+                "current": "digitalocean:index/insightsLogExportDestination:InsightsLogExportDestination",
+                "majorVersion": 4,
+                "fields": {
+                    "header": {
+                        "maxItemsOne": false
+                    },
+                    "status": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "region": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "digitalocean_insights_log_export_policy": {
+                "current": "digitalocean:index/insightsLogExportPolicy:InsightsLogExportPolicy",
+                "majorVersion": 4,
+                "fields": {
+                    "resource_urns": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "digitalocean_kubernetes_cluster": {
                 "current": "digitalocean:index/kubernetesCluster:KubernetesCluster",
                 "majorVersion": 4,
