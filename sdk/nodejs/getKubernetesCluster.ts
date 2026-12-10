@@ -122,6 +122,10 @@ export interface GetKubernetesClusterResult {
      */
     readonly maintenancePolicies: outputs.GetKubernetesClusterMaintenancePolicy[];
     /**
+     * The maximum number of pods per worker node.
+     */
+    readonly maxPodsPerNode: number;
+    /**
      * The auto-generated name for the node.
      */
     readonly name: string;

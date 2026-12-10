@@ -28,7 +28,7 @@ class GetKubernetesClusterResult:
     """
     A collection of values returned by getKubernetesCluster.
     """
-    def __init__(__self__, amd_gpu_device_metrics_exporter_plugin=None, amd_gpu_device_plugin=None, amd_gpu_dra_driver=None, auto_upgrade=None, cluster_autoscaler_configurations=None, cluster_subnet=None, control_plane_firewalls=None, coredns_autoscaler=None, created_at=None, endpoint=None, gpu_operator_ready=None, ha=None, id=None, ipv4_address=None, isolated_workers=None, kube_configs=None, kubeconfig_expire_seconds=None, maintenance_policies=None, name=None, nfs_csi_plugin=None, node_pools=None, nvidia_gpu_device_plugin=None, nvidia_gpu_dra_driver=None, p2p_oci_registry_plugin=None, rdma_shared_device_plugin=None, region=None, routing_agent=None, service_subnet=None, ssos=None, status=None, surge_upgrade=None, tags=None, updated_at=None, urn=None, version=None, vpc_uuid=None, worker_subnet_uuid=None):
+    def __init__(__self__, amd_gpu_device_metrics_exporter_plugin=None, amd_gpu_device_plugin=None, amd_gpu_dra_driver=None, auto_upgrade=None, cluster_autoscaler_configurations=None, cluster_subnet=None, control_plane_firewalls=None, coredns_autoscaler=None, created_at=None, endpoint=None, gpu_operator_ready=None, ha=None, id=None, ipv4_address=None, isolated_workers=None, kube_configs=None, kubeconfig_expire_seconds=None, maintenance_policies=None, max_pods_per_node=None, name=None, nfs_csi_plugin=None, node_pools=None, nvidia_gpu_device_plugin=None, nvidia_gpu_dra_driver=None, p2p_oci_registry_plugin=None, rdma_shared_device_plugin=None, region=None, routing_agent=None, service_subnet=None, ssos=None, status=None, surge_upgrade=None, tags=None, updated_at=None, urn=None, version=None, vpc_uuid=None, worker_subnet_uuid=None):
         if amd_gpu_device_metrics_exporter_plugin and not isinstance(amd_gpu_device_metrics_exporter_plugin, dict):
             raise TypeError("Expected argument 'amd_gpu_device_metrics_exporter_plugin' to be a dict")
         pulumi.set(__self__, "amd_gpu_device_metrics_exporter_plugin", amd_gpu_device_metrics_exporter_plugin)
@@ -83,6 +83,9 @@ class GetKubernetesClusterResult:
         if maintenance_policies and not isinstance(maintenance_policies, list):
             raise TypeError("Expected argument 'maintenance_policies' to be a list")
         pulumi.set(__self__, "maintenance_policies", maintenance_policies)
+        if max_pods_per_node and not isinstance(max_pods_per_node, int):
+            raise TypeError("Expected argument 'max_pods_per_node' to be a int")
+        pulumi.set(__self__, "max_pods_per_node", max_pods_per_node)
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
@@ -262,6 +265,14 @@ class GetKubernetesClusterResult:
         return pulumi.get(self, "maintenance_policies")
 
     @_builtins.property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> _builtins.int:
+        """
+        The maximum number of pods per worker node.
+        """
+        return pulumi.get(self, "max_pods_per_node")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
@@ -411,6 +422,7 @@ class AwaitableGetKubernetesClusterResult(GetKubernetesClusterResult):
             kube_configs=self.kube_configs,
             kubeconfig_expire_seconds=self.kubeconfig_expire_seconds,
             maintenance_policies=self.maintenance_policies,
+            max_pods_per_node=self.max_pods_per_node,
             name=self.name,
             nfs_csi_plugin=self.nfs_csi_plugin,
             node_pools=self.node_pools,
@@ -502,6 +514,7 @@ def get_kubernetes_cluster(amd_gpu_device_metrics_exporter_plugin: Optional[Unio
         kube_configs=pulumi.get(__ret__, 'kube_configs'),
         kubeconfig_expire_seconds=pulumi.get(__ret__, 'kubeconfig_expire_seconds'),
         maintenance_policies=pulumi.get(__ret__, 'maintenance_policies'),
+        max_pods_per_node=pulumi.get(__ret__, 'max_pods_per_node'),
         name=pulumi.get(__ret__, 'name'),
         nfs_csi_plugin=pulumi.get(__ret__, 'nfs_csi_plugin'),
         node_pools=pulumi.get(__ret__, 'node_pools'),
@@ -590,6 +603,7 @@ def get_kubernetes_cluster_output(amd_gpu_device_metrics_exporter_plugin: pulumi
         kube_configs=pulumi.get(__response__, 'kube_configs'),
         kubeconfig_expire_seconds=pulumi.get(__response__, 'kubeconfig_expire_seconds'),
         maintenance_policies=pulumi.get(__response__, 'maintenance_policies'),
+        max_pods_per_node=pulumi.get(__response__, 'max_pods_per_node'),
         name=pulumi.get(__response__, 'name'),
         nfs_csi_plugin=pulumi.get(__response__, 'nfs_csi_plugin'),
         node_pools=pulumi.get(__response__, 'node_pools'),

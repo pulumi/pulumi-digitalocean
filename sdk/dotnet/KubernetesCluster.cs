@@ -351,6 +351,12 @@ namespace Pulumi.DigitalOcean
         public Output<Outputs.KubernetesClusterMaintenancePolicy> MaintenancePolicy { get; private set; } = null!;
 
         /// <summary>
+        /// The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+        /// </summary>
+        [Output("maxPodsPerNode")]
+        public Output<int> MaxPodsPerNode { get; private set; } = null!;
+
+        /// <summary>
         /// A name for the Kubernetes cluster.
         /// </summary>
         [Output("name")]
@@ -611,6 +617,12 @@ namespace Pulumi.DigitalOcean
         public Input<Inputs.KubernetesClusterMaintenancePolicyArgs>? MaintenancePolicy { get; set; }
 
         /// <summary>
+        /// The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+        /// </summary>
+        [Input("maxPodsPerNode")]
+        public Input<int>? MaxPodsPerNode { get; set; }
+
+        /// <summary>
         /// A name for the Kubernetes cluster.
         /// </summary>
         [Input("name")]
@@ -867,6 +879,12 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         [Input("maintenancePolicy")]
         public Input<Inputs.KubernetesClusterMaintenancePolicyGetArgs>? MaintenancePolicy { get; set; }
+
+        /// <summary>
+        /// The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+        /// </summary>
+        [Input("maxPodsPerNode")]
+        public Input<int>? MaxPodsPerNode { get; set; }
 
         /// <summary>
         /// A name for the Kubernetes cluster.

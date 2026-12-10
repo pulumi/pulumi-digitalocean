@@ -246,6 +246,9 @@ __all__ = [
     'GradientaiOpenaiApiKeyModel',
     'GradientaiOpenaiApiKeyModelAgreement',
     'GradientaiOpenaiApiKeyModelVersion',
+    'InsightsLogExportDestinationHeader',
+    'InsightsLogExportDestinationStatus',
+    'InsightsLogExportDestinationStatusRegion',
     'KubernetesClusterAmdGpuDeviceMetricsExporterPlugin',
     'KubernetesClusterAmdGpuDevicePlugin',
     'KubernetesClusterAmdGpuDraDriver',
@@ -19741,6 +19744,219 @@ class GradientaiOpenaiApiKeyModelVersion(dict):
         Patch version of the model
         """
         return pulumi.get(self, "patch")
+
+
+@pulumi.output_type
+class InsightsLogExportDestinationHeader(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretConfigured":
+            suggest = "secret_configured"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InsightsLogExportDestinationHeader. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InsightsLogExportDestinationHeader.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InsightsLogExportDestinationHeader.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 secret: Optional[_builtins.bool] = None,
+                 secret_configured: Optional[_builtins.bool] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The header name (for example `Authorization` or `X-Scope-OrgID`).
+        :param _builtins.bool secret: When `true`, the value is a credential and is never returned by the API.
+               Defaults to `false`.
+               
+               > On update, the provider always sends the full header list. Omitting headers that
+               previously existed removes them, including secrets. Existing secret headers keep
+               their stored value unless you change `value` in configuration.
+        :param _builtins.bool secret_configured: Nested under each `header`; `true` when a secret value is stored.
+        :param _builtins.str value: The header value. **Sensitive.** Required on create for secret headers.
+               On update, an empty value for an existing secret keeps the stored credential.
+        """
+        pulumi.set(__self__, "name", name)
+        if secret is not None:
+            pulumi.set(__self__, "secret", secret)
+        if secret_configured is not None:
+            pulumi.set(__self__, "secret_configured", secret_configured)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The header name (for example `Authorization` or `X-Scope-OrgID`).
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def secret(self) -> Optional[_builtins.bool]:
+        """
+        When `true`, the value is a credential and is never returned by the API.
+        Defaults to `false`.
+
+        > On update, the provider always sends the full header list. Omitting headers that
+        previously existed removes them, including secrets. Existing secret headers keep
+        their stored value unless you change `value` in configuration.
+        """
+        return pulumi.get(self, "secret")
+
+    @_builtins.property
+    @pulumi.getter(name="secretConfigured")
+    def secret_configured(self) -> Optional[_builtins.bool]:
+        """
+        Nested under each `header`; `true` when a secret value is stored.
+        """
+        return pulumi.get(self, "secret_configured")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        The header value. **Sensitive.** Required on create for secret headers.
+        On update, an empty value for an existing secret keeps the stored credential.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class InsightsLogExportDestinationStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "deliveryStatus":
+            suggest = "delivery_status"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InsightsLogExportDestinationStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InsightsLogExportDestinationStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InsightsLogExportDestinationStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 delivery_status: Optional[_builtins.str] = None,
+                 regions: Optional[Sequence['outputs.InsightsLogExportDestinationStatusRegion']] = None):
+        """
+        :param _builtins.str delivery_status: Overall delivery status across regions.
+        :param Sequence['InsightsLogExportDestinationStatusRegionArgs'] regions: Per-region status entries with `region`, `delivery_status`,
+               and optional error fields (`error_code`, `error_http_status`, `error_message`).
+        """
+        if delivery_status is not None:
+            pulumi.set(__self__, "delivery_status", delivery_status)
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
+
+    @_builtins.property
+    @pulumi.getter(name="deliveryStatus")
+    def delivery_status(self) -> Optional[_builtins.str]:
+        """
+        Overall delivery status across regions.
+        """
+        return pulumi.get(self, "delivery_status")
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Sequence['outputs.InsightsLogExportDestinationStatusRegion']]:
+        """
+        Per-region status entries with `region`, `delivery_status`,
+        and optional error fields (`error_code`, `error_http_status`, `error_message`).
+        """
+        return pulumi.get(self, "regions")
+
+
+@pulumi.output_type
+class InsightsLogExportDestinationStatusRegion(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "deliveryStatus":
+            suggest = "delivery_status"
+        elif key == "errorCode":
+            suggest = "error_code"
+        elif key == "errorHttpStatus":
+            suggest = "error_http_status"
+        elif key == "errorMessage":
+            suggest = "error_message"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InsightsLogExportDestinationStatusRegion. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InsightsLogExportDestinationStatusRegion.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InsightsLogExportDestinationStatusRegion.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 delivery_status: Optional[_builtins.str] = None,
+                 error_code: Optional[_builtins.str] = None,
+                 error_http_status: Optional[_builtins.int] = None,
+                 error_message: Optional[_builtins.str] = None,
+                 region: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str delivery_status: Overall delivery status across regions.
+        :param _builtins.str region: Per-region status entries with `region`, `delivery_status`,
+               and optional error fields (`error_code`, `error_http_status`, `error_message`).
+        """
+        if delivery_status is not None:
+            pulumi.set(__self__, "delivery_status", delivery_status)
+        if error_code is not None:
+            pulumi.set(__self__, "error_code", error_code)
+        if error_http_status is not None:
+            pulumi.set(__self__, "error_http_status", error_http_status)
+        if error_message is not None:
+            pulumi.set(__self__, "error_message", error_message)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter(name="deliveryStatus")
+    def delivery_status(self) -> Optional[_builtins.str]:
+        """
+        Overall delivery status across regions.
+        """
+        return pulumi.get(self, "delivery_status")
+
+    @_builtins.property
+    @pulumi.getter(name="errorCode")
+    def error_code(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "error_code")
+
+    @_builtins.property
+    @pulumi.getter(name="errorHttpStatus")
+    def error_http_status(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "error_http_status")
+
+    @_builtins.property
+    @pulumi.getter(name="errorMessage")
+    def error_message(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "error_message")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> Optional[_builtins.str]:
+        """
+        Per-region status entries with `region`, `delivery_status`,
+        and optional error fields (`error_code`, `error_http_status`, `error_message`).
+        """
+        return pulumi.get(self, "region")
 
 
 @pulumi.output_type

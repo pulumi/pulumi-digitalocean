@@ -11,8 +11,10 @@ import com.pulumi.digitalocean.GradientaiOpenaiApiKeyArgs;
 import com.pulumi.digitalocean.Utilities;
 import com.pulumi.digitalocean.inputs.GradientaiOpenaiApiKeyState;
 import com.pulumi.digitalocean.outputs.GradientaiOpenaiApiKeyModel;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -23,18 +25,48 @@ import javax.annotation.Nullable;
 @ResourceType(type="digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey")
 public class GradientaiOpenaiApiKey extends com.pulumi.resources.CustomResource {
     /**
-     * The OpenAI API key.
+     * The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      * 
      */
     @Export(name="apiKey", refs={String.class}, tree="[0]")
-    private Output<String> apiKey;
+    private Output</* @Nullable */ String> apiKey;
 
     /**
-     * @return The OpenAI API key.
+     * @return The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      * 
      */
-    public Output<String> apiKey() {
-        return this.apiKey;
+    public Output<Optional<String>> apiKey() {
+        return Codegen.optional(this.apiKey);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    @Export(name="apiKeyWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> apiKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Output<Optional<String>> apiKeyWo() {
+        return Codegen.optional(this.apiKeyWo);
+    }
+    /**
+     * Version of `apiKeyWo`. Change this value to update the key.
+     * 
+     */
+    @Export(name="apiKeyWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> apiKeyWoVersion;
+
+    /**
+     * @return Version of `apiKeyWo`. Change this value to update the key.
+     * 
+     */
+    public Output<Optional<Integer>> apiKeyWoVersion() {
+        return Codegen.optional(this.apiKeyWoVersion);
     }
     /**
      * When the API key was created.
@@ -147,7 +179,7 @@ public class GradientaiOpenaiApiKey extends com.pulumi.resources.CustomResource 
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public GradientaiOpenaiApiKey(java.lang.String name, GradientaiOpenaiApiKeyArgs args) {
+    public GradientaiOpenaiApiKey(java.lang.String name, @Nullable GradientaiOpenaiApiKeyArgs args) {
         this(name, args, null);
     }
     /**
@@ -156,7 +188,7 @@ public class GradientaiOpenaiApiKey extends com.pulumi.resources.CustomResource 
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public GradientaiOpenaiApiKey(java.lang.String name, GradientaiOpenaiApiKeyArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public GradientaiOpenaiApiKey(java.lang.String name, @Nullable GradientaiOpenaiApiKeyArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -164,7 +196,7 @@ public class GradientaiOpenaiApiKey extends com.pulumi.resources.CustomResource 
         super("digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static GradientaiOpenaiApiKeyArgs makeArgs(GradientaiOpenaiApiKeyArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static GradientaiOpenaiApiKeyArgs makeArgs(@Nullable GradientaiOpenaiApiKeyArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }
@@ -174,6 +206,10 @@ public class GradientaiOpenaiApiKey extends com.pulumi.resources.CustomResource 
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .additionalSecretOutputs(List.of(
+                "apiKey",
+                "apiKeyWo"
+            ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

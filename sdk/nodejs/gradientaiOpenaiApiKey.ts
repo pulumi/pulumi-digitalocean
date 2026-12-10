@@ -51,9 +51,18 @@ export class GradientaiOpenaiApiKey extends pulumi.CustomResource {
     }
 
     /**
-     * The OpenAI API key.
+     * The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      */
-    declare public readonly apiKey: pulumi.Output<string>;
+    declare public readonly apiKey: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    declare public readonly apiKeyWo: pulumi.Output<string | undefined>;
+    /**
+     * Version of `apiKeyWo`. Change this value to update the key.
+     */
+    declare public readonly apiKeyWoVersion: pulumi.Output<number | undefined>;
     /**
      * When the API key was created.
      */
@@ -91,7 +100,7 @@ export class GradientaiOpenaiApiKey extends pulumi.CustomResource {
      * @param opts A bag of options that control this resource's behavior.
      */
     /** @deprecated digitalocean.GradientaiOpenaiApiKey has been deprecated in favor of digitalocean.AgentPlatformOpenaiApiKey */
-    constructor(name: string, args: GradientaiOpenaiApiKeyArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args?: GradientaiOpenaiApiKeyArgs, opts?: pulumi.CustomResourceOptions)
     /** @deprecated digitalocean.GradientaiOpenaiApiKey has been deprecated in favor of digitalocean.AgentPlatformOpenaiApiKey */
     constructor(name: string, argsOrState?: GradientaiOpenaiApiKeyArgs | GradientaiOpenaiApiKeyState, opts?: pulumi.CustomResourceOptions) {
         pulumi.log.warn("GradientaiOpenaiApiKey is deprecated: digitalocean.GradientaiOpenaiApiKey has been deprecated in favor of digitalocean.AgentPlatformOpenaiApiKey")
@@ -100,6 +109,8 @@ export class GradientaiOpenaiApiKey extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as GradientaiOpenaiApiKeyState | undefined;
             resourceInputs["apiKey"] = state?.apiKey;
+            resourceInputs["apiKeyWo"] = state?.apiKeyWo;
+            resourceInputs["apiKeyWoVersion"] = state?.apiKeyWoVersion;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["createdBy"] = state?.createdBy;
             resourceInputs["deletedAt"] = state?.deletedAt;
@@ -109,10 +120,9 @@ export class GradientaiOpenaiApiKey extends pulumi.CustomResource {
             resourceInputs["uuid"] = state?.uuid;
         } else {
             const args = argsOrState as GradientaiOpenaiApiKeyArgs | undefined;
-            if (args?.apiKey === undefined && !opts.urn) {
-                throw new Error("Missing required property 'apiKey'");
-            }
-            resourceInputs["apiKey"] = args?.apiKey;
+            resourceInputs["apiKey"] = args?.apiKey ? pulumi.secret(args.apiKey) : undefined;
+            resourceInputs["apiKeyWo"] = args?.apiKeyWo ? pulumi.secret(args.apiKeyWo) : undefined;
+            resourceInputs["apiKeyWoVersion"] = args?.apiKeyWoVersion;
             resourceInputs["models"] = args?.models;
             resourceInputs["name"] = args?.name;
             resourceInputs["createdAt"] = undefined /*out*/;
@@ -122,6 +132,8 @@ export class GradientaiOpenaiApiKey extends pulumi.CustomResource {
             resourceInputs["uuid"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["apiKey", "apiKeyWo"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(GradientaiOpenaiApiKey.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -131,9 +143,18 @@ export class GradientaiOpenaiApiKey extends pulumi.CustomResource {
  */
 export interface GradientaiOpenaiApiKeyState {
     /**
-     * The OpenAI API key.
+     * The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      */
     apiKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    apiKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version of `apiKeyWo`. Change this value to update the key.
+     */
+    apiKeyWoVersion?: pulumi.Input<number | undefined>;
     /**
      * When the API key was created.
      */
@@ -169,9 +190,18 @@ export interface GradientaiOpenaiApiKeyState {
  */
 export interface GradientaiOpenaiApiKeyArgs {
     /**
-     * The OpenAI API key.
+     * The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      */
-    apiKey: pulumi.Input<string>;
+    apiKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    apiKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version of `apiKeyWo`. Change this value to update the key.
+     */
+    apiKeyWoVersion?: pulumi.Input<number | undefined>;
     /**
      * Models associated with the OpenAI API key
      */

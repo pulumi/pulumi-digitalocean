@@ -12,25 +12,57 @@ import com.pulumi.digitalocean.AgentPlatformOpenaiApiKeyArgs;
 import com.pulumi.digitalocean.Utilities;
 import com.pulumi.digitalocean.inputs.AgentPlatformOpenaiApiKeyState;
 import com.pulumi.digitalocean.outputs.AgentPlatformOpenaiApiKeyModel;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 @ResourceType(type="digitalocean:index/agentPlatformOpenaiApiKey:AgentPlatformOpenaiApiKey")
 public class AgentPlatformOpenaiApiKey extends com.pulumi.resources.CustomResource {
     /**
-     * The OpenAI API key.
+     * The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      * 
      */
     @Export(name="apiKey", refs={String.class}, tree="[0]")
-    private Output<String> apiKey;
+    private Output</* @Nullable */ String> apiKey;
 
     /**
-     * @return The OpenAI API key.
+     * @return The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      * 
      */
-    public Output<String> apiKey() {
-        return this.apiKey;
+    public Output<Optional<String>> apiKey() {
+        return Codegen.optional(this.apiKey);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    @Export(name="apiKeyWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> apiKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Output<Optional<String>> apiKeyWo() {
+        return Codegen.optional(this.apiKeyWo);
+    }
+    /**
+     * Version of `apiKeyWo`. Change this value to update the key.
+     * 
+     */
+    @Export(name="apiKeyWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> apiKeyWoVersion;
+
+    /**
+     * @return Version of `apiKeyWo`. Change this value to update the key.
+     * 
+     */
+    public Output<Optional<Integer>> apiKeyWoVersion() {
+        return Codegen.optional(this.apiKeyWoVersion);
     }
     /**
      * When the API key was created.
@@ -143,7 +175,7 @@ public class AgentPlatformOpenaiApiKey extends com.pulumi.resources.CustomResour
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public AgentPlatformOpenaiApiKey(java.lang.String name, AgentPlatformOpenaiApiKeyArgs args) {
+    public AgentPlatformOpenaiApiKey(java.lang.String name, @Nullable AgentPlatformOpenaiApiKeyArgs args) {
         this(name, args, null);
     }
     /**
@@ -152,7 +184,7 @@ public class AgentPlatformOpenaiApiKey extends com.pulumi.resources.CustomResour
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public AgentPlatformOpenaiApiKey(java.lang.String name, AgentPlatformOpenaiApiKeyArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public AgentPlatformOpenaiApiKey(java.lang.String name, @Nullable AgentPlatformOpenaiApiKeyArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("digitalocean:index/agentPlatformOpenaiApiKey:AgentPlatformOpenaiApiKey", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -160,7 +192,7 @@ public class AgentPlatformOpenaiApiKey extends com.pulumi.resources.CustomResour
         super("digitalocean:index/agentPlatformOpenaiApiKey:AgentPlatformOpenaiApiKey", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static AgentPlatformOpenaiApiKeyArgs makeArgs(AgentPlatformOpenaiApiKeyArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static AgentPlatformOpenaiApiKeyArgs makeArgs(@Nullable AgentPlatformOpenaiApiKeyArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }
@@ -172,6 +204,10 @@ public class AgentPlatformOpenaiApiKey extends com.pulumi.resources.CustomResour
             .version(Utilities.getVersion())
             .aliases(List.of(
                 Output.of(Alias.builder().type("digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey").build())
+            ))
+            .additionalSecretOutputs(List.of(
+                "apiKey",
+                "apiKeyWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

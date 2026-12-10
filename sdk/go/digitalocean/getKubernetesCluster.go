@@ -99,6 +99,8 @@ type LookupKubernetesClusterResult struct {
 	KubeconfigExpireSeconds *int                             `pulumi:"kubeconfigExpireSeconds"`
 	// The maintenance policy of the Kubernetes cluster. Digital Ocean has a default maintenancen window.
 	MaintenancePolicies []GetKubernetesClusterMaintenancePolicy `pulumi:"maintenancePolicies"`
+	// The maximum number of pods per worker node.
+	MaxPodsPerNode int `pulumi:"maxPodsPerNode"`
 	// The auto-generated name for the node.
 	Name         string                           `pulumi:"name"`
 	NfsCsiPlugin GetKubernetesClusterNfsCsiPlugin `pulumi:"nfsCsiPlugin"`
@@ -267,6 +269,11 @@ func (o LookupKubernetesClusterResultOutput) MaintenancePolicies() GetKubernetes
 	return o.ApplyT(func(v LookupKubernetesClusterResult) []GetKubernetesClusterMaintenancePolicy {
 		return v.MaintenancePolicies
 	}).(GetKubernetesClusterMaintenancePolicyArrayOutput)
+}
+
+// The maximum number of pods per worker node.
+func (o LookupKubernetesClusterResultOutput) MaxPodsPerNode() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupKubernetesClusterResult) int { return v.MaxPodsPerNode }).(pulumi.IntOutput)
 }
 
 // The auto-generated name for the node.

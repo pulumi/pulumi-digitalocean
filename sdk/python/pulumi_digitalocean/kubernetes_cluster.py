@@ -40,6 +40,7 @@ class KubernetesClusterArgs:
                  isolated_workers: pulumi.Input[Optional[_builtins.bool]] = None,
                  kubeconfig_expire_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  maintenance_policy: pulumi.Input[Optional['KubernetesClusterMaintenancePolicyArgs']] = None,
+                 max_pods_per_node: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  nfs_csi_plugin: pulumi.Input[Optional['KubernetesClusterNfsCsiPluginArgs']] = None,
                  nvidia_gpu_device_plugin: pulumi.Input[Optional['KubernetesClusterNvidiaGpuDevicePluginArgs']] = None,
@@ -75,6 +76,7 @@ class KubernetesClusterArgs:
         :param pulumi.Input[_builtins.bool] isolated_workers: Enable/disable isolated worker nodes for the cluster. When enabled, each worker node runs on dedicated hardware. This can only be set at creation time. The cluster's VPC must have a NAT gateway attached. Default: false
         :param pulumi.Input[_builtins.int] kubeconfig_expire_seconds: The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry.
         :param pulumi.Input['KubernetesClusterMaintenancePolicyArgs'] maintenance_policy: A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `auto_upgrade` must be set to `true` for this to have an effect.
+        :param pulumi.Input[_builtins.int] max_pods_per_node: The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
         :param pulumi.Input[_builtins.str] name: A name for the Kubernetes cluster.
         :param pulumi.Input['KubernetesClusterNfsCsiPluginArgs'] nfs_csi_plugin: Block containing options for the NFS CSI driver plugin component. If not specified, the NFS CSI plugin will not be installed in the cluster.
         :param pulumi.Input['KubernetesClusterNvidiaGpuDevicePluginArgs'] nvidia_gpu_device_plugin: Block containing options for the NVIDIA GPU device plugin component. If not specified, the component will be enabled by default for clusters with NVIDIA GPU nodes. Mutually exclusive with `nvidia_gpu_dra_driver`.
@@ -123,6 +125,8 @@ class KubernetesClusterArgs:
             pulumi.set(__self__, "kubeconfig_expire_seconds", kubeconfig_expire_seconds)
         if maintenance_policy is not None:
             pulumi.set(__self__, "maintenance_policy", maintenance_policy)
+        if max_pods_per_node is not None:
+            pulumi.set(__self__, "max_pods_per_node", max_pods_per_node)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if nfs_csi_plugin is not None:
@@ -369,6 +373,18 @@ class KubernetesClusterArgs:
         pulumi.set(self, "maintenance_policy", value)
 
     @_builtins.property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+        """
+        return pulumi.get(self, "max_pods_per_node")
+
+    @max_pods_per_node.setter
+    def max_pods_per_node(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_pods_per_node", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -560,6 +576,7 @@ class _KubernetesClusterState:
                  kube_configs: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterKubeConfigArgs']]]] = None,
                  kubeconfig_expire_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  maintenance_policy: pulumi.Input[Optional['KubernetesClusterMaintenancePolicyArgs']] = None,
+                 max_pods_per_node: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  nfs_csi_plugin: pulumi.Input[Optional['KubernetesClusterNfsCsiPluginArgs']] = None,
                  node_pool: pulumi.Input[Optional['KubernetesClusterNodePoolArgs']] = None,
@@ -602,6 +619,7 @@ class _KubernetesClusterState:
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesClusterKubeConfigArgs']]] kube_configs: A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`:
         :param pulumi.Input[_builtins.int] kubeconfig_expire_seconds: The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry.
         :param pulumi.Input['KubernetesClusterMaintenancePolicyArgs'] maintenance_policy: A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `auto_upgrade` must be set to `true` for this to have an effect.
+        :param pulumi.Input[_builtins.int] max_pods_per_node: The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
         :param pulumi.Input[_builtins.str] name: A name for the Kubernetes cluster.
         :param pulumi.Input['KubernetesClusterNfsCsiPluginArgs'] nfs_csi_plugin: Block containing options for the NFS CSI driver plugin component. If not specified, the NFS CSI plugin will not be installed in the cluster.
         :param pulumi.Input['KubernetesClusterNodePoolArgs'] node_pool: A block representing the cluster's default node pool. Additional node pools may be added to the cluster using the `KubernetesNodePool` resource. The following arguments may be specified:
@@ -662,6 +680,8 @@ class _KubernetesClusterState:
             pulumi.set(__self__, "kubeconfig_expire_seconds", kubeconfig_expire_seconds)
         if maintenance_policy is not None:
             pulumi.set(__self__, "maintenance_policy", maintenance_policy)
+        if max_pods_per_node is not None:
+            pulumi.set(__self__, "max_pods_per_node", max_pods_per_node)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if nfs_csi_plugin is not None:
@@ -942,6 +962,18 @@ class _KubernetesClusterState:
         pulumi.set(self, "maintenance_policy", value)
 
     @_builtins.property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+        """
+        return pulumi.get(self, "max_pods_per_node")
+
+    @max_pods_per_node.setter
+    def max_pods_per_node(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_pods_per_node", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1191,6 +1223,7 @@ class KubernetesCluster(pulumi.CustomResource):
                  isolated_workers: pulumi.Input[Optional[_builtins.bool]] = None,
                  kubeconfig_expire_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  maintenance_policy: pulumi.Input[Optional[Union['KubernetesClusterMaintenancePolicyArgs', 'KubernetesClusterMaintenancePolicyArgsDict', 'outputs.KubernetesClusterMaintenancePolicy']]] = None,
+                 max_pods_per_node: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  nfs_csi_plugin: pulumi.Input[Optional[Union['KubernetesClusterNfsCsiPluginArgs', 'KubernetesClusterNfsCsiPluginArgsDict', 'outputs.KubernetesClusterNfsCsiPlugin']]] = None,
                  node_pool: pulumi.Input[Optional[Union['KubernetesClusterNodePoolArgs', 'KubernetesClusterNodePoolArgsDict', 'outputs.KubernetesClusterNodePool']]] = None,
@@ -1385,6 +1418,7 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] isolated_workers: Enable/disable isolated worker nodes for the cluster. When enabled, each worker node runs on dedicated hardware. This can only be set at creation time. The cluster's VPC must have a NAT gateway attached. Default: false
         :param pulumi.Input[_builtins.int] kubeconfig_expire_seconds: The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry.
         :param pulumi.Input[Union['KubernetesClusterMaintenancePolicyArgs', 'KubernetesClusterMaintenancePolicyArgsDict', 'outputs.KubernetesClusterMaintenancePolicy']] maintenance_policy: A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `auto_upgrade` must be set to `true` for this to have an effect.
+        :param pulumi.Input[_builtins.int] max_pods_per_node: The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
         :param pulumi.Input[_builtins.str] name: A name for the Kubernetes cluster.
         :param pulumi.Input[Union['KubernetesClusterNfsCsiPluginArgs', 'KubernetesClusterNfsCsiPluginArgsDict', 'outputs.KubernetesClusterNfsCsiPlugin']] nfs_csi_plugin: Block containing options for the NFS CSI driver plugin component. If not specified, the NFS CSI plugin will not be installed in the cluster.
         :param pulumi.Input[Union['KubernetesClusterNodePoolArgs', 'KubernetesClusterNodePoolArgsDict', 'outputs.KubernetesClusterNodePool']] node_pool: A block representing the cluster's default node pool. Additional node pools may be added to the cluster using the `KubernetesNodePool` resource. The following arguments may be specified:
@@ -1598,6 +1632,7 @@ class KubernetesCluster(pulumi.CustomResource):
                  isolated_workers: pulumi.Input[Optional[_builtins.bool]] = None,
                  kubeconfig_expire_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  maintenance_policy: pulumi.Input[Optional[Union['KubernetesClusterMaintenancePolicyArgs', 'KubernetesClusterMaintenancePolicyArgsDict', 'outputs.KubernetesClusterMaintenancePolicy']]] = None,
+                 max_pods_per_node: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  nfs_csi_plugin: pulumi.Input[Optional[Union['KubernetesClusterNfsCsiPluginArgs', 'KubernetesClusterNfsCsiPluginArgsDict', 'outputs.KubernetesClusterNfsCsiPlugin']]] = None,
                  node_pool: pulumi.Input[Optional[Union['KubernetesClusterNodePoolArgs', 'KubernetesClusterNodePoolArgsDict', 'outputs.KubernetesClusterNodePool']]] = None,
@@ -1639,6 +1674,7 @@ class KubernetesCluster(pulumi.CustomResource):
             __props__.__dict__["isolated_workers"] = isolated_workers
             __props__.__dict__["kubeconfig_expire_seconds"] = kubeconfig_expire_seconds
             __props__.__dict__["maintenance_policy"] = maintenance_policy
+            __props__.__dict__["max_pods_per_node"] = max_pods_per_node
             __props__.__dict__["name"] = name
             __props__.__dict__["nfs_csi_plugin"] = nfs_csi_plugin
             if node_pool is None and not opts.urn:
@@ -1701,6 +1737,7 @@ class KubernetesCluster(pulumi.CustomResource):
             kube_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesClusterKubeConfigArgs', 'KubernetesClusterKubeConfigArgsDict', 'outputs.KubernetesClusterKubeConfig']]]]] = None,
             kubeconfig_expire_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             maintenance_policy: pulumi.Input[Optional[Union['KubernetesClusterMaintenancePolicyArgs', 'KubernetesClusterMaintenancePolicyArgsDict', 'outputs.KubernetesClusterMaintenancePolicy']]] = None,
+            max_pods_per_node: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             nfs_csi_plugin: pulumi.Input[Optional[Union['KubernetesClusterNfsCsiPluginArgs', 'KubernetesClusterNfsCsiPluginArgsDict', 'outputs.KubernetesClusterNfsCsiPlugin']]] = None,
             node_pool: pulumi.Input[Optional[Union['KubernetesClusterNodePoolArgs', 'KubernetesClusterNodePoolArgsDict', 'outputs.KubernetesClusterNodePool']]] = None,
@@ -1747,6 +1784,7 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesClusterKubeConfigArgs', 'KubernetesClusterKubeConfigArgsDict', 'outputs.KubernetesClusterKubeConfig']]]] kube_configs: A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`:
         :param pulumi.Input[_builtins.int] kubeconfig_expire_seconds: The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry.
         :param pulumi.Input[Union['KubernetesClusterMaintenancePolicyArgs', 'KubernetesClusterMaintenancePolicyArgsDict', 'outputs.KubernetesClusterMaintenancePolicy']] maintenance_policy: A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `auto_upgrade` must be set to `true` for this to have an effect.
+        :param pulumi.Input[_builtins.int] max_pods_per_node: The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
         :param pulumi.Input[_builtins.str] name: A name for the Kubernetes cluster.
         :param pulumi.Input[Union['KubernetesClusterNfsCsiPluginArgs', 'KubernetesClusterNfsCsiPluginArgsDict', 'outputs.KubernetesClusterNfsCsiPlugin']] nfs_csi_plugin: Block containing options for the NFS CSI driver plugin component. If not specified, the NFS CSI plugin will not be installed in the cluster.
         :param pulumi.Input[Union['KubernetesClusterNodePoolArgs', 'KubernetesClusterNodePoolArgsDict', 'outputs.KubernetesClusterNodePool']] node_pool: A block representing the cluster's default node pool. Additional node pools may be added to the cluster using the `KubernetesNodePool` resource. The following arguments may be specified:
@@ -1791,6 +1829,7 @@ class KubernetesCluster(pulumi.CustomResource):
         __props__.__dict__["kube_configs"] = kube_configs
         __props__.__dict__["kubeconfig_expire_seconds"] = kubeconfig_expire_seconds
         __props__.__dict__["maintenance_policy"] = maintenance_policy
+        __props__.__dict__["max_pods_per_node"] = max_pods_per_node
         __props__.__dict__["name"] = name
         __props__.__dict__["nfs_csi_plugin"] = nfs_csi_plugin
         __props__.__dict__["node_pool"] = node_pool
@@ -1835,6 +1874,7 @@ class KubernetesCluster(pulumi.CustomResource):
             kube_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesClusterKubeConfigArgs', 'KubernetesClusterKubeConfigArgsDict', 'outputs.KubernetesClusterKubeConfig']]]]] = None,
             kubeconfig_expire_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             maintenance_policy: pulumi.Input[Optional[Union['KubernetesClusterMaintenancePolicyArgs', 'KubernetesClusterMaintenancePolicyArgsDict', 'outputs.KubernetesClusterMaintenancePolicy']]] = None,
+            max_pods_per_node: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             nfs_csi_plugin: pulumi.Input[Optional[Union['KubernetesClusterNfsCsiPluginArgs', 'KubernetesClusterNfsCsiPluginArgsDict', 'outputs.KubernetesClusterNfsCsiPlugin']]] = None,
             node_pool: pulumi.Input[Optional[Union['KubernetesClusterNodePoolArgs', 'KubernetesClusterNodePoolArgsDict', 'outputs.KubernetesClusterNodePool']]] = None,
@@ -1875,6 +1915,7 @@ class KubernetesCluster(pulumi.CustomResource):
         __props__["kubeConfigs"] = kube_configs
         __props__["kubeconfigExpireSeconds"] = kubeconfig_expire_seconds
         __props__["maintenancePolicy"] = maintenance_policy
+        __props__["maxPodsPerNode"] = max_pods_per_node
         __props__["name"] = name
         __props__["nfsCsiPlugin"] = nfs_csi_plugin
         __props__["nodePool"] = node_pool
@@ -2055,6 +2096,14 @@ class KubernetesCluster(pulumi.CustomResource):
         A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `auto_upgrade` must be set to `true` for this to have an effect.
         """
         return pulumi.get(self, "maintenance_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> pulumi.Output[_builtins.int]:
+        """
+        The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+        """
+        return pulumi.get(self, "max_pods_per_node")
 
     @_builtins.property
     @pulumi.getter

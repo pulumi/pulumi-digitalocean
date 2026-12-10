@@ -288,6 +288,10 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesClusterMaintenancePolicyResult> MaintenancePolicies;
         /// <summary>
+        /// The maximum number of pods per worker node.
+        /// </summary>
+        public readonly int MaxPodsPerNode;
+        /// <summary>
         /// The auto-generated name for the node.
         /// </summary>
         public readonly string Name;
@@ -375,6 +379,8 @@ namespace Pulumi.DigitalOcean
 
             ImmutableArray<Outputs.GetKubernetesClusterMaintenancePolicyResult> maintenancePolicies,
 
+            int maxPodsPerNode,
+
             string name,
 
             Outputs.GetKubernetesClusterNfsCsiPluginResult nfsCsiPlugin,
@@ -431,6 +437,7 @@ namespace Pulumi.DigitalOcean
             KubeConfigs = kubeConfigs;
             KubeconfigExpireSeconds = kubeconfigExpireSeconds;
             MaintenancePolicies = maintenancePolicies;
+            MaxPodsPerNode = maxPodsPerNode;
             Name = name;
             NfsCsiPlugin = nfsCsiPlugin;
             NodePools = nodePools;
