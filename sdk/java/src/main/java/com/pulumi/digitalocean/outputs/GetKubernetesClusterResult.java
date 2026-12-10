@@ -90,6 +90,11 @@ public final class GetKubernetesClusterResult {
      */
     private List<GetKubernetesClusterMaintenancePolicy> maintenancePolicies;
     /**
+     * @return The maximum number of pods per worker node.
+     * 
+     */
+    private Integer maxPodsPerNode;
+    /**
      * @return The auto-generated name for the node.
      * 
      */
@@ -245,6 +250,13 @@ public final class GetKubernetesClusterResult {
         return this.maintenancePolicies;
     }
     /**
+     * @return The maximum number of pods per worker node.
+     * 
+     */
+    public Integer maxPodsPerNode() {
+        return this.maxPodsPerNode;
+    }
+    /**
      * @return The auto-generated name for the node.
      * 
      */
@@ -369,6 +381,7 @@ public final class GetKubernetesClusterResult {
         private List<GetKubernetesClusterKubeConfig> kubeConfigs;
         private @Nullable Integer kubeconfigExpireSeconds;
         private List<GetKubernetesClusterMaintenancePolicy> maintenancePolicies;
+        private Integer maxPodsPerNode;
         private String name;
         private GetKubernetesClusterNfsCsiPlugin nfsCsiPlugin;
         private List<GetKubernetesClusterNodePool> nodePools;
@@ -409,6 +422,7 @@ public final class GetKubernetesClusterResult {
     	      this.kubeConfigs = defaults.kubeConfigs;
     	      this.kubeconfigExpireSeconds = defaults.kubeconfigExpireSeconds;
     	      this.maintenancePolicies = defaults.maintenancePolicies;
+    	      this.maxPodsPerNode = defaults.maxPodsPerNode;
     	      this.name = defaults.name;
     	      this.nfsCsiPlugin = defaults.nfsCsiPlugin;
     	      this.nodePools = defaults.nodePools;
@@ -581,6 +595,14 @@ public final class GetKubernetesClusterResult {
         }
         public Builder maintenancePolicies(GetKubernetesClusterMaintenancePolicy... maintenancePolicies) {
             return maintenancePolicies(List.of(maintenancePolicies));
+        }
+        @CustomType.Setter
+        public Builder maxPodsPerNode(Integer maxPodsPerNode) {
+            if (maxPodsPerNode == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesClusterResult", "maxPodsPerNode");
+            }
+            this.maxPodsPerNode = maxPodsPerNode;
+            return this;
         }
         @CustomType.Setter
         public Builder name(String name) {
@@ -761,6 +783,7 @@ public final class GetKubernetesClusterResult {
             _resultValue.kubeConfigs = kubeConfigs;
             _resultValue.kubeconfigExpireSeconds = kubeconfigExpireSeconds;
             _resultValue.maintenancePolicies = maintenancePolicies;
+            _resultValue.maxPodsPerNode = maxPodsPerNode;
             _resultValue.name = name;
             _resultValue.nfsCsiPlugin = nfsCsiPlugin;
             _resultValue.nodePools = nodePools;

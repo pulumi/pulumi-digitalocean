@@ -18567,6 +18567,58 @@ export interface GradientaiOpenaiApiKeyModelVersion {
     patch?: number;
 }
 
+export interface InsightsLogExportDestinationHeader {
+    /**
+     * The header name (for example `Authorization` or `X-Scope-OrgID`).
+     */
+    name: string;
+    /**
+     * When `true`, the value is a credential and is never returned by the API.
+     * Defaults to `false`.
+     *
+     * > On update, the provider always sends the full header list. Omitting headers that
+     * previously existed removes them, including secrets. Existing secret headers keep
+     * their stored value unless you change `value` in configuration.
+     */
+    secret?: boolean;
+    /**
+     * Nested under each `header`; `true` when a secret value is stored.
+     */
+    secretConfigured: boolean;
+    /**
+     * The header value. **Sensitive.** Required on create for secret headers.
+     * On update, an empty value for an existing secret keeps the stored credential.
+     */
+    value?: string;
+}
+
+export interface InsightsLogExportDestinationStatus {
+    /**
+     * Overall delivery status across regions.
+     */
+    deliveryStatus: string;
+    /**
+     * Per-region status entries with `region`, `deliveryStatus`,
+     * and optional error fields (`errorCode`, `errorHttpStatus`, `errorMessage`).
+     */
+    regions: outputs.InsightsLogExportDestinationStatusRegion[];
+}
+
+export interface InsightsLogExportDestinationStatusRegion {
+    /**
+     * Overall delivery status across regions.
+     */
+    deliveryStatus: string;
+    errorCode: string;
+    errorHttpStatus: number;
+    errorMessage: string;
+    /**
+     * Per-region status entries with `region`, `deliveryStatus`,
+     * and optional error fields (`errorCode`, `errorHttpStatus`, `errorMessage`).
+     */
+    region: string;
+}
+
 export interface KubernetesClusterAmdGpuDeviceMetricsExporterPlugin {
     /**
      * Boolean flag whether the component should be enabled or not.

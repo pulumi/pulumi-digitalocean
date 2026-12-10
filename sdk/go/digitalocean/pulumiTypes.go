@@ -37291,6 +37291,386 @@ func (o GradientaiOpenaiApiKeyModelVersionArrayOutput) Index(i pulumi.IntInput) 
 	}).(GradientaiOpenaiApiKeyModelVersionOutput)
 }
 
+type InsightsLogExportDestinationHeader struct {
+	// The header name (for example `Authorization` or `X-Scope-OrgID`).
+	Name string `pulumi:"name"`
+	// When `true`, the value is a credential and is never returned by the API.
+	// Defaults to `false`.
+	//
+	// > On update, the provider always sends the full header list. Omitting headers that
+	// previously existed removes them, including secrets. Existing secret headers keep
+	// their stored value unless you change `value` in configuration.
+	Secret *bool `pulumi:"secret"`
+	// Nested under each `header`; `true` when a secret value is stored.
+	SecretConfigured *bool `pulumi:"secretConfigured"`
+	// The header value. **Sensitive.** Required on create for secret headers.
+	// On update, an empty value for an existing secret keeps the stored credential.
+	Value *string `pulumi:"value"`
+}
+
+// InsightsLogExportDestinationHeaderInput is an input type that accepts InsightsLogExportDestinationHeaderArgs and InsightsLogExportDestinationHeaderOutput values.
+// You can construct a concrete instance of `InsightsLogExportDestinationHeaderInput` via:
+//
+//	InsightsLogExportDestinationHeaderArgs{...}
+type InsightsLogExportDestinationHeaderInput interface {
+	pulumi.Input
+
+	ToInsightsLogExportDestinationHeaderOutput() InsightsLogExportDestinationHeaderOutput
+	ToInsightsLogExportDestinationHeaderOutputWithContext(context.Context) InsightsLogExportDestinationHeaderOutput
+}
+
+type InsightsLogExportDestinationHeaderArgs struct {
+	// The header name (for example `Authorization` or `X-Scope-OrgID`).
+	Name pulumi.StringInput `pulumi:"name"`
+	// When `true`, the value is a credential and is never returned by the API.
+	// Defaults to `false`.
+	//
+	// > On update, the provider always sends the full header list. Omitting headers that
+	// previously existed removes them, including secrets. Existing secret headers keep
+	// their stored value unless you change `value` in configuration.
+	Secret pulumi.BoolPtrInput `pulumi:"secret"`
+	// Nested under each `header`; `true` when a secret value is stored.
+	SecretConfigured pulumi.BoolPtrInput `pulumi:"secretConfigured"`
+	// The header value. **Sensitive.** Required on create for secret headers.
+	// On update, an empty value for an existing secret keeps the stored credential.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (InsightsLogExportDestinationHeaderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InsightsLogExportDestinationHeader)(nil)).Elem()
+}
+
+func (i InsightsLogExportDestinationHeaderArgs) ToInsightsLogExportDestinationHeaderOutput() InsightsLogExportDestinationHeaderOutput {
+	return i.ToInsightsLogExportDestinationHeaderOutputWithContext(context.Background())
+}
+
+func (i InsightsLogExportDestinationHeaderArgs) ToInsightsLogExportDestinationHeaderOutputWithContext(ctx context.Context) InsightsLogExportDestinationHeaderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InsightsLogExportDestinationHeaderOutput)
+}
+
+// InsightsLogExportDestinationHeaderArrayInput is an input type that accepts InsightsLogExportDestinationHeaderArray and InsightsLogExportDestinationHeaderArrayOutput values.
+// You can construct a concrete instance of `InsightsLogExportDestinationHeaderArrayInput` via:
+//
+//	InsightsLogExportDestinationHeaderArray{ InsightsLogExportDestinationHeaderArgs{...} }
+type InsightsLogExportDestinationHeaderArrayInput interface {
+	pulumi.Input
+
+	ToInsightsLogExportDestinationHeaderArrayOutput() InsightsLogExportDestinationHeaderArrayOutput
+	ToInsightsLogExportDestinationHeaderArrayOutputWithContext(context.Context) InsightsLogExportDestinationHeaderArrayOutput
+}
+
+type InsightsLogExportDestinationHeaderArray []InsightsLogExportDestinationHeaderInput
+
+func (InsightsLogExportDestinationHeaderArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InsightsLogExportDestinationHeader)(nil)).Elem()
+}
+
+func (i InsightsLogExportDestinationHeaderArray) ToInsightsLogExportDestinationHeaderArrayOutput() InsightsLogExportDestinationHeaderArrayOutput {
+	return i.ToInsightsLogExportDestinationHeaderArrayOutputWithContext(context.Background())
+}
+
+func (i InsightsLogExportDestinationHeaderArray) ToInsightsLogExportDestinationHeaderArrayOutputWithContext(ctx context.Context) InsightsLogExportDestinationHeaderArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InsightsLogExportDestinationHeaderArrayOutput)
+}
+
+type InsightsLogExportDestinationHeaderOutput struct{ *pulumi.OutputState }
+
+func (InsightsLogExportDestinationHeaderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InsightsLogExportDestinationHeader)(nil)).Elem()
+}
+
+func (o InsightsLogExportDestinationHeaderOutput) ToInsightsLogExportDestinationHeaderOutput() InsightsLogExportDestinationHeaderOutput {
+	return o
+}
+
+func (o InsightsLogExportDestinationHeaderOutput) ToInsightsLogExportDestinationHeaderOutputWithContext(ctx context.Context) InsightsLogExportDestinationHeaderOutput {
+	return o
+}
+
+// The header name (for example `Authorization` or `X-Scope-OrgID`).
+func (o InsightsLogExportDestinationHeaderOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationHeader) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// When `true`, the value is a credential and is never returned by the API.
+// Defaults to `false`.
+//
+// > On update, the provider always sends the full header list. Omitting headers that
+// previously existed removes them, including secrets. Existing secret headers keep
+// their stored value unless you change `value` in configuration.
+func (o InsightsLogExportDestinationHeaderOutput) Secret() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationHeader) *bool { return v.Secret }).(pulumi.BoolPtrOutput)
+}
+
+// Nested under each `header`; `true` when a secret value is stored.
+func (o InsightsLogExportDestinationHeaderOutput) SecretConfigured() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationHeader) *bool { return v.SecretConfigured }).(pulumi.BoolPtrOutput)
+}
+
+// The header value. **Sensitive.** Required on create for secret headers.
+// On update, an empty value for an existing secret keeps the stored credential.
+func (o InsightsLogExportDestinationHeaderOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationHeader) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type InsightsLogExportDestinationHeaderArrayOutput struct{ *pulumi.OutputState }
+
+func (InsightsLogExportDestinationHeaderArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InsightsLogExportDestinationHeader)(nil)).Elem()
+}
+
+func (o InsightsLogExportDestinationHeaderArrayOutput) ToInsightsLogExportDestinationHeaderArrayOutput() InsightsLogExportDestinationHeaderArrayOutput {
+	return o
+}
+
+func (o InsightsLogExportDestinationHeaderArrayOutput) ToInsightsLogExportDestinationHeaderArrayOutputWithContext(ctx context.Context) InsightsLogExportDestinationHeaderArrayOutput {
+	return o
+}
+
+func (o InsightsLogExportDestinationHeaderArrayOutput) Index(i pulumi.IntInput) InsightsLogExportDestinationHeaderOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InsightsLogExportDestinationHeader {
+		return vs[0].([]InsightsLogExportDestinationHeader)[vs[1].(int)]
+	}).(InsightsLogExportDestinationHeaderOutput)
+}
+
+type InsightsLogExportDestinationStatus struct {
+	// Overall delivery status across regions.
+	DeliveryStatus *string `pulumi:"deliveryStatus"`
+	// Per-region status entries with `region`, `deliveryStatus`,
+	// and optional error fields (`errorCode`, `errorHttpStatus`, `errorMessage`).
+	Regions []InsightsLogExportDestinationStatusRegion `pulumi:"regions"`
+}
+
+// InsightsLogExportDestinationStatusInput is an input type that accepts InsightsLogExportDestinationStatusArgs and InsightsLogExportDestinationStatusOutput values.
+// You can construct a concrete instance of `InsightsLogExportDestinationStatusInput` via:
+//
+//	InsightsLogExportDestinationStatusArgs{...}
+type InsightsLogExportDestinationStatusInput interface {
+	pulumi.Input
+
+	ToInsightsLogExportDestinationStatusOutput() InsightsLogExportDestinationStatusOutput
+	ToInsightsLogExportDestinationStatusOutputWithContext(context.Context) InsightsLogExportDestinationStatusOutput
+}
+
+type InsightsLogExportDestinationStatusArgs struct {
+	// Overall delivery status across regions.
+	DeliveryStatus pulumi.StringPtrInput `pulumi:"deliveryStatus"`
+	// Per-region status entries with `region`, `deliveryStatus`,
+	// and optional error fields (`errorCode`, `errorHttpStatus`, `errorMessage`).
+	Regions InsightsLogExportDestinationStatusRegionArrayInput `pulumi:"regions"`
+}
+
+func (InsightsLogExportDestinationStatusArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InsightsLogExportDestinationStatus)(nil)).Elem()
+}
+
+func (i InsightsLogExportDestinationStatusArgs) ToInsightsLogExportDestinationStatusOutput() InsightsLogExportDestinationStatusOutput {
+	return i.ToInsightsLogExportDestinationStatusOutputWithContext(context.Background())
+}
+
+func (i InsightsLogExportDestinationStatusArgs) ToInsightsLogExportDestinationStatusOutputWithContext(ctx context.Context) InsightsLogExportDestinationStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InsightsLogExportDestinationStatusOutput)
+}
+
+// InsightsLogExportDestinationStatusArrayInput is an input type that accepts InsightsLogExportDestinationStatusArray and InsightsLogExportDestinationStatusArrayOutput values.
+// You can construct a concrete instance of `InsightsLogExportDestinationStatusArrayInput` via:
+//
+//	InsightsLogExportDestinationStatusArray{ InsightsLogExportDestinationStatusArgs{...} }
+type InsightsLogExportDestinationStatusArrayInput interface {
+	pulumi.Input
+
+	ToInsightsLogExportDestinationStatusArrayOutput() InsightsLogExportDestinationStatusArrayOutput
+	ToInsightsLogExportDestinationStatusArrayOutputWithContext(context.Context) InsightsLogExportDestinationStatusArrayOutput
+}
+
+type InsightsLogExportDestinationStatusArray []InsightsLogExportDestinationStatusInput
+
+func (InsightsLogExportDestinationStatusArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InsightsLogExportDestinationStatus)(nil)).Elem()
+}
+
+func (i InsightsLogExportDestinationStatusArray) ToInsightsLogExportDestinationStatusArrayOutput() InsightsLogExportDestinationStatusArrayOutput {
+	return i.ToInsightsLogExportDestinationStatusArrayOutputWithContext(context.Background())
+}
+
+func (i InsightsLogExportDestinationStatusArray) ToInsightsLogExportDestinationStatusArrayOutputWithContext(ctx context.Context) InsightsLogExportDestinationStatusArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InsightsLogExportDestinationStatusArrayOutput)
+}
+
+type InsightsLogExportDestinationStatusOutput struct{ *pulumi.OutputState }
+
+func (InsightsLogExportDestinationStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InsightsLogExportDestinationStatus)(nil)).Elem()
+}
+
+func (o InsightsLogExportDestinationStatusOutput) ToInsightsLogExportDestinationStatusOutput() InsightsLogExportDestinationStatusOutput {
+	return o
+}
+
+func (o InsightsLogExportDestinationStatusOutput) ToInsightsLogExportDestinationStatusOutputWithContext(ctx context.Context) InsightsLogExportDestinationStatusOutput {
+	return o
+}
+
+// Overall delivery status across regions.
+func (o InsightsLogExportDestinationStatusOutput) DeliveryStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationStatus) *string { return v.DeliveryStatus }).(pulumi.StringPtrOutput)
+}
+
+// Per-region status entries with `region`, `deliveryStatus`,
+// and optional error fields (`errorCode`, `errorHttpStatus`, `errorMessage`).
+func (o InsightsLogExportDestinationStatusOutput) Regions() InsightsLogExportDestinationStatusRegionArrayOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationStatus) []InsightsLogExportDestinationStatusRegion {
+		return v.Regions
+	}).(InsightsLogExportDestinationStatusRegionArrayOutput)
+}
+
+type InsightsLogExportDestinationStatusArrayOutput struct{ *pulumi.OutputState }
+
+func (InsightsLogExportDestinationStatusArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InsightsLogExportDestinationStatus)(nil)).Elem()
+}
+
+func (o InsightsLogExportDestinationStatusArrayOutput) ToInsightsLogExportDestinationStatusArrayOutput() InsightsLogExportDestinationStatusArrayOutput {
+	return o
+}
+
+func (o InsightsLogExportDestinationStatusArrayOutput) ToInsightsLogExportDestinationStatusArrayOutputWithContext(ctx context.Context) InsightsLogExportDestinationStatusArrayOutput {
+	return o
+}
+
+func (o InsightsLogExportDestinationStatusArrayOutput) Index(i pulumi.IntInput) InsightsLogExportDestinationStatusOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InsightsLogExportDestinationStatus {
+		return vs[0].([]InsightsLogExportDestinationStatus)[vs[1].(int)]
+	}).(InsightsLogExportDestinationStatusOutput)
+}
+
+type InsightsLogExportDestinationStatusRegion struct {
+	// Overall delivery status across regions.
+	DeliveryStatus  *string `pulumi:"deliveryStatus"`
+	ErrorCode       *string `pulumi:"errorCode"`
+	ErrorHttpStatus *int    `pulumi:"errorHttpStatus"`
+	ErrorMessage    *string `pulumi:"errorMessage"`
+	// Per-region status entries with `region`, `deliveryStatus`,
+	// and optional error fields (`errorCode`, `errorHttpStatus`, `errorMessage`).
+	Region *string `pulumi:"region"`
+}
+
+// InsightsLogExportDestinationStatusRegionInput is an input type that accepts InsightsLogExportDestinationStatusRegionArgs and InsightsLogExportDestinationStatusRegionOutput values.
+// You can construct a concrete instance of `InsightsLogExportDestinationStatusRegionInput` via:
+//
+//	InsightsLogExportDestinationStatusRegionArgs{...}
+type InsightsLogExportDestinationStatusRegionInput interface {
+	pulumi.Input
+
+	ToInsightsLogExportDestinationStatusRegionOutput() InsightsLogExportDestinationStatusRegionOutput
+	ToInsightsLogExportDestinationStatusRegionOutputWithContext(context.Context) InsightsLogExportDestinationStatusRegionOutput
+}
+
+type InsightsLogExportDestinationStatusRegionArgs struct {
+	// Overall delivery status across regions.
+	DeliveryStatus  pulumi.StringPtrInput `pulumi:"deliveryStatus"`
+	ErrorCode       pulumi.StringPtrInput `pulumi:"errorCode"`
+	ErrorHttpStatus pulumi.IntPtrInput    `pulumi:"errorHttpStatus"`
+	ErrorMessage    pulumi.StringPtrInput `pulumi:"errorMessage"`
+	// Per-region status entries with `region`, `deliveryStatus`,
+	// and optional error fields (`errorCode`, `errorHttpStatus`, `errorMessage`).
+	Region pulumi.StringPtrInput `pulumi:"region"`
+}
+
+func (InsightsLogExportDestinationStatusRegionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InsightsLogExportDestinationStatusRegion)(nil)).Elem()
+}
+
+func (i InsightsLogExportDestinationStatusRegionArgs) ToInsightsLogExportDestinationStatusRegionOutput() InsightsLogExportDestinationStatusRegionOutput {
+	return i.ToInsightsLogExportDestinationStatusRegionOutputWithContext(context.Background())
+}
+
+func (i InsightsLogExportDestinationStatusRegionArgs) ToInsightsLogExportDestinationStatusRegionOutputWithContext(ctx context.Context) InsightsLogExportDestinationStatusRegionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InsightsLogExportDestinationStatusRegionOutput)
+}
+
+// InsightsLogExportDestinationStatusRegionArrayInput is an input type that accepts InsightsLogExportDestinationStatusRegionArray and InsightsLogExportDestinationStatusRegionArrayOutput values.
+// You can construct a concrete instance of `InsightsLogExportDestinationStatusRegionArrayInput` via:
+//
+//	InsightsLogExportDestinationStatusRegionArray{ InsightsLogExportDestinationStatusRegionArgs{...} }
+type InsightsLogExportDestinationStatusRegionArrayInput interface {
+	pulumi.Input
+
+	ToInsightsLogExportDestinationStatusRegionArrayOutput() InsightsLogExportDestinationStatusRegionArrayOutput
+	ToInsightsLogExportDestinationStatusRegionArrayOutputWithContext(context.Context) InsightsLogExportDestinationStatusRegionArrayOutput
+}
+
+type InsightsLogExportDestinationStatusRegionArray []InsightsLogExportDestinationStatusRegionInput
+
+func (InsightsLogExportDestinationStatusRegionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InsightsLogExportDestinationStatusRegion)(nil)).Elem()
+}
+
+func (i InsightsLogExportDestinationStatusRegionArray) ToInsightsLogExportDestinationStatusRegionArrayOutput() InsightsLogExportDestinationStatusRegionArrayOutput {
+	return i.ToInsightsLogExportDestinationStatusRegionArrayOutputWithContext(context.Background())
+}
+
+func (i InsightsLogExportDestinationStatusRegionArray) ToInsightsLogExportDestinationStatusRegionArrayOutputWithContext(ctx context.Context) InsightsLogExportDestinationStatusRegionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InsightsLogExportDestinationStatusRegionArrayOutput)
+}
+
+type InsightsLogExportDestinationStatusRegionOutput struct{ *pulumi.OutputState }
+
+func (InsightsLogExportDestinationStatusRegionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InsightsLogExportDestinationStatusRegion)(nil)).Elem()
+}
+
+func (o InsightsLogExportDestinationStatusRegionOutput) ToInsightsLogExportDestinationStatusRegionOutput() InsightsLogExportDestinationStatusRegionOutput {
+	return o
+}
+
+func (o InsightsLogExportDestinationStatusRegionOutput) ToInsightsLogExportDestinationStatusRegionOutputWithContext(ctx context.Context) InsightsLogExportDestinationStatusRegionOutput {
+	return o
+}
+
+// Overall delivery status across regions.
+func (o InsightsLogExportDestinationStatusRegionOutput) DeliveryStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationStatusRegion) *string { return v.DeliveryStatus }).(pulumi.StringPtrOutput)
+}
+
+func (o InsightsLogExportDestinationStatusRegionOutput) ErrorCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationStatusRegion) *string { return v.ErrorCode }).(pulumi.StringPtrOutput)
+}
+
+func (o InsightsLogExportDestinationStatusRegionOutput) ErrorHttpStatus() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationStatusRegion) *int { return v.ErrorHttpStatus }).(pulumi.IntPtrOutput)
+}
+
+func (o InsightsLogExportDestinationStatusRegionOutput) ErrorMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationStatusRegion) *string { return v.ErrorMessage }).(pulumi.StringPtrOutput)
+}
+
+// Per-region status entries with `region`, `deliveryStatus`,
+// and optional error fields (`errorCode`, `errorHttpStatus`, `errorMessage`).
+func (o InsightsLogExportDestinationStatusRegionOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InsightsLogExportDestinationStatusRegion) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+type InsightsLogExportDestinationStatusRegionArrayOutput struct{ *pulumi.OutputState }
+
+func (InsightsLogExportDestinationStatusRegionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InsightsLogExportDestinationStatusRegion)(nil)).Elem()
+}
+
+func (o InsightsLogExportDestinationStatusRegionArrayOutput) ToInsightsLogExportDestinationStatusRegionArrayOutput() InsightsLogExportDestinationStatusRegionArrayOutput {
+	return o
+}
+
+func (o InsightsLogExportDestinationStatusRegionArrayOutput) ToInsightsLogExportDestinationStatusRegionArrayOutputWithContext(ctx context.Context) InsightsLogExportDestinationStatusRegionArrayOutput {
+	return o
+}
+
+func (o InsightsLogExportDestinationStatusRegionArrayOutput) Index(i pulumi.IntInput) InsightsLogExportDestinationStatusRegionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InsightsLogExportDestinationStatusRegion {
+		return vs[0].([]InsightsLogExportDestinationStatusRegion)[vs[1].(int)]
+	}).(InsightsLogExportDestinationStatusRegionOutput)
+}
+
 type KubernetesClusterAmdGpuDeviceMetricsExporterPlugin struct {
 	// Boolean flag whether the component should be enabled or not.
 	Enabled bool `pulumi:"enabled"`
@@ -78307,495 +78687,6 @@ func (o GetAppSpecJobLogDestinationLogtailPtrOutput) Token() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-type GetAppSpecJobLogDestinationOpenSearch struct {
-	// OpenSearch basic auth
-	BasicAuth GetAppSpecJobLogDestinationOpenSearchBasicAuth `pulumi:"basicAuth"`
-	// The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev databases, if `clusterName` is not set, a new cluster will be provisioned.
-	ClusterName *string `pulumi:"clusterName"`
-	// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
-	Endpoint *string `pulumi:"endpoint"`
-	// The index name to use for the logs. If not set, the default index name is `logs`.
-	IndexName *string `pulumi:"indexName"`
-}
-
-// GetAppSpecJobLogDestinationOpenSearchInput is an input type that accepts GetAppSpecJobLogDestinationOpenSearchArgs and GetAppSpecJobLogDestinationOpenSearchOutput values.
-// You can construct a concrete instance of `GetAppSpecJobLogDestinationOpenSearchInput` via:
-//
-//	GetAppSpecJobLogDestinationOpenSearchArgs{...}
-type GetAppSpecJobLogDestinationOpenSearchInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobLogDestinationOpenSearchOutput() GetAppSpecJobLogDestinationOpenSearchOutput
-	ToGetAppSpecJobLogDestinationOpenSearchOutputWithContext(context.Context) GetAppSpecJobLogDestinationOpenSearchOutput
-}
-
-type GetAppSpecJobLogDestinationOpenSearchArgs struct {
-	// OpenSearch basic auth
-	BasicAuth GetAppSpecJobLogDestinationOpenSearchBasicAuthInput `pulumi:"basicAuth"`
-	// The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev databases, if `clusterName` is not set, a new cluster will be provisioned.
-	ClusterName pulumi.StringPtrInput `pulumi:"clusterName"`
-	// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
-	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
-	// The index name to use for the logs. If not set, the default index name is `logs`.
-	IndexName pulumi.StringPtrInput `pulumi:"indexName"`
-}
-
-func (GetAppSpecJobLogDestinationOpenSearchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearch)(nil)).Elem()
-}
-
-func (i GetAppSpecJobLogDestinationOpenSearchArgs) ToGetAppSpecJobLogDestinationOpenSearchOutput() GetAppSpecJobLogDestinationOpenSearchOutput {
-	return i.ToGetAppSpecJobLogDestinationOpenSearchOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobLogDestinationOpenSearchArgs) ToGetAppSpecJobLogDestinationOpenSearchOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationOpenSearchOutput)
-}
-
-func (i GetAppSpecJobLogDestinationOpenSearchArgs) ToGetAppSpecJobLogDestinationOpenSearchPtrOutput() GetAppSpecJobLogDestinationOpenSearchPtrOutput {
-	return i.ToGetAppSpecJobLogDestinationOpenSearchPtrOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobLogDestinationOpenSearchArgs) ToGetAppSpecJobLogDestinationOpenSearchPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationOpenSearchOutput).ToGetAppSpecJobLogDestinationOpenSearchPtrOutputWithContext(ctx)
-}
-
-// GetAppSpecJobLogDestinationOpenSearchPtrInput is an input type that accepts GetAppSpecJobLogDestinationOpenSearchArgs, GetAppSpecJobLogDestinationOpenSearchPtr and GetAppSpecJobLogDestinationOpenSearchPtrOutput values.
-// You can construct a concrete instance of `GetAppSpecJobLogDestinationOpenSearchPtrInput` via:
-//
-//	        GetAppSpecJobLogDestinationOpenSearchArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetAppSpecJobLogDestinationOpenSearchPtrInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobLogDestinationOpenSearchPtrOutput() GetAppSpecJobLogDestinationOpenSearchPtrOutput
-	ToGetAppSpecJobLogDestinationOpenSearchPtrOutputWithContext(context.Context) GetAppSpecJobLogDestinationOpenSearchPtrOutput
-}
-
-type getAppSpecJobLogDestinationOpenSearchPtrType GetAppSpecJobLogDestinationOpenSearchArgs
-
-func GetAppSpecJobLogDestinationOpenSearchPtr(v *GetAppSpecJobLogDestinationOpenSearchArgs) GetAppSpecJobLogDestinationOpenSearchPtrInput {
-	return (*getAppSpecJobLogDestinationOpenSearchPtrType)(v)
-}
-
-func (*getAppSpecJobLogDestinationOpenSearchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppSpecJobLogDestinationOpenSearch)(nil)).Elem()
-}
-
-func (i *getAppSpecJobLogDestinationOpenSearchPtrType) ToGetAppSpecJobLogDestinationOpenSearchPtrOutput() GetAppSpecJobLogDestinationOpenSearchPtrOutput {
-	return i.ToGetAppSpecJobLogDestinationOpenSearchPtrOutputWithContext(context.Background())
-}
-
-func (i *getAppSpecJobLogDestinationOpenSearchPtrType) ToGetAppSpecJobLogDestinationOpenSearchPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationOpenSearchPtrOutput)
-}
-
-type GetAppSpecJobLogDestinationOpenSearchOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobLogDestinationOpenSearchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearch)(nil)).Elem()
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchOutput) ToGetAppSpecJobLogDestinationOpenSearchOutput() GetAppSpecJobLogDestinationOpenSearchOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchOutput) ToGetAppSpecJobLogDestinationOpenSearchOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchOutput) ToGetAppSpecJobLogDestinationOpenSearchPtrOutput() GetAppSpecJobLogDestinationOpenSearchPtrOutput {
-	return o.ToGetAppSpecJobLogDestinationOpenSearchPtrOutputWithContext(context.Background())
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchOutput) ToGetAppSpecJobLogDestinationOpenSearchPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobLogDestinationOpenSearch) *GetAppSpecJobLogDestinationOpenSearch {
-		return &v
-	}).(GetAppSpecJobLogDestinationOpenSearchPtrOutput)
-}
-
-// OpenSearch basic auth
-func (o GetAppSpecJobLogDestinationOpenSearchOutput) BasicAuth() GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput {
-	return o.ApplyT(func(v GetAppSpecJobLogDestinationOpenSearch) GetAppSpecJobLogDestinationOpenSearchBasicAuth {
-		return v.BasicAuth
-	}).(GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput)
-}
-
-// The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev databases, if `clusterName` is not set, a new cluster will be provisioned.
-func (o GetAppSpecJobLogDestinationOpenSearchOutput) ClusterName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobLogDestinationOpenSearch) *string { return v.ClusterName }).(pulumi.StringPtrOutput)
-}
-
-// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
-func (o GetAppSpecJobLogDestinationOpenSearchOutput) Endpoint() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobLogDestinationOpenSearch) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
-}
-
-// The index name to use for the logs. If not set, the default index name is `logs`.
-func (o GetAppSpecJobLogDestinationOpenSearchOutput) IndexName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobLogDestinationOpenSearch) *string { return v.IndexName }).(pulumi.StringPtrOutput)
-}
-
-type GetAppSpecJobLogDestinationOpenSearchPtrOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobLogDestinationOpenSearchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppSpecJobLogDestinationOpenSearch)(nil)).Elem()
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchPtrOutput) ToGetAppSpecJobLogDestinationOpenSearchPtrOutput() GetAppSpecJobLogDestinationOpenSearchPtrOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchPtrOutput) ToGetAppSpecJobLogDestinationOpenSearchPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchPtrOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchPtrOutput) Elem() GetAppSpecJobLogDestinationOpenSearchOutput {
-	return o.ApplyT(func(v *GetAppSpecJobLogDestinationOpenSearch) GetAppSpecJobLogDestinationOpenSearch {
-		if v != nil {
-			return *v
-		}
-		var ret GetAppSpecJobLogDestinationOpenSearch
-		return ret
-	}).(GetAppSpecJobLogDestinationOpenSearchOutput)
-}
-
-// OpenSearch basic auth
-func (o GetAppSpecJobLogDestinationOpenSearchPtrOutput) BasicAuth() GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput {
-	return o.ApplyT(func(v *GetAppSpecJobLogDestinationOpenSearch) *GetAppSpecJobLogDestinationOpenSearchBasicAuth {
-		if v == nil {
-			return nil
-		}
-		return &v.BasicAuth
-	}).(GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput)
-}
-
-// The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev databases, if `clusterName` is not set, a new cluster will be provisioned.
-func (o GetAppSpecJobLogDestinationOpenSearchPtrOutput) ClusterName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetAppSpecJobLogDestinationOpenSearch) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ClusterName
-	}).(pulumi.StringPtrOutput)
-}
-
-// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
-func (o GetAppSpecJobLogDestinationOpenSearchPtrOutput) Endpoint() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetAppSpecJobLogDestinationOpenSearch) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Endpoint
-	}).(pulumi.StringPtrOutput)
-}
-
-// The index name to use for the logs. If not set, the default index name is `logs`.
-func (o GetAppSpecJobLogDestinationOpenSearchPtrOutput) IndexName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetAppSpecJobLogDestinationOpenSearch) *string {
-		if v == nil {
-			return nil
-		}
-		return v.IndexName
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetAppSpecJobLogDestinationOpenSearchBasicAuth struct {
-	// Password for user defined in User. Is required when endpoint is set. Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
-	Password *string `pulumi:"password"`
-	// Username to authenticate with. Only required when endpoint is set. Defaults to doadmin when clusterName is set.
-	User *string `pulumi:"user"`
-}
-
-// GetAppSpecJobLogDestinationOpenSearchBasicAuthInput is an input type that accepts GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs and GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput values.
-// You can construct a concrete instance of `GetAppSpecJobLogDestinationOpenSearchBasicAuthInput` via:
-//
-//	GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs{...}
-type GetAppSpecJobLogDestinationOpenSearchBasicAuthInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobLogDestinationOpenSearchBasicAuthOutput() GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput
-	ToGetAppSpecJobLogDestinationOpenSearchBasicAuthOutputWithContext(context.Context) GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput
-}
-
-type GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs struct {
-	// Password for user defined in User. Is required when endpoint is set. Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
-	Password pulumi.StringPtrInput `pulumi:"password"`
-	// Username to authenticate with. Only required when endpoint is set. Defaults to doadmin when clusterName is set.
-	User pulumi.StringPtrInput `pulumi:"user"`
-}
-
-func (GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchBasicAuth)(nil)).Elem()
-}
-
-func (i GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthOutput() GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput {
-	return i.ToGetAppSpecJobLogDestinationOpenSearchBasicAuthOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput)
-}
-
-func (i GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput() GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput {
-	return i.ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput).ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutputWithContext(ctx)
-}
-
-// GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrInput is an input type that accepts GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs, GetAppSpecJobLogDestinationOpenSearchBasicAuthPtr and GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput values.
-// You can construct a concrete instance of `GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrInput` via:
-//
-//	        GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput() GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput
-	ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutputWithContext(context.Context) GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput
-}
-
-type getAppSpecJobLogDestinationOpenSearchBasicAuthPtrType GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs
-
-func GetAppSpecJobLogDestinationOpenSearchBasicAuthPtr(v *GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs) GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrInput {
-	return (*getAppSpecJobLogDestinationOpenSearchBasicAuthPtrType)(v)
-}
-
-func (*getAppSpecJobLogDestinationOpenSearchBasicAuthPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppSpecJobLogDestinationOpenSearchBasicAuth)(nil)).Elem()
-}
-
-func (i *getAppSpecJobLogDestinationOpenSearchBasicAuthPtrType) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput() GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput {
-	return i.ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutputWithContext(context.Background())
-}
-
-func (i *getAppSpecJobLogDestinationOpenSearchBasicAuthPtrType) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput)
-}
-
-type GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchBasicAuth)(nil)).Elem()
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthOutput() GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput() GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput {
-	return o.ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutputWithContext(context.Background())
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobLogDestinationOpenSearchBasicAuth) *GetAppSpecJobLogDestinationOpenSearchBasicAuth {
-		return &v
-	}).(GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput)
-}
-
-// Password for user defined in User. Is required when endpoint is set. Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput) Password() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobLogDestinationOpenSearchBasicAuth) *string { return v.Password }).(pulumi.StringPtrOutput)
-}
-
-// Username to authenticate with. Only required when endpoint is set. Defaults to doadmin when clusterName is set.
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput) User() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobLogDestinationOpenSearchBasicAuth) *string { return v.User }).(pulumi.StringPtrOutput)
-}
-
-type GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppSpecJobLogDestinationOpenSearchBasicAuth)(nil)).Elem()
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput() GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) ToGetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) Elem() GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput {
-	return o.ApplyT(func(v *GetAppSpecJobLogDestinationOpenSearchBasicAuth) GetAppSpecJobLogDestinationOpenSearchBasicAuth {
-		if v != nil {
-			return *v
-		}
-		var ret GetAppSpecJobLogDestinationOpenSearchBasicAuth
-		return ret
-	}).(GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput)
-}
-
-// Password for user defined in User. Is required when endpoint is set. Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) Password() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetAppSpecJobLogDestinationOpenSearchBasicAuth) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Password
-	}).(pulumi.StringPtrOutput)
-}
-
-// Username to authenticate with. Only required when endpoint is set. Defaults to doadmin when clusterName is set.
-func (o GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) User() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetAppSpecJobLogDestinationOpenSearchBasicAuth) *string {
-		if v == nil {
-			return nil
-		}
-		return v.User
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetAppSpecJobLogDestinationPapertrail struct {
-	// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
-	Endpoint string `pulumi:"endpoint"`
-}
-
-// GetAppSpecJobLogDestinationPapertrailInput is an input type that accepts GetAppSpecJobLogDestinationPapertrailArgs and GetAppSpecJobLogDestinationPapertrailOutput values.
-// You can construct a concrete instance of `GetAppSpecJobLogDestinationPapertrailInput` via:
-//
-//	GetAppSpecJobLogDestinationPapertrailArgs{...}
-type GetAppSpecJobLogDestinationPapertrailInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobLogDestinationPapertrailOutput() GetAppSpecJobLogDestinationPapertrailOutput
-	ToGetAppSpecJobLogDestinationPapertrailOutputWithContext(context.Context) GetAppSpecJobLogDestinationPapertrailOutput
-}
-
-type GetAppSpecJobLogDestinationPapertrailArgs struct {
-	// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
-	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-}
-
-func (GetAppSpecJobLogDestinationPapertrailArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobLogDestinationPapertrail)(nil)).Elem()
-}
-
-func (i GetAppSpecJobLogDestinationPapertrailArgs) ToGetAppSpecJobLogDestinationPapertrailOutput() GetAppSpecJobLogDestinationPapertrailOutput {
-	return i.ToGetAppSpecJobLogDestinationPapertrailOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobLogDestinationPapertrailArgs) ToGetAppSpecJobLogDestinationPapertrailOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationPapertrailOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationPapertrailOutput)
-}
-
-func (i GetAppSpecJobLogDestinationPapertrailArgs) ToGetAppSpecJobLogDestinationPapertrailPtrOutput() GetAppSpecJobLogDestinationPapertrailPtrOutput {
-	return i.ToGetAppSpecJobLogDestinationPapertrailPtrOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobLogDestinationPapertrailArgs) ToGetAppSpecJobLogDestinationPapertrailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationPapertrailPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationPapertrailOutput).ToGetAppSpecJobLogDestinationPapertrailPtrOutputWithContext(ctx)
-}
-
-// GetAppSpecJobLogDestinationPapertrailPtrInput is an input type that accepts GetAppSpecJobLogDestinationPapertrailArgs, GetAppSpecJobLogDestinationPapertrailPtr and GetAppSpecJobLogDestinationPapertrailPtrOutput values.
-// You can construct a concrete instance of `GetAppSpecJobLogDestinationPapertrailPtrInput` via:
-//
-//	        GetAppSpecJobLogDestinationPapertrailArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetAppSpecJobLogDestinationPapertrailPtrInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobLogDestinationPapertrailPtrOutput() GetAppSpecJobLogDestinationPapertrailPtrOutput
-	ToGetAppSpecJobLogDestinationPapertrailPtrOutputWithContext(context.Context) GetAppSpecJobLogDestinationPapertrailPtrOutput
-}
-
-type getAppSpecJobLogDestinationPapertrailPtrType GetAppSpecJobLogDestinationPapertrailArgs
-
-func GetAppSpecJobLogDestinationPapertrailPtr(v *GetAppSpecJobLogDestinationPapertrailArgs) GetAppSpecJobLogDestinationPapertrailPtrInput {
-	return (*getAppSpecJobLogDestinationPapertrailPtrType)(v)
-}
-
-func (*getAppSpecJobLogDestinationPapertrailPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppSpecJobLogDestinationPapertrail)(nil)).Elem()
-}
-
-func (i *getAppSpecJobLogDestinationPapertrailPtrType) ToGetAppSpecJobLogDestinationPapertrailPtrOutput() GetAppSpecJobLogDestinationPapertrailPtrOutput {
-	return i.ToGetAppSpecJobLogDestinationPapertrailPtrOutputWithContext(context.Background())
-}
-
-func (i *getAppSpecJobLogDestinationPapertrailPtrType) ToGetAppSpecJobLogDestinationPapertrailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationPapertrailPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationPapertrailPtrOutput)
-}
-
-type GetAppSpecJobLogDestinationPapertrailOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobLogDestinationPapertrailOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobLogDestinationPapertrail)(nil)).Elem()
-}
-
-func (o GetAppSpecJobLogDestinationPapertrailOutput) ToGetAppSpecJobLogDestinationPapertrailOutput() GetAppSpecJobLogDestinationPapertrailOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationPapertrailOutput) ToGetAppSpecJobLogDestinationPapertrailOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationPapertrailOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationPapertrailOutput) ToGetAppSpecJobLogDestinationPapertrailPtrOutput() GetAppSpecJobLogDestinationPapertrailPtrOutput {
-	return o.ToGetAppSpecJobLogDestinationPapertrailPtrOutputWithContext(context.Background())
-}
-
-func (o GetAppSpecJobLogDestinationPapertrailOutput) ToGetAppSpecJobLogDestinationPapertrailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationPapertrailPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobLogDestinationPapertrail) *GetAppSpecJobLogDestinationPapertrail {
-		return &v
-	}).(GetAppSpecJobLogDestinationPapertrailPtrOutput)
-}
-
-// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
-func (o GetAppSpecJobLogDestinationPapertrailOutput) Endpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAppSpecJobLogDestinationPapertrail) string { return v.Endpoint }).(pulumi.StringOutput)
-}
-
-type GetAppSpecJobLogDestinationPapertrailPtrOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobLogDestinationPapertrailPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppSpecJobLogDestinationPapertrail)(nil)).Elem()
-}
-
-func (o GetAppSpecJobLogDestinationPapertrailPtrOutput) ToGetAppSpecJobLogDestinationPapertrailPtrOutput() GetAppSpecJobLogDestinationPapertrailPtrOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationPapertrailPtrOutput) ToGetAppSpecJobLogDestinationPapertrailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationPapertrailPtrOutput {
-	return o
-}
-
-func (o GetAppSpecJobLogDestinationPapertrailPtrOutput) Elem() GetAppSpecJobLogDestinationPapertrailOutput {
-	return o.ApplyT(func(v *GetAppSpecJobLogDestinationPapertrail) GetAppSpecJobLogDestinationPapertrail {
-		if v != nil {
-			return *v
-		}
-		var ret GetAppSpecJobLogDestinationPapertrail
-		return ret
-	}).(GetAppSpecJobLogDestinationPapertrailOutput)
-}
-
-// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
-func (o GetAppSpecJobLogDestinationPapertrailPtrOutput) Endpoint() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetAppSpecJobLogDestinationPapertrail) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Endpoint
-	}).(pulumi.StringPtrOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionGatewayConnectionAuthorizationInput)(nil)).Elem(), ActionGatewayConnectionAuthorizationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionGatewayConnectionAuthorizationArrayInput)(nil)).Elem(), ActionGatewayConnectionAuthorizationArray{})
@@ -79257,6 +79148,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GradientaiOpenaiApiKeyModelAgreementArrayInput)(nil)).Elem(), GradientaiOpenaiApiKeyModelAgreementArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GradientaiOpenaiApiKeyModelVersionInput)(nil)).Elem(), GradientaiOpenaiApiKeyModelVersionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GradientaiOpenaiApiKeyModelVersionArrayInput)(nil)).Elem(), GradientaiOpenaiApiKeyModelVersionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InsightsLogExportDestinationHeaderInput)(nil)).Elem(), InsightsLogExportDestinationHeaderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InsightsLogExportDestinationHeaderArrayInput)(nil)).Elem(), InsightsLogExportDestinationHeaderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InsightsLogExportDestinationStatusInput)(nil)).Elem(), InsightsLogExportDestinationStatusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InsightsLogExportDestinationStatusArrayInput)(nil)).Elem(), InsightsLogExportDestinationStatusArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InsightsLogExportDestinationStatusRegionInput)(nil)).Elem(), InsightsLogExportDestinationStatusRegionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InsightsLogExportDestinationStatusRegionArrayInput)(nil)).Elem(), InsightsLogExportDestinationStatusRegionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAmdGpuDeviceMetricsExporterPluginInput)(nil)).Elem(), KubernetesClusterAmdGpuDeviceMetricsExporterPluginArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAmdGpuDeviceMetricsExporterPluginPtrInput)(nil)).Elem(), KubernetesClusterAmdGpuDeviceMetricsExporterPluginArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAmdGpuDevicePluginInput)(nil)).Elem(), KubernetesClusterAmdGpuDevicePluginArgs{})
@@ -79792,12 +79689,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationDatadogPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationDatadogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationLogtailInput)(nil)).Elem(), GetAppSpecJobLogDestinationLogtailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationLogtailPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationLogtailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchInput)(nil)).Elem(), GetAppSpecJobLogDestinationOpenSearchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationOpenSearchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchBasicAuthInput)(nil)).Elem(), GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationPapertrailInput)(nil)).Elem(), GetAppSpecJobLogDestinationPapertrailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationPapertrailPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationPapertrailArgs{})
 	pulumi.RegisterOutputType(ActionGatewayConnectionAuthorizationOutput{})
 	pulumi.RegisterOutputType(ActionGatewayConnectionAuthorizationArrayOutput{})
 	pulumi.RegisterOutputType(ActionGatewayConnectionVpcOutput{})
@@ -80258,6 +80149,12 @@ func init() {
 	pulumi.RegisterOutputType(GradientaiOpenaiApiKeyModelAgreementArrayOutput{})
 	pulumi.RegisterOutputType(GradientaiOpenaiApiKeyModelVersionOutput{})
 	pulumi.RegisterOutputType(GradientaiOpenaiApiKeyModelVersionArrayOutput{})
+	pulumi.RegisterOutputType(InsightsLogExportDestinationHeaderOutput{})
+	pulumi.RegisterOutputType(InsightsLogExportDestinationHeaderArrayOutput{})
+	pulumi.RegisterOutputType(InsightsLogExportDestinationStatusOutput{})
+	pulumi.RegisterOutputType(InsightsLogExportDestinationStatusArrayOutput{})
+	pulumi.RegisterOutputType(InsightsLogExportDestinationStatusRegionOutput{})
+	pulumi.RegisterOutputType(InsightsLogExportDestinationStatusRegionArrayOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterAmdGpuDeviceMetricsExporterPluginOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterAmdGpuDeviceMetricsExporterPluginPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterAmdGpuDevicePluginOutput{})
@@ -80793,10 +80690,4 @@ func init() {
 	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationDatadogPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationLogtailOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationLogtailPtrOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOpenSearchOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOpenSearchPtrOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationPapertrailOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationPapertrailPtrOutput{})
 }

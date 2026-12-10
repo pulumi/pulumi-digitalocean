@@ -263,6 +263,21 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+     * 
+     */
+    @Import(name="maxPodsPerNode")
+    private @Nullable Output<Integer> maxPodsPerNode;
+
+    /**
+     * @return The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+     * 
+     */
+    public Optional<Output<Integer>> maxPodsPerNode() {
+        return Optional.ofNullable(this.maxPodsPerNode);
+    }
+
+    /**
      * A name for the Kubernetes cluster.
      * 
      */
@@ -535,6 +550,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         this.isolatedWorkers = $.isolatedWorkers;
         this.kubeconfigExpireSeconds = $.kubeconfigExpireSeconds;
         this.maintenancePolicy = $.maintenancePolicy;
+        this.maxPodsPerNode = $.maxPodsPerNode;
         this.name = $.name;
         this.nfsCsiPlugin = $.nfsCsiPlugin;
         this.nodePool = $.nodePool;
@@ -895,6 +911,27 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
          */
         public Builder maintenancePolicy(KubernetesClusterMaintenancePolicyArgs maintenancePolicy) {
             return maintenancePolicy(Output.of(maintenancePolicy));
+        }
+
+        /**
+         * @param maxPodsPerNode The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxPodsPerNode(@Nullable Output<Integer> maxPodsPerNode) {
+            $.maxPodsPerNode = maxPodsPerNode;
+            return this;
+        }
+
+        /**
+         * @param maxPodsPerNode The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxPodsPerNode(Integer maxPodsPerNode) {
+            return maxPodsPerNode(Output.of(maxPodsPerNode));
         }
 
         /**

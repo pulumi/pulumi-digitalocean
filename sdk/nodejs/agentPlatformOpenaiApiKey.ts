@@ -47,9 +47,18 @@ export class AgentPlatformOpenaiApiKey extends pulumi.CustomResource {
     }
 
     /**
-     * The OpenAI API key.
+     * The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      */
-    declare public readonly apiKey: pulumi.Output<string>;
+    declare public readonly apiKey: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    declare public readonly apiKeyWo: pulumi.Output<string | undefined>;
+    /**
+     * Version of `apiKeyWo`. Change this value to update the key.
+     */
+    declare public readonly apiKeyWoVersion: pulumi.Output<number | undefined>;
     /**
      * When the API key was created.
      */
@@ -86,13 +95,15 @@ export class AgentPlatformOpenaiApiKey extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args: AgentPlatformOpenaiApiKeyArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args?: AgentPlatformOpenaiApiKeyArgs, opts?: pulumi.CustomResourceOptions)
     constructor(name: string, argsOrState?: AgentPlatformOpenaiApiKeyArgs | AgentPlatformOpenaiApiKeyState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AgentPlatformOpenaiApiKeyState | undefined;
             resourceInputs["apiKey"] = state?.apiKey;
+            resourceInputs["apiKeyWo"] = state?.apiKeyWo;
+            resourceInputs["apiKeyWoVersion"] = state?.apiKeyWoVersion;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["createdBy"] = state?.createdBy;
             resourceInputs["deletedAt"] = state?.deletedAt;
@@ -102,10 +113,9 @@ export class AgentPlatformOpenaiApiKey extends pulumi.CustomResource {
             resourceInputs["uuid"] = state?.uuid;
         } else {
             const args = argsOrState as AgentPlatformOpenaiApiKeyArgs | undefined;
-            if (args?.apiKey === undefined && !opts.urn) {
-                throw new Error("Missing required property 'apiKey'");
-            }
-            resourceInputs["apiKey"] = args?.apiKey;
+            resourceInputs["apiKey"] = args?.apiKey ? pulumi.secret(args.apiKey) : undefined;
+            resourceInputs["apiKeyWo"] = args?.apiKeyWo ? pulumi.secret(args.apiKeyWo) : undefined;
+            resourceInputs["apiKeyWoVersion"] = args?.apiKeyWoVersion;
             resourceInputs["models"] = args?.models;
             resourceInputs["name"] = args?.name;
             resourceInputs["createdAt"] = undefined /*out*/;
@@ -117,6 +127,8 @@ export class AgentPlatformOpenaiApiKey extends pulumi.CustomResource {
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const aliasOpts = { aliases: [{ type: "digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey" }] };
         opts = pulumi.mergeOptions(opts, aliasOpts);
+        const secretOpts = { additionalSecretOutputs: ["apiKey", "apiKeyWo"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(AgentPlatformOpenaiApiKey.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -126,9 +138,18 @@ export class AgentPlatformOpenaiApiKey extends pulumi.CustomResource {
  */
 export interface AgentPlatformOpenaiApiKeyState {
     /**
-     * The OpenAI API key.
+     * The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      */
     apiKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    apiKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version of `apiKeyWo`. Change this value to update the key.
+     */
+    apiKeyWoVersion?: pulumi.Input<number | undefined>;
     /**
      * When the API key was created.
      */
@@ -164,9 +185,18 @@ export interface AgentPlatformOpenaiApiKeyState {
  */
 export interface AgentPlatformOpenaiApiKeyArgs {
     /**
-     * The OpenAI API key.
+     * The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      */
-    apiKey: pulumi.Input<string>;
+    apiKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    apiKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version of `apiKeyWo`. Change this value to update the key.
+     */
+    apiKeyWoVersion?: pulumi.Input<number | undefined>;
     /**
      * Models associated with the OpenAI API key
      */

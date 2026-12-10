@@ -9890,6 +9890,58 @@ export interface GradientaiOpenaiApiKeyModelVersion {
     patch?: pulumi.Input<number | undefined>;
 }
 
+export interface InsightsLogExportDestinationHeader {
+    /**
+     * The header name (for example `Authorization` or `X-Scope-OrgID`).
+     */
+    name: pulumi.Input<string>;
+    /**
+     * When `true`, the value is a credential and is never returned by the API.
+     * Defaults to `false`.
+     *
+     * > On update, the provider always sends the full header list. Omitting headers that
+     * previously existed removes them, including secrets. Existing secret headers keep
+     * their stored value unless you change `value` in configuration.
+     */
+    secret?: pulumi.Input<boolean | undefined>;
+    /**
+     * Nested under each `header`; `true` when a secret value is stored.
+     */
+    secretConfigured?: pulumi.Input<boolean | undefined>;
+    /**
+     * The header value. **Sensitive.** Required on create for secret headers.
+     * On update, an empty value for an existing secret keeps the stored credential.
+     */
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface InsightsLogExportDestinationStatus {
+    /**
+     * Overall delivery status across regions.
+     */
+    deliveryStatus?: pulumi.Input<string | undefined>;
+    /**
+     * Per-region status entries with `region`, `deliveryStatus`,
+     * and optional error fields (`errorCode`, `errorHttpStatus`, `errorMessage`).
+     */
+    regions?: pulumi.Input<pulumi.Input<inputs.InsightsLogExportDestinationStatusRegion>[] | undefined>;
+}
+
+export interface InsightsLogExportDestinationStatusRegion {
+    /**
+     * Overall delivery status across regions.
+     */
+    deliveryStatus?: pulumi.Input<string | undefined>;
+    errorCode?: pulumi.Input<string | undefined>;
+    errorHttpStatus?: pulumi.Input<number | undefined>;
+    errorMessage?: pulumi.Input<string | undefined>;
+    /**
+     * Per-region status entries with `region`, `deliveryStatus`,
+     * and optional error fields (`errorCode`, `errorHttpStatus`, `errorMessage`).
+     */
+    region?: pulumi.Input<string | undefined>;
+}
+
 export interface KubernetesClusterAmdGpuDeviceMetricsExporterPlugin {
     /**
      * Boolean flag whether the component should be enabled or not.

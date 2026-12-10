@@ -166,6 +166,8 @@ from .gradientai_indexing_job_cancel import *
 from .gradientai_knowledge_base import *
 from .gradientai_knowledge_base_data_source import *
 from .gradientai_openai_api_key import *
+from .insights_log_export_destination import *
+from .insights_log_export_policy import *
 from .kubernetes_cluster import *
 from .kubernetes_node_pool import *
 from .load_balancer import *
@@ -693,6 +695,22 @@ _utilities.register(
   "fqn": "pulumi_digitalocean",
   "classes": {
    "digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey": "GradientaiOpenaiApiKey"
+  }
+ },
+ {
+  "pkg": "digitalocean",
+  "mod": "index/insightsLogExportDestination",
+  "fqn": "pulumi_digitalocean",
+  "classes": {
+   "digitalocean:index/insightsLogExportDestination:InsightsLogExportDestination": "InsightsLogExportDestination"
+  }
+ },
+ {
+  "pkg": "digitalocean",
+  "mod": "index/insightsLogExportPolicy",
+  "fqn": "pulumi_digitalocean",
+  "classes": {
+   "digitalocean:index/insightsLogExportPolicy:InsightsLogExportPolicy": "InsightsLogExportPolicy"
   }
  },
  {

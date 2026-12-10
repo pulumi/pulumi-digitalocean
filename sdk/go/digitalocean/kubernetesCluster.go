@@ -312,6 +312,8 @@ type KubernetesCluster struct {
 	KubeconfigExpireSeconds pulumi.IntPtrOutput `pulumi:"kubeconfigExpireSeconds"`
 	// A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `autoUpgrade` must be set to `true` for this to have an effect.
 	MaintenancePolicy KubernetesClusterMaintenancePolicyOutput `pulumi:"maintenancePolicy"`
+	// The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+	MaxPodsPerNode pulumi.IntOutput `pulumi:"maxPodsPerNode"`
 	// A name for the Kubernetes cluster.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Block containing options for the NFS CSI driver plugin component. If not specified, the NFS CSI plugin will not be installed in the cluster.
@@ -435,6 +437,8 @@ type kubernetesClusterState struct {
 	KubeconfigExpireSeconds *int `pulumi:"kubeconfigExpireSeconds"`
 	// A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `autoUpgrade` must be set to `true` for this to have an effect.
 	MaintenancePolicy *KubernetesClusterMaintenancePolicy `pulumi:"maintenancePolicy"`
+	// The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+	MaxPodsPerNode *int `pulumi:"maxPodsPerNode"`
 	// A name for the Kubernetes cluster.
 	Name *string `pulumi:"name"`
 	// Block containing options for the NFS CSI driver plugin component. If not specified, the NFS CSI plugin will not be installed in the cluster.
@@ -516,6 +520,8 @@ type KubernetesClusterState struct {
 	KubeconfigExpireSeconds pulumi.IntPtrInput
 	// A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `autoUpgrade` must be set to `true` for this to have an effect.
 	MaintenancePolicy KubernetesClusterMaintenancePolicyPtrInput
+	// The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+	MaxPodsPerNode pulumi.IntPtrInput
 	// A name for the Kubernetes cluster.
 	Name pulumi.StringPtrInput
 	// Block containing options for the NFS CSI driver plugin component. If not specified, the NFS CSI plugin will not be installed in the cluster.
@@ -597,6 +603,8 @@ type kubernetesClusterArgs struct {
 	KubeconfigExpireSeconds *int `pulumi:"kubeconfigExpireSeconds"`
 	// A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `autoUpgrade` must be set to `true` for this to have an effect.
 	MaintenancePolicy *KubernetesClusterMaintenancePolicy `pulumi:"maintenancePolicy"`
+	// The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+	MaxPodsPerNode *int `pulumi:"maxPodsPerNode"`
 	// A name for the Kubernetes cluster.
 	Name *string `pulumi:"name"`
 	// Block containing options for the NFS CSI driver plugin component. If not specified, the NFS CSI plugin will not be installed in the cluster.
@@ -665,6 +673,8 @@ type KubernetesClusterArgs struct {
 	KubeconfigExpireSeconds pulumi.IntPtrInput
 	// A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `autoUpgrade` must be set to `true` for this to have an effect.
 	MaintenancePolicy KubernetesClusterMaintenancePolicyPtrInput
+	// The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+	MaxPodsPerNode pulumi.IntPtrInput
 	// A name for the Kubernetes cluster.
 	Name pulumi.StringPtrInput
 	// Block containing options for the NFS CSI driver plugin component. If not specified, the NFS CSI plugin will not be installed in the cluster.
@@ -890,6 +900,11 @@ func (o KubernetesClusterOutput) KubeconfigExpireSeconds() pulumi.IntPtrOutput {
 // A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `autoUpgrade` must be set to `true` for this to have an effect.
 func (o KubernetesClusterOutput) MaintenancePolicy() KubernetesClusterMaintenancePolicyOutput {
 	return o.ApplyT(func(v *KubernetesCluster) KubernetesClusterMaintenancePolicyOutput { return v.MaintenancePolicy }).(KubernetesClusterMaintenancePolicyOutput)
+}
+
+// The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+func (o KubernetesClusterOutput) MaxPodsPerNode() pulumi.IntOutput {
+	return o.ApplyT(func(v *KubernetesCluster) pulumi.IntOutput { return v.MaxPodsPerNode }).(pulumi.IntOutput)
 }
 
 // A name for the Kubernetes cluster.

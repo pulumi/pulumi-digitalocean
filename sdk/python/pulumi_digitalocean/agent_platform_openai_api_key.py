@@ -21,17 +21,27 @@ __all__ = ['AgentPlatformOpenaiApiKeyArgs', 'AgentPlatformOpenaiApiKey']
 @pulumi.input_type
 class AgentPlatformOpenaiApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: pulumi.Input[_builtins.str],
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  models: pulumi.Input[Optional[Sequence[pulumi.Input['AgentPlatformOpenaiApiKeyModelArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a AgentPlatformOpenaiApiKey resource.
 
-        :param pulumi.Input[_builtins.str] api_key: The OpenAI API key.
+        :param pulumi.Input[_builtins.str] api_key: The OpenAI API key. This value is stored in state; use `api_key_wo` to avoid that.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: Version of `api_key_wo`. Change this value to update the key.
         :param pulumi.Input[Sequence[pulumi.Input['AgentPlatformOpenaiApiKeyModelArgs']]] models: Models associated with the OpenAI API key
         :param pulumi.Input[_builtins.str] name: A name for the API key.
         """
-        pulumi.set(__self__, "api_key", api_key)
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
         if models is not None:
             pulumi.set(__self__, "models", models)
         if name is not None:
@@ -39,15 +49,40 @@ class AgentPlatformOpenaiApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> pulumi.Input[_builtins.str]:
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The OpenAI API key.
+        The OpenAI API key. This value is stored in state; use `api_key_wo` to avoid that.
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: pulumi.Input[_builtins.str]):
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @api_key_wo.setter
+    def api_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version of `api_key_wo`. Change this value to update the key.
+        """
+        return pulumi.get(self, "api_key_wo_version")
+
+    @api_key_wo_version.setter
+    def api_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "api_key_wo_version", value)
 
     @_builtins.property
     @pulumi.getter
@@ -78,6 +113,8 @@ class AgentPlatformOpenaiApiKeyArgs:
 class _AgentPlatformOpenaiApiKeyState:
     def __init__(__self__, *,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  created_by: pulumi.Input[Optional[_builtins.str]] = None,
                  deleted_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -88,7 +125,10 @@ class _AgentPlatformOpenaiApiKeyState:
         """
         Input properties used for looking up and filtering AgentPlatformOpenaiApiKey resources.
 
-        :param pulumi.Input[_builtins.str] api_key: The OpenAI API key.
+        :param pulumi.Input[_builtins.str] api_key: The OpenAI API key. This value is stored in state; use `api_key_wo` to avoid that.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: Version of `api_key_wo`. Change this value to update the key.
         :param pulumi.Input[_builtins.str] created_at: When the API key was created.
         :param pulumi.Input[_builtins.str] created_by: Who created the API key.
         :param pulumi.Input[_builtins.str] deleted_at: When the API key was deleted.
@@ -99,6 +139,10 @@ class _AgentPlatformOpenaiApiKeyState:
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
         if created_by is not None:
@@ -118,13 +162,38 @@ class _AgentPlatformOpenaiApiKeyState:
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The OpenAI API key.
+        The OpenAI API key. This value is stored in state; use `api_key_wo` to avoid that.
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
     def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @api_key_wo.setter
+    def api_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version of `api_key_wo`. Change this value to update the key.
+        """
+        return pulumi.get(self, "api_key_wo_version")
+
+    @api_key_wo_version.setter
+    def api_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "api_key_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -218,6 +287,8 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  models: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AgentPlatformOpenaiApiKeyModelArgs', 'AgentPlatformOpenaiApiKeyModelArgsDict', 'outputs.AgentPlatformOpenaiApiKeyModel']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -226,7 +297,10 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] api_key: The OpenAI API key.
+        :param pulumi.Input[_builtins.str] api_key: The OpenAI API key. This value is stored in state; use `api_key_wo` to avoid that.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: Version of `api_key_wo`. Change this value to update the key.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AgentPlatformOpenaiApiKeyModelArgs', 'AgentPlatformOpenaiApiKeyModelArgsDict', 'outputs.AgentPlatformOpenaiApiKeyModel']]]] models: Models associated with the OpenAI API key
         :param pulumi.Input[_builtins.str] name: A name for the API key.
         """
@@ -234,7 +308,7 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: AgentPlatformOpenaiApiKeyArgs,
+                 args: Optional[AgentPlatformOpenaiApiKeyArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Create a AgentPlatformOpenaiApiKey resource with the given unique name, props, and options.
@@ -255,6 +329,8 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  models: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AgentPlatformOpenaiApiKeyModelArgs', 'AgentPlatformOpenaiApiKeyModelArgsDict', 'outputs.AgentPlatformOpenaiApiKeyModel']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -266,9 +342,9 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = AgentPlatformOpenaiApiKeyArgs.__new__(AgentPlatformOpenaiApiKeyArgs)
 
-            if api_key is None and not opts.urn:
-                raise TypeError("Missing required property 'api_key'")
-            __props__.__dict__["api_key"] = api_key
+            __props__.__dict__["api_key"] = None if api_key is None else pulumi.Output.secret(api_key)
+            __props__.__dict__["api_key_wo"] = None if api_key_wo is None else pulumi.Output.secret(api_key_wo)
+            __props__.__dict__["api_key_wo_version"] = api_key_wo_version
             __props__.__dict__["models"] = models
             __props__.__dict__["name"] = name
             __props__.__dict__["created_at"] = None
@@ -278,6 +354,8 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
             __props__.__dict__["uuid"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["apiKey", "apiKeyWo"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(AgentPlatformOpenaiApiKey, __self__).__init__(
             'digitalocean:index/agentPlatformOpenaiApiKey:AgentPlatformOpenaiApiKey',
             resource_name,
@@ -289,6 +367,8 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             api_key: pulumi.Input[Optional[_builtins.str]] = None,
+            api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
             deleted_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -303,7 +383,10 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] api_key: The OpenAI API key.
+        :param pulumi.Input[_builtins.str] api_key: The OpenAI API key. This value is stored in state; use `api_key_wo` to avoid that.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: Version of `api_key_wo`. Change this value to update the key.
         :param pulumi.Input[_builtins.str] created_at: When the API key was created.
         :param pulumi.Input[_builtins.str] created_by: Who created the API key.
         :param pulumi.Input[_builtins.str] deleted_at: When the API key was deleted.
@@ -317,6 +400,8 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
         __props__ = _AgentPlatformOpenaiApiKeyState.__new__(_AgentPlatformOpenaiApiKeyState)
 
         __props__.__dict__["api_key"] = api_key
+        __props__.__dict__["api_key_wo"] = api_key_wo
+        __props__.__dict__["api_key_wo_version"] = api_key_wo_version
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["created_by"] = created_by
         __props__.__dict__["deleted_at"] = deleted_at
@@ -330,6 +415,8 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             api_key: pulumi.Input[Optional[_builtins.str]] = None,
+            api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
             deleted_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -339,6 +426,8 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
             uuid: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["apiKey"] = api_key
+        __props__["apiKeyWo"] = api_key_wo
+        __props__["apiKeyWoVersion"] = api_key_wo_version
         __props__["createdAt"] = created_at
         __props__["createdBy"] = created_by
         __props__["deletedAt"] = deleted_at
@@ -350,11 +439,28 @@ class AgentPlatformOpenaiApiKey(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> pulumi.Output[_builtins.str]:
+    def api_key(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The OpenAI API key.
+        The OpenAI API key. This value is stored in state; use `api_key_wo` to avoid that.
         """
         return pulumi.get(self, "api_key")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Version of `api_key_wo`. Change this value to update the key.
+        """
+        return pulumi.get(self, "api_key_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")

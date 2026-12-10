@@ -141,6 +141,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GradientaiKnowledgeBaseDataSource{}
 	case "digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey":
 		r = &GradientaiOpenaiApiKey{}
+	case "digitalocean:index/insightsLogExportDestination:InsightsLogExportDestination":
+		r = &InsightsLogExportDestination{}
+	case "digitalocean:index/insightsLogExportPolicy:InsightsLogExportPolicy":
+		r = &InsightsLogExportPolicy{}
 	case "digitalocean:index/kubernetesCluster:KubernetesCluster":
 		r = &KubernetesCluster{}
 	case "digitalocean:index/kubernetesNodePool:KubernetesNodePool":
@@ -540,6 +544,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"digitalocean",
 		"index/gradientaiOpenaiApiKey",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"digitalocean",
+		"index/insightsLogExportDestination",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"digitalocean",
+		"index/insightsLogExportPolicy",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

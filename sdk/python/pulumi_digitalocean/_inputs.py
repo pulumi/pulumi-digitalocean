@@ -474,6 +474,12 @@ __all__ = [
     'GradientaiOpenaiApiKeyModelAgreementArgsDict',
     'GradientaiOpenaiApiKeyModelVersionArgs',
     'GradientaiOpenaiApiKeyModelVersionArgsDict',
+    'InsightsLogExportDestinationHeaderArgs',
+    'InsightsLogExportDestinationHeaderArgsDict',
+    'InsightsLogExportDestinationStatusArgs',
+    'InsightsLogExportDestinationStatusArgsDict',
+    'InsightsLogExportDestinationStatusRegionArgs',
+    'InsightsLogExportDestinationStatusRegionArgsDict',
     'KubernetesClusterAmdGpuDeviceMetricsExporterPluginArgs',
     'KubernetesClusterAmdGpuDeviceMetricsExporterPluginArgsDict',
     'KubernetesClusterAmdGpuDevicePluginArgs',
@@ -25866,6 +25872,255 @@ class GradientaiOpenaiApiKeyModelVersionArgs:
     @patch.setter
     def patch(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "patch", value)
+
+
+class InsightsLogExportDestinationHeaderArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The header name (for example `Authorization` or `X-Scope-OrgID`).
+    """
+    secret: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    When `true`, the value is a credential and is never returned by the API.
+    Defaults to `false`.
+
+    > On update, the provider always sends the full header list. Omitting headers that
+    previously existed removes them, including secrets. Existing secret headers keep
+    their stored value unless you change `value` in configuration.
+    """
+    secret_configured: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Nested under each `header`; `true` when a secret value is stored.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The header value. **Sensitive.** Required on create for secret headers.
+    On update, an empty value for an existing secret keeps the stored credential.
+    """
+
+@pulumi.input_type
+class InsightsLogExportDestinationHeaderArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 secret: pulumi.Input[Optional[_builtins.bool]] = None,
+                 secret_configured: pulumi.Input[Optional[_builtins.bool]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: The header name (for example `Authorization` or `X-Scope-OrgID`).
+        :param pulumi.Input[_builtins.bool] secret: When `true`, the value is a credential and is never returned by the API.
+               Defaults to `false`.
+               
+               > On update, the provider always sends the full header list. Omitting headers that
+               previously existed removes them, including secrets. Existing secret headers keep
+               their stored value unless you change `value` in configuration.
+        :param pulumi.Input[_builtins.bool] secret_configured: Nested under each `header`; `true` when a secret value is stored.
+        :param pulumi.Input[_builtins.str] value: The header value. **Sensitive.** Required on create for secret headers.
+               On update, an empty value for an existing secret keeps the stored credential.
+        """
+        pulumi.set(__self__, "name", name)
+        if secret is not None:
+            pulumi.set(__self__, "secret", secret)
+        if secret_configured is not None:
+            pulumi.set(__self__, "secret_configured", secret_configured)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The header name (for example `Authorization` or `X-Scope-OrgID`).
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def secret(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, the value is a credential and is never returned by the API.
+        Defaults to `false`.
+
+        > On update, the provider always sends the full header list. Omitting headers that
+        previously existed removes them, including secrets. Existing secret headers keep
+        their stored value unless you change `value` in configuration.
+        """
+        return pulumi.get(self, "secret")
+
+    @secret.setter
+    def secret(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretConfigured")
+    def secret_configured(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Nested under each `header`; `true` when a secret value is stored.
+        """
+        return pulumi.get(self, "secret_configured")
+
+    @secret_configured.setter
+    def secret_configured(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "secret_configured", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The header value. **Sensitive.** Required on create for secret headers.
+        On update, an empty value for an existing secret keeps the stored credential.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class InsightsLogExportDestinationStatusArgsDict(TypedDict):
+    delivery_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Overall delivery status across regions.
+    """
+    regions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['InsightsLogExportDestinationStatusRegionArgsDict']]]]]
+    """
+    Per-region status entries with `region`, `delivery_status`,
+    and optional error fields (`error_code`, `error_http_status`, `error_message`).
+    """
+
+@pulumi.input_type
+class InsightsLogExportDestinationStatusArgs:
+    def __init__(__self__, *,
+                 delivery_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 regions: pulumi.Input[Optional[Sequence[pulumi.Input['InsightsLogExportDestinationStatusRegionArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] delivery_status: Overall delivery status across regions.
+        :param pulumi.Input[Sequence[pulumi.Input['InsightsLogExportDestinationStatusRegionArgs']]] regions: Per-region status entries with `region`, `delivery_status`,
+               and optional error fields (`error_code`, `error_http_status`, `error_message`).
+        """
+        if delivery_status is not None:
+            pulumi.set(__self__, "delivery_status", delivery_status)
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
+
+    @_builtins.property
+    @pulumi.getter(name="deliveryStatus")
+    def delivery_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Overall delivery status across regions.
+        """
+        return pulumi.get(self, "delivery_status")
+
+    @delivery_status.setter
+    def delivery_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delivery_status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InsightsLogExportDestinationStatusRegionArgs']]]]:
+        """
+        Per-region status entries with `region`, `delivery_status`,
+        and optional error fields (`error_code`, `error_http_status`, `error_message`).
+        """
+        return pulumi.get(self, "regions")
+
+    @regions.setter
+    def regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InsightsLogExportDestinationStatusRegionArgs']]]]):
+        pulumi.set(self, "regions", value)
+
+
+class InsightsLogExportDestinationStatusRegionArgsDict(TypedDict):
+    delivery_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Overall delivery status across regions.
+    """
+    error_code: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    error_http_status: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    error_message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Per-region status entries with `region`, `delivery_status`,
+    and optional error fields (`error_code`, `error_http_status`, `error_message`).
+    """
+
+@pulumi.input_type
+class InsightsLogExportDestinationStatusRegionArgs:
+    def __init__(__self__, *,
+                 delivery_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_code: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_http_status: pulumi.Input[Optional[_builtins.int]] = None,
+                 error_message: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] delivery_status: Overall delivery status across regions.
+        :param pulumi.Input[_builtins.str] region: Per-region status entries with `region`, `delivery_status`,
+               and optional error fields (`error_code`, `error_http_status`, `error_message`).
+        """
+        if delivery_status is not None:
+            pulumi.set(__self__, "delivery_status", delivery_status)
+        if error_code is not None:
+            pulumi.set(__self__, "error_code", error_code)
+        if error_http_status is not None:
+            pulumi.set(__self__, "error_http_status", error_http_status)
+        if error_message is not None:
+            pulumi.set(__self__, "error_message", error_message)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter(name="deliveryStatus")
+    def delivery_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Overall delivery status across regions.
+        """
+        return pulumi.get(self, "delivery_status")
+
+    @delivery_status.setter
+    def delivery_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delivery_status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorCode")
+    def error_code(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "error_code")
+
+    @error_code.setter
+    def error_code(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorHttpStatus")
+    def error_http_status(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "error_http_status")
+
+    @error_http_status.setter
+    def error_http_status(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "error_http_status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorMessage")
+    def error_message(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "error_message")
+
+    @error_message.setter
+    def error_message(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_message", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Per-region status entries with `region`, `delivery_status`,
+        and optional error fields (`error_code`, `error_http_status`, `error_message`).
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
 
 
 class KubernetesClusterAmdGpuDeviceMetricsExporterPluginArgsDict(TypedDict):

@@ -7,7 +7,6 @@ import (
 	"context"
 	"reflect"
 
-	"errors"
 	"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -16,8 +15,13 @@ import (
 type GradientaiOpenaiApiKey struct {
 	pulumi.CustomResourceState
 
-	// The OpenAI API key.
-	ApiKey pulumi.StringOutput `pulumi:"apiKey"`
+	// The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
+	ApiKey pulumi.StringPtrOutput `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	ApiKeyWo pulumi.StringPtrOutput `pulumi:"apiKeyWo"`
+	// Version of `apiKeyWo`. Change this value to update the key.
+	ApiKeyWoVersion pulumi.IntPtrOutput `pulumi:"apiKeyWoVersion"`
 	// When the API key was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Who created the API key.
@@ -38,12 +42,20 @@ type GradientaiOpenaiApiKey struct {
 func NewGradientaiOpenaiApiKey(ctx *pulumi.Context,
 	name string, args *GradientaiOpenaiApiKeyArgs, opts ...pulumi.ResourceOption) (*GradientaiOpenaiApiKey, error) {
 	if args == nil {
-		return nil, errors.New("missing one or more required arguments")
+		args = &GradientaiOpenaiApiKeyArgs{}
 	}
 
-	if args.ApiKey == nil {
-		return nil, errors.New("invalid value for required argument 'ApiKey'")
+	if args.ApiKey != nil {
+		args.ApiKey = pulumi.ToSecret(args.ApiKey).(pulumi.StringPtrInput)
 	}
+	if args.ApiKeyWo != nil {
+		args.ApiKeyWo = pulumi.ToSecret(args.ApiKeyWo).(pulumi.StringPtrInput)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"apiKey",
+		"apiKeyWo",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource GradientaiOpenaiApiKey
 	err := ctx.RegisterResource("digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey", name, args, &resource, opts...)
@@ -67,8 +79,13 @@ func GetGradientaiOpenaiApiKey(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering GradientaiOpenaiApiKey resources.
 type gradientaiOpenaiApiKeyState struct {
-	// The OpenAI API key.
+	// The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
 	ApiKey *string `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	ApiKeyWo *string `pulumi:"apiKeyWo"`
+	// Version of `apiKeyWo`. Change this value to update the key.
+	ApiKeyWoVersion *int `pulumi:"apiKeyWoVersion"`
 	// When the API key was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// Who created the API key.
@@ -86,8 +103,13 @@ type gradientaiOpenaiApiKeyState struct {
 }
 
 type GradientaiOpenaiApiKeyState struct {
-	// The OpenAI API key.
+	// The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
 	ApiKey pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	ApiKeyWo pulumi.StringPtrInput
+	// Version of `apiKeyWo`. Change this value to update the key.
+	ApiKeyWoVersion pulumi.IntPtrInput
 	// When the API key was created.
 	CreatedAt pulumi.StringPtrInput
 	// Who created the API key.
@@ -115,8 +137,13 @@ func GradientaiOpenaiApiKeyExists(ctx *pulumi.Context,
 }
 
 type gradientaiOpenaiApiKeyArgs struct {
-	// The OpenAI API key.
-	ApiKey string `pulumi:"apiKey"`
+	// The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
+	ApiKey *string `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	ApiKeyWo *string `pulumi:"apiKeyWo"`
+	// Version of `apiKeyWo`. Change this value to update the key.
+	ApiKeyWoVersion *int `pulumi:"apiKeyWoVersion"`
 	// Models associated with the OpenAI API key
 	Models []GradientaiOpenaiApiKeyModel `pulumi:"models"`
 	// A name for the API key.
@@ -125,8 +152,13 @@ type gradientaiOpenaiApiKeyArgs struct {
 
 // The set of arguments for constructing a GradientaiOpenaiApiKey resource.
 type GradientaiOpenaiApiKeyArgs struct {
-	// The OpenAI API key.
-	ApiKey pulumi.StringInput
+	// The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
+	ApiKey pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	ApiKeyWo pulumi.StringPtrInput
+	// Version of `apiKeyWo`. Change this value to update the key.
+	ApiKeyWoVersion pulumi.IntPtrInput
 	// Models associated with the OpenAI API key
 	Models GradientaiOpenaiApiKeyModelArrayInput
 	// A name for the API key.
@@ -220,9 +252,20 @@ func (o GradientaiOpenaiApiKeyOutput) ToGradientaiOpenaiApiKeyOutputWithContext(
 	return o
 }
 
-// The OpenAI API key.
-func (o GradientaiOpenaiApiKeyOutput) ApiKey() pulumi.StringOutput {
-	return o.ApplyT(func(v *GradientaiOpenaiApiKey) pulumi.StringOutput { return v.ApiKey }).(pulumi.StringOutput)
+// The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
+func (o GradientaiOpenaiApiKeyOutput) ApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GradientaiOpenaiApiKey) pulumi.StringPtrOutput { return v.ApiKey }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o GradientaiOpenaiApiKeyOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GradientaiOpenaiApiKey) pulumi.StringPtrOutput { return v.ApiKeyWo }).(pulumi.StringPtrOutput)
+}
+
+// Version of `apiKeyWo`. Change this value to update the key.
+func (o GradientaiOpenaiApiKeyOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GradientaiOpenaiApiKey) pulumi.IntPtrOutput { return v.ApiKeyWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // When the API key was created.

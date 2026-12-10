@@ -624,6 +624,20 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
         return this.maintenancePolicy;
     }
     /**
+     * The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+     * 
+     */
+    @Export(name="maxPodsPerNode", refs={Integer.class}, tree="[0]")
+    private Output<Integer> maxPodsPerNode;
+
+    /**
+     * @return The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+     * 
+     */
+    public Output<Integer> maxPodsPerNode() {
+        return this.maxPodsPerNode;
+    }
+    /**
      * A name for the Kubernetes cluster.
      * 
      */

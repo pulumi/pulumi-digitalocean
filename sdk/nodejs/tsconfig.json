@@ -181,6 +181,8 @@
         "gradientaiKnowledgeBaseDataSource.ts",
         "gradientaiOpenaiApiKey.ts",
         "index.ts",
+        "insightsLogExportDestination.ts",
+        "insightsLogExportPolicy.ts",
         "kubernetesCluster.ts",
         "kubernetesNodePool.ts",
         "loadBalancer.ts",

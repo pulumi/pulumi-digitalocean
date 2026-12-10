@@ -7336,6 +7336,96 @@
             },
             "type": "object"
         },
+        "digitalocean:index/InsightsLogExportDestinationHeader:InsightsLogExportDestinationHeader": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "The header name (for example `Authorization` or `X-Scope-OrgID`).\n"
+                },
+                "secret": {
+                    "type": "boolean",
+                    "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, the value is a credential and is never returned by the API.\nDefaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e.\n\n\u003e On update, the provider always sends the full header list. Omitting headers that\npreviously existed removes them, including secrets. Existing secret headers keep\ntheir stored value unless you change \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e in configuration.\n"
+                },
+                "secretConfigured": {
+                    "type": "boolean",
+                    "description": "Nested under each \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e; \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e when a secret value is stored.\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The header value. **Sensitive.** Required on create for secret headers.\nOn update, an empty value for an existing secret keeps the stored credential.\n",
+                    "secret": true
+                }
+            },
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "name",
+                        "secretConfigured"
+                    ]
+                }
+            }
+        },
+        "digitalocean:index/InsightsLogExportDestinationStatus:InsightsLogExportDestinationStatus": {
+            "properties": {
+                "deliveryStatus": {
+                    "type": "string",
+                    "description": "Overall delivery status across regions.\n"
+                },
+                "regions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/digitalocean:index/InsightsLogExportDestinationStatusRegion:InsightsLogExportDestinationStatusRegion"
+                    },
+                    "description": "Per-region status entries with \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`deliveryStatus`\" pulumi-lang-dotnet=\"`DeliveryStatus`\" pulumi-lang-go=\"`deliveryStatus`\" pulumi-lang-python=\"`delivery_status`\" pulumi-lang-yaml=\"`deliveryStatus`\" pulumi-lang-java=\"`deliveryStatus`\" pulumi-lang-hcl=\"`delivery_status`\"\u003e`deliveryStatus`\u003c/span\u003e,\nand optional error fields (\u003cspan pulumi-lang-nodejs=\"`errorCode`\" pulumi-lang-dotnet=\"`ErrorCode`\" pulumi-lang-go=\"`errorCode`\" pulumi-lang-python=\"`error_code`\" pulumi-lang-yaml=\"`errorCode`\" pulumi-lang-java=\"`errorCode`\" pulumi-lang-hcl=\"`error_code`\"\u003e`errorCode`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`errorHttpStatus`\" pulumi-lang-dotnet=\"`ErrorHttpStatus`\" pulumi-lang-go=\"`errorHttpStatus`\" pulumi-lang-python=\"`error_http_status`\" pulumi-lang-yaml=\"`errorHttpStatus`\" pulumi-lang-java=\"`errorHttpStatus`\" pulumi-lang-hcl=\"`error_http_status`\"\u003e`errorHttpStatus`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`errorMessage`\" pulumi-lang-dotnet=\"`ErrorMessage`\" pulumi-lang-go=\"`errorMessage`\" pulumi-lang-python=\"`error_message`\" pulumi-lang-yaml=\"`errorMessage`\" pulumi-lang-java=\"`errorMessage`\" pulumi-lang-hcl=\"`error_message`\"\u003e`errorMessage`\u003c/span\u003e).\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "deliveryStatus",
+                        "regions"
+                    ]
+                }
+            }
+        },
+        "digitalocean:index/InsightsLogExportDestinationStatusRegion:InsightsLogExportDestinationStatusRegion": {
+            "properties": {
+                "deliveryStatus": {
+                    "type": "string",
+                    "description": "Overall delivery status across regions.\n"
+                },
+                "errorCode": {
+                    "type": "string"
+                },
+                "errorHttpStatus": {
+                    "type": "integer"
+                },
+                "errorMessage": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "Per-region status entries with \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`deliveryStatus`\" pulumi-lang-dotnet=\"`DeliveryStatus`\" pulumi-lang-go=\"`deliveryStatus`\" pulumi-lang-python=\"`delivery_status`\" pulumi-lang-yaml=\"`deliveryStatus`\" pulumi-lang-java=\"`deliveryStatus`\" pulumi-lang-hcl=\"`delivery_status`\"\u003e`deliveryStatus`\u003c/span\u003e,\nand optional error fields (\u003cspan pulumi-lang-nodejs=\"`errorCode`\" pulumi-lang-dotnet=\"`ErrorCode`\" pulumi-lang-go=\"`errorCode`\" pulumi-lang-python=\"`error_code`\" pulumi-lang-yaml=\"`errorCode`\" pulumi-lang-java=\"`errorCode`\" pulumi-lang-hcl=\"`error_code`\"\u003e`errorCode`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`errorHttpStatus`\" pulumi-lang-dotnet=\"`ErrorHttpStatus`\" pulumi-lang-go=\"`errorHttpStatus`\" pulumi-lang-python=\"`error_http_status`\" pulumi-lang-yaml=\"`errorHttpStatus`\" pulumi-lang-java=\"`errorHttpStatus`\" pulumi-lang-hcl=\"`error_http_status`\"\u003e`errorHttpStatus`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`errorMessage`\" pulumi-lang-dotnet=\"`ErrorMessage`\" pulumi-lang-go=\"`errorMessage`\" pulumi-lang-python=\"`error_message`\" pulumi-lang-yaml=\"`errorMessage`\" pulumi-lang-java=\"`errorMessage`\" pulumi-lang-hcl=\"`error_message`\"\u003e`errorMessage`\u003c/span\u003e).\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "deliveryStatus",
+                        "errorCode",
+                        "errorHttpStatus",
+                        "errorMessage",
+                        "region"
+                    ]
+                }
+            }
+        },
         "digitalocean:index/KubernetesClusterAmdGpuDeviceMetricsExporterPlugin:KubernetesClusterAmdGpuDeviceMetricsExporterPlugin": {
             "properties": {
                 "enabled": {
@@ -31688,7 +31778,17 @@
             "properties": {
                 "apiKey": {
                     "type": "string",
-                    "description": "The OpenAI API key."
+                    "description": "The OpenAI API key. This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e to avoid that.",
+                    "secret": true
+                },
+                "apiKeyWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.",
+                    "secret": true
+                },
+                "apiKeyWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e. Change this value to update the key."
                 },
                 "createdAt": {
                     "type": "string",
@@ -31723,7 +31823,6 @@
                 }
             },
             "required": [
-                "apiKey",
                 "createdAt",
                 "createdBy",
                 "deletedAt",
@@ -31735,7 +31834,17 @@
             "inputProperties": {
                 "apiKey": {
                     "type": "string",
-                    "description": "The OpenAI API key."
+                    "description": "The OpenAI API key. This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e to avoid that.",
+                    "secret": true
+                },
+                "apiKeyWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.",
+                    "secret": true
+                },
+                "apiKeyWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e. Change this value to update the key."
                 },
                 "models": {
                     "type": "array",
@@ -31749,15 +31858,22 @@
                     "description": "A name for the API key."
                 }
             },
-            "requiredInputs": [
-                "apiKey"
-            ],
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering AgentPlatformOpenaiApiKey resources.\n",
                 "properties": {
                     "apiKey": {
                         "type": "string",
-                        "description": "The OpenAI API key."
+                        "description": "The OpenAI API key. This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e to avoid that.",
+                        "secret": true
+                    },
+                    "apiKeyWo": {
+                        "type": "string",
+                        "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.",
+                        "secret": true
+                    },
+                    "apiKeyWoVersion": {
+                        "type": "integer",
+                        "description": "Version of \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e. Change this value to update the key."
                     },
                     "createdAt": {
                         "type": "string",
@@ -39551,7 +39667,17 @@
             "properties": {
                 "apiKey": {
                     "type": "string",
-                    "description": "The OpenAI API key."
+                    "description": "The OpenAI API key. This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e to avoid that.",
+                    "secret": true
+                },
+                "apiKeyWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.",
+                    "secret": true
+                },
+                "apiKeyWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e. Change this value to update the key."
                 },
                 "createdAt": {
                     "type": "string",
@@ -39586,7 +39712,6 @@
                 }
             },
             "required": [
-                "apiKey",
                 "createdAt",
                 "createdBy",
                 "deletedAt",
@@ -39598,7 +39723,17 @@
             "inputProperties": {
                 "apiKey": {
                     "type": "string",
-                    "description": "The OpenAI API key."
+                    "description": "The OpenAI API key. This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e to avoid that.",
+                    "secret": true
+                },
+                "apiKeyWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.",
+                    "secret": true
+                },
+                "apiKeyWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e. Change this value to update the key."
                 },
                 "models": {
                     "type": "array",
@@ -39612,15 +39747,22 @@
                     "description": "A name for the API key."
                 }
             },
-            "requiredInputs": [
-                "apiKey"
-            ],
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering GradientaiOpenaiApiKey resources.\n",
                 "properties": {
                     "apiKey": {
                         "type": "string",
-                        "description": "The OpenAI API key."
+                        "description": "The OpenAI API key. This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e to avoid that.",
+                        "secret": true
+                    },
+                    "apiKeyWo": {
+                        "type": "string",
+                        "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.",
+                        "secret": true
+                    },
+                    "apiKeyWoVersion": {
+                        "type": "integer",
+                        "description": "Version of \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e. Change this value to update the key."
                     },
                     "createdAt": {
                         "type": "string",
@@ -39657,6 +39799,245 @@
                 "type": "object"
             },
             "deprecationMessage": "digitalocean.GradientaiOpenaiApiKey has been deprecated in favor of digitalocean.AgentPlatformOpenaiApiKey"
+        },
+        "digitalocean:index/insightsLogExportDestination:InsightsLogExportDestination": {
+            "description": "Provides a DigitalOcean Insights log export destination. A destination is an\nHTTPS OTLP/HTTP endpoint that receives exported logs.\n\n\u003e **Note:** The exporter appends `/v1/logs` to the endpoint. Do not include\n`/v1/logs` in the URL, and do not put credentials in the URL — use \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e\nblocks instead.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst example = new digitalocean.InsightsLogExportDestination(\"example\", {\n    name: \"production-otlp\",\n    endpoint: \"https://otlp.example.com/otlp\",\n    enabled: true,\n    headers: [\n        {\n            name: \"Authorization\",\n            value: `Bearer ${otlpToken}`,\n            secret: true,\n        },\n        {\n            name: \"X-Scope-OrgID\",\n            value: \"tenant-1\",\n        },\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\nexample = digitalocean.InsightsLogExportDestination(\"example\",\n    name=\"production-otlp\",\n    endpoint=\"https://otlp.example.com/otlp\",\n    enabled=True,\n    headers=[\n        {\n            \"name\": \"Authorization\",\n            \"value\": f\"Bearer {otlp_token}\",\n            \"secret\": True,\n        },\n        {\n            \"name\": \"X-Scope-OrgID\",\n            \"value\": \"tenant-1\",\n        },\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new DigitalOcean.InsightsLogExportDestination(\"example\", new()\n    {\n        Name = \"production-otlp\",\n        Endpoint = \"https://otlp.example.com/otlp\",\n        Enabled = true,\n        Headers = new[]\n        {\n            new DigitalOcean.Inputs.InsightsLogExportDestinationHeaderArgs\n            {\n                Name = \"Authorization\",\n                Value = $\"Bearer {otlpToken}\",\n                Secret = true,\n            },\n            new DigitalOcean.Inputs.InsightsLogExportDestinationHeaderArgs\n            {\n                Name = \"X-Scope-OrgID\",\n                Value = \"tenant-1\",\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := digitalocean.NewInsightsLogExportDestination(ctx, \"example\", \u0026digitalocean.InsightsLogExportDestinationArgs{\n\t\t\tName:     pulumi.String(\"production-otlp\"),\n\t\t\tEndpoint: pulumi.String(\"https://otlp.example.com/otlp\"),\n\t\t\tEnabled:  pulumi.Bool(true),\n\t\t\tHeaders: digitalocean.InsightsLogExportDestinationHeaderArray{\n\t\t\t\t\u0026digitalocean.InsightsLogExportDestinationHeaderArgs{\n\t\t\t\t\tName:   pulumi.String(\"Authorization\"),\n\t\t\t\t\tValue:  pulumi.Sprintf(\"Bearer %v\", otlpToken),\n\t\t\t\t\tSecret: pulumi.Bool(true),\n\t\t\t\t},\n\t\t\t\t\u0026digitalocean.InsightsLogExportDestinationHeaderArgs{\n\t\t\t\t\tName:  pulumi.String(\"X-Scope-OrgID\"),\n\t\t\t\t\tValue: pulumi.String(\"tenant-1\"),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_insights_log_export_destination\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name     = \"production-otlp\"\n  endpoint = \"https://otlp.example.com/otlp\"\n  enabled  = true\n  header {\n    name   = \"Authorization\"\n    value  =\"Bearer ${otlpToken}\"\n    secret = true\n  }\n  header {\n    name  = \"X-Scope-OrgID\"\n    value = \"tenant-1\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.InsightsLogExportDestination;\nimport com.pulumi.digitalocean.InsightsLogExportDestinationArgs;\nimport com.pulumi.digitalocean.inputs.InsightsLogExportDestinationHeaderArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new InsightsLogExportDestination(\"example\", InsightsLogExportDestinationArgs.builder()\n            .name(\"production-otlp\")\n            .endpoint(\"https://otlp.example.com/otlp\")\n            .enabled(true)\n            .headers(            \n                InsightsLogExportDestinationHeaderArgs.builder()\n                    .name(\"Authorization\")\n                    .value(String.format(\"Bearer %s\", otlpToken))\n                    .secret(true)\n                    .build(),\n                InsightsLogExportDestinationHeaderArgs.builder()\n                    .name(\"X-Scope-OrgID\")\n                    .value(\"tenant-1\")\n                    .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: digitalocean:InsightsLogExportDestination\n    properties:\n      name: production-otlp\n      endpoint: https://otlp.example.com/otlp\n      enabled: true\n      headers:\n        - name: Authorization\n          value: Bearer ${otlpToken}\n          secret: true\n        - name: X-Scope-OrgID\n          value: tenant-1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nLog export destinations can be imported using the destination \u003cspan pulumi-lang-nodejs=\"`uuid`\" pulumi-lang-dotnet=\"`Uuid`\" pulumi-lang-go=\"`uuid`\" pulumi-lang-python=\"`uuid`\" pulumi-lang-yaml=\"`uuid`\" pulumi-lang-java=\"`uuid`\" pulumi-lang-hcl=\"`uuid`\"\u003e`uuid`\u003c/span\u003e, e.g.\n\n```sh\n$ pulumi import digitalocean:index/insightsLogExportDestination:InsightsLogExportDestination example 7c9e6679-7425-40de-944b-e07fc1f90ae7\n```\n\nAfter import, secret header values are not available from the API. If you add the\nreal secret \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e to configuration, the next apply will overwrite the stored\ncredential with that value. To keep the existing stored secret after import,\nomit the header block's \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e (or set it to `\"\"`) with `secret = true` until\nyou intentionally rotate it.\n\n",
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "The time the destination was created.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether logs are sent to this destination. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                },
+                "endpoint": {
+                    "type": "string",
+                    "description": "The HTTPS OTLP/HTTP base URL. Credentials must not appear in the URL.\n"
+                },
+                "headers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/digitalocean:index/InsightsLogExportDestinationHeader:InsightsLogExportDestinationHeader"
+                    },
+                    "description": "One or more headers sent with each export request. At most 20 headers.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The destination's display name. Must be unique within the team.\n"
+                },
+                "statuses": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/digitalocean:index/InsightsLogExportDestinationStatus:InsightsLogExportDestinationStatus"
+                    },
+                    "description": "Delivery status of the destination.\n"
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "The time the destination was last updated.\n"
+                },
+                "uuid": {
+                    "type": "string",
+                    "description": "The UUID of the destination.\n"
+                }
+            },
+            "required": [
+                "createdAt",
+                "endpoint",
+                "name",
+                "statuses",
+                "updatedAt",
+                "uuid"
+            ],
+            "inputProperties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether logs are sent to this destination. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                },
+                "endpoint": {
+                    "type": "string",
+                    "description": "The HTTPS OTLP/HTTP base URL. Credentials must not appear in the URL.\n"
+                },
+                "headers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/digitalocean:index/InsightsLogExportDestinationHeader:InsightsLogExportDestinationHeader"
+                    },
+                    "description": "One or more headers sent with each export request. At most 20 headers.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The destination's display name. Must be unique within the team.\n"
+                }
+            },
+            "requiredInputs": [
+                "endpoint"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering InsightsLogExportDestination resources.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string",
+                        "description": "The time the destination was created.\n"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether logs are sent to this destination. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                    },
+                    "endpoint": {
+                        "type": "string",
+                        "description": "The HTTPS OTLP/HTTP base URL. Credentials must not appear in the URL.\n"
+                    },
+                    "headers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/digitalocean:index/InsightsLogExportDestinationHeader:InsightsLogExportDestinationHeader"
+                        },
+                        "description": "One or more headers sent with each export request. At most 20 headers.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The destination's display name. Must be unique within the team.\n"
+                    },
+                    "statuses": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/digitalocean:index/InsightsLogExportDestinationStatus:InsightsLogExportDestinationStatus"
+                        },
+                        "description": "Delivery status of the destination.\n"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "The time the destination was last updated.\n"
+                    },
+                    "uuid": {
+                        "type": "string",
+                        "description": "The UUID of the destination.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "digitalocean:index/insightsLogExportPolicy:InsightsLogExportPolicy": {
+            "description": "Provides a DigitalOcean Insights log export policy. A policy selects a team's\nlogs in one region and sends them to a log export destination.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst example = new digitalocean.InsightsLogExportDestination(\"example\", {\n    name: \"production-otlp\",\n    endpoint: \"https://otlp.example.com/otlp\",\n    headers: [{\n        name: \"Authorization\",\n        value: `Bearer ${otlpToken}`,\n        secret: true,\n    }],\n});\nconst web = new digitalocean.Droplet(\"web\", {\n    image: \"ubuntu-24-04-x64\",\n    name: \"web-1\",\n    region: digitalocean.Region.NYC1,\n    size: digitalocean.DropletSlug.DropletS1VCPU1GB,\n});\nconst exampleInsightsLogExportPolicy = new digitalocean.InsightsLogExportPolicy(\"example\", {\n    name: \"nyc1-droplet-logs\",\n    destinationUuid: example.uuid,\n    region: \"nyc1\",\n    enabled: true,\n    resourceUrns: [pulumi.interpolate`do:droplet:${web.id}`],\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\nexample = digitalocean.InsightsLogExportDestination(\"example\",\n    name=\"production-otlp\",\n    endpoint=\"https://otlp.example.com/otlp\",\n    headers=[{\n        \"name\": \"Authorization\",\n        \"value\": f\"Bearer {otlp_token}\",\n        \"secret\": True,\n    }])\nweb = digitalocean.Droplet(\"web\",\n    image=\"ubuntu-24-04-x64\",\n    name=\"web-1\",\n    region=digitalocean.Region.NYC1,\n    size=digitalocean.DropletSlug.DROPLET_S1_VCPU1_GB)\nexample_insights_log_export_policy = digitalocean.InsightsLogExportPolicy(\"example\",\n    name=\"nyc1-droplet-logs\",\n    destination_uuid=example.uuid,\n    region=\"nyc1\",\n    enabled=True,\n    resource_urns=[web.id.apply(lambda id: f\"do:droplet:{id}\")])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new DigitalOcean.InsightsLogExportDestination(\"example\", new()\n    {\n        Name = \"production-otlp\",\n        Endpoint = \"https://otlp.example.com/otlp\",\n        Headers = new[]\n        {\n            new DigitalOcean.Inputs.InsightsLogExportDestinationHeaderArgs\n            {\n                Name = \"Authorization\",\n                Value = $\"Bearer {otlpToken}\",\n                Secret = true,\n            },\n        },\n    });\n\n    var web = new DigitalOcean.Droplet(\"web\", new()\n    {\n        Image = \"ubuntu-24-04-x64\",\n        Name = \"web-1\",\n        Region = DigitalOcean.Region.NYC1,\n        Size = DigitalOcean.DropletSlug.DropletS1VCPU1GB,\n    });\n\n    var exampleInsightsLogExportPolicy = new DigitalOcean.InsightsLogExportPolicy(\"example\", new()\n    {\n        Name = \"nyc1-droplet-logs\",\n        DestinationUuid = example.Uuid,\n        Region = \"nyc1\",\n        Enabled = true,\n        ResourceUrns = new[]\n        {\n            web.Id.Apply(id =\u003e $\"do:droplet:{id}\"),\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"fmt\"\n\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := digitalocean.NewInsightsLogExportDestination(ctx, \"example\", \u0026digitalocean.InsightsLogExportDestinationArgs{\n\t\t\tName:     pulumi.String(\"production-otlp\"),\n\t\t\tEndpoint: pulumi.String(\"https://otlp.example.com/otlp\"),\n\t\t\tHeaders: digitalocean.InsightsLogExportDestinationHeaderArray{\n\t\t\t\t\u0026digitalocean.InsightsLogExportDestinationHeaderArgs{\n\t\t\t\t\tName:   pulumi.String(\"Authorization\"),\n\t\t\t\t\tValue:  pulumi.Sprintf(\"Bearer %v\", otlpToken),\n\t\t\t\t\tSecret: pulumi.Bool(true),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tweb, err := digitalocean.NewDroplet(ctx, \"web\", \u0026digitalocean.DropletArgs{\n\t\t\tImage:  pulumi.String(\"ubuntu-24-04-x64\"),\n\t\t\tName:   pulumi.String(\"web-1\"),\n\t\t\tRegion: pulumi.String(digitalocean.RegionNYC1),\n\t\t\tSize:   pulumi.String(digitalocean.DropletSlugDropletS1VCPU1GB),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = digitalocean.NewInsightsLogExportPolicy(ctx, \"example\", \u0026digitalocean.InsightsLogExportPolicyArgs{\n\t\t\tName:            pulumi.String(\"nyc1-droplet-logs\"),\n\t\t\tDestinationUuid: example.Uuid,\n\t\t\tRegion:          pulumi.String(\"nyc1\"),\n\t\t\tEnabled:         pulumi.Bool(true),\n\t\t\tResourceUrns: pulumi.StringArray{\n\t\t\t\tweb.ID().ApplyT(func(id pulumi.ID) (string, error) {\n\t\t\t\t\treturn fmt.Sprintf(\"do:droplet:%v\", id), nil\n\t\t\t\t}).(pulumi.StringOutput),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_insights_log_export_destination\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name     = \"production-otlp\"\n  endpoint = \"https://otlp.example.com/otlp\"\n  header {\n    name   = \"Authorization\"\n    value  =\"Bearer ${otlpToken}\"\n    secret = true\n  }\n}\nresource \"digitalocean_insights_log_export_policy\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name             = \"nyc1-droplet-logs\"\n  destination_uuid = digitalocean_insights_log_export_destination.example.uuid\n  region           = \"nyc1\"\n  enabled          = true\n  resource_urns    = [\"do:droplet:${digitalocean_droplet.web.id}\"]\n}\nresource \"digitalocean_droplet\" \"web\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  image  = \"ubuntu-24-04-x64\"\n  name   = \"web-1\"\n  region = \"nyc1\"\n  size   = \"s-1vcpu-1gb\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.InsightsLogExportDestination;\nimport com.pulumi.digitalocean.InsightsLogExportDestinationArgs;\nimport com.pulumi.digitalocean.inputs.InsightsLogExportDestinationHeaderArgs;\nimport com.pulumi.digitalocean.Droplet;\nimport com.pulumi.digitalocean.DropletArgs;\nimport com.pulumi.digitalocean.InsightsLogExportPolicy;\nimport com.pulumi.digitalocean.InsightsLogExportPolicyArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new InsightsLogExportDestination(\"example\", InsightsLogExportDestinationArgs.builder()\n            .name(\"production-otlp\")\n            .endpoint(\"https://otlp.example.com/otlp\")\n            .headers(InsightsLogExportDestinationHeaderArgs.builder()\n                .name(\"Authorization\")\n                .value(String.format(\"Bearer %s\", otlpToken))\n                .secret(true)\n                .build())\n            .build());\n\n        var web = new Droplet(\"web\", DropletArgs.builder()\n            .image(\"ubuntu-24-04-x64\")\n            .name(\"web-1\")\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)\n            .build());\n\n        var exampleInsightsLogExportPolicy = new InsightsLogExportPolicy(\"exampleInsightsLogExportPolicy\", InsightsLogExportPolicyArgs.builder()\n            .name(\"nyc1-droplet-logs\")\n            .destinationUuid(example.uuid())\n            .region(\"nyc1\")\n            .enabled(true)\n            .resourceUrns(web.id().applyValue(_id -\u003e String.format(\"do:droplet:%s\", _id)))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: digitalocean:InsightsLogExportDestination\n    properties:\n      name: production-otlp\n      endpoint: https://otlp.example.com/otlp\n      headers:\n        - name: Authorization\n          value: Bearer ${otlpToken}\n          secret: true\n  exampleInsightsLogExportPolicy:\n    type: digitalocean:InsightsLogExportPolicy\n    name: example\n    properties:\n      name: nyc1-droplet-logs\n      destinationUuid: ${example.uuid}\n      region: nyc1\n      enabled: true\n      resourceUrns:\n        - do:droplet:${web.id}\n  web:\n    type: digitalocean:Droplet\n    properties:\n      image: ubuntu-24-04-x64\n      name: web-1\n      region: nyc1\n      size: s-1vcpu-1gb\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Export all logs in a region\n\nOmit \u003cspan pulumi-lang-nodejs=\"`resourceUrns`\" pulumi-lang-dotnet=\"`ResourceUrns`\" pulumi-lang-go=\"`resourceUrns`\" pulumi-lang-python=\"`resource_urns`\" pulumi-lang-yaml=\"`resourceUrns`\" pulumi-lang-java=\"`resourceUrns`\" pulumi-lang-hcl=\"`resource_urns`\"\u003e`resourceUrns`\u003c/span\u003e (or set it to an empty list) to select all logs of the team\nin the region.\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst allNyc1 = new digitalocean.InsightsLogExportPolicy(\"all_nyc1\", {\n    name: \"nyc1-all-logs\",\n    destinationUuid: example.uuid,\n    region: \"nyc1\",\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\nall_nyc1 = digitalocean.InsightsLogExportPolicy(\"all_nyc1\",\n    name=\"nyc1-all-logs\",\n    destination_uuid=example[\"uuid\"],\n    region=\"nyc1\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var allNyc1 = new DigitalOcean.InsightsLogExportPolicy(\"all_nyc1\", new()\n    {\n        Name = \"nyc1-all-logs\",\n        DestinationUuid = example.Uuid,\n        Region = \"nyc1\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := digitalocean.NewInsightsLogExportPolicy(ctx, \"all_nyc1\", \u0026digitalocean.InsightsLogExportPolicyArgs{\n\t\t\tName:            pulumi.String(\"nyc1-all-logs\"),\n\t\t\tDestinationUuid: pulumi.Any(example.Uuid),\n\t\t\tRegion:          pulumi.String(\"nyc1\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_insights_log_export_policy\" \"all_nyc1\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name             = \"nyc1-all-logs\"\n  destination_uuid = example.uuid\n  region           = \"nyc1\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.InsightsLogExportPolicy;\nimport com.pulumi.digitalocean.InsightsLogExportPolicyArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var allNyc1 = new InsightsLogExportPolicy(\"allNyc1\", InsightsLogExportPolicyArgs.builder()\n            .name(\"nyc1-all-logs\")\n            .destinationUuid(example.get(\"uuid\"))\n            .region(\"nyc1\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  allNyc1:\n    type: digitalocean:InsightsLogExportPolicy\n    name: all_nyc1\n    properties:\n      name: nyc1-all-logs\n      destinationUuid: ${example.uuid}\n      region: nyc1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nLog export policies can be imported using the policy \u003cspan pulumi-lang-nodejs=\"`uuid`\" pulumi-lang-dotnet=\"`Uuid`\" pulumi-lang-go=\"`uuid`\" pulumi-lang-python=\"`uuid`\" pulumi-lang-yaml=\"`uuid`\" pulumi-lang-java=\"`uuid`\" pulumi-lang-hcl=\"`uuid`\"\u003e`uuid`\u003c/span\u003e, e.g.\n\n```sh\n$ pulumi import digitalocean:index/insightsLogExportPolicy:InsightsLogExportPolicy example 3f2504e0-4f89-41d3-9a0c-0305e82c3301\n```\n\n",
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "The time the policy was created.\n"
+                },
+                "destinationUuid": {
+                    "type": "string",
+                    "description": "The UUID of the log export destination that receives the logs.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether logs are exported by this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The policy's display name. Must be unique within the team.\n"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "The region whose logs are exported. Changing this forces a new resource.\n"
+                },
+                "resourceUrns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Resource URNs whose logs are exported (for example\n`do:droplet:12345`). Empty selects all logs of the team in the region. At most 100 URNs.\n\n\u003e On update, \u003cspan pulumi-lang-nodejs=\"`resourceUrns`\" pulumi-lang-dotnet=\"`ResourceUrns`\" pulumi-lang-go=\"`resourceUrns`\" pulumi-lang-python=\"`resource_urns`\" pulumi-lang-yaml=\"`resourceUrns`\" pulumi-lang-java=\"`resourceUrns`\" pulumi-lang-hcl=\"`resource_urns`\"\u003e`resourceUrns`\u003c/span\u003e always replaces the stored list. Clearing it selects\nall logs in the region.\n"
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "The time the policy was last updated.\n"
+                },
+                "uuid": {
+                    "type": "string",
+                    "description": "The UUID of the policy.\n"
+                }
+            },
+            "required": [
+                "createdAt",
+                "destinationUuid",
+                "name",
+                "region",
+                "updatedAt",
+                "uuid"
+            ],
+            "inputProperties": {
+                "destinationUuid": {
+                    "type": "string",
+                    "description": "The UUID of the log export destination that receives the logs.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether logs are exported by this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The policy's display name. Must be unique within the team.\n"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "The region whose logs are exported. Changing this forces a new resource.\n",
+                    "willReplaceOnChanges": true
+                },
+                "resourceUrns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Resource URNs whose logs are exported (for example\n`do:droplet:12345`). Empty selects all logs of the team in the region. At most 100 URNs.\n\n\u003e On update, \u003cspan pulumi-lang-nodejs=\"`resourceUrns`\" pulumi-lang-dotnet=\"`ResourceUrns`\" pulumi-lang-go=\"`resourceUrns`\" pulumi-lang-python=\"`resource_urns`\" pulumi-lang-yaml=\"`resourceUrns`\" pulumi-lang-java=\"`resourceUrns`\" pulumi-lang-hcl=\"`resource_urns`\"\u003e`resourceUrns`\u003c/span\u003e always replaces the stored list. Clearing it selects\nall logs in the region.\n"
+                }
+            },
+            "requiredInputs": [
+                "destinationUuid",
+                "region"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering InsightsLogExportPolicy resources.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string",
+                        "description": "The time the policy was created.\n"
+                    },
+                    "destinationUuid": {
+                        "type": "string",
+                        "description": "The UUID of the log export destination that receives the logs.\n"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether logs are exported by this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The policy's display name. Must be unique within the team.\n"
+                    },
+                    "region": {
+                        "type": "string",
+                        "description": "The region whose logs are exported. Changing this forces a new resource.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "resourceUrns": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Resource URNs whose logs are exported (for example\n`do:droplet:12345`). Empty selects all logs of the team in the region. At most 100 URNs.\n\n\u003e On update, \u003cspan pulumi-lang-nodejs=\"`resourceUrns`\" pulumi-lang-dotnet=\"`ResourceUrns`\" pulumi-lang-go=\"`resourceUrns`\" pulumi-lang-python=\"`resource_urns`\" pulumi-lang-yaml=\"`resourceUrns`\" pulumi-lang-java=\"`resourceUrns`\" pulumi-lang-hcl=\"`resource_urns`\"\u003e`resourceUrns`\u003c/span\u003e always replaces the stored list. Clearing it selects\nall logs in the region.\n"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "The time the policy was last updated.\n"
+                    },
+                    "uuid": {
+                        "type": "string",
+                        "description": "The UUID of the policy.\n"
+                    }
+                },
+                "type": "object"
+            }
         },
         "digitalocean:index/kubernetesCluster:KubernetesCluster": {
             "description": "Provides a DigitalOcean Kubernetes cluster resource. This can be used to create, delete, and modify clusters. For more information see the [official documentation](https://www.digitalocean.com/docs/kubernetes/).\n\n## Example Usage\n\n### Basic Example\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst foo = new digitalocean.KubernetesCluster(\"foo\", {\n    name: \"foo\",\n    region: digitalocean.Region.NYC1,\n    version: \"latest\",\n    nodePool: {\n        name: \"worker-pool\",\n        size: \"s-2vcpu-2gb\",\n        nodeCount: 3,\n        taints: [{\n            key: \"workloadKind\",\n            value: \"database\",\n            effect: \"NoSchedule\",\n        }],\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\nfoo = digitalocean.KubernetesCluster(\"foo\",\n    name=\"foo\",\n    region=digitalocean.Region.NYC1,\n    version=\"latest\",\n    node_pool={\n        \"name\": \"worker-pool\",\n        \"size\": \"s-2vcpu-2gb\",\n        \"node_count\": 3,\n        \"taints\": [{\n            \"key\": \"workloadKind\",\n            \"value\": \"database\",\n            \"effect\": \"NoSchedule\",\n        }],\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var foo = new DigitalOcean.KubernetesCluster(\"foo\", new()\n    {\n        Name = \"foo\",\n        Region = DigitalOcean.Region.NYC1,\n        Version = \"latest\",\n        NodePool = new DigitalOcean.Inputs.KubernetesClusterNodePoolArgs\n        {\n            Name = \"worker-pool\",\n            Size = \"s-2vcpu-2gb\",\n            NodeCount = 3,\n            Taints = new[]\n            {\n                new DigitalOcean.Inputs.KubernetesClusterNodePoolTaintArgs\n                {\n                    Key = \"workloadKind\",\n                    Value = \"database\",\n                    Effect = \"NoSchedule\",\n                },\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := digitalocean.NewKubernetesCluster(ctx, \"foo\", \u0026digitalocean.KubernetesClusterArgs{\n\t\t\tName:    pulumi.String(\"foo\"),\n\t\t\tRegion:  pulumi.String(digitalocean.RegionNYC1),\n\t\t\tVersion: pulumi.String(\"latest\"),\n\t\t\tNodePool: \u0026digitalocean.KubernetesClusterNodePoolArgs{\n\t\t\t\tName:      pulumi.String(\"worker-pool\"),\n\t\t\t\tSize:      pulumi.String(\"s-2vcpu-2gb\"),\n\t\t\t\tNodeCount: pulumi.Int(3),\n\t\t\t\tTaints: digitalocean.KubernetesClusterNodePoolTaintArray{\n\t\t\t\t\t\u0026digitalocean.KubernetesClusterNodePoolTaintArgs{\n\t\t\t\t\t\tKey:    pulumi.String(\"workloadKind\"),\n\t\t\t\t\t\tValue:  pulumi.String(\"database\"),\n\t\t\t\t\t\tEffect: pulumi.String(\"NoSchedule\"),\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_kubernetes_cluster\" \"foo\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name    = \"foo\"\n  region  = \"nyc1\"\n  version = \"latest\"\n  node_pool {\n    name       = \"worker-pool\"\n    size       = \"s-2vcpu-2gb\"\n    node_count = 3\n    taint {\n      key    = \"workloadKind\"\n      value  = \"database\"\n      effect = \"NoSchedule\"\n    }\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.KubernetesCluster;\nimport com.pulumi.digitalocean.KubernetesClusterArgs;\nimport com.pulumi.digitalocean.inputs.KubernetesClusterNodePoolArgs;\nimport com.pulumi.digitalocean.inputs.KubernetesClusterNodePoolTaintArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var foo = new KubernetesCluster(\"foo\", KubernetesClusterArgs.builder()\n            .name(\"foo\")\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .version(\"latest\")\n            .nodePool(KubernetesClusterNodePoolArgs.builder()\n                .name(\"worker-pool\")\n                .size(\"s-2vcpu-2gb\")\n                .nodeCount(3)\n                .taints(KubernetesClusterNodePoolTaintArgs.builder()\n                    .key(\"workloadKind\")\n                    .value(\"database\")\n                    .effect(\"NoSchedule\")\n                    .build())\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  foo:\n    type: digitalocean:KubernetesCluster\n    properties:\n      name: foo\n      region: nyc1\n      version: latest\n      nodePool:\n        name: worker-pool\n        size: s-2vcpu-2gb\n        nodeCount: 3\n        taints:\n          - key: workloadKind\n            value: database\n            effect: NoSchedule\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Autoscaling Example\n\nNode pools may also be configured to [autoscale](https://www.digitalocean.com/docs/kubernetes/how-to/autoscale/).\nFor example:\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst foo = new digitalocean.KubernetesCluster(\"foo\", {\n    name: \"foo\",\n    region: digitalocean.Region.NYC1,\n    version: \"1.22.8-do.1\",\n    nodePool: {\n        name: \"autoscale-worker-pool\",\n        size: \"s-2vcpu-2gb\",\n        autoScale: true,\n        minNodes: 1,\n        maxNodes: 5,\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\nfoo = digitalocean.KubernetesCluster(\"foo\",\n    name=\"foo\",\n    region=digitalocean.Region.NYC1,\n    version=\"1.22.8-do.1\",\n    node_pool={\n        \"name\": \"autoscale-worker-pool\",\n        \"size\": \"s-2vcpu-2gb\",\n        \"auto_scale\": True,\n        \"min_nodes\": 1,\n        \"max_nodes\": 5,\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var foo = new DigitalOcean.KubernetesCluster(\"foo\", new()\n    {\n        Name = \"foo\",\n        Region = DigitalOcean.Region.NYC1,\n        Version = \"1.22.8-do.1\",\n        NodePool = new DigitalOcean.Inputs.KubernetesClusterNodePoolArgs\n        {\n            Name = \"autoscale-worker-pool\",\n            Size = \"s-2vcpu-2gb\",\n            AutoScale = true,\n            MinNodes = 1,\n            MaxNodes = 5,\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := digitalocean.NewKubernetesCluster(ctx, \"foo\", \u0026digitalocean.KubernetesClusterArgs{\n\t\t\tName:    pulumi.String(\"foo\"),\n\t\t\tRegion:  pulumi.String(digitalocean.RegionNYC1),\n\t\t\tVersion: pulumi.String(\"1.22.8-do.1\"),\n\t\t\tNodePool: \u0026digitalocean.KubernetesClusterNodePoolArgs{\n\t\t\t\tName:      pulumi.String(\"autoscale-worker-pool\"),\n\t\t\t\tSize:      pulumi.String(\"s-2vcpu-2gb\"),\n\t\t\t\tAutoScale: pulumi.Bool(true),\n\t\t\t\tMinNodes:  pulumi.Int(1),\n\t\t\t\tMaxNodes:  pulumi.Int(5),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_kubernetes_cluster\" \"foo\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name    = \"foo\"\n  region  = \"nyc1\"\n  version = \"1.22.8-do.1\"\n  node_pool {\n    name       = \"autoscale-worker-pool\"\n    size       = \"s-2vcpu-2gb\"\n    auto_scale = true\n    min_nodes  = 1\n    max_nodes  = 5\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.KubernetesCluster;\nimport com.pulumi.digitalocean.KubernetesClusterArgs;\nimport com.pulumi.digitalocean.inputs.KubernetesClusterNodePoolArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var foo = new KubernetesCluster(\"foo\", KubernetesClusterArgs.builder()\n            .name(\"foo\")\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .version(\"1.22.8-do.1\")\n            .nodePool(KubernetesClusterNodePoolArgs.builder()\n                .name(\"autoscale-worker-pool\")\n                .size(\"s-2vcpu-2gb\")\n                .autoScale(true)\n                .minNodes(1)\n                .maxNodes(5)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  foo:\n    type: digitalocean:KubernetesCluster\n    properties:\n      name: foo\n      region: nyc1\n      version: 1.22.8-do.1\n      nodePool:\n        name: autoscale-worker-pool\n        size: s-2vcpu-2gb\n        autoScale: true\n        minNodes: 1\n        maxNodes: 5\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\nNote that, currently, each node pool must always have at least one node and when using autoscaling the\u003cspan pulumi-lang-nodejs=\" minNodes \" pulumi-lang-dotnet=\" MinNodes \" pulumi-lang-go=\" minNodes \" pulumi-lang-python=\" min_nodes \" pulumi-lang-yaml=\" minNodes \" pulumi-lang-java=\" minNodes \" pulumi-lang-hcl=\" min_nodes \"\u003e minNodes \u003c/span\u003emust be greater than or equal to 1.\n\u003e Autoscaling to zero (`min_nodes=0`) is in [private preview](https://docs.digitalocean.com/release-notes/kubernetes/#2025-01-07) and not available for public use.\n\n### Auto Upgrade Example\n\nDigitalOcean Kubernetes clusters may also be configured to [auto upgrade](https://www.digitalocean.com/docs/kubernetes/how-to/upgrade-cluster/#automatically) patch versions. You may explicitly specify the maintenance window policy.\nFor example:\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst example = digitalocean.getKubernetesVersions({\n    versionPrefix: \"1.22.\",\n});\nconst foo = new digitalocean.KubernetesCluster(\"foo\", {\n    name: \"foo\",\n    region: digitalocean.Region.NYC1,\n    autoUpgrade: true,\n    version: example.then(example =\u003e example.latestVersion),\n    maintenancePolicy: {\n        startTime: \"04:00\",\n        day: \"sunday\",\n    },\n    nodePool: {\n        name: \"default\",\n        size: \"s-1vcpu-2gb\",\n        nodeCount: 3,\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\nexample = digitalocean.get_kubernetes_versions(version_prefix=\"1.22.\")\nfoo = digitalocean.KubernetesCluster(\"foo\",\n    name=\"foo\",\n    region=digitalocean.Region.NYC1,\n    auto_upgrade=True,\n    version=example.latest_version,\n    maintenance_policy={\n        \"start_time\": \"04:00\",\n        \"day\": \"sunday\",\n    },\n    node_pool={\n        \"name\": \"default\",\n        \"size\": \"s-1vcpu-2gb\",\n        \"node_count\": 3,\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = DigitalOcean.GetKubernetesVersions.Invoke(new()\n    {\n        VersionPrefix = \"1.22.\",\n    });\n\n    var foo = new DigitalOcean.KubernetesCluster(\"foo\", new()\n    {\n        Name = \"foo\",\n        Region = DigitalOcean.Region.NYC1,\n        AutoUpgrade = true,\n        Version = example.Apply(getKubernetesVersionsResult =\u003e getKubernetesVersionsResult.LatestVersion),\n        MaintenancePolicy = new DigitalOcean.Inputs.KubernetesClusterMaintenancePolicyArgs\n        {\n            StartTime = \"04:00\",\n            Day = \"sunday\",\n        },\n        NodePool = new DigitalOcean.Inputs.KubernetesClusterNodePoolArgs\n        {\n            Name = \"default\",\n            Size = \"s-1vcpu-2gb\",\n            NodeCount = 3,\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := digitalocean.GetKubernetesVersions(ctx, \u0026digitalocean.GetKubernetesVersionsArgs{\n\t\t\tVersionPrefix: pulumi.StringRef(\"1.22.\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = digitalocean.NewKubernetesCluster(ctx, \"foo\", \u0026digitalocean.KubernetesClusterArgs{\n\t\t\tName:        pulumi.String(\"foo\"),\n\t\t\tRegion:      pulumi.String(digitalocean.RegionNYC1),\n\t\t\tAutoUpgrade: pulumi.Bool(true),\n\t\t\tVersion:     pulumi.String(example.LatestVersion),\n\t\t\tMaintenancePolicy: \u0026digitalocean.KubernetesClusterMaintenancePolicyArgs{\n\t\t\t\tStartTime: pulumi.String(\"04:00\"),\n\t\t\t\tDay:       pulumi.String(\"sunday\"),\n\t\t\t},\n\t\t\tNodePool: \u0026digitalocean.KubernetesClusterNodePoolArgs{\n\t\t\t\tName:      pulumi.String(\"default\"),\n\t\t\t\tSize:      pulumi.String(\"s-1vcpu-2gb\"),\n\t\t\t\tNodeCount: pulumi.Int(3),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\ndata \"digitalocean_kubernetes_versions\" \"example\" {\n  version_prefix = \"1.22.\"\n}\n\nresource \"digitalocean_kubernetes_cluster\" \"foo\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name         = \"foo\"\n  region       = \"nyc1\"\n  auto_upgrade = true\n  version      = data.digitalocean_kubernetes_versions.example.latest_version\n  maintenance_policy {\n    start_time = \"04:00\"\n    day        = \"sunday\"\n  }\n  node_pool {\n    name       = \"default\"\n    size       = \"s-1vcpu-2gb\"\n    node_count = 3\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.DigitaloceanFunctions;\nimport com.pulumi.digitalocean.inputs.GetKubernetesVersionsArgs;\nimport com.pulumi.digitalocean.KubernetesCluster;\nimport com.pulumi.digitalocean.KubernetesClusterArgs;\nimport com.pulumi.digitalocean.inputs.KubernetesClusterMaintenancePolicyArgs;\nimport com.pulumi.digitalocean.inputs.KubernetesClusterNodePoolArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = DigitaloceanFunctions.getKubernetesVersions(GetKubernetesVersionsArgs.builder()\n            .versionPrefix(\"1.22.\")\n            .build());\n\n        var foo = new KubernetesCluster(\"foo\", KubernetesClusterArgs.builder()\n            .name(\"foo\")\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .autoUpgrade(true)\n            .version(example.latestVersion())\n            .maintenancePolicy(KubernetesClusterMaintenancePolicyArgs.builder()\n                .startTime(\"04:00\")\n                .day(\"sunday\")\n                .build())\n            .nodePool(KubernetesClusterNodePoolArgs.builder()\n                .name(\"default\")\n                .size(\"s-1vcpu-2gb\")\n                .nodeCount(3)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  foo:\n    type: digitalocean:KubernetesCluster\n    properties:\n      name: foo\n      region: nyc1\n      autoUpgrade: true\n      version: ${example.latestVersion}\n      maintenancePolicy:\n        startTime: 04:00\n        day: sunday\n      nodePool:\n        name: default\n        size: s-1vcpu-2gb\n        nodeCount: 3\nvariables:\n  example:\n    fn::invoke:\n      function: digitalocean:getKubernetesVersions\n      arguments:\n        versionPrefix: 1.22.\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\nNote that a data source is used to supply the version. This is needed to prevent configuration diff whenever a cluster is upgraded.\n\n### Isolated Workers Example\n\nKubernetes clusters may also be configured to use [isolated worker nodes](https://docs.digitalocean.com/products/kubernetes/concepts/isolated-workers/).\nWhen enabled, each worker node runs on dedicated hardware. The cluster's VPC must have a NAT gateway attached.\nFor example:\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst foo = new digitalocean.KubernetesCluster(\"foo\", {\n    name: \"foo\",\n    region: digitalocean.Region.NYC1,\n    version: \"latest\",\n    isolatedWorkers: true,\n    vpcUuid: example.id,\n    nodePool: {\n        name: \"worker-pool\",\n        size: \"s-2vcpu-2gb\",\n        nodeCount: 3,\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\nfoo = digitalocean.KubernetesCluster(\"foo\",\n    name=\"foo\",\n    region=digitalocean.Region.NYC1,\n    version=\"latest\",\n    isolated_workers=True,\n    vpc_uuid=example[\"id\"],\n    node_pool={\n        \"name\": \"worker-pool\",\n        \"size\": \"s-2vcpu-2gb\",\n        \"node_count\": 3,\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var foo = new DigitalOcean.KubernetesCluster(\"foo\", new()\n    {\n        Name = \"foo\",\n        Region = DigitalOcean.Region.NYC1,\n        Version = \"latest\",\n        IsolatedWorkers = true,\n        VpcUuid = example.Id,\n        NodePool = new DigitalOcean.Inputs.KubernetesClusterNodePoolArgs\n        {\n            Name = \"worker-pool\",\n            Size = \"s-2vcpu-2gb\",\n            NodeCount = 3,\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := digitalocean.NewKubernetesCluster(ctx, \"foo\", \u0026digitalocean.KubernetesClusterArgs{\n\t\t\tName:            pulumi.String(\"foo\"),\n\t\t\tRegion:          pulumi.String(digitalocean.RegionNYC1),\n\t\t\tVersion:         pulumi.String(\"latest\"),\n\t\t\tIsolatedWorkers: pulumi.Bool(true),\n\t\t\tVpcUuid:         pulumi.Any(example.Id),\n\t\t\tNodePool: \u0026digitalocean.KubernetesClusterNodePoolArgs{\n\t\t\t\tName:      pulumi.String(\"worker-pool\"),\n\t\t\t\tSize:      pulumi.String(\"s-2vcpu-2gb\"),\n\t\t\t\tNodeCount: pulumi.Int(3),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_kubernetes_cluster\" \"foo\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name             = \"foo\"\n  region           = \"nyc1\"\n  version          = \"latest\"\n  isolated_workers = true\n  vpc_uuid         = example.id\n  node_pool {\n    name       = \"worker-pool\"\n    size       = \"s-2vcpu-2gb\"\n    node_count = 3\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.KubernetesCluster;\nimport com.pulumi.digitalocean.KubernetesClusterArgs;\nimport com.pulumi.digitalocean.inputs.KubernetesClusterNodePoolArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var foo = new KubernetesCluster(\"foo\", KubernetesClusterArgs.builder()\n            .name(\"foo\")\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .version(\"latest\")\n            .isolatedWorkers(true)\n            .vpcUuid(example.get(\"id\"))\n            .nodePool(KubernetesClusterNodePoolArgs.builder()\n                .name(\"worker-pool\")\n                .size(\"s-2vcpu-2gb\")\n                .nodeCount(3)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  foo:\n    type: digitalocean:KubernetesCluster\n    properties:\n      name: foo\n      region: nyc1\n      version: latest\n      isolatedWorkers: true\n      vpcUuid: ${example.id}\n      nodePool:\n        name: worker-pool\n        size: s-2vcpu-2gb\n        nodeCount: 3\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Kubernetes Terraform Provider Example\n\nThe cluster's kubeconfig is exported as an attribute allowing you to use it with\nthe Kubernetes Terraform provider.\n\n\u003e When using interpolation to pass credentials from a \u003cspan pulumi-lang-nodejs=\"`digitalocean.KubernetesCluster`\" pulumi-lang-dotnet=\"`digitalocean.KubernetesCluster`\" pulumi-lang-go=\"`KubernetesCluster`\" pulumi-lang-python=\"`KubernetesCluster`\" pulumi-lang-yaml=\"`digitalocean.KubernetesCluster`\" pulumi-lang-java=\"`digitalocean.KubernetesCluster`\" pulumi-lang-hcl=\"`digitalocean_kubernetes_cluster`\"\u003e`digitalocean.KubernetesCluster`\u003c/span\u003e\nresource to the Kubernetes provider, the cluster resource generally should not\nbe created in the same Terraform module where Kubernetes provider resources are\nalso used. This can lead to unpredictable errors which are hard to debug and\ndiagnose. The root issue lies with the order in which Terraform itself evaluates\nthe provider blocks vs. actual resources.\n\nWhen using the Kubernetes provider with a cluster created in a separate Terraform\nmodule or configuration, use the \u003cspan pulumi-lang-nodejs=\"`digitalocean.KubernetesCluster`\" pulumi-lang-dotnet=\"`digitalocean.KubernetesCluster`\" pulumi-lang-go=\"`KubernetesCluster`\" pulumi-lang-python=\"`KubernetesCluster`\" pulumi-lang-yaml=\"`digitalocean.KubernetesCluster`\" pulumi-lang-java=\"`digitalocean.KubernetesCluster`\" pulumi-lang-hcl=\"`digitalocean_kubernetes_cluster`\"\u003e`digitalocean.KubernetesCluster`\u003c/span\u003e data-source\nto access the cluster's credentials. See here for a full example.\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst example = digitalocean.getKubernetesCluster({\n    name: \"prod-cluster-01\",\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\nexample = digitalocean.get_kubernetes_cluster(name=\"prod-cluster-01\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = DigitalOcean.GetKubernetesCluster.Invoke(new()\n    {\n        Name = \"prod-cluster-01\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := digitalocean.GetKubernetesCluster(ctx, \u0026digitalocean.LookupKubernetesClusterArgs{\n\t\t\tName: \"prod-cluster-01\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\ndata \"digitalocean_kubernetes_cluster\" \"example\" {\n  name = \"prod-cluster-01\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.DigitaloceanFunctions;\nimport com.pulumi.digitalocean.inputs.GetKubernetesClusterArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = DigitaloceanFunctions.getKubernetesCluster(GetKubernetesClusterArgs.builder()\n            .name(\"prod-cluster-01\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: digitalocean:getKubernetesCluster\n      arguments:\n        name: prod-cluster-01\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Exec credential plugin\n\nAnother method to ensure that the Kubernetes provider is receiving valid credentials\nis to use an exec plugin. In order to use use this approach, the DigitalOcean\nCLI (\u003cspan pulumi-lang-nodejs=\"`doctl`\" pulumi-lang-dotnet=\"`Doctl`\" pulumi-lang-go=\"`doctl`\" pulumi-lang-python=\"`doctl`\" pulumi-lang-yaml=\"`doctl`\" pulumi-lang-java=\"`doctl`\" pulumi-lang-hcl=\"`doctl`\"\u003e`doctl`\u003c/span\u003e) must be present. \u003cspan pulumi-lang-nodejs=\"`doctl`\" pulumi-lang-dotnet=\"`Doctl`\" pulumi-lang-go=\"`doctl`\" pulumi-lang-python=\"`doctl`\" pulumi-lang-yaml=\"`doctl`\" pulumi-lang-java=\"`doctl`\" pulumi-lang-hcl=\"`doctl`\"\u003e`doctl`\u003c/span\u003e will renew the token if needed before\ninitializing the provider.\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\n```\n```python\nimport pulumi\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n    }\n}\n```\n```yaml\n{}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nBefore importing a Kubernetes cluster, the cluster's default node pool must be tagged with\nthe `terraform:default-node-pool` tag. The provider will automatically add this tag if\nthe cluster only has a single node pool. Clusters with more than one node pool, however, will require\nthat you manually add the `terraform:default-node-pool` tag to the node pool that you intend to be\nthe default node pool.\n\nThen the Kubernetes cluster and its default node pool can be imported using the cluster's \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e, e.g.\n\n```sh\n$ pulumi import digitalocean:index/kubernetesCluster:KubernetesCluster mycluster 1b8b2100-0e9f-4e8f-ad78-9eb578c2a0af\n```\n\nAdditional node pools must be imported separately as \u003cspan pulumi-lang-nodejs=\"`digitalocean.KubernetesCluster`\" pulumi-lang-dotnet=\"`digitalocean.KubernetesCluster`\" pulumi-lang-go=\"`KubernetesCluster`\" pulumi-lang-python=\"`KubernetesCluster`\" pulumi-lang-yaml=\"`digitalocean.KubernetesCluster`\" pulumi-lang-java=\"`digitalocean.KubernetesCluster`\" pulumi-lang-hcl=\"`digitalocean_kubernetes_cluster`\"\u003e`digitalocean.KubernetesCluster`\u003c/span\u003e\nresources, e.g.\n\n```sh\n$ pulumi import digitalocean:index/kubernetesCluster:KubernetesCluster mynodepool 9d76f410-9284-4436-9633-4066852442c8\n```\n\n",
@@ -39747,6 +40128,10 @@
                 "maintenancePolicy": {
                     "$ref": "#/types/digitalocean:index/KubernetesClusterMaintenancePolicy:KubernetesClusterMaintenancePolicy",
                     "description": "A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. \u003cspan pulumi-lang-nodejs=\"`autoUpgrade`\" pulumi-lang-dotnet=\"`AutoUpgrade`\" pulumi-lang-go=\"`autoUpgrade`\" pulumi-lang-python=\"`auto_upgrade`\" pulumi-lang-yaml=\"`autoUpgrade`\" pulumi-lang-java=\"`autoUpgrade`\" pulumi-lang-hcl=\"`auto_upgrade`\"\u003e`autoUpgrade`\u003c/span\u003e must be set to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e for this to have an effect.\n"
+                },
+                "maxPodsPerNode": {
+                    "type": "integer",
+                    "description": "The maximum number of pods per worker node. Supported values are \u003cspan pulumi-lang-nodejs=\"`110`\" pulumi-lang-dotnet=\"`110`\" pulumi-lang-go=\"`110`\" pulumi-lang-python=\"`110`\" pulumi-lang-yaml=\"`110`\" pulumi-lang-java=\"`110`\" pulumi-lang-hcl=\"`110`\"\u003e`110`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`220`\" pulumi-lang-dotnet=\"`220`\" pulumi-lang-go=\"`220`\" pulumi-lang-python=\"`220`\" pulumi-lang-yaml=\"`220`\" pulumi-lang-java=\"`220`\" pulumi-lang-hcl=\"`220`\"\u003e`220`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`450`\" pulumi-lang-dotnet=\"`450`\" pulumi-lang-go=\"`450`\" pulumi-lang-python=\"`450`\" pulumi-lang-yaml=\"`450`\" pulumi-lang-java=\"`450`\" pulumi-lang-hcl=\"`450`\"\u003e`450`\u003c/span\u003e. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110\n"
                 },
                 "name": {
                     "type": "string",
@@ -39844,6 +40229,7 @@
                 "ipv4Address",
                 "kubeConfigs",
                 "maintenancePolicy",
+                "maxPodsPerNode",
                 "name",
                 "nfsCsiPlugin",
                 "nodePool",
@@ -39927,6 +40313,11 @@
                 "maintenancePolicy": {
                     "$ref": "#/types/digitalocean:index/KubernetesClusterMaintenancePolicy:KubernetesClusterMaintenancePolicy",
                     "description": "A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. \u003cspan pulumi-lang-nodejs=\"`autoUpgrade`\" pulumi-lang-dotnet=\"`AutoUpgrade`\" pulumi-lang-go=\"`autoUpgrade`\" pulumi-lang-python=\"`auto_upgrade`\" pulumi-lang-yaml=\"`autoUpgrade`\" pulumi-lang-java=\"`autoUpgrade`\" pulumi-lang-hcl=\"`auto_upgrade`\"\u003e`autoUpgrade`\u003c/span\u003e must be set to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e for this to have an effect.\n"
+                },
+                "maxPodsPerNode": {
+                    "type": "integer",
+                    "description": "The maximum number of pods per worker node. Supported values are \u003cspan pulumi-lang-nodejs=\"`110`\" pulumi-lang-dotnet=\"`110`\" pulumi-lang-go=\"`110`\" pulumi-lang-python=\"`110`\" pulumi-lang-yaml=\"`110`\" pulumi-lang-java=\"`110`\" pulumi-lang-hcl=\"`110`\"\u003e`110`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`220`\" pulumi-lang-dotnet=\"`220`\" pulumi-lang-go=\"`220`\" pulumi-lang-python=\"`220`\" pulumi-lang-yaml=\"`220`\" pulumi-lang-java=\"`220`\" pulumi-lang-hcl=\"`220`\"\u003e`220`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`450`\" pulumi-lang-dotnet=\"`450`\" pulumi-lang-go=\"`450`\" pulumi-lang-python=\"`450`\" pulumi-lang-yaml=\"`450`\" pulumi-lang-java=\"`450`\" pulumi-lang-hcl=\"`450`\"\u003e`450`\u003c/span\u003e. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110\n",
+                    "willReplaceOnChanges": true
                 },
                 "name": {
                     "type": "string",
@@ -40112,6 +40503,11 @@
                     "maintenancePolicy": {
                         "$ref": "#/types/digitalocean:index/KubernetesClusterMaintenancePolicy:KubernetesClusterMaintenancePolicy",
                         "description": "A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. \u003cspan pulumi-lang-nodejs=\"`autoUpgrade`\" pulumi-lang-dotnet=\"`AutoUpgrade`\" pulumi-lang-go=\"`autoUpgrade`\" pulumi-lang-python=\"`auto_upgrade`\" pulumi-lang-yaml=\"`autoUpgrade`\" pulumi-lang-java=\"`autoUpgrade`\" pulumi-lang-hcl=\"`auto_upgrade`\"\u003e`autoUpgrade`\u003c/span\u003e must be set to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e for this to have an effect.\n"
+                    },
+                    "maxPodsPerNode": {
+                        "type": "integer",
+                        "description": "The maximum number of pods per worker node. Supported values are \u003cspan pulumi-lang-nodejs=\"`110`\" pulumi-lang-dotnet=\"`110`\" pulumi-lang-go=\"`110`\" pulumi-lang-python=\"`110`\" pulumi-lang-yaml=\"`110`\" pulumi-lang-java=\"`110`\" pulumi-lang-hcl=\"`110`\"\u003e`110`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`220`\" pulumi-lang-dotnet=\"`220`\" pulumi-lang-go=\"`220`\" pulumi-lang-python=\"`220`\" pulumi-lang-yaml=\"`220`\" pulumi-lang-java=\"`220`\" pulumi-lang-hcl=\"`220`\"\u003e`220`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`450`\" pulumi-lang-dotnet=\"`450`\" pulumi-lang-go=\"`450`\" pulumi-lang-python=\"`450`\" pulumi-lang-yaml=\"`450`\" pulumi-lang-java=\"`450`\" pulumi-lang-hcl=\"`450`\"\u003e`450`\u003c/span\u003e. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110\n",
+                        "willReplaceOnChanges": true
                     },
                     "name": {
                         "type": "string",
@@ -49569,6 +49965,10 @@
                         },
                         "type": "array"
                     },
+                    "maxPodsPerNode": {
+                        "description": "The maximum number of pods per worker node.\n",
+                        "type": "integer"
+                    },
                     "name": {
                         "description": "The auto-generated name for the node.\n",
                         "type": "string"
@@ -49662,6 +50062,7 @@
                     "isolatedWorkers",
                     "kubeConfigs",
                     "maintenancePolicies",
+                    "maxPodsPerNode",
                     "name",
                     "nfsCsiPlugin",
                     "nodePools",

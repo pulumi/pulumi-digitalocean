@@ -14,10 +14,23 @@ namespace Pulumi.DigitalOcean
     public partial class GradientaiOpenaiApiKey : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The OpenAI API key.
+        /// The OpenAI API key. This value is stored in state; use `ApiKeyWo` to avoid that.
         /// </summary>
         [Output("apiKey")]
-        public Output<string> ApiKey { get; private set; } = null!;
+        public Output<string?> ApiKey { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        [Output("apiKeyWo")]
+        public Output<string?> ApiKeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Version of `ApiKeyWo`. Change this value to update the key.
+        /// </summary>
+        [Output("apiKeyWoVersion")]
+        public Output<int?> ApiKeyWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// When the API key was created.
@@ -69,7 +82,7 @@ namespace Pulumi.DigitalOcean
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public GradientaiOpenaiApiKey(string name, GradientaiOpenaiApiKeyArgs args, CustomResourceOptions? options = null)
+        public GradientaiOpenaiApiKey(string name, GradientaiOpenaiApiKeyArgs? args = null, CustomResourceOptions? options = null)
             : base("digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey", name, args ?? new GradientaiOpenaiApiKeyArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -84,6 +97,11 @@ namespace Pulumi.DigitalOcean
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                AdditionalSecretOutputs =
+                {
+                    "apiKey",
+                    "apiKeyWo",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -107,11 +125,44 @@ namespace Pulumi.DigitalOcean
 
     public sealed class GradientaiOpenaiApiKeyArgs : global::Pulumi.ResourceArgs
     {
+        [Input("apiKey")]
+        private Input<string>? _apiKey;
+
         /// <summary>
-        /// The OpenAI API key.
+        /// The OpenAI API key. This value is stored in state; use `ApiKeyWo` to avoid that.
         /// </summary>
-        [Input("apiKey", required: true)]
-        public Input<string> ApiKey { get; set; } = null!;
+        public Input<string>? ApiKey
+        {
+            get => _apiKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _apiKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("apiKeyWo")]
+        private Input<string>? _apiKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public Input<string>? ApiKeyWo
+        {
+            get => _apiKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _apiKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of `ApiKeyWo`. Change this value to update the key.
+        /// </summary>
+        [Input("apiKeyWoVersion")]
+        public Input<int>? ApiKeyWoVersion { get; set; }
 
         [Input("models")]
         private InputList<Inputs.GradientaiOpenaiApiKeyModelArgs>? _models;
@@ -139,11 +190,44 @@ namespace Pulumi.DigitalOcean
 
     public sealed class GradientaiOpenaiApiKeyState : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// The OpenAI API key.
-        /// </summary>
         [Input("apiKey")]
-        public Input<string>? ApiKey { get; set; }
+        private Input<string>? _apiKey;
+
+        /// <summary>
+        /// The OpenAI API key. This value is stored in state; use `ApiKeyWo` to avoid that.
+        /// </summary>
+        public Input<string>? ApiKey
+        {
+            get => _apiKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _apiKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("apiKeyWo")]
+        private Input<string>? _apiKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public Input<string>? ApiKeyWo
+        {
+            get => _apiKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _apiKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of `ApiKeyWo`. Change this value to update the key.
+        /// </summary>
+        [Input("apiKeyWoVersion")]
+        public Input<int>? ApiKeyWoVersion { get; set; }
 
         /// <summary>
         /// When the API key was created.

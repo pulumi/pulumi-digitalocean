@@ -293,6 +293,10 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public readonly maintenancePolicy: pulumi.Output<outputs.KubernetesClusterMaintenancePolicy>;
     /**
+     * The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+     */
+    declare public readonly maxPodsPerNode: pulumi.Output<number>;
+    /**
      * A name for the Kubernetes cluster.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -402,6 +406,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
             resourceInputs["kubeConfigs"] = state?.kubeConfigs;
             resourceInputs["kubeconfigExpireSeconds"] = state?.kubeconfigExpireSeconds;
             resourceInputs["maintenancePolicy"] = state?.maintenancePolicy;
+            resourceInputs["maxPodsPerNode"] = state?.maxPodsPerNode;
             resourceInputs["name"] = state?.name;
             resourceInputs["nfsCsiPlugin"] = state?.nfsCsiPlugin;
             resourceInputs["nodePool"] = state?.nodePool;
@@ -447,6 +452,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
             resourceInputs["isolatedWorkers"] = args?.isolatedWorkers;
             resourceInputs["kubeconfigExpireSeconds"] = args?.kubeconfigExpireSeconds;
             resourceInputs["maintenancePolicy"] = args?.maintenancePolicy;
+            resourceInputs["maxPodsPerNode"] = args?.maxPodsPerNode;
             resourceInputs["name"] = args?.name;
             resourceInputs["nfsCsiPlugin"] = args?.nfsCsiPlugin;
             resourceInputs["nodePool"] = args?.nodePool;
@@ -563,6 +569,10 @@ export interface KubernetesClusterState {
      * A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `autoUpgrade` must be set to `true` for this to have an effect.
      */
     maintenancePolicy?: pulumi.Input<inputs.KubernetesClusterMaintenancePolicy | undefined>;
+    /**
+     * The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+     */
+    maxPodsPerNode?: pulumi.Input<number | undefined>;
     /**
      * A name for the Kubernetes cluster.
      */
@@ -705,6 +715,10 @@ export interface KubernetesClusterArgs {
      * A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `autoUpgrade` must be set to `true` for this to have an effect.
      */
     maintenancePolicy?: pulumi.Input<inputs.KubernetesClusterMaintenancePolicy | undefined>;
+    /**
+     * The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
+     */
+    maxPodsPerNode?: pulumi.Input<number | undefined>;
     /**
      * A name for the Kubernetes cluster.
      */

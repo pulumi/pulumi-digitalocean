@@ -6,7 +6,7 @@ package com.pulumi.digitalocean;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.digitalocean.inputs.GradientaiOpenaiApiKeyModelArgs;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -19,18 +19,50 @@ public final class GradientaiOpenaiApiKeyArgs extends com.pulumi.resources.Resou
     public static final GradientaiOpenaiApiKeyArgs Empty = new GradientaiOpenaiApiKeyArgs();
 
     /**
-     * The OpenAI API key.
+     * The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      * 
      */
-    @Import(name="apiKey", required=true)
-    private Output<String> apiKey;
+    @Import(name="apiKey")
+    private @Nullable Output<String> apiKey;
 
     /**
-     * @return The OpenAI API key.
+     * @return The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
      * 
      */
-    public Output<String> apiKey() {
-        return this.apiKey;
+    public Optional<Output<String>> apiKey() {
+        return Optional.ofNullable(this.apiKey);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    @Import(name="apiKeyWo")
+    private @Nullable Output<String> apiKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Optional<Output<String>> apiKeyWo() {
+        return Optional.ofNullable(this.apiKeyWo);
+    }
+
+    /**
+     * Version of `apiKeyWo`. Change this value to update the key.
+     * 
+     */
+    @Import(name="apiKeyWoVersion")
+    private @Nullable Output<Integer> apiKeyWoVersion;
+
+    /**
+     * @return Version of `apiKeyWo`. Change this value to update the key.
+     * 
+     */
+    public Optional<Output<Integer>> apiKeyWoVersion() {
+        return Optional.ofNullable(this.apiKeyWoVersion);
     }
 
     /**
@@ -67,6 +99,8 @@ public final class GradientaiOpenaiApiKeyArgs extends com.pulumi.resources.Resou
 
     private GradientaiOpenaiApiKeyArgs(GradientaiOpenaiApiKeyArgs $) {
         this.apiKey = $.apiKey;
+        this.apiKeyWo = $.apiKeyWo;
+        this.apiKeyWoVersion = $.apiKeyWoVersion;
         this.models = $.models;
         this.name = $.name;
     }
@@ -90,24 +124,68 @@ public final class GradientaiOpenaiApiKeyArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param apiKey The OpenAI API key.
+         * @param apiKey The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
          * 
          * @return builder
          * 
          */
-        public Builder apiKey(Output<String> apiKey) {
+        public Builder apiKey(@Nullable Output<String> apiKey) {
             $.apiKey = apiKey;
             return this;
         }
 
         /**
-         * @param apiKey The OpenAI API key.
+         * @param apiKey The OpenAI API key. This value is stored in state; use `apiKeyWo` to avoid that.
          * 
          * @return builder
          * 
          */
         public Builder apiKey(String apiKey) {
             return apiKey(Output.of(apiKey));
+        }
+
+        /**
+         * @param apiKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWo(@Nullable Output<String> apiKeyWo) {
+            $.apiKeyWo = apiKeyWo;
+            return this;
+        }
+
+        /**
+         * @param apiKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The OpenAI API key as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWo(String apiKeyWo) {
+            return apiKeyWo(Output.of(apiKeyWo));
+        }
+
+        /**
+         * @param apiKeyWoVersion Version of `apiKeyWo`. Change this value to update the key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWoVersion(@Nullable Output<Integer> apiKeyWoVersion) {
+            $.apiKeyWoVersion = apiKeyWoVersion;
+            return this;
+        }
+
+        /**
+         * @param apiKeyWoVersion Version of `apiKeyWo`. Change this value to update the key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWoVersion(Integer apiKeyWoVersion) {
+            return apiKeyWoVersion(Output.of(apiKeyWoVersion));
         }
 
         /**
@@ -163,9 +241,6 @@ public final class GradientaiOpenaiApiKeyArgs extends com.pulumi.resources.Resou
         }
 
         public GradientaiOpenaiApiKeyArgs build() {
-            if ($.apiKey == null) {
-                throw new MissingRequiredPropertyException("GradientaiOpenaiApiKeyArgs", "apiKey");
-            }
             return $;
         }
     }

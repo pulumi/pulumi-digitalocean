@@ -800,6 +800,16 @@ export type GradientaiOpenaiApiKey = import("./gradientaiOpenaiApiKey").Gradient
 export const GradientaiOpenaiApiKey: typeof import("./gradientaiOpenaiApiKey").GradientaiOpenaiApiKey = null as any;
 utilities.lazyLoad(exports, ["GradientaiOpenaiApiKey"], () => require("./gradientaiOpenaiApiKey"));
 
+export { InsightsLogExportDestinationArgs, InsightsLogExportDestinationState } from "./insightsLogExportDestination";
+export type InsightsLogExportDestination = import("./insightsLogExportDestination").InsightsLogExportDestination;
+export const InsightsLogExportDestination: typeof import("./insightsLogExportDestination").InsightsLogExportDestination = null as any;
+utilities.lazyLoad(exports, ["InsightsLogExportDestination"], () => require("./insightsLogExportDestination"));
+
+export { InsightsLogExportPolicyArgs, InsightsLogExportPolicyState } from "./insightsLogExportPolicy";
+export type InsightsLogExportPolicy = import("./insightsLogExportPolicy").InsightsLogExportPolicy;
+export const InsightsLogExportPolicy: typeof import("./insightsLogExportPolicy").InsightsLogExportPolicy = null as any;
+utilities.lazyLoad(exports, ["InsightsLogExportPolicy"], () => require("./insightsLogExportPolicy"));
+
 export { KubernetesClusterArgs, KubernetesClusterState } from "./kubernetesCluster";
 export type KubernetesCluster = import("./kubernetesCluster").KubernetesCluster;
 export const KubernetesCluster: typeof import("./kubernetesCluster").KubernetesCluster = null as any;
@@ -1115,6 +1125,10 @@ const _module = {
                 return new GradientaiKnowledgeBaseDataSource(name, <any>undefined, { urn })
             case "digitalocean:index/gradientaiOpenaiApiKey:GradientaiOpenaiApiKey":
                 return new GradientaiOpenaiApiKey(name, <any>undefined, { urn })
+            case "digitalocean:index/insightsLogExportDestination:InsightsLogExportDestination":
+                return new InsightsLogExportDestination(name, <any>undefined, { urn })
+            case "digitalocean:index/insightsLogExportPolicy:InsightsLogExportPolicy":
+                return new InsightsLogExportPolicy(name, <any>undefined, { urn })
             case "digitalocean:index/kubernetesCluster:KubernetesCluster":
                 return new KubernetesCluster(name, <any>undefined, { urn })
             case "digitalocean:index/kubernetesNodePool:KubernetesNodePool":
@@ -1250,6 +1264,8 @@ pulumi.runtime.registerResourceModule("digitalocean", "index/gradientaiIndexingJ
 pulumi.runtime.registerResourceModule("digitalocean", "index/gradientaiKnowledgeBase", _module)
 pulumi.runtime.registerResourceModule("digitalocean", "index/gradientaiKnowledgeBaseDataSource", _module)
 pulumi.runtime.registerResourceModule("digitalocean", "index/gradientaiOpenaiApiKey", _module)
+pulumi.runtime.registerResourceModule("digitalocean", "index/insightsLogExportDestination", _module)
+pulumi.runtime.registerResourceModule("digitalocean", "index/insightsLogExportPolicy", _module)
 pulumi.runtime.registerResourceModule("digitalocean", "index/kubernetesCluster", _module)
 pulumi.runtime.registerResourceModule("digitalocean", "index/kubernetesNodePool", _module)
 pulumi.runtime.registerResourceModule("digitalocean", "index/loadBalancer", _module)
