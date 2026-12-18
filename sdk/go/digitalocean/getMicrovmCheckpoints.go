@@ -96,7 +96,7 @@ type GetMicrovmCheckpointsResult struct {
 	Filters     []GetMicrovmCheckpointsFilter     `pulumi:"filters"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The ID of the MicroVM the checkpoint was captured from.
+	// The ID of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 	MicrovmId *string                     `pulumi:"microvmId"`
 	Sorts     []GetMicrovmCheckpointsSort `pulumi:"sorts"`
 }
@@ -151,7 +151,7 @@ func (o GetMicrovmCheckpointsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the MicroVM the checkpoint was captured from.
+// The ID of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 func (o GetMicrovmCheckpointsResultOutput) MicrovmId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsResult) *string { return v.MicrovmId }).(pulumi.StringPtrOutput)
 }

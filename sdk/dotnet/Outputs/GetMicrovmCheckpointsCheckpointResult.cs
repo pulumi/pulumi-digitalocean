@@ -22,6 +22,10 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly int DiskBytes;
         /// <summary>
+        /// Why the checkpoint failed. Set only when `Status` is `CHECKPOINT_FAILED`.
+        /// </summary>
+        public readonly string FailureReason;
+        /// <summary>
         /// The ID of the checkpoint.
         /// </summary>
         public readonly string Id;
@@ -34,13 +38,17 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly string MicrovmId;
         /// <summary>
-        /// The name of the MicroVM the checkpoint was captured from.
+        /// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         /// </summary>
         public readonly string MicrovmName;
         /// <summary>
         /// The name of the checkpoint.
         /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+        /// </summary>
+        public readonly string OciRef;
         /// <summary>
         /// The slug of the region the checkpoint is stored in.
         /// </summary>
@@ -60,6 +68,8 @@ namespace Pulumi.DigitalOcean.Outputs
 
             int diskBytes,
 
+            string failureReason,
+
             string id,
 
             int memoryBytes,
@@ -70,6 +80,8 @@ namespace Pulumi.DigitalOcean.Outputs
 
             string name,
 
+            string ociRef,
+
             string region,
 
             ImmutableArray<Outputs.GetMicrovmCheckpointsCheckpointSizeResult> sizes,
@@ -78,11 +90,13 @@ namespace Pulumi.DigitalOcean.Outputs
         {
             CreatedAt = createdAt;
             DiskBytes = diskBytes;
+            FailureReason = failureReason;
             Id = id;
             MemoryBytes = memoryBytes;
             MicrovmId = microvmId;
             MicrovmName = microvmName;
             Name = name;
+            OciRef = ociRef;
             Region = region;
             Sizes = sizes;
             Status = status;

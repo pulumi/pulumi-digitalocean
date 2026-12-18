@@ -28,7 +28,7 @@ public final class GetMicrovmCheckpointsResult {
      */
     private String id;
     /**
-     * @return The ID of the MicroVM the checkpoint was captured from.
+     * @return The ID of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      * 
      */
     private @Nullable String microvmId;
@@ -53,7 +53,7 @@ public final class GetMicrovmCheckpointsResult {
         return this.id;
     }
     /**
-     * @return The ID of the MicroVM the checkpoint was captured from.
+     * @return The ID of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      * 
      */
     public Optional<String> microvmId() {

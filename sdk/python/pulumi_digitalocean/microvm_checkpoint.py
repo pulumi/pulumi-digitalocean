@@ -21,28 +21,41 @@ __all__ = ['MicrovmCheckpointArgs', 'MicrovmCheckpoint']
 @pulumi.input_type
 class MicrovmCheckpointArgs:
     def __init__(__self__, *,
-                 microvm_id: pulumi.Input[_builtins.str],
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 sizes: pulumi.Input[Optional[Sequence[pulumi.Input['MicrovmCheckpointSizeArgs']]]] = None,
+                 source: pulumi.Input[Optional['MicrovmCheckpointSourceArgs']] = None):
         """
         The set of arguments for constructing a MicrovmCheckpoint resource.
 
         :param pulumi.Input[_builtins.str] microvm_id: The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
         :param pulumi.Input[_builtins.str] name: A name for the checkpoint. Changing this forces a new checkpoint.
+        :param pulumi.Input[_builtins.str] region: The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
+        :param pulumi.Input[Sequence[pulumi.Input['MicrovmCheckpointSizeArgs']]] sizes: The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
+        :param pulumi.Input['MicrovmCheckpointSourceArgs'] source: The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
         """
-        pulumi.set(__self__, "microvm_id", microvm_id)
+        if microvm_id is not None:
+            pulumi.set(__self__, "microvm_id", microvm_id)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+        if sizes is not None:
+            pulumi.set(__self__, "sizes", sizes)
+        if source is not None:
+            pulumi.set(__self__, "source", source)
 
     @_builtins.property
     @pulumi.getter(name="microvmId")
-    def microvm_id(self) -> pulumi.Input[_builtins.str]:
+    def microvm_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
         """
         return pulumi.get(self, "microvm_id")
 
     @microvm_id.setter
-    def microvm_id(self, value: pulumi.Input[_builtins.str]):
+    def microvm_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "microvm_id", value)
 
     @_builtins.property
@@ -57,36 +70,80 @@ class MicrovmCheckpointArgs:
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def sizes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MicrovmCheckpointSizeArgs']]]]:
+        """
+        The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
+        """
+        return pulumi.get(self, "sizes")
+
+    @sizes.setter
+    def sizes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MicrovmCheckpointSizeArgs']]]]):
+        pulumi.set(self, "sizes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input[Optional['MicrovmCheckpointSourceArgs']]:
+        """
+        The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+        """
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input[Optional['MicrovmCheckpointSourceArgs']]):
+        pulumi.set(self, "source", value)
+
 
 @pulumi.input_type
 class _MicrovmCheckpointState:
     def __init__(__self__, *,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  disk_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 failure_reason: pulumi.Input[Optional[_builtins.str]] = None,
                  memory_bytes: pulumi.Input[Optional[_builtins.int]] = None,
                  microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
                  microvm_name: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 oci_ref: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  sizes: pulumi.Input[Optional[Sequence[pulumi.Input['MicrovmCheckpointSizeArgs']]]] = None,
+                 source: pulumi.Input[Optional['MicrovmCheckpointSourceArgs']] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering MicrovmCheckpoint resources.
 
         :param pulumi.Input[_builtins.str] created_at: The date and time the checkpoint was created.
         :param pulumi.Input[_builtins.int] disk_bytes: The size of the persisted disk image in bytes.
+        :param pulumi.Input[_builtins.str] failure_reason: Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
         :param pulumi.Input[_builtins.int] memory_bytes: The size of the persisted memory image in bytes.
         :param pulumi.Input[_builtins.str] microvm_id: The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
-        :param pulumi.Input[_builtins.str] microvm_name: The name of the MicroVM the checkpoint was captured from.
+        :param pulumi.Input[_builtins.str] microvm_name: The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         :param pulumi.Input[_builtins.str] name: A name for the checkpoint. Changing this forces a new checkpoint.
-        :param pulumi.Input[_builtins.str] region: The slug of the region the checkpoint is stored in.
-        :param pulumi.Input[Sequence[pulumi.Input['MicrovmCheckpointSizeArgs']]] sizes: The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+        :param pulumi.Input[_builtins.str] oci_ref: The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+        :param pulumi.Input[_builtins.str] region: The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
+        :param pulumi.Input[Sequence[pulumi.Input['MicrovmCheckpointSizeArgs']]] sizes: The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
+        :param pulumi.Input['MicrovmCheckpointSourceArgs'] source: The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
         :param pulumi.Input[_builtins.str] status: The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
         if disk_bytes is not None:
             pulumi.set(__self__, "disk_bytes", disk_bytes)
+        if failure_reason is not None:
+            pulumi.set(__self__, "failure_reason", failure_reason)
         if memory_bytes is not None:
             pulumi.set(__self__, "memory_bytes", memory_bytes)
         if microvm_id is not None:
@@ -95,10 +152,14 @@ class _MicrovmCheckpointState:
             pulumi.set(__self__, "microvm_name", microvm_name)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if oci_ref is not None:
+            pulumi.set(__self__, "oci_ref", oci_ref)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if sizes is not None:
             pulumi.set(__self__, "sizes", sizes)
+        if source is not None:
+            pulumi.set(__self__, "source", source)
         if status is not None:
             pulumi.set(__self__, "status", status)
 
@@ -125,6 +186,18 @@ class _MicrovmCheckpointState:
     @disk_bytes.setter
     def disk_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "disk_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="failureReason")
+    def failure_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+        """
+        return pulumi.get(self, "failure_reason")
+
+    @failure_reason.setter
+    def failure_reason(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "failure_reason", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryBytes")
@@ -154,7 +227,7 @@ class _MicrovmCheckpointState:
     @pulumi.getter(name="microvmName")
     def microvm_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the MicroVM the checkpoint was captured from.
+        The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         """
         return pulumi.get(self, "microvm_name")
 
@@ -175,10 +248,22 @@ class _MicrovmCheckpointState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="ociRef")
+    def oci_ref(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+        """
+        return pulumi.get(self, "oci_ref")
+
+    @oci_ref.setter
+    def oci_ref(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "oci_ref", value)
+
+    @_builtins.property
     @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The slug of the region the checkpoint is stored in.
+        The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
         """
         return pulumi.get(self, "region")
 
@@ -190,13 +275,25 @@ class _MicrovmCheckpointState:
     @pulumi.getter
     def sizes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MicrovmCheckpointSizeArgs']]]]:
         """
-        The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+        The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
         """
         return pulumi.get(self, "sizes")
 
     @sizes.setter
     def sizes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MicrovmCheckpointSizeArgs']]]]):
         pulumi.set(self, "sizes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input[Optional['MicrovmCheckpointSourceArgs']]:
+        """
+        The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+        """
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input[Optional['MicrovmCheckpointSourceArgs']]):
+        pulumi.set(self, "source", value)
 
     @_builtins.property
     @pulumi.getter
@@ -219,10 +316,14 @@ class MicrovmCheckpoint(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 sizes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MicrovmCheckpointSizeArgs', 'MicrovmCheckpointSizeArgsDict', 'outputs.MicrovmCheckpointSize']]]]] = None,
+                 source: pulumi.Input[Optional[Union['MicrovmCheckpointSourceArgs', 'MicrovmCheckpointSourceArgsDict', 'outputs.MicrovmCheckpointSource']]] = None,
                  __props__=None):
         """
         Provides a DigitalOcean MicroVM checkpoint resource. A checkpoint captures the
-        memory and disk state of a running MicroVM, and can be used as the source of a
+        memory and disk state of a running MicroVM, or holds a container image that was
+        pulled and unpacked but not started. Either kind can be used as the source of a
         new `Microvm`.
 
         > **Note:** MicroVMs are in public preview.
@@ -246,6 +347,37 @@ class MicrovmCheckpoint(pulumi.CustomResource):
         web_microvm_checkpoint = digitalocean.MicrovmCheckpoint("web",
             microvm_id=web.id,
             name="web-checkpoint")
+        ```
+
+        ### From An Image
+
+        A checkpoint prepared from an image fixes the image, region, and size. Each
+        MicroVM created from it starts the container with no image pull, and sets its
+        own environment, entrypoint, command, and ports.
+
+        ```python
+        import pulumi
+        import pulumi_digitalocean as digitalocean
+
+        app = digitalocean.MicrovmCheckpoint("app",
+            name="app-v1",
+            region="nyc3",
+            sizes=[{
+                "cpu": 2,
+                "memory": 4096,
+            }],
+            source={
+                "oci_ref": "registry.example.com/app:v1",
+                "registry_credential": {
+                    "username": "robot",
+                    "password_wo": registry_password,
+                },
+            })
+        app_microvm = digitalocean.Microvm("app",
+            name="app-1",
+            source={
+                "checkpoint_id": app.id,
+            })
         ```
 
         ## Import
@@ -261,16 +393,20 @@ class MicrovmCheckpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] microvm_id: The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
         :param pulumi.Input[_builtins.str] name: A name for the checkpoint. Changing this forces a new checkpoint.
+        :param pulumi.Input[_builtins.str] region: The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MicrovmCheckpointSizeArgs', 'MicrovmCheckpointSizeArgsDict', 'outputs.MicrovmCheckpointSize']]]] sizes: The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
+        :param pulumi.Input[Union['MicrovmCheckpointSourceArgs', 'MicrovmCheckpointSourceArgsDict', 'outputs.MicrovmCheckpointSource']] source: The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
         """
         ...
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: MicrovmCheckpointArgs,
+                 args: Optional[MicrovmCheckpointArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a DigitalOcean MicroVM checkpoint resource. A checkpoint captures the
-        memory and disk state of a running MicroVM, and can be used as the source of a
+        memory and disk state of a running MicroVM, or holds a container image that was
+        pulled and unpacked but not started. Either kind can be used as the source of a
         new `Microvm`.
 
         > **Note:** MicroVMs are in public preview.
@@ -294,6 +430,37 @@ class MicrovmCheckpoint(pulumi.CustomResource):
         web_microvm_checkpoint = digitalocean.MicrovmCheckpoint("web",
             microvm_id=web.id,
             name="web-checkpoint")
+        ```
+
+        ### From An Image
+
+        A checkpoint prepared from an image fixes the image, region, and size. Each
+        MicroVM created from it starts the container with no image pull, and sets its
+        own environment, entrypoint, command, and ports.
+
+        ```python
+        import pulumi
+        import pulumi_digitalocean as digitalocean
+
+        app = digitalocean.MicrovmCheckpoint("app",
+            name="app-v1",
+            region="nyc3",
+            sizes=[{
+                "cpu": 2,
+                "memory": 4096,
+            }],
+            source={
+                "oci_ref": "registry.example.com/app:v1",
+                "registry_credential": {
+                    "username": "robot",
+                    "password_wo": registry_password,
+                },
+            })
+        app_microvm = digitalocean.Microvm("app",
+            name="app-1",
+            source={
+                "checkpoint_id": app.id,
+            })
         ```
 
         ## Import
@@ -322,6 +489,9 @@ class MicrovmCheckpoint(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 sizes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MicrovmCheckpointSizeArgs', 'MicrovmCheckpointSizeArgsDict', 'outputs.MicrovmCheckpointSize']]]]] = None,
+                 source: pulumi.Input[Optional[Union['MicrovmCheckpointSourceArgs', 'MicrovmCheckpointSourceArgsDict', 'outputs.MicrovmCheckpointSource']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -331,16 +501,17 @@ class MicrovmCheckpoint(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = MicrovmCheckpointArgs.__new__(MicrovmCheckpointArgs)
 
-            if microvm_id is None and not opts.urn:
-                raise TypeError("Missing required property 'microvm_id'")
             __props__.__dict__["microvm_id"] = microvm_id
             __props__.__dict__["name"] = name
+            __props__.__dict__["region"] = region
+            __props__.__dict__["sizes"] = sizes
+            __props__.__dict__["source"] = source
             __props__.__dict__["created_at"] = None
             __props__.__dict__["disk_bytes"] = None
+            __props__.__dict__["failure_reason"] = None
             __props__.__dict__["memory_bytes"] = None
             __props__.__dict__["microvm_name"] = None
-            __props__.__dict__["region"] = None
-            __props__.__dict__["sizes"] = None
+            __props__.__dict__["oci_ref"] = None
             __props__.__dict__["status"] = None
         super(MicrovmCheckpoint, __self__).__init__(
             'digitalocean:index/microvmCheckpoint:MicrovmCheckpoint',
@@ -354,12 +525,15 @@ class MicrovmCheckpoint(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             disk_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            failure_reason: pulumi.Input[Optional[_builtins.str]] = None,
             memory_bytes: pulumi.Input[Optional[_builtins.int]] = None,
             microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
             microvm_name: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            oci_ref: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             sizes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MicrovmCheckpointSizeArgs', 'MicrovmCheckpointSizeArgsDict', 'outputs.MicrovmCheckpointSize']]]]] = None,
+            source: pulumi.Input[Optional[Union['MicrovmCheckpointSourceArgs', 'MicrovmCheckpointSourceArgsDict', 'outputs.MicrovmCheckpointSource']]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None) -> 'MicrovmCheckpoint':
         """
         Get an existing MicrovmCheckpoint resource's state with the given name, id, and optional extra
@@ -370,12 +544,15 @@ class MicrovmCheckpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: The date and time the checkpoint was created.
         :param pulumi.Input[_builtins.int] disk_bytes: The size of the persisted disk image in bytes.
+        :param pulumi.Input[_builtins.str] failure_reason: Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
         :param pulumi.Input[_builtins.int] memory_bytes: The size of the persisted memory image in bytes.
         :param pulumi.Input[_builtins.str] microvm_id: The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
-        :param pulumi.Input[_builtins.str] microvm_name: The name of the MicroVM the checkpoint was captured from.
+        :param pulumi.Input[_builtins.str] microvm_name: The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         :param pulumi.Input[_builtins.str] name: A name for the checkpoint. Changing this forces a new checkpoint.
-        :param pulumi.Input[_builtins.str] region: The slug of the region the checkpoint is stored in.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MicrovmCheckpointSizeArgs', 'MicrovmCheckpointSizeArgsDict', 'outputs.MicrovmCheckpointSize']]]] sizes: The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+        :param pulumi.Input[_builtins.str] oci_ref: The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+        :param pulumi.Input[_builtins.str] region: The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MicrovmCheckpointSizeArgs', 'MicrovmCheckpointSizeArgsDict', 'outputs.MicrovmCheckpointSize']]]] sizes: The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
+        :param pulumi.Input[Union['MicrovmCheckpointSourceArgs', 'MicrovmCheckpointSourceArgsDict', 'outputs.MicrovmCheckpointSource']] source: The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
         :param pulumi.Input[_builtins.str] status: The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -384,12 +561,15 @@ class MicrovmCheckpoint(pulumi.CustomResource):
 
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["disk_bytes"] = disk_bytes
+        __props__.__dict__["failure_reason"] = failure_reason
         __props__.__dict__["memory_bytes"] = memory_bytes
         __props__.__dict__["microvm_id"] = microvm_id
         __props__.__dict__["microvm_name"] = microvm_name
         __props__.__dict__["name"] = name
+        __props__.__dict__["oci_ref"] = oci_ref
         __props__.__dict__["region"] = region
         __props__.__dict__["sizes"] = sizes
+        __props__.__dict__["source"] = source
         __props__.__dict__["status"] = status
         return MicrovmCheckpoint(resource_name, opts=opts, __props__=__props__)
 
@@ -398,22 +578,28 @@ class MicrovmCheckpoint(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             disk_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+            failure_reason: pulumi.Input[Optional[_builtins.str]] = None,
             memory_bytes: pulumi.Input[Optional[_builtins.int]] = None,
             microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
             microvm_name: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            oci_ref: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             sizes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MicrovmCheckpointSizeArgs', 'MicrovmCheckpointSizeArgsDict', 'outputs.MicrovmCheckpointSize']]]]] = None,
+            source: pulumi.Input[Optional[Union['MicrovmCheckpointSourceArgs', 'MicrovmCheckpointSourceArgsDict', 'outputs.MicrovmCheckpointSource']]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["createdAt"] = created_at
         __props__["diskBytes"] = disk_bytes
+        __props__["failureReason"] = failure_reason
         __props__["memoryBytes"] = memory_bytes
         __props__["microvmId"] = microvm_id
         __props__["microvmName"] = microvm_name
         __props__["name"] = name
+        __props__["ociRef"] = oci_ref
         __props__["region"] = region
         __props__["sizes"] = sizes
+        __props__["source"] = source
         __props__["status"] = status
         return pulumi.runtime.exists_resource(None, 'digitalocean:index/microvmCheckpoint:MicrovmCheckpoint', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -434,6 +620,14 @@ class MicrovmCheckpoint(pulumi.CustomResource):
         return pulumi.get(self, "disk_bytes")
 
     @_builtins.property
+    @pulumi.getter(name="failureReason")
+    def failure_reason(self) -> pulumi.Output[_builtins.str]:
+        """
+        Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+        """
+        return pulumi.get(self, "failure_reason")
+
+    @_builtins.property
     @pulumi.getter(name="memoryBytes")
     def memory_bytes(self) -> pulumi.Output[_builtins.int]:
         """
@@ -443,7 +637,7 @@ class MicrovmCheckpoint(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="microvmId")
-    def microvm_id(self) -> pulumi.Output[_builtins.str]:
+    def microvm_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
         """
@@ -453,7 +647,7 @@ class MicrovmCheckpoint(pulumi.CustomResource):
     @pulumi.getter(name="microvmName")
     def microvm_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the MicroVM the checkpoint was captured from.
+        The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         """
         return pulumi.get(self, "microvm_name")
 
@@ -466,10 +660,18 @@ class MicrovmCheckpoint(pulumi.CustomResource):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="ociRef")
+    def oci_ref(self) -> pulumi.Output[_builtins.str]:
+        """
+        The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+        """
+        return pulumi.get(self, "oci_ref")
+
+    @_builtins.property
     @pulumi.getter
     def region(self) -> pulumi.Output[_builtins.str]:
         """
-        The slug of the region the checkpoint is stored in.
+        The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
         """
         return pulumi.get(self, "region")
 
@@ -477,9 +679,17 @@ class MicrovmCheckpoint(pulumi.CustomResource):
     @pulumi.getter
     def sizes(self) -> pulumi.Output[Sequence['outputs.MicrovmCheckpointSize']]:
         """
-        The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+        The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvm_id`. Changing this forces a new checkpoint.
         """
         return pulumi.get(self, "sizes")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Output[Optional['outputs.MicrovmCheckpointSource']]:
+        """
+        The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+        """
+        return pulumi.get(self, "source")
 
     @_builtins.property
     @pulumi.getter

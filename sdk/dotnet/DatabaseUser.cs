@@ -14,6 +14,8 @@ namespace Pulumi.DigitalOcean
     /// 
     /// &gt; **NOTE:** Any new users created will always have `Normal` role, only the default user that comes with database cluster creation has `Primary` role. Additional permissions must be managed manually.
     /// 
+    /// &gt; **NOTE:** This resource stores the generated database user `Password` in the Terraform state. The [`digitalocean.DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource can read credentials without storing them, but creating a user with this resource still stores the generated password.
+    /// 
     /// ## Example Usage
     /// 
     /// ### Create a new PostgreSQL database user

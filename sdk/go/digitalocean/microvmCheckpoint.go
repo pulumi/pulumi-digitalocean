@@ -7,13 +7,13 @@ import (
 	"context"
 	"reflect"
 
-	"errors"
 	"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 // Provides a DigitalOcean MicroVM checkpoint resource. A checkpoint captures the
-// memory and disk state of a running MicroVM, and can be used as the source of a
+// memory and disk state of a running MicroVM, or holds a container image that was
+// pulled and unpacked but not started. Either kind can be used as the source of a
 // new `Microvm`.
 //
 // > **Note:** MicroVMs are in public preview.
@@ -59,6 +59,59 @@ import (
 //
 // ```
 //
+// ### From An Image
+//
+// A checkpoint prepared from an image fixes the image, region, and size. Each
+// MicroVM created from it starts the container with no image pull, and sets its
+// own environment, entrypoint, command, and ports.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			app, err := digitalocean.NewMicrovmCheckpoint(ctx, "app", &digitalocean.MicrovmCheckpointArgs{
+//				Name:   pulumi.String("app-v1"),
+//				Region: pulumi.String("nyc3"),
+//				Sizes: digitalocean.MicrovmCheckpointSizeArray{
+//					&digitalocean.MicrovmCheckpointSizeArgs{
+//						Cpu:    pulumi.Int(2),
+//						Memory: pulumi.Int(4096),
+//					},
+//				},
+//				Source: &digitalocean.MicrovmCheckpointSourceArgs{
+//					OciRef: pulumi.String("registry.example.com/app:v1"),
+//					RegistryCredential: &digitalocean.MicrovmCheckpointSourceRegistryCredentialArgs{
+//						Username:   pulumi.String("robot"),
+//						PasswordWo: pulumi.Any(registryPassword),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = digitalocean.NewMicrovm(ctx, "app", &digitalocean.MicrovmArgs{
+//				Name: pulumi.String("app-1"),
+//				Source: &digitalocean.MicrovmSourceArgs{
+//					CheckpointId: app.ID(),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // A MicroVM checkpoint can be imported using its `id`, e.g.
@@ -73,18 +126,24 @@ type MicrovmCheckpoint struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The size of the persisted disk image in bytes.
 	DiskBytes pulumi.IntOutput `pulumi:"diskBytes"`
+	// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+	FailureReason pulumi.StringOutput `pulumi:"failureReason"`
 	// The size of the persisted memory image in bytes.
 	MemoryBytes pulumi.IntOutput `pulumi:"memoryBytes"`
 	// The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
-	MicrovmId pulumi.StringOutput `pulumi:"microvmId"`
-	// The name of the MicroVM the checkpoint was captured from.
+	MicrovmId pulumi.StringPtrOutput `pulumi:"microvmId"`
+	// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 	MicrovmName pulumi.StringOutput `pulumi:"microvmName"`
 	// A name for the checkpoint. Changing this forces a new checkpoint.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The slug of the region the checkpoint is stored in.
+	// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+	OciRef pulumi.StringOutput `pulumi:"ociRef"`
+	// The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+	// The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
 	Sizes MicrovmCheckpointSizeArrayOutput `pulumi:"sizes"`
+	// The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+	Source MicrovmCheckpointSourcePtrOutput `pulumi:"source"`
 	// The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
@@ -93,12 +152,9 @@ type MicrovmCheckpoint struct {
 func NewMicrovmCheckpoint(ctx *pulumi.Context,
 	name string, args *MicrovmCheckpointArgs, opts ...pulumi.ResourceOption) (*MicrovmCheckpoint, error) {
 	if args == nil {
-		return nil, errors.New("missing one or more required arguments")
+		args = &MicrovmCheckpointArgs{}
 	}
 
-	if args.MicrovmId == nil {
-		return nil, errors.New("invalid value for required argument 'MicrovmId'")
-	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource MicrovmCheckpoint
 	err := ctx.RegisterResource("digitalocean:index/microvmCheckpoint:MicrovmCheckpoint", name, args, &resource, opts...)
@@ -126,18 +182,24 @@ type microvmCheckpointState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// The size of the persisted disk image in bytes.
 	DiskBytes *int `pulumi:"diskBytes"`
+	// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+	FailureReason *string `pulumi:"failureReason"`
 	// The size of the persisted memory image in bytes.
 	MemoryBytes *int `pulumi:"memoryBytes"`
 	// The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
 	MicrovmId *string `pulumi:"microvmId"`
-	// The name of the MicroVM the checkpoint was captured from.
+	// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 	MicrovmName *string `pulumi:"microvmName"`
 	// A name for the checkpoint. Changing this forces a new checkpoint.
 	Name *string `pulumi:"name"`
-	// The slug of the region the checkpoint is stored in.
+	// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+	OciRef *string `pulumi:"ociRef"`
+	// The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
 	Region *string `pulumi:"region"`
-	// The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+	// The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
 	Sizes []MicrovmCheckpointSize `pulumi:"sizes"`
+	// The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+	Source *MicrovmCheckpointSource `pulumi:"source"`
 	// The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
 	Status *string `pulumi:"status"`
 }
@@ -147,18 +209,24 @@ type MicrovmCheckpointState struct {
 	CreatedAt pulumi.StringPtrInput
 	// The size of the persisted disk image in bytes.
 	DiskBytes pulumi.IntPtrInput
+	// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+	FailureReason pulumi.StringPtrInput
 	// The size of the persisted memory image in bytes.
 	MemoryBytes pulumi.IntPtrInput
 	// The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
 	MicrovmId pulumi.StringPtrInput
-	// The name of the MicroVM the checkpoint was captured from.
+	// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 	MicrovmName pulumi.StringPtrInput
 	// A name for the checkpoint. Changing this forces a new checkpoint.
 	Name pulumi.StringPtrInput
-	// The slug of the region the checkpoint is stored in.
+	// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+	OciRef pulumi.StringPtrInput
+	// The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
 	Region pulumi.StringPtrInput
-	// The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+	// The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
 	Sizes MicrovmCheckpointSizeArrayInput
+	// The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+	Source MicrovmCheckpointSourcePtrInput
 	// The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
 	Status pulumi.StringPtrInput
 }
@@ -175,17 +243,29 @@ func MicrovmCheckpointExists(ctx *pulumi.Context,
 
 type microvmCheckpointArgs struct {
 	// The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
-	MicrovmId string `pulumi:"microvmId"`
+	MicrovmId *string `pulumi:"microvmId"`
 	// A name for the checkpoint. Changing this forces a new checkpoint.
 	Name *string `pulumi:"name"`
+	// The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+	Region *string `pulumi:"region"`
+	// The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+	Sizes []MicrovmCheckpointSize `pulumi:"sizes"`
+	// The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+	Source *MicrovmCheckpointSource `pulumi:"source"`
 }
 
 // The set of arguments for constructing a MicrovmCheckpoint resource.
 type MicrovmCheckpointArgs struct {
 	// The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
-	MicrovmId pulumi.StringInput
+	MicrovmId pulumi.StringPtrInput
 	// A name for the checkpoint. Changing this forces a new checkpoint.
 	Name pulumi.StringPtrInput
+	// The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+	Region pulumi.StringPtrInput
+	// The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+	Sizes MicrovmCheckpointSizeArrayInput
+	// The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+	Source MicrovmCheckpointSourcePtrInput
 }
 
 func (MicrovmCheckpointArgs) ElementType() reflect.Type {
@@ -285,17 +365,22 @@ func (o MicrovmCheckpointOutput) DiskBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v *MicrovmCheckpoint) pulumi.IntOutput { return v.DiskBytes }).(pulumi.IntOutput)
 }
 
+// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+func (o MicrovmCheckpointOutput) FailureReason() pulumi.StringOutput {
+	return o.ApplyT(func(v *MicrovmCheckpoint) pulumi.StringOutput { return v.FailureReason }).(pulumi.StringOutput)
+}
+
 // The size of the persisted memory image in bytes.
 func (o MicrovmCheckpointOutput) MemoryBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v *MicrovmCheckpoint) pulumi.IntOutput { return v.MemoryBytes }).(pulumi.IntOutput)
 }
 
 // The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
-func (o MicrovmCheckpointOutput) MicrovmId() pulumi.StringOutput {
-	return o.ApplyT(func(v *MicrovmCheckpoint) pulumi.StringOutput { return v.MicrovmId }).(pulumi.StringOutput)
+func (o MicrovmCheckpointOutput) MicrovmId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MicrovmCheckpoint) pulumi.StringPtrOutput { return v.MicrovmId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the MicroVM the checkpoint was captured from.
+// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 func (o MicrovmCheckpointOutput) MicrovmName() pulumi.StringOutput {
 	return o.ApplyT(func(v *MicrovmCheckpoint) pulumi.StringOutput { return v.MicrovmName }).(pulumi.StringOutput)
 }
@@ -305,14 +390,24 @@ func (o MicrovmCheckpointOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *MicrovmCheckpoint) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The slug of the region the checkpoint is stored in.
+// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+func (o MicrovmCheckpointOutput) OciRef() pulumi.StringOutput {
+	return o.ApplyT(func(v *MicrovmCheckpoint) pulumi.StringOutput { return v.OciRef }).(pulumi.StringOutput)
+}
+
+// The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
 func (o MicrovmCheckpointOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *MicrovmCheckpoint) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+// The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
 func (o MicrovmCheckpointOutput) Sizes() MicrovmCheckpointSizeArrayOutput {
 	return o.ApplyT(func(v *MicrovmCheckpoint) MicrovmCheckpointSizeArrayOutput { return v.Sizes }).(MicrovmCheckpointSizeArrayOutput)
+}
+
+// The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+func (o MicrovmCheckpointOutput) Source() MicrovmCheckpointSourcePtrOutput {
+	return o.ApplyT(func(v *MicrovmCheckpoint) MicrovmCheckpointSourcePtrOutput { return v.Source }).(MicrovmCheckpointSourcePtrOutput)
 }
 
 // The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.

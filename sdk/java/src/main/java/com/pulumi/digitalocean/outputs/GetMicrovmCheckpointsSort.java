@@ -19,8 +19,8 @@ public final class GetMicrovmCheckpointsSort {
     private @Nullable String direction;
     /**
      * @return Sort the checkpoints by this key. This may be one of `id`,
-     * `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-     * `diskBytes`, or `createdAt`.
+     * `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      * 
      */
     private String key;
@@ -35,8 +35,8 @@ public final class GetMicrovmCheckpointsSort {
     }
     /**
      * @return Sort the checkpoints by this key. This may be one of `id`,
-     * `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-     * `diskBytes`, or `createdAt`.
+     * `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      * 
      */
     public String key() {

@@ -113,7 +113,7 @@ export interface GetKubernetesClusterResult {
      */
     readonly isolatedWorkers: boolean;
     /**
-     * A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+     * A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. To read credentials without storing them, use the [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource instead of this data source:
      */
     readonly kubeConfigs: outputs.GetKubernetesClusterKubeConfig[];
     readonly kubeconfigExpireSeconds?: number;
