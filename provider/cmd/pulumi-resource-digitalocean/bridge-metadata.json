@@ -1518,6 +1518,16 @@
                 "fields": {
                     "size": {
                         "maxItemsOne": false
+                    },
+                    "source": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "registry_credential": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -4502,6 +4512,11 @@
             "digitalocean_kubernetes_cluster": {
                 "maxItemsOneOverrides": {
                     "sso": false
+                }
+            },
+            "digitalocean_microvm_checkpoint": {
+                "maxItemsOneOverrides": {
+                    "size": false
                 }
             },
             "digitalocean_vpc_nat_gateway": {
