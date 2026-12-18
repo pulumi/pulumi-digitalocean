@@ -582,14 +582,14 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.isolatedWorkers);
     }
     /**
-     * A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+     * A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
      * 
      */
     @Export(name="kubeConfigs", refs={List.class,KubernetesClusterKubeConfig.class}, tree="[0,1]")
     private Output<List<KubernetesClusterKubeConfig>> kubeConfigs;
 
     /**
-     * @return A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+     * @return A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
      * 
      */
     public Output<List<KubernetesClusterKubeConfig>> kubeConfigs() {

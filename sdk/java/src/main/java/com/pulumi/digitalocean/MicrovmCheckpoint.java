@@ -11,14 +11,17 @@ import com.pulumi.digitalocean.MicrovmCheckpointArgs;
 import com.pulumi.digitalocean.Utilities;
 import com.pulumi.digitalocean.inputs.MicrovmCheckpointState;
 import com.pulumi.digitalocean.outputs.MicrovmCheckpointSize;
+import com.pulumi.digitalocean.outputs.MicrovmCheckpointSource;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
  * Provides a DigitalOcean MicroVM checkpoint resource. A checkpoint captures the
- * memory and disk state of a running MicroVM, and can be used as the source of a
+ * memory and disk state of a running MicroVM, or holds a container image that was
+ * pulled and unpacked but not started. Either kind can be used as the source of a
  * new `digitalocean.Microvm`.
  * 
  * &gt; **Note:** MicroVMs are in public preview.
@@ -73,6 +76,68 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### From An Image
+ * 
+ * A checkpoint prepared from an image fixes the image, region, and size. Each
+ * MicroVM created from it starts the container with no image pull, and sets its
+ * own environment, entrypoint, command, and ports.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.digitalocean.MicrovmCheckpoint;
+ * import com.pulumi.digitalocean.MicrovmCheckpointArgs;
+ * import com.pulumi.digitalocean.inputs.MicrovmCheckpointSizeArgs;
+ * import com.pulumi.digitalocean.inputs.MicrovmCheckpointSourceArgs;
+ * import com.pulumi.digitalocean.inputs.MicrovmCheckpointSourceRegistryCredentialArgs;
+ * import com.pulumi.digitalocean.Microvm;
+ * import com.pulumi.digitalocean.MicrovmArgs;
+ * import com.pulumi.digitalocean.inputs.MicrovmSourceArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var app = new MicrovmCheckpoint("app", MicrovmCheckpointArgs.builder()
+ *             .name("app-v1")
+ *             .region("nyc3")
+ *             .sizes(MicrovmCheckpointSizeArgs.builder()
+ *                 .cpu(2)
+ *                 .memory(4096)
+ *                 .build())
+ *             .source(MicrovmCheckpointSourceArgs.builder()
+ *                 .ociRef("registry.example.com/app:v1")
+ *                 .registryCredential(MicrovmCheckpointSourceRegistryCredentialArgs.builder()
+ *                     .username("robot")
+ *                     .passwordWo(registryPassword)
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *         var appMicrovm = new Microvm("appMicrovm", MicrovmArgs.builder()
+ *             .name("app-1")
+ *             .source(MicrovmSourceArgs.builder()
+ *                 .checkpointId(app.id())
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * A MicroVM checkpoint can be imported using its `id`, e.g.
@@ -113,6 +178,20 @@ public class MicrovmCheckpoint extends com.pulumi.resources.CustomResource {
         return this.diskBytes;
     }
     /**
+     * Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+     * 
+     */
+    @Export(name="failureReason", refs={String.class}, tree="[0]")
+    private Output<String> failureReason;
+
+    /**
+     * @return Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+     * 
+     */
+    public Output<String> failureReason() {
+        return this.failureReason;
+    }
+    /**
      * The size of the persisted memory image in bytes.
      * 
      */
@@ -131,24 +210,24 @@ public class MicrovmCheckpoint extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="microvmId", refs={String.class}, tree="[0]")
-    private Output<String> microvmId;
+    private Output</* @Nullable */ String> microvmId;
 
     /**
      * @return The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
      * 
      */
-    public Output<String> microvmId() {
-        return this.microvmId;
+    public Output<Optional<String>> microvmId() {
+        return Codegen.optional(this.microvmId);
     }
     /**
-     * The name of the MicroVM the checkpoint was captured from.
+     * The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      * 
      */
     @Export(name="microvmName", refs={String.class}, tree="[0]")
     private Output<String> microvmName;
 
     /**
-     * @return The name of the MicroVM the checkpoint was captured from.
+     * @return The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      * 
      */
     public Output<String> microvmName() {
@@ -169,32 +248,60 @@ public class MicrovmCheckpoint extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The slug of the region the checkpoint is stored in.
+     * The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+     * 
+     */
+    @Export(name="ociRef", refs={String.class}, tree="[0]")
+    private Output<String> ociRef;
+
+    /**
+     * @return The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+     * 
+     */
+    public Output<String> ociRef() {
+        return this.ociRef;
+    }
+    /**
+     * The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
      * 
      */
     @Export(name="region", refs={String.class}, tree="[0]")
     private Output<String> region;
 
     /**
-     * @return The slug of the region the checkpoint is stored in.
+     * @return The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
      * 
      */
     public Output<String> region() {
         return this.region;
     }
     /**
-     * The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+     * The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
      * 
      */
     @Export(name="sizes", refs={List.class,MicrovmCheckpointSize.class}, tree="[0,1]")
     private Output<List<MicrovmCheckpointSize>> sizes;
 
     /**
-     * @return The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+     * @return The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
      * 
      */
     public Output<List<MicrovmCheckpointSize>> sizes() {
         return this.sizes;
+    }
+    /**
+     * The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+     * 
+     */
+    @Export(name="source", refs={MicrovmCheckpointSource.class}, tree="[0]")
+    private Output</* @Nullable */ MicrovmCheckpointSource> source;
+
+    /**
+     * @return The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+     * 
+     */
+    public Output<Optional<MicrovmCheckpointSource>> source() {
+        return Codegen.optional(this.source);
     }
     /**
      * The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
@@ -223,7 +330,7 @@ public class MicrovmCheckpoint extends com.pulumi.resources.CustomResource {
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public MicrovmCheckpoint(java.lang.String name, MicrovmCheckpointArgs args) {
+    public MicrovmCheckpoint(java.lang.String name, @Nullable MicrovmCheckpointArgs args) {
         this(name, args, null);
     }
     /**
@@ -232,7 +339,7 @@ public class MicrovmCheckpoint extends com.pulumi.resources.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public MicrovmCheckpoint(java.lang.String name, MicrovmCheckpointArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public MicrovmCheckpoint(java.lang.String name, @Nullable MicrovmCheckpointArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("digitalocean:index/microvmCheckpoint:MicrovmCheckpoint", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -240,7 +347,7 @@ public class MicrovmCheckpoint extends com.pulumi.resources.CustomResource {
         super("digitalocean:index/microvmCheckpoint:MicrovmCheckpoint", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static MicrovmCheckpointArgs makeArgs(MicrovmCheckpointArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static MicrovmCheckpointArgs makeArgs(@Nullable MicrovmCheckpointArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

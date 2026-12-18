@@ -13,6 +13,299 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetAppSpecJobLogDestinationDatadog struct {
+	// Datadog API key.
+	ApiKey string `pulumi:"apiKey"`
+	// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+	Endpoint *string `pulumi:"endpoint"`
+}
+
+// GetAppSpecJobLogDestinationDatadogInput is an input type that accepts GetAppSpecJobLogDestinationDatadogArgs and GetAppSpecJobLogDestinationDatadogOutput values.
+// You can construct a concrete instance of `GetAppSpecJobLogDestinationDatadogInput` via:
+//
+//	GetAppSpecJobLogDestinationDatadogArgs{...}
+type GetAppSpecJobLogDestinationDatadogInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobLogDestinationDatadogOutput() GetAppSpecJobLogDestinationDatadogOutput
+	ToGetAppSpecJobLogDestinationDatadogOutputWithContext(context.Context) GetAppSpecJobLogDestinationDatadogOutput
+}
+
+type GetAppSpecJobLogDestinationDatadogArgs struct {
+	// Datadog API key.
+	ApiKey pulumi.StringInput `pulumi:"apiKey"`
+	// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
+}
+
+func (GetAppSpecJobLogDestinationDatadogArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobLogDestinationDatadog)(nil)).Elem()
+}
+
+func (i GetAppSpecJobLogDestinationDatadogArgs) ToGetAppSpecJobLogDestinationDatadogOutput() GetAppSpecJobLogDestinationDatadogOutput {
+	return i.ToGetAppSpecJobLogDestinationDatadogOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobLogDestinationDatadogArgs) ToGetAppSpecJobLogDestinationDatadogOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationDatadogOutput)
+}
+
+func (i GetAppSpecJobLogDestinationDatadogArgs) ToGetAppSpecJobLogDestinationDatadogPtrOutput() GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return i.ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobLogDestinationDatadogArgs) ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationDatadogOutput).ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobLogDestinationDatadogPtrInput is an input type that accepts GetAppSpecJobLogDestinationDatadogArgs, GetAppSpecJobLogDestinationDatadogPtr and GetAppSpecJobLogDestinationDatadogPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobLogDestinationDatadogPtrInput` via:
+//
+//	        GetAppSpecJobLogDestinationDatadogArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobLogDestinationDatadogPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobLogDestinationDatadogPtrOutput() GetAppSpecJobLogDestinationDatadogPtrOutput
+	ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(context.Context) GetAppSpecJobLogDestinationDatadogPtrOutput
+}
+
+type getAppSpecJobLogDestinationDatadogPtrType GetAppSpecJobLogDestinationDatadogArgs
+
+func GetAppSpecJobLogDestinationDatadogPtr(v *GetAppSpecJobLogDestinationDatadogArgs) GetAppSpecJobLogDestinationDatadogPtrInput {
+	return (*getAppSpecJobLogDestinationDatadogPtrType)(v)
+}
+
+func (*getAppSpecJobLogDestinationDatadogPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobLogDestinationDatadog)(nil)).Elem()
+}
+
+func (i *getAppSpecJobLogDestinationDatadogPtrType) ToGetAppSpecJobLogDestinationDatadogPtrOutput() GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return i.ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobLogDestinationDatadogPtrType) ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationDatadogPtrOutput)
+}
+
+type GetAppSpecJobLogDestinationDatadogOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobLogDestinationDatadogOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobLogDestinationDatadog)(nil)).Elem()
+}
+
+func (o GetAppSpecJobLogDestinationDatadogOutput) ToGetAppSpecJobLogDestinationDatadogOutput() GetAppSpecJobLogDestinationDatadogOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationDatadogOutput) ToGetAppSpecJobLogDestinationDatadogOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationDatadogOutput) ToGetAppSpecJobLogDestinationDatadogPtrOutput() GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return o.ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobLogDestinationDatadogOutput) ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobLogDestinationDatadog) *GetAppSpecJobLogDestinationDatadog {
+		return &v
+	}).(GetAppSpecJobLogDestinationDatadogPtrOutput)
+}
+
+// Datadog API key.
+func (o GetAppSpecJobLogDestinationDatadogOutput) ApiKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestinationDatadog) string { return v.ApiKey }).(pulumi.StringOutput)
+}
+
+// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+func (o GetAppSpecJobLogDestinationDatadogOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestinationDatadog) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobLogDestinationDatadogPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobLogDestinationDatadogPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobLogDestinationDatadog)(nil)).Elem()
+}
+
+func (o GetAppSpecJobLogDestinationDatadogPtrOutput) ToGetAppSpecJobLogDestinationDatadogPtrOutput() GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationDatadogPtrOutput) ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationDatadogPtrOutput) Elem() GetAppSpecJobLogDestinationDatadogOutput {
+	return o.ApplyT(func(v *GetAppSpecJobLogDestinationDatadog) GetAppSpecJobLogDestinationDatadog {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobLogDestinationDatadog
+		return ret
+	}).(GetAppSpecJobLogDestinationDatadogOutput)
+}
+
+// Datadog API key.
+func (o GetAppSpecJobLogDestinationDatadogPtrOutput) ApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobLogDestinationDatadog) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ApiKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+func (o GetAppSpecJobLogDestinationDatadogPtrOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobLogDestinationDatadog) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Endpoint
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobLogDestinationLogtail struct {
+	// Logtail token.
+	Token string `pulumi:"token"`
+}
+
+// GetAppSpecJobLogDestinationLogtailInput is an input type that accepts GetAppSpecJobLogDestinationLogtailArgs and GetAppSpecJobLogDestinationLogtailOutput values.
+// You can construct a concrete instance of `GetAppSpecJobLogDestinationLogtailInput` via:
+//
+//	GetAppSpecJobLogDestinationLogtailArgs{...}
+type GetAppSpecJobLogDestinationLogtailInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobLogDestinationLogtailOutput() GetAppSpecJobLogDestinationLogtailOutput
+	ToGetAppSpecJobLogDestinationLogtailOutputWithContext(context.Context) GetAppSpecJobLogDestinationLogtailOutput
+}
+
+type GetAppSpecJobLogDestinationLogtailArgs struct {
+	// Logtail token.
+	Token pulumi.StringInput `pulumi:"token"`
+}
+
+func (GetAppSpecJobLogDestinationLogtailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobLogDestinationLogtail)(nil)).Elem()
+}
+
+func (i GetAppSpecJobLogDestinationLogtailArgs) ToGetAppSpecJobLogDestinationLogtailOutput() GetAppSpecJobLogDestinationLogtailOutput {
+	return i.ToGetAppSpecJobLogDestinationLogtailOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobLogDestinationLogtailArgs) ToGetAppSpecJobLogDestinationLogtailOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationLogtailOutput)
+}
+
+func (i GetAppSpecJobLogDestinationLogtailArgs) ToGetAppSpecJobLogDestinationLogtailPtrOutput() GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return i.ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobLogDestinationLogtailArgs) ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationLogtailOutput).ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobLogDestinationLogtailPtrInput is an input type that accepts GetAppSpecJobLogDestinationLogtailArgs, GetAppSpecJobLogDestinationLogtailPtr and GetAppSpecJobLogDestinationLogtailPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobLogDestinationLogtailPtrInput` via:
+//
+//	        GetAppSpecJobLogDestinationLogtailArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobLogDestinationLogtailPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobLogDestinationLogtailPtrOutput() GetAppSpecJobLogDestinationLogtailPtrOutput
+	ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(context.Context) GetAppSpecJobLogDestinationLogtailPtrOutput
+}
+
+type getAppSpecJobLogDestinationLogtailPtrType GetAppSpecJobLogDestinationLogtailArgs
+
+func GetAppSpecJobLogDestinationLogtailPtr(v *GetAppSpecJobLogDestinationLogtailArgs) GetAppSpecJobLogDestinationLogtailPtrInput {
+	return (*getAppSpecJobLogDestinationLogtailPtrType)(v)
+}
+
+func (*getAppSpecJobLogDestinationLogtailPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobLogDestinationLogtail)(nil)).Elem()
+}
+
+func (i *getAppSpecJobLogDestinationLogtailPtrType) ToGetAppSpecJobLogDestinationLogtailPtrOutput() GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return i.ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobLogDestinationLogtailPtrType) ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationLogtailPtrOutput)
+}
+
+type GetAppSpecJobLogDestinationLogtailOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobLogDestinationLogtailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobLogDestinationLogtail)(nil)).Elem()
+}
+
+func (o GetAppSpecJobLogDestinationLogtailOutput) ToGetAppSpecJobLogDestinationLogtailOutput() GetAppSpecJobLogDestinationLogtailOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationLogtailOutput) ToGetAppSpecJobLogDestinationLogtailOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationLogtailOutput) ToGetAppSpecJobLogDestinationLogtailPtrOutput() GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return o.ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobLogDestinationLogtailOutput) ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobLogDestinationLogtail) *GetAppSpecJobLogDestinationLogtail {
+		return &v
+	}).(GetAppSpecJobLogDestinationLogtailPtrOutput)
+}
+
+// Logtail token.
+func (o GetAppSpecJobLogDestinationLogtailOutput) Token() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestinationLogtail) string { return v.Token }).(pulumi.StringOutput)
+}
+
+type GetAppSpecJobLogDestinationLogtailPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobLogDestinationLogtailPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobLogDestinationLogtail)(nil)).Elem()
+}
+
+func (o GetAppSpecJobLogDestinationLogtailPtrOutput) ToGetAppSpecJobLogDestinationLogtailPtrOutput() GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationLogtailPtrOutput) ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationLogtailPtrOutput) Elem() GetAppSpecJobLogDestinationLogtailOutput {
+	return o.ApplyT(func(v *GetAppSpecJobLogDestinationLogtail) GetAppSpecJobLogDestinationLogtail {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobLogDestinationLogtail
+		return ret
+	}).(GetAppSpecJobLogDestinationLogtailOutput)
+}
+
+// Logtail token.
+func (o GetAppSpecJobLogDestinationLogtailPtrOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobLogDestinationLogtail) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetAppSpecJobLogDestinationOpenSearch struct {
 	// OpenSearch basic auth
 	BasicAuth GetAppSpecJobLogDestinationOpenSearchBasicAuth `pulumi:"basicAuth"`
@@ -38712,9 +39005,9 @@ func (o GetKubernetesClusterCorednsAutoscalerPtrOutput) Enabled() pulumi.BoolPtr
 }
 
 type GetKubernetesClusterKubeConfig struct {
-	// The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+	// The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 	ClientCertificate string `pulumi:"clientCertificate"`
-	// The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+	// The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 	ClientKey string `pulumi:"clientKey"`
 	// The base64 encoded public certificate for the cluster's certificate authority.
 	ClusterCaCertificate string `pulumi:"clusterCaCertificate"`
@@ -38740,9 +39033,9 @@ type GetKubernetesClusterKubeConfigInput interface {
 }
 
 type GetKubernetesClusterKubeConfigArgs struct {
-	// The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+	// The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 	ClientCertificate pulumi.StringInput `pulumi:"clientCertificate"`
-	// The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+	// The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 	ClientKey pulumi.StringInput `pulumi:"clientKey"`
 	// The base64 encoded public certificate for the cluster's certificate authority.
 	ClusterCaCertificate pulumi.StringInput `pulumi:"clusterCaCertificate"`
@@ -38807,12 +39100,12 @@ func (o GetKubernetesClusterKubeConfigOutput) ToGetKubernetesClusterKubeConfigOu
 	return o
 }
 
-// The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+// The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 func (o GetKubernetesClusterKubeConfigOutput) ClientCertificate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesClusterKubeConfig) string { return v.ClientCertificate }).(pulumi.StringOutput)
 }
 
-// The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+// The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 func (o GetKubernetesClusterKubeConfigOutput) ClientKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesClusterKubeConfig) string { return v.ClientKey }).(pulumi.StringOutput)
 }
@@ -41349,16 +41642,20 @@ type GetMicrovmCheckpointsCheckpoint struct {
 	CreatedAt string `pulumi:"createdAt"`
 	// The size of the persisted disk image in bytes.
 	DiskBytes int `pulumi:"diskBytes"`
+	// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+	FailureReason string `pulumi:"failureReason"`
 	// The ID of the checkpoint.
 	Id string `pulumi:"id"`
 	// The size of the persisted memory image in bytes.
 	MemoryBytes int `pulumi:"memoryBytes"`
 	// Only return checkpoints captured from this MicroVM.
 	MicrovmId string `pulumi:"microvmId"`
-	// The name of the MicroVM the checkpoint was captured from.
+	// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 	MicrovmName string `pulumi:"microvmName"`
 	// The name of the checkpoint.
 	Name string `pulumi:"name"`
+	// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+	OciRef string `pulumi:"ociRef"`
 	// The slug of the region the checkpoint is stored in.
 	Region string `pulumi:"region"`
 	// The size a MicroVM restored from this checkpoint inherits (`cpu`, `memory`, `disk`). Empty when the checkpoint does not record one.
@@ -41383,16 +41680,20 @@ type GetMicrovmCheckpointsCheckpointArgs struct {
 	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
 	// The size of the persisted disk image in bytes.
 	DiskBytes pulumi.IntInput `pulumi:"diskBytes"`
+	// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+	FailureReason pulumi.StringInput `pulumi:"failureReason"`
 	// The ID of the checkpoint.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The size of the persisted memory image in bytes.
 	MemoryBytes pulumi.IntInput `pulumi:"memoryBytes"`
 	// Only return checkpoints captured from this MicroVM.
 	MicrovmId pulumi.StringInput `pulumi:"microvmId"`
-	// The name of the MicroVM the checkpoint was captured from.
+	// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 	MicrovmName pulumi.StringInput `pulumi:"microvmName"`
 	// The name of the checkpoint.
 	Name pulumi.StringInput `pulumi:"name"`
+	// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+	OciRef pulumi.StringInput `pulumi:"ociRef"`
 	// The slug of the region the checkpoint is stored in.
 	Region pulumi.StringInput `pulumi:"region"`
 	// The size a MicroVM restored from this checkpoint inherits (`cpu`, `memory`, `disk`). Empty when the checkpoint does not record one.
@@ -41462,6 +41763,11 @@ func (o GetMicrovmCheckpointsCheckpointOutput) DiskBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) int { return v.DiskBytes }).(pulumi.IntOutput)
 }
 
+// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+func (o GetMicrovmCheckpointsCheckpointOutput) FailureReason() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.FailureReason }).(pulumi.StringOutput)
+}
+
 // The ID of the checkpoint.
 func (o GetMicrovmCheckpointsCheckpointOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.Id }).(pulumi.StringOutput)
@@ -41477,7 +41783,7 @@ func (o GetMicrovmCheckpointsCheckpointOutput) MicrovmId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.MicrovmId }).(pulumi.StringOutput)
 }
 
-// The name of the MicroVM the checkpoint was captured from.
+// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 func (o GetMicrovmCheckpointsCheckpointOutput) MicrovmName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.MicrovmName }).(pulumi.StringOutput)
 }
@@ -41485,6 +41791,11 @@ func (o GetMicrovmCheckpointsCheckpointOutput) MicrovmName() pulumi.StringOutput
 // The name of the checkpoint.
 func (o GetMicrovmCheckpointsCheckpointOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+func (o GetMicrovmCheckpointsCheckpointOutput) OciRef() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.OciRef }).(pulumi.StringOutput)
 }
 
 // The slug of the region the checkpoint is stored in.
@@ -41642,8 +41953,8 @@ type GetMicrovmCheckpointsFilter struct {
 	// `values` instead of just one or more of them.
 	All *bool `pulumi:"all"`
 	// Filter the checkpoints by this key. This may be one of
-	// `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-	// `memoryBytes`, `diskBytes`, or `createdAt`.
+	// `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+	// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 	Key string `pulumi:"key"`
 	// One of `exact` (default), `re`, or `substring`.
 	MatchBy *string `pulumi:"matchBy"`
@@ -41667,8 +41978,8 @@ type GetMicrovmCheckpointsFilterArgs struct {
 	// `values` instead of just one or more of them.
 	All pulumi.BoolPtrInput `pulumi:"all"`
 	// Filter the checkpoints by this key. This may be one of
-	// `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-	// `memoryBytes`, `diskBytes`, or `createdAt`.
+	// `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+	// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 	Key pulumi.StringInput `pulumi:"key"`
 	// One of `exact` (default), `re`, or `substring`.
 	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
@@ -41734,8 +42045,8 @@ func (o GetMicrovmCheckpointsFilterOutput) All() pulumi.BoolPtrOutput {
 }
 
 // Filter the checkpoints by this key. This may be one of
-// `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-// `memoryBytes`, `diskBytes`, or `createdAt`.
+// `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 func (o GetMicrovmCheckpointsFilterOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsFilter) string { return v.Key }).(pulumi.StringOutput)
 }
@@ -41774,8 +42085,8 @@ type GetMicrovmCheckpointsSort struct {
 	// The sort direction. This may be either `asc` or `desc`.
 	Direction *string `pulumi:"direction"`
 	// Sort the checkpoints by this key. This may be one of `id`,
-	// `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-	// `diskBytes`, or `createdAt`.
+	// `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+	// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 	Key string `pulumi:"key"`
 }
 
@@ -41794,8 +42105,8 @@ type GetMicrovmCheckpointsSortArgs struct {
 	// The sort direction. This may be either `asc` or `desc`.
 	Direction pulumi.StringPtrInput `pulumi:"direction"`
 	// Sort the checkpoints by this key. This may be one of `id`,
-	// `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-	// `diskBytes`, or `createdAt`.
+	// `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+	// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 	Key pulumi.StringInput `pulumi:"key"`
 }
 
@@ -41856,8 +42167,8 @@ func (o GetMicrovmCheckpointsSortOutput) Direction() pulumi.StringPtrOutput {
 }
 
 // Sort the checkpoints by this key. This may be one of `id`,
-// `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-// `diskBytes`, or `createdAt`.
+// `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 func (o GetMicrovmCheckpointsSortOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsSort) string { return v.Key }).(pulumi.StringOutput)
 }
@@ -47637,6 +47948,10 @@ func (o GetVpcNatGatewayVpcArrayOutput) Index(i pulumi.IntInput) GetVpcNatGatewa
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationDatadogInput)(nil)).Elem(), GetAppSpecJobLogDestinationDatadogArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationDatadogPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationDatadogArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationLogtailInput)(nil)).Elem(), GetAppSpecJobLogDestinationLogtailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationLogtailPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationLogtailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchInput)(nil)).Elem(), GetAppSpecJobLogDestinationOpenSearchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationOpenSearchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchBasicAuthInput)(nil)).Elem(), GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs{})
@@ -48273,6 +48588,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcNatGatewayEgressPublicGatewayArrayInput)(nil)).Elem(), GetVpcNatGatewayEgressPublicGatewayArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcNatGatewayVpcInput)(nil)).Elem(), GetVpcNatGatewayVpcArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcNatGatewayVpcArrayInput)(nil)).Elem(), GetVpcNatGatewayVpcArray{})
+	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationDatadogOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationDatadogPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationLogtailOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationLogtailPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOpenSearchOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOpenSearchPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput{})

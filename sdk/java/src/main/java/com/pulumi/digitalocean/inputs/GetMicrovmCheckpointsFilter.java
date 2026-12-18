@@ -36,8 +36,8 @@ public final class GetMicrovmCheckpointsFilter extends com.pulumi.resources.Invo
 
     /**
      * Filter the checkpoints by this key. This may be one of
-     * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-     * `memoryBytes`, `diskBytes`, or `createdAt`.
+     * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      * 
      */
     @Import(name="key", required=true)
@@ -45,8 +45,8 @@ public final class GetMicrovmCheckpointsFilter extends com.pulumi.resources.Invo
 
     /**
      * @return Filter the checkpoints by this key. This may be one of
-     * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-     * `memoryBytes`, `diskBytes`, or `createdAt`.
+     * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      * 
      */
     public String key() {
@@ -124,8 +124,8 @@ public final class GetMicrovmCheckpointsFilter extends com.pulumi.resources.Invo
 
         /**
          * @param key Filter the checkpoints by this key. This may be one of
-         * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-         * `memoryBytes`, `diskBytes`, or `createdAt`.
+         * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+         * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
          * 
          * @return builder
          * 

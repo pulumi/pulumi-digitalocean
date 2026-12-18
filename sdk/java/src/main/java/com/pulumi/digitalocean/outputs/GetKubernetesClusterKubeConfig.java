@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesClusterKubeConfig {
     /**
-     * @return The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * @return The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      * 
      */
     private String clientCertificate;
     /**
-     * @return The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * @return The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      * 
      */
     private String clientKey;
@@ -48,14 +48,14 @@ public final class GetKubernetesClusterKubeConfig {
 
     private GetKubernetesClusterKubeConfig() {}
     /**
-     * @return The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * @return The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      * 
      */
     public String clientCertificate() {
         return this.clientCertificate;
     }
     /**
-     * @return The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * @return The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      * 
      */
     public String clientKey() {

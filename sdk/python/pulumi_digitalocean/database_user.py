@@ -247,6 +247,8 @@ class DatabaseUser(pulumi.CustomResource):
 
         > **NOTE:** Any new users created will always have `normal` role, only the default user that comes with database cluster creation has `primary` role. Additional permissions must be managed manually.
 
+        > **NOTE:** This resource stores the generated database user `password` in the Terraform state. The [`DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource can read credentials without storing them, but creating a user with this resource still stores the generated password.
+
         ## Example Usage
 
         ### Create a new PostgreSQL database user
@@ -354,6 +356,8 @@ class DatabaseUser(pulumi.CustomResource):
         Provides a DigitalOcean database user resource. When creating a new database cluster, a default admin user with name `doadmin` will be created. Then, this resource can be used to provide additional normal users inside the cluster.
 
         > **NOTE:** Any new users created will always have `normal` role, only the default user that comes with database cluster creation has `primary` role. Additional permissions must be managed manually.
+
+        > **NOTE:** This resource stores the generated database user `password` in the Terraform state. The [`DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource can read credentials without storing them, but creating a user with this resource still stores the generated password.
 
         ## Example Usage
 

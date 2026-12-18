@@ -12,12 +12,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class KubernetesClusterKubeConfig {
     /**
-     * @return The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * @return The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      * 
      */
     private @Nullable String clientCertificate;
     /**
-     * @return The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * @return The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      * 
      */
     private @Nullable String clientKey;
@@ -49,14 +49,14 @@ public final class KubernetesClusterKubeConfig {
 
     private KubernetesClusterKubeConfig() {}
     /**
-     * @return The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * @return The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      * 
      */
     public Optional<String> clientCertificate() {
         return Optional.ofNullable(this.clientCertificate);
     }
     /**
-     * @return The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * @return The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      * 
      */
     public Optional<String> clientKey() {

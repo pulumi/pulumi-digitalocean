@@ -16078,11 +16078,11 @@ export interface GetKubernetesClusterCorednsAutoscaler {
 
 export interface GetKubernetesClusterKubeConfig {
     /**
-     * The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      */
     clientCertificate: string;
     /**
-     * The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      */
     clientKey: string;
     /**
@@ -16410,6 +16410,10 @@ export interface GetMicrovmCheckpointsCheckpoint {
      */
     diskBytes: number;
     /**
+     * Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+     */
+    failureReason: string;
+    /**
      * The ID of the checkpoint.
      */
     id: string;
@@ -16422,13 +16426,17 @@ export interface GetMicrovmCheckpointsCheckpoint {
      */
     microvmId: string;
     /**
-     * The name of the MicroVM the checkpoint was captured from.
+     * The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      */
     microvmName: string;
     /**
      * The name of the checkpoint.
      */
     name: string;
+    /**
+     * The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+     */
+    ociRef: string;
     /**
      * The slug of the region the checkpoint is stored in.
      */
@@ -16466,8 +16474,8 @@ export interface GetMicrovmCheckpointsFilter {
     all?: boolean;
     /**
      * Filter the checkpoints by this key. This may be one of
-     * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-     * `memoryBytes`, `diskBytes`, or `createdAt`.
+     * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      */
     key: string;
     /**
@@ -16487,8 +16495,8 @@ export interface GetMicrovmCheckpointsSort {
     direction?: string;
     /**
      * Sort the checkpoints by this key. This may be one of `id`,
-     * `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-     * `diskBytes`, or `createdAt`.
+     * `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      */
     key: string;
 }
@@ -18682,11 +18690,11 @@ export interface KubernetesClusterInsights {
 
 export interface KubernetesClusterKubeConfig {
     /**
-     * The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      */
     clientCertificate: string;
     /**
-     * The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      */
     clientKey: string;
     /**
@@ -19102,6 +19110,29 @@ export interface MicrovmCheckpointSize {
      * The amount of memory in MiB.
      */
     memory: number;
+}
+
+export interface MicrovmCheckpointSource {
+    /**
+     * The OCI reference of the image. Changing this forces a new checkpoint.
+     */
+    ociRef: string;
+    /**
+     * The login for a private image in a registry other than DigitalOcean Container Registry. It is used for the one image pull and is never returned by the API, so changing it does not replace the checkpoint and an imported checkpoint has none.
+     */
+    registryCredential?: outputs.MicrovmCheckpointSourceRegistryCredential;
+}
+
+export interface MicrovmCheckpointSourceRegistryCredential {
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The registry password or token. It is sent once when the checkpoint is created and is never stored in the Terraform state or plan. Write-only arguments require Terraform 1.11 or later.
+     */
+    passwordWo: string;
+    /**
+     * The registry user name.
+     */
+    username: string;
 }
 
 export interface MicrovmEgressPolicy {

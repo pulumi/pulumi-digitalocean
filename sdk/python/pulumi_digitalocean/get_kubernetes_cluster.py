@@ -247,7 +247,7 @@ class GetKubernetesClusterResult:
     @pulumi.getter(name="kubeConfigs")
     def kube_configs(self) -> Sequence['outputs.GetKubernetesClusterKubeConfigResult']:
         """
-        A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+        A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. To read credentials without storing them, use the [`digitalocean_kubernetes_cluster_credentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource instead of this data source:
         """
         return pulumi.get(self, "kube_configs")
 

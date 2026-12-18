@@ -279,6 +279,8 @@ __all__ = [
     'LoadBalancerStickySessions',
     'MicrovmAutoPause',
     'MicrovmCheckpointSize',
+    'MicrovmCheckpointSource',
+    'MicrovmCheckpointSourceRegistryCredential',
     'MicrovmEgressPolicy',
     'MicrovmEgressPolicyRule',
     'MicrovmSize',
@@ -20194,8 +20196,8 @@ class KubernetesClusterKubeConfig(dict):
                  raw_config: Optional[_builtins.str] = None,
                  token: Optional[_builtins.str] = None):
         """
-        :param _builtins.str client_certificate: The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-        :param _builtins.str client_key: The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        :param _builtins.str client_certificate: The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        :param _builtins.str client_key: The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         :param _builtins.str cluster_ca_certificate: The base64 encoded public certificate for the cluster's certificate authority.
         :param _builtins.str expires_at: The date and time when the credentials will expire and need to be regenerated.
         :param _builtins.str host: The URL of the API server on the Kubernetes master node.
@@ -20221,7 +20223,7 @@ class KubernetesClusterKubeConfig(dict):
     @pulumi.getter(name="clientCertificate")
     def client_certificate(self) -> Optional[_builtins.str]:
         """
-        The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         """
         return pulumi.get(self, "client_certificate")
 
@@ -20229,7 +20231,7 @@ class KubernetesClusterKubeConfig(dict):
     @pulumi.getter(name="clientKey")
     def client_key(self) -> Optional[_builtins.str]:
         """
-        The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         """
         return pulumi.get(self, "client_key")
 
@@ -21592,28 +21594,34 @@ class MicrovmAutoPause(dict):
 @pulumi.output_type
 class MicrovmCheckpointSize(dict):
     def __init__(__self__, *,
-                 cpu: Optional[_builtins.int] = None,
-                 disk: Optional[_builtins.int] = None,
-                 memory: Optional[_builtins.int] = None):
+                 cpu: _builtins.int,
+                 memory: _builtins.int,
+                 disk: Optional[_builtins.int] = None):
         """
         :param _builtins.int cpu: The number of vCPUs.
-        :param _builtins.int disk: The size of the disk in GB.
         :param _builtins.int memory: The amount of memory in MiB.
+        :param _builtins.int disk: The size of the disk in GB.
         """
-        if cpu is not None:
-            pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory", memory)
         if disk is not None:
             pulumi.set(__self__, "disk", disk)
-        if memory is not None:
-            pulumi.set(__self__, "memory", memory)
 
     @_builtins.property
     @pulumi.getter
-    def cpu(self) -> Optional[_builtins.int]:
+    def cpu(self) -> _builtins.int:
         """
         The number of vCPUs.
         """
         return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter
+    def memory(self) -> _builtins.int:
+        """
+        The amount of memory in MiB.
+        """
+        return pulumi.get(self, "memory")
 
     @_builtins.property
     @pulumi.getter
@@ -21623,13 +21631,102 @@ class MicrovmCheckpointSize(dict):
         """
         return pulumi.get(self, "disk")
 
+
+@pulumi.output_type
+class MicrovmCheckpointSource(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "ociRef":
+            suggest = "oci_ref"
+        elif key == "registryCredential":
+            suggest = "registry_credential"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MicrovmCheckpointSource. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MicrovmCheckpointSource.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MicrovmCheckpointSource.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 oci_ref: _builtins.str,
+                 registry_credential: Optional['outputs.MicrovmCheckpointSourceRegistryCredential'] = None):
+        """
+        :param _builtins.str oci_ref: The OCI reference of the image. Changing this forces a new checkpoint.
+        :param 'MicrovmCheckpointSourceRegistryCredentialArgs' registry_credential: The login for a private image in a registry other than DigitalOcean Container Registry. It is used for the one image pull and is never returned by the API, so changing it does not replace the checkpoint and an imported checkpoint has none.
+        """
+        pulumi.set(__self__, "oci_ref", oci_ref)
+        if registry_credential is not None:
+            pulumi.set(__self__, "registry_credential", registry_credential)
+
+    @_builtins.property
+    @pulumi.getter(name="ociRef")
+    def oci_ref(self) -> _builtins.str:
+        """
+        The OCI reference of the image. Changing this forces a new checkpoint.
+        """
+        return pulumi.get(self, "oci_ref")
+
+    @_builtins.property
+    @pulumi.getter(name="registryCredential")
+    def registry_credential(self) -> Optional['outputs.MicrovmCheckpointSourceRegistryCredential']:
+        """
+        The login for a private image in a registry other than DigitalOcean Container Registry. It is used for the one image pull and is never returned by the API, so changing it does not replace the checkpoint and an imported checkpoint has none.
+        """
+        return pulumi.get(self, "registry_credential")
+
+
+@pulumi.output_type
+class MicrovmCheckpointSourceRegistryCredential(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "passwordWo":
+            suggest = "password_wo"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MicrovmCheckpointSourceRegistryCredential. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MicrovmCheckpointSourceRegistryCredential.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MicrovmCheckpointSourceRegistryCredential.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 password_wo: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The registry password or token. It is sent once when the checkpoint is created and is never stored in the Terraform state or plan. Write-only arguments require Terraform 1.11 or later.
+        :param _builtins.str username: The registry user name.
+        """
+        pulumi.set(__self__, "password_wo", password_wo)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> _builtins.str:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The registry password or token. It is sent once when the checkpoint is created and is never stored in the Terraform state or plan. Write-only arguments require Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "password_wo")
+
     @_builtins.property
     @pulumi.getter
-    def memory(self) -> Optional[_builtins.int]:
+    def username(self) -> _builtins.str:
         """
-        The amount of memory in MiB.
+        The registry user name.
         """
-        return pulumi.get(self, "memory")
+        return pulumi.get(self, "username")
 
 
 @pulumi.output_type
@@ -57144,8 +57241,8 @@ class GetKubernetesClusterKubeConfigResult(dict):
                  raw_config: _builtins.str,
                  token: _builtins.str):
         """
-        :param _builtins.str client_certificate: The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-        :param _builtins.str client_key: The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        :param _builtins.str client_certificate: The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        :param _builtins.str client_key: The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         :param _builtins.str cluster_ca_certificate: The base64 encoded public certificate for the cluster's certificate authority.
         :param _builtins.str expires_at: The date and time when the credentials will expire and need to be regenerated.
         :param _builtins.str host: The URL of the API server on the Kubernetes master node.
@@ -57164,7 +57261,7 @@ class GetKubernetesClusterKubeConfigResult(dict):
     @pulumi.getter(name="clientCertificate")
     def client_certificate(self) -> _builtins.str:
         """
-        The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         """
         return pulumi.get(self, "client_certificate")
 
@@ -57172,7 +57269,7 @@ class GetKubernetesClusterKubeConfigResult(dict):
     @pulumi.getter(name="clientKey")
     def client_key(self) -> _builtins.str:
         """
-        The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         """
         return pulumi.get(self, "client_key")
 
@@ -58041,33 +58138,39 @@ class GetMicrovmCheckpointsCheckpointResult(dict):
     def __init__(__self__, *,
                  created_at: _builtins.str,
                  disk_bytes: _builtins.int,
+                 failure_reason: _builtins.str,
                  id: _builtins.str,
                  memory_bytes: _builtins.int,
                  microvm_id: _builtins.str,
                  microvm_name: _builtins.str,
                  name: _builtins.str,
+                 oci_ref: _builtins.str,
                  region: _builtins.str,
                  sizes: Sequence['outputs.GetMicrovmCheckpointsCheckpointSizeResult'],
                  status: _builtins.str):
         """
         :param _builtins.str created_at: The date and time the checkpoint was created.
         :param _builtins.int disk_bytes: The size of the persisted disk image in bytes.
+        :param _builtins.str failure_reason: Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
         :param _builtins.str id: The ID of the checkpoint.
         :param _builtins.int memory_bytes: The size of the persisted memory image in bytes.
         :param _builtins.str microvm_id: Only return checkpoints captured from this MicroVM.
-        :param _builtins.str microvm_name: The name of the MicroVM the checkpoint was captured from.
+        :param _builtins.str microvm_name: The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         :param _builtins.str name: The name of the checkpoint.
+        :param _builtins.str oci_ref: The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
         :param _builtins.str region: The slug of the region the checkpoint is stored in.
         :param Sequence['GetMicrovmCheckpointsCheckpointSizeArgs'] sizes: The size a MicroVM restored from this checkpoint inherits (`cpu`, `memory`, `disk`). Empty when the checkpoint does not record one.
         :param _builtins.str status: The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "disk_bytes", disk_bytes)
+        pulumi.set(__self__, "failure_reason", failure_reason)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "memory_bytes", memory_bytes)
         pulumi.set(__self__, "microvm_id", microvm_id)
         pulumi.set(__self__, "microvm_name", microvm_name)
         pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "oci_ref", oci_ref)
         pulumi.set(__self__, "region", region)
         pulumi.set(__self__, "sizes", sizes)
         pulumi.set(__self__, "status", status)
@@ -58087,6 +58190,14 @@ class GetMicrovmCheckpointsCheckpointResult(dict):
         The size of the persisted disk image in bytes.
         """
         return pulumi.get(self, "disk_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="failureReason")
+    def failure_reason(self) -> _builtins.str:
+        """
+        Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+        """
+        return pulumi.get(self, "failure_reason")
 
     @_builtins.property
     @pulumi.getter
@@ -58116,7 +58227,7 @@ class GetMicrovmCheckpointsCheckpointResult(dict):
     @pulumi.getter(name="microvmName")
     def microvm_name(self) -> _builtins.str:
         """
-        The name of the MicroVM the checkpoint was captured from.
+        The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         """
         return pulumi.get(self, "microvm_name")
 
@@ -58127,6 +58238,14 @@ class GetMicrovmCheckpointsCheckpointResult(dict):
         The name of the checkpoint.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="ociRef")
+    def oci_ref(self) -> _builtins.str:
+        """
+        The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+        """
+        return pulumi.get(self, "oci_ref")
 
     @_builtins.property
     @pulumi.getter
@@ -58202,8 +58321,8 @@ class GetMicrovmCheckpointsFilterResult(dict):
                  match_by: Optional[_builtins.str] = None):
         """
         :param _builtins.str key: Filter the checkpoints by this key. This may be one of
-               `id`, `name`, `microvm_id`, `microvm_name`, `region`, `status`,
-               `memory_bytes`, `disk_bytes`, or `created_at`.
+               `id`, `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
+               `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
         :param Sequence[_builtins.str] values: A list of values to match against the `key` field.
         :param _builtins.bool all: Set to `true` to require that a field match all of the
                `values` instead of just one or more of them.
@@ -58221,8 +58340,8 @@ class GetMicrovmCheckpointsFilterResult(dict):
     def key(self) -> _builtins.str:
         """
         Filter the checkpoints by this key. This may be one of
-        `id`, `name`, `microvm_id`, `microvm_name`, `region`, `status`,
-        `memory_bytes`, `disk_bytes`, or `created_at`.
+        `id`, `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
+        `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
         """
         return pulumi.get(self, "key")
 
@@ -58259,8 +58378,8 @@ class GetMicrovmCheckpointsSortResult(dict):
                  direction: Optional[_builtins.str] = None):
         """
         :param _builtins.str key: Sort the checkpoints by this key. This may be one of `id`,
-               `name`, `microvm_id`, `microvm_name`, `region`, `status`, `memory_bytes`,
-               `disk_bytes`, or `created_at`.
+               `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
+               `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
         :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
@@ -58272,8 +58391,8 @@ class GetMicrovmCheckpointsSortResult(dict):
     def key(self) -> _builtins.str:
         """
         Sort the checkpoints by this key. This may be one of `id`,
-        `name`, `microvm_id`, `microvm_name`, `region`, `status`, `memory_bytes`,
-        `disk_bytes`, or `created_at`.
+        `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
+        `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
         """
         return pulumi.get(self, "key")
 

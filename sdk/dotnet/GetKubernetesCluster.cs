@@ -279,7 +279,7 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         public readonly bool IsolatedWorkers;
         /// <summary>
-        /// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `True`:
+        /// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `True`. These values are stored in the Terraform state. To read credentials without storing them, use the [`DigitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource instead of this data source:
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKubernetesClusterKubeConfigResult> KubeConfigs;
         public readonly int? KubeconfigExpireSeconds;
