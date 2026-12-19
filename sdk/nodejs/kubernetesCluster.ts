@@ -281,7 +281,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public readonly isolatedWorkers: pulumi.Output<boolean | undefined>;
     /**
-     * A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+     * A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
      */
     declare public /*out*/ readonly kubeConfigs: pulumi.Output<outputs.KubernetesClusterKubeConfig[]>;
     /**
@@ -558,7 +558,7 @@ export interface KubernetesClusterState {
      */
     isolatedWorkers?: pulumi.Input<boolean | undefined>;
     /**
-     * A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+     * A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
      */
     kubeConfigs?: pulumi.Input<pulumi.Input<inputs.KubernetesClusterKubeConfig>[] | undefined>;
     /**

@@ -14,11 +14,11 @@ namespace Pulumi.DigitalOcean.Outputs
     public sealed class GetKubernetesClusterKubeConfigResult
     {
         /// <summary>
-        /// The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        /// The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         /// </summary>
         public readonly string ClientCertificate;
         /// <summary>
-        /// The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        /// The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         /// </summary>
         public readonly string ClientKey;
         /// <summary>

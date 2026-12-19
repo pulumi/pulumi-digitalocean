@@ -16,6 +16,9 @@ type PartnerAttachment struct {
 	pulumi.CustomResourceState
 
 	Bgp PartnerAttachmentBgpOutput `pulumi:"bgp"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	BgpAuthKeyWo pulumi.StringPtrOutput `pulumi:"bgpAuthKeyWo"`
 	// The children uuids of Partner Attachment
 	Childrens pulumi.StringArrayOutput `pulumi:"childrens"`
 	// The connection bandwidth in Mbps
@@ -57,6 +60,13 @@ func NewPartnerAttachment(ctx *pulumi.Context,
 	if args.VpcIds == nil {
 		return nil, errors.New("invalid value for required argument 'VpcIds'")
 	}
+	if args.BgpAuthKeyWo != nil {
+		args.BgpAuthKeyWo = pulumi.ToSecret(args.BgpAuthKeyWo).(pulumi.StringPtrInput)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"bgpAuthKeyWo",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource PartnerAttachment
 	err := ctx.RegisterResource("digitalocean:index/partnerAttachment:PartnerAttachment", name, args, &resource, opts...)
@@ -81,6 +91,9 @@ func GetPartnerAttachment(ctx *pulumi.Context,
 // Input properties used for looking up and filtering PartnerAttachment resources.
 type partnerAttachmentState struct {
 	Bgp *PartnerAttachmentBgp `pulumi:"bgp"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	BgpAuthKeyWo *string `pulumi:"bgpAuthKeyWo"`
 	// The children uuids of Partner Attachment
 	Childrens []string `pulumi:"childrens"`
 	// The connection bandwidth in Mbps
@@ -105,6 +118,9 @@ type partnerAttachmentState struct {
 
 type PartnerAttachmentState struct {
 	Bgp PartnerAttachmentBgpPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	BgpAuthKeyWo pulumi.StringPtrInput
 	// The children uuids of Partner Attachment
 	Childrens pulumi.StringArrayInput
 	// The connection bandwidth in Mbps
@@ -139,6 +155,9 @@ func PartnerAttachmentExists(ctx *pulumi.Context,
 
 type partnerAttachmentArgs struct {
 	Bgp *PartnerAttachmentBgp `pulumi:"bgp"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	BgpAuthKeyWo *string `pulumi:"bgpAuthKeyWo"`
 	// The connection bandwidth in Mbps
 	ConnectionBandwidthInMbps int `pulumi:"connectionBandwidthInMbps"`
 	// The NaaS provider
@@ -158,6 +177,9 @@ type partnerAttachmentArgs struct {
 // The set of arguments for constructing a PartnerAttachment resource.
 type PartnerAttachmentArgs struct {
 	Bgp PartnerAttachmentBgpPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	BgpAuthKeyWo pulumi.StringPtrInput
 	// The connection bandwidth in Mbps
 	ConnectionBandwidthInMbps pulumi.IntInput
 	// The NaaS provider
@@ -263,6 +285,12 @@ func (o PartnerAttachmentOutput) ToPartnerAttachmentOutputWithContext(ctx contex
 
 func (o PartnerAttachmentOutput) Bgp() PartnerAttachmentBgpOutput {
 	return o.ApplyT(func(v *PartnerAttachment) PartnerAttachmentBgpOutput { return v.Bgp }).(PartnerAttachmentBgpOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o PartnerAttachmentOutput) BgpAuthKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PartnerAttachment) pulumi.StringPtrOutput { return v.BgpAuthKeyWo }).(pulumi.StringPtrOutput)
 }
 
 // The children uuids of Partner Attachment

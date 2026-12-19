@@ -119,6 +119,42 @@ namespace Pulumi.DigitalOcean
     /// });
     /// ```
     /// 
+    /// To keep the client key out of state, use `ClientKeyWo` and increment `ClientKeyWoVersion` whenever the key changes:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using DigitalOcean = Pulumi.DigitalOcean;
+    /// using Std = Pulumi.Std;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example_mtls_write_only = new DigitalOcean.DatabaseLogsinkRsyslog("example-mtls-write-only", new()
+    ///     {
+    ///         ClusterId = postgres_example.Id,
+    ///         Name = "rsyslog-mtls",
+    ///         Server = "secure-logs.example.com",
+    ///         Port = 6514,
+    ///         Tls = true,
+    ///         CaCert = Std.File.Invoke(new()
+    ///         {
+    ///             Input = "/path/to/ca.pem",
+    ///         }).Apply(invoke =&gt; invoke.Result),
+    ///         ClientCert = Std.File.Invoke(new()
+    ///         {
+    ///             Input = "/path/to/client.crt",
+    ///         }).Apply(invoke =&gt; invoke.Result),
+    ///         ClientKeyWo = Std.File.Invoke(new()
+    ///         {
+    ///             Input = "/path/to/client.key",
+    ///         }).Apply(invoke =&gt; invoke.Result),
+    ///         ClientKeyWoVersion = 1,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ### Custom format configuration
     /// 
     /// ```csharp
@@ -169,10 +205,23 @@ namespace Pulumi.DigitalOcean
         public Output<string?> ClientCert { get; private set; } = null!;
 
         /// <summary>
-        /// Client private key for mutual TLS authentication in PEM format. **Note**: Requires `Tls` to be `True`. This field is marked as sensitive.
+        /// Client private key for mutual TLS authentication in PEM format. **Note**: Requires `Tls` to be `True`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `ClientKeyWo`.
         /// </summary>
         [Output("clientKey")]
         public Output<string?> ClientKey { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `ClientKeyWoVersion`. Conflicts with `ClientKey`.
+        /// </summary>
+        [Output("clientKeyWo")]
+        public Output<string?> ClientKeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// An integer version of `ClientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+        /// </summary>
+        [Output("clientKeyWoVersion")]
+        public Output<int?> ClientKeyWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// UUID of the source database cluster that will forward logs.
@@ -255,6 +304,7 @@ namespace Pulumi.DigitalOcean
                 {
                     "caCert",
                     "clientKey",
+                    "clientKeyWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -305,7 +355,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _clientKey;
 
         /// <summary>
-        /// Client private key for mutual TLS authentication in PEM format. **Note**: Requires `Tls` to be `True`. This field is marked as sensitive.
+        /// Client private key for mutual TLS authentication in PEM format. **Note**: Requires `Tls` to be `True`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `ClientKeyWo`.
         /// </summary>
         public Input<string>? ClientKey
         {
@@ -316,6 +366,29 @@ namespace Pulumi.DigitalOcean
                 _clientKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("clientKeyWo")]
+        private Input<string>? _clientKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `ClientKeyWoVersion`. Conflicts with `ClientKey`.
+        /// </summary>
+        public Input<string>? ClientKeyWo
+        {
+            get => _clientKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _clientKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// An integer version of `ClientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+        /// </summary>
+        [Input("clientKeyWoVersion")]
+        public Input<int>? ClientKeyWoVersion { get; set; }
 
         /// <summary>
         /// UUID of the source database cluster that will forward logs.
@@ -399,7 +472,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _clientKey;
 
         /// <summary>
-        /// Client private key for mutual TLS authentication in PEM format. **Note**: Requires `Tls` to be `True`. This field is marked as sensitive.
+        /// Client private key for mutual TLS authentication in PEM format. **Note**: Requires `Tls` to be `True`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `ClientKeyWo`.
         /// </summary>
         public Input<string>? ClientKey
         {
@@ -410,6 +483,29 @@ namespace Pulumi.DigitalOcean
                 _clientKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("clientKeyWo")]
+        private Input<string>? _clientKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `ClientKeyWoVersion`. Conflicts with `ClientKey`.
+        /// </summary>
+        public Input<string>? ClientKeyWo
+        {
+            get => _clientKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _clientKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// An integer version of `ClientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+        /// </summary>
+        [Input("clientKeyWoVersion")]
+        public Input<int>? ClientKeyWoVersion { get; set; }
 
         /// <summary>
         /// UUID of the source database cluster that will forward logs.

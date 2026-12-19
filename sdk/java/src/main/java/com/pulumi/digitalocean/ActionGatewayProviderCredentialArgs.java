@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Map;
 import java.util.Objects;
@@ -19,18 +20,50 @@ public final class ActionGatewayProviderCredentialArgs extends com.pulumi.resour
     public static final ActionGatewayProviderCredentialArgs Empty = new ActionGatewayProviderCredentialArgs();
 
     /**
-     * The key or token sent to the tool provider. Required for `kind = &#34;apiKey&#34;` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+     * The key or token sent to the tool provider. For `kind = &#34;apiKey&#34;`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
      * 
      */
     @Import(name="apiKey")
     private @Nullable Output<String> apiKey;
 
     /**
-     * @return The key or token sent to the tool provider. Required for `kind = &#34;apiKey&#34;` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+     * @return The key or token sent to the tool provider. For `kind = &#34;apiKey&#34;`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
      * 
      */
     public Optional<Output<String>> apiKey() {
         return Optional.ofNullable(this.apiKey);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+     * 
+     */
+    @Import(name="apiKeyWo")
+    private @Nullable Output<String> apiKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> apiKeyWo() {
+        return Optional.ofNullable(this.apiKeyWo);
+    }
+
+    /**
+     * The version of `apiKeyWo`. Changing it rotates the key in place.
+     * 
+     */
+    @Import(name="apiKeyWoVersion")
+    private @Nullable Output<Integer> apiKeyWoVersion;
+
+    /**
+     * @return The version of `apiKeyWo`. Changing it rotates the key in place.
+     * 
+     */
+    public Optional<Output<Integer>> apiKeyWoVersion() {
+        return Optional.ofNullable(this.apiKeyWoVersion);
     }
 
     /**
@@ -64,18 +97,50 @@ public final class ActionGatewayProviderCredentialArgs extends com.pulumi.resour
     }
 
     /**
-     * The client secret of your OAuth client. Required for `kind = &#34;oauthClient&#34;` and not accepted otherwise. Changing it rotates the secret in place.
+     * The client secret of your OAuth client. For `kind = &#34;oauthClient&#34;`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
      * 
      */
     @Import(name="clientSecret")
     private @Nullable Output<String> clientSecret;
 
     /**
-     * @return The client secret of your OAuth client. Required for `kind = &#34;oauthClient&#34;` and not accepted otherwise. Changing it rotates the secret in place.
+     * @return The client secret of your OAuth client. For `kind = &#34;oauthClient&#34;`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
      * 
      */
     public Optional<Output<String>> clientSecret() {
         return Optional.ofNullable(this.clientSecret);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+     * 
+     */
+    @Import(name="clientSecretWo")
+    private @Nullable Output<String> clientSecretWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> clientSecretWo() {
+        return Optional.ofNullable(this.clientSecretWo);
+    }
+
+    /**
+     * The version of `clientSecretWo`. Changing it rotates the secret in place.
+     * 
+     */
+    @Import(name="clientSecretWoVersion")
+    private @Nullable Output<Integer> clientSecretWoVersion;
+
+    /**
+     * @return The version of `clientSecretWo`. Changing it rotates the secret in place.
+     * 
+     */
+    public Optional<Output<Integer>> clientSecretWoVersion() {
+        return Optional.ofNullable(this.clientSecretWoVersion);
     }
 
     /**
@@ -172,9 +237,13 @@ public final class ActionGatewayProviderCredentialArgs extends com.pulumi.resour
 
     private ActionGatewayProviderCredentialArgs(ActionGatewayProviderCredentialArgs $) {
         this.apiKey = $.apiKey;
+        this.apiKeyWo = $.apiKeyWo;
+        this.apiKeyWoVersion = $.apiKeyWoVersion;
         this.baseUrl = $.baseUrl;
         this.clientId = $.clientId;
         this.clientSecret = $.clientSecret;
+        this.clientSecretWo = $.clientSecretWo;
+        this.clientSecretWoVersion = $.clientSecretWoVersion;
         this.credentialParameters = $.credentialParameters;
         this.displayName = $.displayName;
         this.kind = $.kind;
@@ -202,7 +271,7 @@ public final class ActionGatewayProviderCredentialArgs extends com.pulumi.resour
         }
 
         /**
-         * @param apiKey The key or token sent to the tool provider. Required for `kind = &#34;apiKey&#34;` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+         * @param apiKey The key or token sent to the tool provider. For `kind = &#34;apiKey&#34;`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
          * 
          * @return builder
          * 
@@ -213,13 +282,57 @@ public final class ActionGatewayProviderCredentialArgs extends com.pulumi.resour
         }
 
         /**
-         * @param apiKey The key or token sent to the tool provider. Required for `kind = &#34;apiKey&#34;` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+         * @param apiKey The key or token sent to the tool provider. For `kind = &#34;apiKey&#34;`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
          * 
          * @return builder
          * 
          */
         public Builder apiKey(String apiKey) {
             return apiKey(Output.of(apiKey));
+        }
+
+        /**
+         * @param apiKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWo(@Nullable Output<String> apiKeyWo) {
+            $.apiKeyWo = apiKeyWo;
+            return this;
+        }
+
+        /**
+         * @param apiKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWo(String apiKeyWo) {
+            return apiKeyWo(Output.of(apiKeyWo));
+        }
+
+        /**
+         * @param apiKeyWoVersion The version of `apiKeyWo`. Changing it rotates the key in place.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWoVersion(@Nullable Output<Integer> apiKeyWoVersion) {
+            $.apiKeyWoVersion = apiKeyWoVersion;
+            return this;
+        }
+
+        /**
+         * @param apiKeyWoVersion The version of `apiKeyWo`. Changing it rotates the key in place.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWoVersion(Integer apiKeyWoVersion) {
+            return apiKeyWoVersion(Output.of(apiKeyWoVersion));
         }
 
         /**
@@ -265,7 +378,7 @@ public final class ActionGatewayProviderCredentialArgs extends com.pulumi.resour
         }
 
         /**
-         * @param clientSecret The client secret of your OAuth client. Required for `kind = &#34;oauthClient&#34;` and not accepted otherwise. Changing it rotates the secret in place.
+         * @param clientSecret The client secret of your OAuth client. For `kind = &#34;oauthClient&#34;`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
          * 
          * @return builder
          * 
@@ -276,13 +389,57 @@ public final class ActionGatewayProviderCredentialArgs extends com.pulumi.resour
         }
 
         /**
-         * @param clientSecret The client secret of your OAuth client. Required for `kind = &#34;oauthClient&#34;` and not accepted otherwise. Changing it rotates the secret in place.
+         * @param clientSecret The client secret of your OAuth client. For `kind = &#34;oauthClient&#34;`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
          * 
          * @return builder
          * 
          */
         public Builder clientSecret(String clientSecret) {
             return clientSecret(Output.of(clientSecret));
+        }
+
+        /**
+         * @param clientSecretWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientSecretWo(@Nullable Output<String> clientSecretWo) {
+            $.clientSecretWo = clientSecretWo;
+            return this;
+        }
+
+        /**
+         * @param clientSecretWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientSecretWo(String clientSecretWo) {
+            return clientSecretWo(Output.of(clientSecretWo));
+        }
+
+        /**
+         * @param clientSecretWoVersion The version of `clientSecretWo`. Changing it rotates the secret in place.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientSecretWoVersion(@Nullable Output<Integer> clientSecretWoVersion) {
+            $.clientSecretWoVersion = clientSecretWoVersion;
+            return this;
+        }
+
+        /**
+         * @param clientSecretWoVersion The version of `clientSecretWo`. Changing it rotates the secret in place.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientSecretWoVersion(Integer clientSecretWoVersion) {
+            return clientSecretWoVersion(Output.of(clientSecretWoVersion));
         }
 
         /**

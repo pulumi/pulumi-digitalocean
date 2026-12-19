@@ -20,8 +20,8 @@ namespace Pulumi.DigitalOcean.Inputs
 
         /// <summary>
         /// Sort the checkpoints by this key. This may be one of `Id`,
-        /// `Name`, `MicrovmId`, `MicrovmName`, `Region`, `Status`, `MemoryBytes`,
-        /// `DiskBytes`, or `CreatedAt`.
+        /// `Name`, `MicrovmId`, `MicrovmName`, `OciRef`, `Region`, `Status`,
+        /// `MemoryBytes`, `DiskBytes`, `CreatedAt`, or `FailureReason`.
         /// </summary>
         [Input("key", required: true)]
         public string Key { get; set; } = null!;

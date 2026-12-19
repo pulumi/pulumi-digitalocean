@@ -12,6 +12,7 @@ import com.pulumi.digitalocean.outputs.GetAppSpecWorkerGit;
 import com.pulumi.digitalocean.outputs.GetAppSpecWorkerGithub;
 import com.pulumi.digitalocean.outputs.GetAppSpecWorkerGitlab;
 import com.pulumi.digitalocean.outputs.GetAppSpecWorkerImage;
+import com.pulumi.digitalocean.outputs.GetAppSpecWorkerInsights;
 import com.pulumi.digitalocean.outputs.GetAppSpecWorkerLivenessHealthCheck;
 import com.pulumi.digitalocean.outputs.GetAppSpecWorkerLogDestination;
 import com.pulumi.digitalocean.outputs.GetAppSpecWorkerTermination;
@@ -80,6 +81,11 @@ public final class GetAppSpecWorker {
      * 
      */
     private @Nullable GetAppSpecWorkerImage image;
+    /**
+     * @return Insights configuration for the component
+     * 
+     */
+    private @Nullable GetAppSpecWorkerInsights insights;
     /**
      * @return The amount of instances that this component should be scaled to.
      * 
@@ -196,6 +202,13 @@ public final class GetAppSpecWorker {
         return Optional.ofNullable(this.image);
     }
     /**
+     * @return Insights configuration for the component
+     * 
+     */
+    public Optional<GetAppSpecWorkerInsights> insights() {
+        return Optional.ofNullable(this.insights);
+    }
+    /**
      * @return The amount of instances that this component should be scaled to.
      * 
      */
@@ -268,6 +281,7 @@ public final class GetAppSpecWorker {
         private @Nullable GetAppSpecWorkerGithub github;
         private @Nullable GetAppSpecWorkerGitlab gitlab;
         private @Nullable GetAppSpecWorkerImage image;
+        private @Nullable GetAppSpecWorkerInsights insights;
         private @Nullable Integer instanceCount;
         private @Nullable String instanceSizeSlug;
         private @Nullable GetAppSpecWorkerLivenessHealthCheck livenessHealthCheck;
@@ -290,6 +304,7 @@ public final class GetAppSpecWorker {
     	      this.github = defaults.github;
     	      this.gitlab = defaults.gitlab;
     	      this.image = defaults.image;
+    	      this.insights = defaults.insights;
     	      this.instanceCount = defaults.instanceCount;
     	      this.instanceSizeSlug = defaults.instanceSizeSlug;
     	      this.livenessHealthCheck = defaults.livenessHealthCheck;
@@ -373,6 +388,12 @@ public final class GetAppSpecWorker {
             return this;
         }
         @CustomType.Setter
+        public Builder insights(@Nullable GetAppSpecWorkerInsights insights) {
+
+            this.insights = insights;
+            return this;
+        }
+        @CustomType.Setter
         public Builder instanceCount(@Nullable Integer instanceCount) {
 
             this.instanceCount = instanceCount;
@@ -438,6 +459,7 @@ public final class GetAppSpecWorker {
             _resultValue.github = github;
             _resultValue.gitlab = gitlab;
             _resultValue.image = image;
+            _resultValue.insights = insights;
             _resultValue.instanceCount = instanceCount;
             _resultValue.instanceSizeSlug = instanceSizeSlug;
             _resultValue.livenessHealthCheck = livenessHealthCheck;

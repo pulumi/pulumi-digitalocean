@@ -13,6 +13,7 @@ import com.pulumi.digitalocean.inputs.AppSpecWorkerGitArgs;
 import com.pulumi.digitalocean.inputs.AppSpecWorkerGithubArgs;
 import com.pulumi.digitalocean.inputs.AppSpecWorkerGitlabArgs;
 import com.pulumi.digitalocean.inputs.AppSpecWorkerImageArgs;
+import com.pulumi.digitalocean.inputs.AppSpecWorkerInsightsArgs;
 import com.pulumi.digitalocean.inputs.AppSpecWorkerLivenessHealthCheckArgs;
 import com.pulumi.digitalocean.inputs.AppSpecWorkerLogDestinationArgs;
 import com.pulumi.digitalocean.inputs.AppSpecWorkerTerminationArgs;
@@ -195,6 +196,21 @@ public final class AppSpecWorkerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Insights configuration for the component.
+     * 
+     */
+    @Import(name="insights")
+    private @Nullable Output<AppSpecWorkerInsightsArgs> insights;
+
+    /**
+     * @return Insights configuration for the component.
+     * 
+     */
+    public Optional<Output<AppSpecWorkerInsightsArgs>> insights() {
+        return Optional.ofNullable(this.insights);
+    }
+
+    /**
      * The amount of instances that this component should be scaled to.
      * 
      */
@@ -328,6 +344,7 @@ public final class AppSpecWorkerArgs extends com.pulumi.resources.ResourceArgs {
         this.github = $.github;
         this.gitlab = $.gitlab;
         this.image = $.image;
+        this.insights = $.insights;
         this.instanceCount = $.instanceCount;
         this.instanceSizeSlug = $.instanceSizeSlug;
         this.livenessHealthCheck = $.livenessHealthCheck;
@@ -605,6 +622,27 @@ public final class AppSpecWorkerArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder image(AppSpecWorkerImageArgs image) {
             return image(Output.of(image));
+        }
+
+        /**
+         * @param insights Insights configuration for the component.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder insights(@Nullable Output<AppSpecWorkerInsightsArgs> insights) {
+            $.insights = insights;
+            return this;
+        }
+
+        /**
+         * @param insights Insights configuration for the component.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder insights(AppSpecWorkerInsightsArgs insights) {
+            return insights(Output.of(insights));
         }
 
         /**

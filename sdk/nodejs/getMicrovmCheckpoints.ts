@@ -85,7 +85,7 @@ export interface GetMicrovmCheckpointsResult {
      */
     readonly id: string;
     /**
-     * The ID of the MicroVM the checkpoint was captured from.
+     * The ID of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      */
     readonly microvmId?: string;
     readonly sorts?: outputs.GetMicrovmCheckpointsSort[];

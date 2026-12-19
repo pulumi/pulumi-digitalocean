@@ -25,6 +25,8 @@ class DedicatedInferenceArgs:
                  region: pulumi.Input[_builtins.str],
                  enable_public_endpoint: pulumi.Input[Optional[_builtins.bool]] = None,
                  hugging_face_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 hugging_face_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 hugging_face_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -33,7 +35,10 @@ class DedicatedInferenceArgs:
         :param pulumi.Input[Sequence[pulumi.Input['DedicatedInferenceModelDeploymentArgs']]] model_deployments: The list of model deployments to run on the dedicated inference endpoint. Each `model_deployments` block supports:
         :param pulumi.Input[_builtins.str] region: The region slug where the dedicated inference endpoint will be deployed. Changing this forces a new resource.
         :param pulumi.Input[_builtins.bool] enable_public_endpoint: Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
-        :param pulumi.Input[_builtins.str] hugging_face_token: A HuggingFace token for accessing gated models.
+        :param pulumi.Input[_builtins.str] hugging_face_token: A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `hugging_face_token_wo`.
+        :param pulumi.Input[_builtins.str] hugging_face_token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `hugging_face_token_wo_version`. Conflicts with `hugging_face_token`.
+        :param pulumi.Input[_builtins.int] hugging_face_token_wo_version: An integer version of `hugging_face_token_wo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
         :param pulumi.Input[_builtins.str] name: A human-readable name for the dedicated inference endpoint.
         :param pulumi.Input[_builtins.str] vpc_uuid: The UUID of the VPC to deploy the dedicated inference endpoint into. Changing this forces a new resource.
         """
@@ -43,6 +48,10 @@ class DedicatedInferenceArgs:
             pulumi.set(__self__, "enable_public_endpoint", enable_public_endpoint)
         if hugging_face_token is not None:
             pulumi.set(__self__, "hugging_face_token", hugging_face_token)
+        if hugging_face_token_wo is not None:
+            pulumi.set(__self__, "hugging_face_token_wo", hugging_face_token_wo)
+        if hugging_face_token_wo_version is not None:
+            pulumi.set(__self__, "hugging_face_token_wo_version", hugging_face_token_wo_version)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if vpc_uuid is not None:
@@ -88,13 +97,38 @@ class DedicatedInferenceArgs:
     @pulumi.getter(name="huggingFaceToken")
     def hugging_face_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A HuggingFace token for accessing gated models.
+        A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `hugging_face_token_wo`.
         """
         return pulumi.get(self, "hugging_face_token")
 
     @hugging_face_token.setter
     def hugging_face_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hugging_face_token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="huggingFaceTokenWo")
+    def hugging_face_token_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `hugging_face_token_wo_version`. Conflicts with `hugging_face_token`.
+        """
+        return pulumi.get(self, "hugging_face_token_wo")
+
+    @hugging_face_token_wo.setter
+    def hugging_face_token_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hugging_face_token_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="huggingFaceTokenWoVersion")
+    def hugging_face_token_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        An integer version of `hugging_face_token_wo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+        """
+        return pulumi.get(self, "hugging_face_token_wo_version")
+
+    @hugging_face_token_wo_version.setter
+    def hugging_face_token_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "hugging_face_token_wo_version", value)
 
     @_builtins.property
     @pulumi.getter
@@ -127,6 +161,8 @@ class _DedicatedInferenceState:
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_public_endpoint: pulumi.Input[Optional[_builtins.bool]] = None,
                  hugging_face_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 hugging_face_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 hugging_face_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  model_deployments: pulumi.Input[Optional[Sequence[pulumi.Input['DedicatedInferenceModelDeploymentArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_endpoint_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -140,7 +176,10 @@ class _DedicatedInferenceState:
 
         :param pulumi.Input[_builtins.str] created_at: The date and time when the dedicated inference endpoint was created.
         :param pulumi.Input[_builtins.bool] enable_public_endpoint: Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
-        :param pulumi.Input[_builtins.str] hugging_face_token: A HuggingFace token for accessing gated models.
+        :param pulumi.Input[_builtins.str] hugging_face_token: A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `hugging_face_token_wo`.
+        :param pulumi.Input[_builtins.str] hugging_face_token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `hugging_face_token_wo_version`. Conflicts with `hugging_face_token`.
+        :param pulumi.Input[_builtins.int] hugging_face_token_wo_version: An integer version of `hugging_face_token_wo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
         :param pulumi.Input[Sequence[pulumi.Input['DedicatedInferenceModelDeploymentArgs']]] model_deployments: The list of model deployments to run on the dedicated inference endpoint. Each `model_deployments` block supports:
         :param pulumi.Input[_builtins.str] name: A human-readable name for the dedicated inference endpoint.
         :param pulumi.Input[_builtins.str] private_endpoint_fqdn: The fully-qualified domain name of the private endpoint.
@@ -156,6 +195,10 @@ class _DedicatedInferenceState:
             pulumi.set(__self__, "enable_public_endpoint", enable_public_endpoint)
         if hugging_face_token is not None:
             pulumi.set(__self__, "hugging_face_token", hugging_face_token)
+        if hugging_face_token_wo is not None:
+            pulumi.set(__self__, "hugging_face_token_wo", hugging_face_token_wo)
+        if hugging_face_token_wo_version is not None:
+            pulumi.set(__self__, "hugging_face_token_wo_version", hugging_face_token_wo_version)
         if model_deployments is not None:
             pulumi.set(__self__, "model_deployments", model_deployments)
         if name is not None:
@@ -201,13 +244,38 @@ class _DedicatedInferenceState:
     @pulumi.getter(name="huggingFaceToken")
     def hugging_face_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A HuggingFace token for accessing gated models.
+        A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `hugging_face_token_wo`.
         """
         return pulumi.get(self, "hugging_face_token")
 
     @hugging_face_token.setter
     def hugging_face_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hugging_face_token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="huggingFaceTokenWo")
+    def hugging_face_token_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `hugging_face_token_wo_version`. Conflicts with `hugging_face_token`.
+        """
+        return pulumi.get(self, "hugging_face_token_wo")
+
+    @hugging_face_token_wo.setter
+    def hugging_face_token_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hugging_face_token_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="huggingFaceTokenWoVersion")
+    def hugging_face_token_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        An integer version of `hugging_face_token_wo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+        """
+        return pulumi.get(self, "hugging_face_token_wo_version")
+
+    @hugging_face_token_wo_version.setter
+    def hugging_face_token_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "hugging_face_token_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="modelDeployments")
@@ -314,6 +382,8 @@ class DedicatedInference(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  enable_public_endpoint: pulumi.Input[Optional[_builtins.bool]] = None,
                  hugging_face_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 hugging_face_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 hugging_face_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  model_deployments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DedicatedInferenceModelDeploymentArgs', 'DedicatedInferenceModelDeploymentArgsDict', 'outputs.DedicatedInferenceModelDeployment']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
@@ -386,6 +456,31 @@ class DedicatedInference(pulumi.CustomResource):
             }])
         ```
 
+        ### With a Write-Only HuggingFace Token
+
+        To keep the token out of state, use `hugging_face_token_wo` and increment `hugging_face_token_wo_version` whenever the token changes:
+
+        ```python
+        import pulumi
+        import pulumi_digitalocean as digitalocean
+
+        gated = digitalocean.DedicatedInference("gated",
+            name="my-gated-inference",
+            region="atl1",
+            hugging_face_token_wo=hugging_face_token,
+            hugging_face_token_wo_version=1,
+            model_deployments=[{
+                "model_slug": "meta-llama/Llama-3.1-8B-Instruct",
+                "model_provider": "hugging_face",
+                "provider_model_id": "meta-llama/Llama-3.1-8B-Instruct",
+                "accelerators": [{
+                    "accelerator_slug": "gpu-mi300x1-192gb",
+                    "scale": 1,
+                    "type": "prefill_decode",
+                }],
+            }])
+        ```
+
         ## Import
 
         Dedicated inference endpoints can be imported using their `id`, e.g.
@@ -398,7 +493,10 @@ class DedicatedInference(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] enable_public_endpoint: Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
-        :param pulumi.Input[_builtins.str] hugging_face_token: A HuggingFace token for accessing gated models.
+        :param pulumi.Input[_builtins.str] hugging_face_token: A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `hugging_face_token_wo`.
+        :param pulumi.Input[_builtins.str] hugging_face_token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `hugging_face_token_wo_version`. Conflicts with `hugging_face_token`.
+        :param pulumi.Input[_builtins.int] hugging_face_token_wo_version: An integer version of `hugging_face_token_wo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DedicatedInferenceModelDeploymentArgs', 'DedicatedInferenceModelDeploymentArgsDict', 'outputs.DedicatedInferenceModelDeployment']]]] model_deployments: The list of model deployments to run on the dedicated inference endpoint. Each `model_deployments` block supports:
         :param pulumi.Input[_builtins.str] name: A human-readable name for the dedicated inference endpoint.
         :param pulumi.Input[_builtins.str] region: The region slug where the dedicated inference endpoint will be deployed. Changing this forces a new resource.
@@ -477,6 +575,31 @@ class DedicatedInference(pulumi.CustomResource):
             }])
         ```
 
+        ### With a Write-Only HuggingFace Token
+
+        To keep the token out of state, use `hugging_face_token_wo` and increment `hugging_face_token_wo_version` whenever the token changes:
+
+        ```python
+        import pulumi
+        import pulumi_digitalocean as digitalocean
+
+        gated = digitalocean.DedicatedInference("gated",
+            name="my-gated-inference",
+            region="atl1",
+            hugging_face_token_wo=hugging_face_token,
+            hugging_face_token_wo_version=1,
+            model_deployments=[{
+                "model_slug": "meta-llama/Llama-3.1-8B-Instruct",
+                "model_provider": "hugging_face",
+                "provider_model_id": "meta-llama/Llama-3.1-8B-Instruct",
+                "accelerators": [{
+                    "accelerator_slug": "gpu-mi300x1-192gb",
+                    "scale": 1,
+                    "type": "prefill_decode",
+                }],
+            }])
+        ```
+
         ## Import
 
         Dedicated inference endpoints can be imported using their `id`, e.g.
@@ -503,6 +626,8 @@ class DedicatedInference(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  enable_public_endpoint: pulumi.Input[Optional[_builtins.bool]] = None,
                  hugging_face_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 hugging_face_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 hugging_face_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  model_deployments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DedicatedInferenceModelDeploymentArgs', 'DedicatedInferenceModelDeploymentArgsDict', 'outputs.DedicatedInferenceModelDeployment']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
@@ -518,6 +643,8 @@ class DedicatedInference(pulumi.CustomResource):
 
             __props__.__dict__["enable_public_endpoint"] = enable_public_endpoint
             __props__.__dict__["hugging_face_token"] = None if hugging_face_token is None else pulumi.Output.secret(hugging_face_token)
+            __props__.__dict__["hugging_face_token_wo"] = None if hugging_face_token_wo is None else pulumi.Output.secret(hugging_face_token_wo)
+            __props__.__dict__["hugging_face_token_wo_version"] = hugging_face_token_wo_version
             if model_deployments is None and not opts.urn:
                 raise TypeError("Missing required property 'model_deployments'")
             __props__.__dict__["model_deployments"] = model_deployments
@@ -531,7 +658,7 @@ class DedicatedInference(pulumi.CustomResource):
             __props__.__dict__["public_endpoint_fqdn"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["huggingFaceToken"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["huggingFaceToken", "huggingFaceTokenWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(DedicatedInference, __self__).__init__(
             'digitalocean:index/dedicatedInference:DedicatedInference',
@@ -546,6 +673,8 @@ class DedicatedInference(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             enable_public_endpoint: pulumi.Input[Optional[_builtins.bool]] = None,
             hugging_face_token: pulumi.Input[Optional[_builtins.str]] = None,
+            hugging_face_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            hugging_face_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             model_deployments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DedicatedInferenceModelDeploymentArgs', 'DedicatedInferenceModelDeploymentArgsDict', 'outputs.DedicatedInferenceModelDeployment']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             private_endpoint_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -563,7 +692,10 @@ class DedicatedInference(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: The date and time when the dedicated inference endpoint was created.
         :param pulumi.Input[_builtins.bool] enable_public_endpoint: Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
-        :param pulumi.Input[_builtins.str] hugging_face_token: A HuggingFace token for accessing gated models.
+        :param pulumi.Input[_builtins.str] hugging_face_token: A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `hugging_face_token_wo`.
+        :param pulumi.Input[_builtins.str] hugging_face_token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `hugging_face_token_wo_version`. Conflicts with `hugging_face_token`.
+        :param pulumi.Input[_builtins.int] hugging_face_token_wo_version: An integer version of `hugging_face_token_wo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DedicatedInferenceModelDeploymentArgs', 'DedicatedInferenceModelDeploymentArgsDict', 'outputs.DedicatedInferenceModelDeployment']]]] model_deployments: The list of model deployments to run on the dedicated inference endpoint. Each `model_deployments` block supports:
         :param pulumi.Input[_builtins.str] name: A human-readable name for the dedicated inference endpoint.
         :param pulumi.Input[_builtins.str] private_endpoint_fqdn: The fully-qualified domain name of the private endpoint.
@@ -580,6 +712,8 @@ class DedicatedInference(pulumi.CustomResource):
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["enable_public_endpoint"] = enable_public_endpoint
         __props__.__dict__["hugging_face_token"] = hugging_face_token
+        __props__.__dict__["hugging_face_token_wo"] = hugging_face_token_wo
+        __props__.__dict__["hugging_face_token_wo_version"] = hugging_face_token_wo_version
         __props__.__dict__["model_deployments"] = model_deployments
         __props__.__dict__["name"] = name
         __props__.__dict__["private_endpoint_fqdn"] = private_endpoint_fqdn
@@ -596,6 +730,8 @@ class DedicatedInference(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             enable_public_endpoint: pulumi.Input[Optional[_builtins.bool]] = None,
             hugging_face_token: pulumi.Input[Optional[_builtins.str]] = None,
+            hugging_face_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            hugging_face_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             model_deployments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DedicatedInferenceModelDeploymentArgs', 'DedicatedInferenceModelDeploymentArgsDict', 'outputs.DedicatedInferenceModelDeployment']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             private_endpoint_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -608,6 +744,8 @@ class DedicatedInference(pulumi.CustomResource):
         __props__["createdAt"] = created_at
         __props__["enablePublicEndpoint"] = enable_public_endpoint
         __props__["huggingFaceToken"] = hugging_face_token
+        __props__["huggingFaceTokenWo"] = hugging_face_token_wo
+        __props__["huggingFaceTokenWoVersion"] = hugging_face_token_wo_version
         __props__["modelDeployments"] = model_deployments
         __props__["name"] = name
         __props__["privateEndpointFqdn"] = private_endpoint_fqdn
@@ -638,9 +776,26 @@ class DedicatedInference(pulumi.CustomResource):
     @pulumi.getter(name="huggingFaceToken")
     def hugging_face_token(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A HuggingFace token for accessing gated models.
+        A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `hugging_face_token_wo`.
         """
         return pulumi.get(self, "hugging_face_token")
+
+    @_builtins.property
+    @pulumi.getter(name="huggingFaceTokenWo")
+    def hugging_face_token_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `hugging_face_token_wo_version`. Conflicts with `hugging_face_token`.
+        """
+        return pulumi.get(self, "hugging_face_token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="huggingFaceTokenWoVersion")
+    def hugging_face_token_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        An integer version of `hugging_face_token_wo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+        """
+        return pulumi.get(self, "hugging_face_token_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="modelDeployments")

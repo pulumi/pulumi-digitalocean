@@ -54,6 +54,10 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly Outputs.GetAppSpecJobImageResult? Image;
         /// <summary>
+        /// Insights configuration for the component
+        /// </summary>
+        public readonly Outputs.GetAppSpecJobInsightsResult? Insights;
+        /// <summary>
         /// The amount of instances that this component should be scaled to.
         /// </summary>
         public readonly int? InstanceCount;
@@ -112,6 +116,8 @@ namespace Pulumi.DigitalOcean.Outputs
 
             Outputs.GetAppSpecJobImageResult? image,
 
+            Outputs.GetAppSpecJobInsightsResult? insights,
+
             int? instanceCount,
 
             string? instanceSizeSlug,
@@ -138,6 +144,7 @@ namespace Pulumi.DigitalOcean.Outputs
             Github = github;
             Gitlab = gitlab;
             Image = image;
+            Insights = insights;
             InstanceCount = instanceCount;
             InstanceSizeSlug = instanceSizeSlug;
             Kind = kind;

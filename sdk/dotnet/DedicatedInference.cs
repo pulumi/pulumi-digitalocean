@@ -124,6 +124,47 @@ namespace Pulumi.DigitalOcean
     /// });
     /// ```
     /// 
+    /// ### With a Write-Only HuggingFace Token
+    /// 
+    /// To keep the token out of state, use `HuggingFaceTokenWo` and increment `HuggingFaceTokenWoVersion` whenever the token changes:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using DigitalOcean = Pulumi.DigitalOcean;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var gated = new DigitalOcean.DedicatedInference("gated", new()
+    ///     {
+    ///         Name = "my-gated-inference",
+    ///         Region = "atl1",
+    ///         HuggingFaceTokenWo = huggingFaceToken,
+    ///         HuggingFaceTokenWoVersion = 1,
+    ///         ModelDeployments = new[]
+    ///         {
+    ///             new DigitalOcean.Inputs.DedicatedInferenceModelDeploymentArgs
+    ///             {
+    ///                 ModelSlug = "meta-llama/Llama-3.1-8B-Instruct",
+    ///                 ModelProvider = "hugging_face",
+    ///                 ProviderModelId = "meta-llama/Llama-3.1-8B-Instruct",
+    ///                 Accelerators = new[]
+    ///                 {
+    ///                     new DigitalOcean.Inputs.DedicatedInferenceModelDeploymentAcceleratorArgs
+    ///                     {
+    ///                         AcceleratorSlug = "gpu-mi300x1-192gb",
+    ///                         Scale = 1,
+    ///                         Type = "prefill_decode",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// Dedicated inference endpoints can be imported using their `Id`, e.g.
@@ -148,10 +189,23 @@ namespace Pulumi.DigitalOcean
         public Output<bool?> EnablePublicEndpoint { get; private set; } = null!;
 
         /// <summary>
-        /// A HuggingFace token for accessing gated models.
+        /// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `HuggingFaceTokenWo`.
         /// </summary>
         [Output("huggingFaceToken")]
         public Output<string?> HuggingFaceToken { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `HuggingFaceTokenWoVersion`. Conflicts with `HuggingFaceToken`.
+        /// </summary>
+        [Output("huggingFaceTokenWo")]
+        public Output<string?> HuggingFaceTokenWo { get; private set; } = null!;
+
+        /// <summary>
+        /// An integer version of `HuggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+        /// </summary>
+        [Output("huggingFaceTokenWoVersion")]
+        public Output<int?> HuggingFaceTokenWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// The list of model deployments to run on the dedicated inference endpoint. Each `ModelDeployments` block supports:
@@ -227,6 +281,7 @@ namespace Pulumi.DigitalOcean
                 AdditionalSecretOutputs =
                 {
                     "huggingFaceToken",
+                    "huggingFaceTokenWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -261,7 +316,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _huggingFaceToken;
 
         /// <summary>
-        /// A HuggingFace token for accessing gated models.
+        /// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `HuggingFaceTokenWo`.
         /// </summary>
         public Input<string>? HuggingFaceToken
         {
@@ -272,6 +327,29 @@ namespace Pulumi.DigitalOcean
                 _huggingFaceToken = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("huggingFaceTokenWo")]
+        private Input<string>? _huggingFaceTokenWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `HuggingFaceTokenWoVersion`. Conflicts with `HuggingFaceToken`.
+        /// </summary>
+        public Input<string>? HuggingFaceTokenWo
+        {
+            get => _huggingFaceTokenWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _huggingFaceTokenWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// An integer version of `HuggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+        /// </summary>
+        [Input("huggingFaceTokenWoVersion")]
+        public Input<int>? HuggingFaceTokenWoVersion { get; set; }
 
         [Input("modelDeployments", required: true)]
         private InputList<Inputs.DedicatedInferenceModelDeploymentArgs>? _modelDeployments;
@@ -327,7 +405,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _huggingFaceToken;
 
         /// <summary>
-        /// A HuggingFace token for accessing gated models.
+        /// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `HuggingFaceTokenWo`.
         /// </summary>
         public Input<string>? HuggingFaceToken
         {
@@ -338,6 +416,29 @@ namespace Pulumi.DigitalOcean
                 _huggingFaceToken = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("huggingFaceTokenWo")]
+        private Input<string>? _huggingFaceTokenWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `HuggingFaceTokenWoVersion`. Conflicts with `HuggingFaceToken`.
+        /// </summary>
+        public Input<string>? HuggingFaceTokenWo
+        {
+            get => _huggingFaceTokenWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _huggingFaceTokenWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// An integer version of `HuggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+        /// </summary>
+        [Input("huggingFaceTokenWoVersion")]
+        public Input<int>? HuggingFaceTokenWoVersion { get; set; }
 
         [Input("modelDeployments")]
         private InputList<Inputs.DedicatedInferenceModelDeploymentGetArgs>? _modelDeployments;

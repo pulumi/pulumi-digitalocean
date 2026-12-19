@@ -79,7 +79,7 @@ public final class GetKubernetesClusterResult {
      */
     private Boolean isolatedWorkers;
     /**
-     * @return A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+     * @return A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. To read credentials without storing them, use the [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource instead of this data source:
      * 
      */
     private List<GetKubernetesClusterKubeConfig> kubeConfigs;
@@ -233,7 +233,7 @@ public final class GetKubernetesClusterResult {
         return this.isolatedWorkers;
     }
     /**
-     * @return A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+     * @return A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. To read credentials without storing them, use the [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource instead of this data source:
      * 
      */
     public List<GetKubernetesClusterKubeConfig> kubeConfigs() {

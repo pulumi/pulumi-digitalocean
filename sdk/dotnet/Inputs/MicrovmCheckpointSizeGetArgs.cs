@@ -15,8 +15,8 @@ namespace Pulumi.DigitalOcean.Inputs
         /// <summary>
         /// The number of vCPUs.
         /// </summary>
-        [Input("cpu")]
-        public Input<int>? Cpu { get; set; }
+        [Input("cpu", required: true)]
+        public Input<int> Cpu { get; set; } = null!;
 
         /// <summary>
         /// The size of the disk in GB.
@@ -27,8 +27,8 @@ namespace Pulumi.DigitalOcean.Inputs
         /// <summary>
         /// The amount of memory in MiB.
         /// </summary>
-        [Input("memory")]
-        public Input<int>? Memory { get; set; }
+        [Input("memory", required: true)]
+        public Input<int> Memory { get; set; } = null!;
 
         public MicrovmCheckpointSizeGetArgs()
         {

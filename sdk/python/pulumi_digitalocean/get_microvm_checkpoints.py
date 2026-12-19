@@ -70,7 +70,7 @@ class GetMicrovmCheckpointsResult:
     @pulumi.getter(name="microvmId")
     def microvm_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the MicroVM the checkpoint was captured from.
+        The ID of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         """
         return pulumi.get(self, "microvm_id")
 

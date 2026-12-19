@@ -44,6 +44,36 @@ namespace Pulumi.DigitalOcean
     /// });
     /// ```
     /// 
+    /// ### Write-only API key
+    /// 
+    /// Write-only arguments are never stored in state and require Terraform 1.11 or
+    /// later. Increment `ApiKeyWoVersion` to register the server again with a new
+    /// key.
+    /// 
+    /// &gt; **Note:** Moving an existing server from `ApiKey` to `ApiKeyWo`, or from
+    /// `OauthClientSecret` to `OauthClientSecretWo`, registers the server again,
+    /// because the API cannot update these secrets in place.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using DigitalOcean = Pulumi.DigitalOcean;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var docs = new DigitalOcean.ActionGatewayMcpServer("docs", new()
+    ///     {
+    ///         ServerRef = "docs",
+    ///         Endpoint = "https://mcp.example.com/mcp",
+    ///         CredentialRefSource = "secret",
+    ///         ApiKeyWo = docsMcpApiKey,
+    ///         ApiKeyWoVersion = 1,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ### Per-user OAuth
     /// 
     /// ```csharp
@@ -85,11 +115,12 @@ namespace Pulumi.DigitalOcean
     /// $ pulumi import digitalocean:index/actionGatewayMcpServer:ActionGatewayMcpServer docs docs
     /// ```
     /// 
-    /// The write-only arguments `ApiKey`, `OauthClientId`, `OauthClientSecret`,
-    /// and `OauthTokenUrl` are not imported. Changing any of them registers the
-    /// server again, so after an import the next plan would replace a server whose
-    /// configuration sets them. To keep the imported server, ignore the ones your
-    /// configuration sets:
+    /// The API never returns `ApiKey`, `OauthClientId`, `OauthClientSecret`, or
+    /// `OauthTokenUrl`, so they are not imported, and neither are
+    /// `ApiKeyWoVersion` and `OauthClientSecretWoVersion`. Changing any of them
+    /// registers the server again, so after an import the next plan would replace a
+    /// server whose configuration sets them. To keep the imported server, ignore the
+    /// ones your configuration sets:
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -104,8 +135,10 @@ namespace Pulumi.DigitalOcean
     /// });
     /// ```
     /// 
-    /// For a server with `CredentialRefSource = "connection"`, ignore
-    /// `OauthClientId`, `OauthClientSecret`, and `OauthTokenUrl` instead.
+    /// With `ApiKeyWo`, ignore `ApiKeyWoVersion` instead. For a server with
+    /// `CredentialRefSource = "connection"`, ignore `OauthClientId` and
+    /// `OauthTokenUrl`, plus either `OauthClientSecret` or, with
+    /// `OauthClientSecretWo`, `OauthClientSecretWoVersion`.
     /// Terraform then ignores changes to those arguments until you remove them from
     /// `IgnoreChanges`, which registers the server again with the configured values.
     /// 
@@ -116,10 +149,23 @@ namespace Pulumi.DigitalOcean
     public partial class ActionGatewayMcpServer : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// For `Secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `CredentialRef`.
+        /// For `Secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `CredentialRef` and `ApiKeyWo`.
         /// </summary>
         [Output("apiKey")]
         public Output<string?> ApiKey { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// For `Secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `ApiKeyWoVersion`.
+        /// </summary>
+        [Output("apiKeyWo")]
+        public Output<string?> ApiKeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of `ApiKeyWo`. Changing it registers the server again with the new key.
+        /// </summary>
+        [Output("apiKeyWoVersion")]
+        public Output<int?> ApiKeyWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// When the server was registered.
@@ -128,7 +174,7 @@ namespace Pulumi.DigitalOcean
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// For `Secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `ApiKey`.
+        /// For `Secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `ApiKey` and `ApiKeyWo`.
         /// </summary>
         [Output("credentialRef")]
         public Output<string> CredentialRef { get; private set; } = null!;
@@ -188,10 +234,23 @@ namespace Pulumi.DigitalOcean
         public Output<string?> OauthClientId { get; private set; } = null!;
 
         /// <summary>
-        /// For `Connection`: the client secret of your team's OAuth client. It is write-only.
+        /// For `Connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `OauthClientSecretWo`.
         /// </summary>
         [Output("oauthClientSecret")]
         public Output<string?> OauthClientSecret { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// For `Connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `OauthClientSecretWoVersion`.
+        /// </summary>
+        [Output("oauthClientSecretWo")]
+        public Output<string?> OauthClientSecretWo { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of `OauthClientSecretWo`. Changing it registers the server again with the new secret.
+        /// </summary>
+        [Output("oauthClientSecretWoVersion")]
+        public Output<int?> OauthClientSecretWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// For `Connection`: the scopes to request from each user, 1 to 64 of them.
@@ -279,7 +338,9 @@ namespace Pulumi.DigitalOcean
                 AdditionalSecretOutputs =
                 {
                     "apiKey",
+                    "apiKeyWo",
                     "oauthClientSecret",
+                    "oauthClientSecretWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -308,7 +369,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _apiKey;
 
         /// <summary>
-        /// For `Secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `CredentialRef`.
+        /// For `Secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `CredentialRef` and `ApiKeyWo`.
         /// </summary>
         public Input<string>? ApiKey
         {
@@ -320,8 +381,31 @@ namespace Pulumi.DigitalOcean
             }
         }
 
+        [Input("apiKeyWo")]
+        private Input<string>? _apiKeyWo;
+
         /// <summary>
-        /// For `Secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `ApiKey`.
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// For `Secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `ApiKeyWoVersion`.
+        /// </summary>
+        public Input<string>? ApiKeyWo
+        {
+            get => _apiKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _apiKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of `ApiKeyWo`. Changing it registers the server again with the new key.
+        /// </summary>
+        [Input("apiKeyWoVersion")]
+        public Input<int>? ApiKeyWoVersion { get; set; }
+
+        /// <summary>
+        /// For `Secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `ApiKey` and `ApiKeyWo`.
         /// </summary>
         [Input("credentialRef")]
         public Input<string>? CredentialRef { get; set; }
@@ -378,7 +462,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _oauthClientSecret;
 
         /// <summary>
-        /// For `Connection`: the client secret of your team's OAuth client. It is write-only.
+        /// For `Connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `OauthClientSecretWo`.
         /// </summary>
         public Input<string>? OauthClientSecret
         {
@@ -389,6 +473,29 @@ namespace Pulumi.DigitalOcean
                 _oauthClientSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("oauthClientSecretWo")]
+        private Input<string>? _oauthClientSecretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// For `Connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `OauthClientSecretWoVersion`.
+        /// </summary>
+        public Input<string>? OauthClientSecretWo
+        {
+            get => _oauthClientSecretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _oauthClientSecretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of `OauthClientSecretWo`. Changing it registers the server again with the new secret.
+        /// </summary>
+        [Input("oauthClientSecretWoVersion")]
+        public Input<int>? OauthClientSecretWoVersion { get; set; }
 
         [Input("oauthScopes")]
         private InputList<string>? _oauthScopes;
@@ -438,7 +545,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _apiKey;
 
         /// <summary>
-        /// For `Secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `CredentialRef`.
+        /// For `Secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `CredentialRef` and `ApiKeyWo`.
         /// </summary>
         public Input<string>? ApiKey
         {
@@ -450,6 +557,29 @@ namespace Pulumi.DigitalOcean
             }
         }
 
+        [Input("apiKeyWo")]
+        private Input<string>? _apiKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// For `Secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `ApiKeyWoVersion`.
+        /// </summary>
+        public Input<string>? ApiKeyWo
+        {
+            get => _apiKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _apiKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of `ApiKeyWo`. Changing it registers the server again with the new key.
+        /// </summary>
+        [Input("apiKeyWoVersion")]
+        public Input<int>? ApiKeyWoVersion { get; set; }
+
         /// <summary>
         /// When the server was registered.
         /// </summary>
@@ -457,7 +587,7 @@ namespace Pulumi.DigitalOcean
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// For `Secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `ApiKey`.
+        /// For `Secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `ApiKey` and `ApiKeyWo`.
         /// </summary>
         [Input("credentialRef")]
         public Input<string>? CredentialRef { get; set; }
@@ -532,7 +662,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _oauthClientSecret;
 
         /// <summary>
-        /// For `Connection`: the client secret of your team's OAuth client. It is write-only.
+        /// For `Connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `OauthClientSecretWo`.
         /// </summary>
         public Input<string>? OauthClientSecret
         {
@@ -543,6 +673,29 @@ namespace Pulumi.DigitalOcean
                 _oauthClientSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("oauthClientSecretWo")]
+        private Input<string>? _oauthClientSecretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// For `Connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `OauthClientSecretWoVersion`.
+        /// </summary>
+        public Input<string>? OauthClientSecretWo
+        {
+            get => _oauthClientSecretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _oauthClientSecretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of `OauthClientSecretWo`. Changing it registers the server again with the new secret.
+        /// </summary>
+        [Input("oauthClientSecretWoVersion")]
+        public Input<int>? OauthClientSecretWoVersion { get; set; }
 
         [Input("oauthScopes")]
         private InputList<string>? _oauthScopes;

@@ -22,9 +22,18 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly string Host;
         /// <summary>
-        /// A randomly generated password for the default user.
+        /// The password for the source database user. This value is stored in the Terraform state. Exactly one of `Password` or `PasswordWo` must be set.
         /// </summary>
-        public readonly string Password;
+        public readonly string? Password;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `PasswordWoVersion`.
+        /// </summary>
+        public readonly string? PasswordWo;
+        /// <summary>
+        /// An integer version of `PasswordWo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+        /// </summary>
+        public readonly int? PasswordWoVersion;
         /// <summary>
         /// The port on which the database cluster is listening.
         /// </summary>
@@ -40,7 +49,11 @@ namespace Pulumi.DigitalOcean.Outputs
 
             string host,
 
-            string password,
+            string? password,
+
+            string? passwordWo,
+
+            int? passwordWoVersion,
 
             int port,
 
@@ -49,6 +62,8 @@ namespace Pulumi.DigitalOcean.Outputs
             DbName = dbName;
             Host = host;
             Password = password;
+            PasswordWo = passwordWo;
+            PasswordWoVersion = passwordWoVersion;
             Port = port;
             Username = username;
         }

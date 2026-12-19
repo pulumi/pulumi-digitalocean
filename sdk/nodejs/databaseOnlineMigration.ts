@@ -61,6 +61,25 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * To keep the source password out of state, use `passwordWo` and increment `passwordWoVersion` whenever the password changes:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as digitalocean from "@pulumi/digitalocean";
+ *
+ * const foobar = new digitalocean.DatabaseOnlineMigration("foobar", {
+ *     clusterId: destination.id,
+ *     source: {
+ *         host: sourceHost,
+ *         dbName: sourceDbName,
+ *         port: sourcePort,
+ *         username: sourceUsername,
+ *         passwordWo: sourcePassword,
+ *         passwordWoVersion: 1,
+ *     },
+ * });
+ * ```
+ *
  * ## Import
  *
  * A MySQL database cluster's onlineMigration can be imported using the `id` the parent cluster, e.g.

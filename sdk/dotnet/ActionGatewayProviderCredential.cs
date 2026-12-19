@@ -28,7 +28,8 @@ namespace Pulumi.DigitalOcean
     /// 
     /// &gt; **Note:** The API never returns `ApiKey` or `ClientSecret`. Terraform
     /// keeps the values you configure in its state, marked sensitive, so protect the
-    /// state accordingly.
+    /// state accordingly. With Terraform 1.11 or later, use `ApiKeyWo` or
+    /// `ClientSecretWo` instead to keep the secret out of state.
     /// 
     /// ## Example Usage
     /// 
@@ -96,6 +97,42 @@ namespace Pulumi.DigitalOcean
     /// });
     /// ```
     /// 
+    /// ### Write-only secrets
+    /// 
+    /// Write-only arguments are never stored in state and require Terraform 1.11 or
+    /// later. Terraform cannot tell when a write-only value changes, so increment the
+    /// matching `_wo_version` to rotate the secret in place.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using DigitalOcean = Pulumi.DigitalOcean;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var github = new DigitalOcean.ActionGatewayProviderCredential("github", new()
+    ///     {
+    ///         ToolProvider = "github",
+    ///         Kind = "oauth_client",
+    ///         DisplayName = "Production GitHub app",
+    ///         ClientId = "Iv1.0123456789abcdef",
+    ///         ClientSecretWo = githubClientSecret,
+    ///         ClientSecretWoVersion = 1,
+    ///     });
+    /// 
+    ///     var linear = new DigitalOcean.ActionGatewayProviderCredential("linear", new()
+    ///     {
+    ///         ToolProvider = "linear",
+    ///         Kind = "api_key",
+    ///         DisplayName = "Production key",
+    ///         ApiKeyWo = linearApiKey,
+    ///         ApiKeyWoVersion = 1,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ### API key with credential parameters
     /// 
     /// ```csharp
@@ -131,8 +168,9 @@ namespace Pulumi.DigitalOcean
     /// 
     /// The API does not return a credential's secret or its OAuth client ID, so an
     /// imported credential has neither in state, and the first plan after an import
-    /// shows them being set. Applying it sends the configured `ApiKey`, or
-    /// `ClientId` and `ClientSecret`, as an in-place update that keeps the
+    /// shows them being set. Applying it sends the configured `ApiKey` or
+    /// `ApiKeyWo`, or `ClientId` with `ClientSecret` or `ClientSecretWo`, as an
+    /// in-place update that keeps the
     /// credential and its connections. For an OAuth client the API accepts that update
     /// only when `ClientId` is the ID the credential was registered with, so a
     /// credential imported into the wrong configuration fails to apply instead of
@@ -147,10 +185,23 @@ namespace Pulumi.DigitalOcean
     public partial class ActionGatewayProviderCredential : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The key or token sent to the tool provider. Required for `kind = "ApiKey"` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+        /// The key or token sent to the tool provider. For `kind = "ApiKey"`, either this or `ApiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `ApiKeyWo`.
         /// </summary>
         [Output("apiKey")]
         public Output<string?> ApiKey { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `ApiKeyWoVersion`.
+        /// </summary>
+        [Output("apiKeyWo")]
+        public Output<string?> ApiKeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of `ApiKeyWo`. Changing it rotates the key in place.
+        /// </summary>
+        [Output("apiKeyWoVersion")]
+        public Output<int?> ApiKeyWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// The HTTPS origin of the tool provider's API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `CredentialParameters`. Removing it from the configuration leaves the stored origin in place.
@@ -165,10 +216,23 @@ namespace Pulumi.DigitalOcean
         public Output<string?> ClientId { get; private set; } = null!;
 
         /// <summary>
-        /// The client secret of your OAuth client. Required for `kind = "OauthClient"` and not accepted otherwise. Changing it rotates the secret in place.
+        /// The client secret of your OAuth client. For `kind = "OauthClient"`, either this or `ClientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `ClientSecretWo`.
         /// </summary>
         [Output("clientSecret")]
         public Output<string?> ClientSecret { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `ClientSecretWoVersion`.
+        /// </summary>
+        [Output("clientSecretWo")]
+        public Output<string?> ClientSecretWo { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of `ClientSecretWo`. Changing it rotates the secret in place.
+        /// </summary>
+        [Output("clientSecretWoVersion")]
+        public Output<int?> ClientSecretWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// When the credential was created.
@@ -262,7 +326,9 @@ namespace Pulumi.DigitalOcean
                 AdditionalSecretOutputs =
                 {
                     "apiKey",
+                    "apiKeyWo",
                     "clientSecret",
+                    "clientSecretWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -291,7 +357,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _apiKey;
 
         /// <summary>
-        /// The key or token sent to the tool provider. Required for `kind = "ApiKey"` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+        /// The key or token sent to the tool provider. For `kind = "ApiKey"`, either this or `ApiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `ApiKeyWo`.
         /// </summary>
         public Input<string>? ApiKey
         {
@@ -302,6 +368,29 @@ namespace Pulumi.DigitalOcean
                 _apiKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("apiKeyWo")]
+        private Input<string>? _apiKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `ApiKeyWoVersion`.
+        /// </summary>
+        public Input<string>? ApiKeyWo
+        {
+            get => _apiKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _apiKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of `ApiKeyWo`. Changing it rotates the key in place.
+        /// </summary>
+        [Input("apiKeyWoVersion")]
+        public Input<int>? ApiKeyWoVersion { get; set; }
 
         /// <summary>
         /// The HTTPS origin of the tool provider's API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `CredentialParameters`. Removing it from the configuration leaves the stored origin in place.
@@ -319,7 +408,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _clientSecret;
 
         /// <summary>
-        /// The client secret of your OAuth client. Required for `kind = "OauthClient"` and not accepted otherwise. Changing it rotates the secret in place.
+        /// The client secret of your OAuth client. For `kind = "OauthClient"`, either this or `ClientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `ClientSecretWo`.
         /// </summary>
         public Input<string>? ClientSecret
         {
@@ -330,6 +419,29 @@ namespace Pulumi.DigitalOcean
                 _clientSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("clientSecretWo")]
+        private Input<string>? _clientSecretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `ClientSecretWoVersion`.
+        /// </summary>
+        public Input<string>? ClientSecretWo
+        {
+            get => _clientSecretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _clientSecretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of `ClientSecretWo`. Changing it rotates the secret in place.
+        /// </summary>
+        [Input("clientSecretWoVersion")]
+        public Input<int>? ClientSecretWoVersion { get; set; }
 
         [Input("credentialParameters")]
         private InputMap<string>? _credentialParameters;
@@ -385,7 +497,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _apiKey;
 
         /// <summary>
-        /// The key or token sent to the tool provider. Required for `kind = "ApiKey"` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+        /// The key or token sent to the tool provider. For `kind = "ApiKey"`, either this or `ApiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `ApiKeyWo`.
         /// </summary>
         public Input<string>? ApiKey
         {
@@ -396,6 +508,29 @@ namespace Pulumi.DigitalOcean
                 _apiKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("apiKeyWo")]
+        private Input<string>? _apiKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `ApiKeyWoVersion`.
+        /// </summary>
+        public Input<string>? ApiKeyWo
+        {
+            get => _apiKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _apiKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of `ApiKeyWo`. Changing it rotates the key in place.
+        /// </summary>
+        [Input("apiKeyWoVersion")]
+        public Input<int>? ApiKeyWoVersion { get; set; }
 
         /// <summary>
         /// The HTTPS origin of the tool provider's API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `CredentialParameters`. Removing it from the configuration leaves the stored origin in place.
@@ -413,7 +548,7 @@ namespace Pulumi.DigitalOcean
         private Input<string>? _clientSecret;
 
         /// <summary>
-        /// The client secret of your OAuth client. Required for `kind = "OauthClient"` and not accepted otherwise. Changing it rotates the secret in place.
+        /// The client secret of your OAuth client. For `kind = "OauthClient"`, either this or `ClientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `ClientSecretWo`.
         /// </summary>
         public Input<string>? ClientSecret
         {
@@ -424,6 +559,29 @@ namespace Pulumi.DigitalOcean
                 _clientSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("clientSecretWo")]
+        private Input<string>? _clientSecretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `ClientSecretWoVersion`.
+        /// </summary>
+        public Input<string>? ClientSecretWo
+        {
+            get => _clientSecretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _clientSecretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of `ClientSecretWo`. Changing it rotates the secret in place.
+        /// </summary>
+        [Input("clientSecretWoVersion")]
+        public Input<int>? ClientSecretWoVersion { get; set; }
 
         /// <summary>
         /// When the credential was created.

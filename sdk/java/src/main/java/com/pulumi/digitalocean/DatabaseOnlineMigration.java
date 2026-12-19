@@ -101,6 +101,48 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * To keep the source password out of state, use `passwordWo` and increment `passwordWoVersion` whenever the password changes:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.digitalocean.DatabaseOnlineMigration;
+ * import com.pulumi.digitalocean.DatabaseOnlineMigrationArgs;
+ * import com.pulumi.digitalocean.inputs.DatabaseOnlineMigrationSourceArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var foobar = new DatabaseOnlineMigration("foobar", DatabaseOnlineMigrationArgs.builder()
+ *             .clusterId(destination.get("id"))
+ *             .source(DatabaseOnlineMigrationSourceArgs.builder()
+ *                 .host(sourceHost)
+ *                 .dbName(sourceDbName)
+ *                 .port(sourcePort)
+ *                 .username(sourceUsername)
+ *                 .passwordWo(sourcePassword)
+ *                 .passwordWoVersion(1)
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * A MySQL database cluster&#39;s onlineMigration can be imported using the `id` the parent cluster, e.g.

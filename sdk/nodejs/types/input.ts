@@ -1265,9 +1265,14 @@ export interface AgentPlatformCustomModelSourceRef {
      */
     commitSha?: pulumi.Input<string | undefined>;
     /**
-     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hfTokenWo to avoid that.
      */
     hfToken?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    hfTokenWo?: pulumi.Input<string | undefined>;
     /**
      * Key prefix inside the source bucket.
      */
@@ -2236,6 +2241,10 @@ export interface AppSpecJob {
      */
     image?: pulumi.Input<inputs.AppSpecJobImage | undefined>;
     /**
+     * Insights configuration for the component.
+     */
+    insights?: pulumi.Input<inputs.AppSpecJobInsights | undefined>;
+    /**
      * The amount of instances that this component should be scaled to.
      */
     instanceCount?: pulumi.Input<number | undefined>;
@@ -2435,6 +2444,20 @@ export interface AppSpecJobImageDeployOnPush {
     enabled?: pulumi.Input<boolean | undefined>;
 }
 
+export interface AppSpecJobInsights {
+    /**
+     * Runtime logs shipped to Insights.
+     */
+    logs?: pulumi.Input<inputs.AppSpecJobInsightsLogs | undefined>;
+}
+
+export interface AppSpecJobInsightsLogs {
+    /**
+     * Whether runtime logs are collected for the component.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+}
+
 export interface AppSpecJobLogDestination {
     /**
      * Datadog configuration.
@@ -2596,6 +2619,10 @@ export interface AppSpecService {
      * An image to use as the component's source. Only one of `git`, `github`, `gitlab`, or `image` may be set.
      */
     image?: pulumi.Input<inputs.AppSpecServiceImage | undefined>;
+    /**
+     * Insights configuration for the component.
+     */
+    insights?: pulumi.Input<inputs.AppSpecServiceInsights | undefined>;
     /**
      * The amount of instances that this component should be scaled to.
      */
@@ -2902,6 +2929,20 @@ export interface AppSpecServiceImage {
 export interface AppSpecServiceImageDeployOnPush {
     /**
      * Whether to automatically deploy images pushed to DOCR.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AppSpecServiceInsights {
+    /**
+     * Runtime logs shipped to Insights.
+     */
+    logs?: pulumi.Input<inputs.AppSpecServiceInsightsLogs | undefined>;
+}
+
+export interface AppSpecServiceInsightsLogs {
+    /**
+     * Whether runtime logs are collected for the component.
      */
     enabled?: pulumi.Input<boolean | undefined>;
 }
@@ -3295,6 +3336,10 @@ export interface AppSpecWorker {
      */
     image?: pulumi.Input<inputs.AppSpecWorkerImage | undefined>;
     /**
+     * Insights configuration for the component.
+     */
+    insights?: pulumi.Input<inputs.AppSpecWorkerInsights | undefined>;
+    /**
      * The amount of instances that this component should be scaled to.
      */
     instanceCount?: pulumi.Input<number | undefined>;
@@ -3515,6 +3560,20 @@ export interface AppSpecWorkerImage {
 export interface AppSpecWorkerImageDeployOnPush {
     /**
      * Whether to automatically deploy images pushed to DOCR.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AppSpecWorkerInsights {
+    /**
+     * Runtime logs shipped to Insights.
+     */
+    logs?: pulumi.Input<inputs.AppSpecWorkerInsightsLogs | undefined>;
+}
+
+export interface AppSpecWorkerInsightsLogs {
+    /**
+     * Whether runtime logs are collected for the component.
      */
     enabled?: pulumi.Input<boolean | undefined>;
 }
@@ -3799,9 +3858,18 @@ export interface DatabaseOnlineMigrationSource {
      */
     host: pulumi.Input<string>;
     /**
-     * A randomly generated password for the default user.
+     * The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `passwordWo` must be set.
      */
-    password: pulumi.Input<string>;
+    password?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `passwordWoVersion`.
+     */
+    passwordWo?: pulumi.Input<string | undefined>;
+    /**
+     * An integer version of `passwordWo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+     */
+    passwordWoVersion?: pulumi.Input<number | undefined>;
     /**
      * The port on which the database cluster is listening.
      */
@@ -8042,8 +8110,8 @@ export interface GetMicrovmCheckpointsFilter {
     all?: boolean;
     /**
      * Filter the checkpoints by this key. This may be one of
-     * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-     * `memoryBytes`, `diskBytes`, or `createdAt`.
+     * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      */
     key: string;
     /**
@@ -8064,8 +8132,8 @@ export interface GetMicrovmCheckpointsFilterArgs {
     all?: pulumi.Input<boolean | undefined>;
     /**
      * Filter the checkpoints by this key. This may be one of
-     * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-     * `memoryBytes`, `diskBytes`, or `createdAt`.
+     * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      */
     key: pulumi.Input<string>;
     /**
@@ -8085,8 +8153,8 @@ export interface GetMicrovmCheckpointsSort {
     direction?: string;
     /**
      * Sort the checkpoints by this key. This may be one of `id`,
-     * `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-     * `diskBytes`, or `createdAt`.
+     * `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      */
     key: string;
 }
@@ -8098,8 +8166,8 @@ export interface GetMicrovmCheckpointsSortArgs {
     direction?: pulumi.Input<string | undefined>;
     /**
      * Sort the checkpoints by this key. This may be one of `id`,
-     * `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-     * `diskBytes`, or `createdAt`.
+     * `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      */
     key: pulumi.Input<string>;
 }
@@ -10005,11 +10073,11 @@ export interface KubernetesClusterInsights {
 
 export interface KubernetesClusterKubeConfig {
     /**
-     * The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      */
     clientCertificate?: pulumi.Input<string | undefined>;
     /**
-     * The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      */
     clientKey?: pulumi.Input<string | undefined>;
     /**
@@ -10416,7 +10484,7 @@ export interface MicrovmCheckpointSize {
     /**
      * The number of vCPUs.
      */
-    cpu?: pulumi.Input<number | undefined>;
+    cpu: pulumi.Input<number>;
     /**
      * The size of the disk in GB.
      */
@@ -10424,7 +10492,30 @@ export interface MicrovmCheckpointSize {
     /**
      * The amount of memory in MiB.
      */
-    memory?: pulumi.Input<number | undefined>;
+    memory: pulumi.Input<number>;
+}
+
+export interface MicrovmCheckpointSource {
+    /**
+     * The OCI reference of the image. Changing this forces a new checkpoint.
+     */
+    ociRef: pulumi.Input<string>;
+    /**
+     * The login for a private image in a registry other than DigitalOcean Container Registry. It is used for the one image pull and is never returned by the API, so changing it does not replace the checkpoint and an imported checkpoint has none.
+     */
+    registryCredential?: pulumi.Input<inputs.MicrovmCheckpointSourceRegistryCredential | undefined>;
+}
+
+export interface MicrovmCheckpointSourceRegistryCredential {
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The registry password or token. It is sent once when the checkpoint is created and is never stored in the Terraform state or plan. Write-only arguments require Terraform 1.11 or later.
+     */
+    passwordWo: pulumi.Input<string>;
+    /**
+     * The registry user name.
+     */
+    username: pulumi.Input<string>;
 }
 
 export interface MicrovmEgressPolicy {
@@ -10541,6 +10632,9 @@ export interface NfsAccessPointAccessPolicy {
 }
 
 export interface PartnerAttachmentBgp {
+    /**
+     * The authentication key for the BGP session. This value is stored in state; use `bgpAuthKeyWo` to avoid that.
+     */
     authKey?: pulumi.Input<string | undefined>;
     localRouterIp?: pulumi.Input<string | undefined>;
     peerRouterAsn?: pulumi.Input<number | undefined>;

@@ -5,8 +5,10 @@ package com.pulumi.digitalocean;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.digitalocean.inputs.MicrovmCheckpointSizeArgs;
+import com.pulumi.digitalocean.inputs.MicrovmCheckpointSourceArgs;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -20,15 +22,15 @@ public final class MicrovmCheckpointArgs extends com.pulumi.resources.ResourceAr
      * The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
      * 
      */
-    @Import(name="microvmId", required=true)
-    private Output<String> microvmId;
+    @Import(name="microvmId")
+    private @Nullable Output<String> microvmId;
 
     /**
      * @return The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
      * 
      */
-    public Output<String> microvmId() {
-        return this.microvmId;
+    public Optional<Output<String>> microvmId() {
+        return Optional.ofNullable(this.microvmId);
     }
 
     /**
@@ -46,11 +48,59 @@ public final class MicrovmCheckpointArgs extends com.pulumi.resources.ResourceAr
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+     * 
+     */
+    @Import(name="region")
+    private @Nullable Output<String> region;
+
+    /**
+     * @return The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+     * 
+     */
+    public Optional<Output<String>> region() {
+        return Optional.ofNullable(this.region);
+    }
+
+    /**
+     * The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+     * 
+     */
+    @Import(name="sizes")
+    private @Nullable Output<List<MicrovmCheckpointSizeArgs>> sizes;
+
+    /**
+     * @return The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+     * 
+     */
+    public Optional<Output<List<MicrovmCheckpointSizeArgs>>> sizes() {
+        return Optional.ofNullable(this.sizes);
+    }
+
+    /**
+     * The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+     * 
+     */
+    @Import(name="source")
+    private @Nullable Output<MicrovmCheckpointSourceArgs> source;
+
+    /**
+     * @return The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+     * 
+     */
+    public Optional<Output<MicrovmCheckpointSourceArgs>> source() {
+        return Optional.ofNullable(this.source);
+    }
+
     private MicrovmCheckpointArgs() {}
 
     private MicrovmCheckpointArgs(MicrovmCheckpointArgs $) {
         this.microvmId = $.microvmId;
         this.name = $.name;
+        this.region = $.region;
+        this.sizes = $.sizes;
+        this.source = $.source;
     }
 
     public static Builder builder() {
@@ -77,7 +127,7 @@ public final class MicrovmCheckpointArgs extends com.pulumi.resources.ResourceAr
          * @return builder
          * 
          */
-        public Builder microvmId(Output<String> microvmId) {
+        public Builder microvmId(@Nullable Output<String> microvmId) {
             $.microvmId = microvmId;
             return this;
         }
@@ -113,10 +163,80 @@ public final class MicrovmCheckpointArgs extends com.pulumi.resources.ResourceAr
             return name(Output.of(name));
         }
 
+        /**
+         * @param region The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder region(@Nullable Output<String> region) {
+            $.region = region;
+            return this;
+        }
+
+        /**
+         * @param region The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder region(String region) {
+            return region(Output.of(region));
+        }
+
+        /**
+         * @param sizes The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sizes(@Nullable Output<List<MicrovmCheckpointSizeArgs>> sizes) {
+            $.sizes = sizes;
+            return this;
+        }
+
+        /**
+         * @param sizes The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sizes(List<MicrovmCheckpointSizeArgs> sizes) {
+            return sizes(Output.of(sizes));
+        }
+
+        /**
+         * @param sizes The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sizes(MicrovmCheckpointSizeArgs... sizes) {
+            return sizes(List.of(sizes));
+        }
+
+        /**
+         * @param source The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder source(@Nullable Output<MicrovmCheckpointSourceArgs> source) {
+            $.source = source;
+            return this;
+        }
+
+        /**
+         * @param source The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder source(MicrovmCheckpointSourceArgs source) {
+            return source(Output.of(source));
+        }
+
         public MicrovmCheckpointArgs build() {
-            if ($.microvmId == null) {
-                throw new MissingRequiredPropertyException("MicrovmCheckpointArgs", "microvmId");
-            }
             return $;
         }
     }

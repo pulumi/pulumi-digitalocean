@@ -22,8 +22,8 @@ public final class GetMicrovmCheckpointsFilter {
     private @Nullable Boolean all;
     /**
      * @return Filter the checkpoints by this key. This may be one of
-     * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-     * `memoryBytes`, `diskBytes`, or `createdAt`.
+     * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      * 
      */
     private String key;
@@ -49,8 +49,8 @@ public final class GetMicrovmCheckpointsFilter {
     }
     /**
      * @return Filter the checkpoints by this key. This may be one of
-     * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-     * `memoryBytes`, `diskBytes`, or `createdAt`.
+     * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      * 
      */
     public String key() {

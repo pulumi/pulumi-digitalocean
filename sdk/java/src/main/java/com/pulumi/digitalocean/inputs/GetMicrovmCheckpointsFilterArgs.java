@@ -37,8 +37,8 @@ public final class GetMicrovmCheckpointsFilterArgs extends com.pulumi.resources.
 
     /**
      * Filter the checkpoints by this key. This may be one of
-     * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-     * `memoryBytes`, `diskBytes`, or `createdAt`.
+     * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      * 
      */
     @Import(name="key", required=true)
@@ -46,8 +46,8 @@ public final class GetMicrovmCheckpointsFilterArgs extends com.pulumi.resources.
 
     /**
      * @return Filter the checkpoints by this key. This may be one of
-     * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-     * `memoryBytes`, `diskBytes`, or `createdAt`.
+     * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      * 
      */
     public Output<String> key() {
@@ -136,8 +136,8 @@ public final class GetMicrovmCheckpointsFilterArgs extends com.pulumi.resources.
 
         /**
          * @param key Filter the checkpoints by this key. This may be one of
-         * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-         * `memoryBytes`, `diskBytes`, or `createdAt`.
+         * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+         * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
          * 
          * @return builder
          * 
@@ -149,8 +149,8 @@ public final class GetMicrovmCheckpointsFilterArgs extends com.pulumi.resources.
 
         /**
          * @param key Filter the checkpoints by this key. This may be one of
-         * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-         * `memoryBytes`, `diskBytes`, or `createdAt`.
+         * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+         * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
          * 
          * @return builder
          * 

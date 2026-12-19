@@ -1265,9 +1265,14 @@ export interface AgentPlatformCustomModelSourceRef {
      */
     commitSha: string;
     /**
-     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hfTokenWo to avoid that.
      */
     hfToken?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    hfTokenWo?: string;
     /**
      * Key prefix inside the source bucket.
      */
@@ -2236,6 +2241,10 @@ export interface AppSpecJob {
      */
     image?: outputs.AppSpecJobImage;
     /**
+     * Insights configuration for the component.
+     */
+    insights?: outputs.AppSpecJobInsights;
+    /**
      * The amount of instances that this component should be scaled to.
      */
     instanceCount?: number;
@@ -2435,6 +2444,20 @@ export interface AppSpecJobImageDeployOnPush {
     enabled?: boolean;
 }
 
+export interface AppSpecJobInsights {
+    /**
+     * Runtime logs shipped to Insights.
+     */
+    logs?: outputs.AppSpecJobInsightsLogs;
+}
+
+export interface AppSpecJobInsightsLogs {
+    /**
+     * Whether runtime logs are collected for the component.
+     */
+    enabled?: boolean;
+}
+
 export interface AppSpecJobLogDestination {
     /**
      * Datadog configuration.
@@ -2596,6 +2619,10 @@ export interface AppSpecService {
      * An image to use as the component's source. Only one of `git`, `github`, `gitlab`, or `image` may be set.
      */
     image?: outputs.AppSpecServiceImage;
+    /**
+     * Insights configuration for the component.
+     */
+    insights?: outputs.AppSpecServiceInsights;
     /**
      * The amount of instances that this component should be scaled to.
      */
@@ -2902,6 +2929,20 @@ export interface AppSpecServiceImage {
 export interface AppSpecServiceImageDeployOnPush {
     /**
      * Whether to automatically deploy images pushed to DOCR.
+     */
+    enabled?: boolean;
+}
+
+export interface AppSpecServiceInsights {
+    /**
+     * Runtime logs shipped to Insights.
+     */
+    logs?: outputs.AppSpecServiceInsightsLogs;
+}
+
+export interface AppSpecServiceInsightsLogs {
+    /**
+     * Whether runtime logs are collected for the component.
      */
     enabled?: boolean;
 }
@@ -3295,6 +3336,10 @@ export interface AppSpecWorker {
      */
     image?: outputs.AppSpecWorkerImage;
     /**
+     * Insights configuration for the component.
+     */
+    insights?: outputs.AppSpecWorkerInsights;
+    /**
      * The amount of instances that this component should be scaled to.
      */
     instanceCount?: number;
@@ -3515,6 +3560,20 @@ export interface AppSpecWorkerImage {
 export interface AppSpecWorkerImageDeployOnPush {
     /**
      * Whether to automatically deploy images pushed to DOCR.
+     */
+    enabled?: boolean;
+}
+
+export interface AppSpecWorkerInsights {
+    /**
+     * Runtime logs shipped to Insights.
+     */
+    logs?: outputs.AppSpecWorkerInsightsLogs;
+}
+
+export interface AppSpecWorkerInsightsLogs {
+    /**
+     * Whether runtime logs are collected for the component.
      */
     enabled?: boolean;
 }
@@ -3799,9 +3858,18 @@ export interface DatabaseOnlineMigrationSource {
      */
     host: string;
     /**
-     * A randomly generated password for the default user.
+     * The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `passwordWo` must be set.
      */
-    password: string;
+    password?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `passwordWoVersion`.
+     */
+    passwordWo?: string;
+    /**
+     * An integer version of `passwordWo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+     */
+    passwordWoVersion?: number;
     /**
      * The port on which the database cluster is listening.
      */
@@ -9525,6 +9593,10 @@ export interface GetAppSpecJob {
      */
     image?: outputs.GetAppSpecJobImage;
     /**
+     * Insights configuration for the component
+     */
+    insights?: outputs.GetAppSpecJobInsights;
+    /**
      * The amount of instances that this component should be scaled to.
      */
     instanceCount?: number;
@@ -9715,6 +9787,20 @@ export interface GetAppSpecJobImageDeployOnPush {
     enabled?: boolean;
 }
 
+export interface GetAppSpecJobInsights {
+    /**
+     * Runtime logs shipped to Insights
+     */
+    logs?: outputs.GetAppSpecJobInsightsLogs;
+}
+
+export interface GetAppSpecJobInsightsLogs {
+    /**
+     * Whether to automatically deploy images pushed to DOCR.
+     */
+    enabled?: boolean;
+}
+
 export interface GetAppSpecJobLogDestination {
     /**
      * Datadog configuration.
@@ -9874,6 +9960,10 @@ export interface GetAppSpecService {
      * An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
      */
     image?: outputs.GetAppSpecServiceImage;
+    /**
+     * Insights configuration for the component
+     */
+    insights?: outputs.GetAppSpecServiceInsights;
     /**
      * The amount of instances that this component should be scaled to.
      */
@@ -10164,6 +10254,20 @@ export interface GetAppSpecServiceImage {
 }
 
 export interface GetAppSpecServiceImageDeployOnPush {
+    /**
+     * Whether to automatically deploy images pushed to DOCR.
+     */
+    enabled?: boolean;
+}
+
+export interface GetAppSpecServiceInsights {
+    /**
+     * Runtime logs shipped to Insights
+     */
+    logs?: outputs.GetAppSpecServiceInsightsLogs;
+}
+
+export interface GetAppSpecServiceInsightsLogs {
     /**
      * Whether to automatically deploy images pushed to DOCR.
      */
@@ -10553,6 +10657,10 @@ export interface GetAppSpecWorker {
      */
     image?: outputs.GetAppSpecWorkerImage;
     /**
+     * Insights configuration for the component
+     */
+    insights?: outputs.GetAppSpecWorkerInsights;
+    /**
      * The amount of instances that this component should be scaled to.
      */
     instanceCount?: number;
@@ -10759,6 +10867,20 @@ export interface GetAppSpecWorkerImage {
 }
 
 export interface GetAppSpecWorkerImageDeployOnPush {
+    /**
+     * Whether to automatically deploy images pushed to DOCR.
+     */
+    enabled?: boolean;
+}
+
+export interface GetAppSpecWorkerInsights {
+    /**
+     * Runtime logs shipped to Insights
+     */
+    logs?: outputs.GetAppSpecWorkerInsightsLogs;
+}
+
+export interface GetAppSpecWorkerInsightsLogs {
     /**
      * Whether to automatically deploy images pushed to DOCR.
      */
@@ -16078,11 +16200,11 @@ export interface GetKubernetesClusterCorednsAutoscaler {
 
 export interface GetKubernetesClusterKubeConfig {
     /**
-     * The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      */
     clientCertificate: string;
     /**
-     * The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      */
     clientKey: string;
     /**
@@ -16410,6 +16532,10 @@ export interface GetMicrovmCheckpointsCheckpoint {
      */
     diskBytes: number;
     /**
+     * Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+     */
+    failureReason: string;
+    /**
      * The ID of the checkpoint.
      */
     id: string;
@@ -16422,13 +16548,17 @@ export interface GetMicrovmCheckpointsCheckpoint {
      */
     microvmId: string;
     /**
-     * The name of the MicroVM the checkpoint was captured from.
+     * The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      */
     microvmName: string;
     /**
      * The name of the checkpoint.
      */
     name: string;
+    /**
+     * The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+     */
+    ociRef: string;
     /**
      * The slug of the region the checkpoint is stored in.
      */
@@ -16466,8 +16596,8 @@ export interface GetMicrovmCheckpointsFilter {
     all?: boolean;
     /**
      * Filter the checkpoints by this key. This may be one of
-     * `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-     * `memoryBytes`, `diskBytes`, or `createdAt`.
+     * `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      */
     key: string;
     /**
@@ -16487,8 +16617,8 @@ export interface GetMicrovmCheckpointsSort {
     direction?: string;
     /**
      * Sort the checkpoints by this key. This may be one of `id`,
-     * `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-     * `diskBytes`, or `createdAt`.
+     * `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      */
     key: string;
 }
@@ -18682,11 +18812,11 @@ export interface KubernetesClusterInsights {
 
 export interface KubernetesClusterKubeConfig {
     /**
-     * The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      */
     clientCertificate: string;
     /**
-     * The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+     * The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
      */
     clientKey: string;
     /**
@@ -19104,6 +19234,29 @@ export interface MicrovmCheckpointSize {
     memory: number;
 }
 
+export interface MicrovmCheckpointSource {
+    /**
+     * The OCI reference of the image. Changing this forces a new checkpoint.
+     */
+    ociRef: string;
+    /**
+     * The login for a private image in a registry other than DigitalOcean Container Registry. It is used for the one image pull and is never returned by the API, so changing it does not replace the checkpoint and an imported checkpoint has none.
+     */
+    registryCredential?: outputs.MicrovmCheckpointSourceRegistryCredential;
+}
+
+export interface MicrovmCheckpointSourceRegistryCredential {
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The registry password or token. It is sent once when the checkpoint is created and is never stored in the Terraform state or plan. Write-only arguments require Terraform 1.11 or later.
+     */
+    passwordWo: string;
+    /**
+     * The registry user name.
+     */
+    username: string;
+}
+
 export interface MicrovmEgressPolicy {
     /**
      * What to do with a destination no `rule` matches: `deny` or `allow`. Defaults to `deny`.
@@ -19218,6 +19371,9 @@ export interface NfsAccessPointAccessPolicy {
 }
 
 export interface PartnerAttachmentBgp {
+    /**
+     * The authentication key for the BGP session. This value is stored in state; use `bgpAuthKeyWo` to avoid that.
+     */
     authKey?: string;
     localRouterIp?: string;
     peerRouterAsn?: number;

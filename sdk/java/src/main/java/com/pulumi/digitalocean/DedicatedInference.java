@@ -12,6 +12,7 @@ import com.pulumi.digitalocean.Utilities;
 import com.pulumi.digitalocean.inputs.DedicatedInferenceState;
 import com.pulumi.digitalocean.outputs.DedicatedInferenceModelDeployment;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
@@ -159,6 +160,56 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### With a Write-Only HuggingFace Token
+ * 
+ * To keep the token out of state, use `huggingFaceTokenWo` and increment `huggingFaceTokenWoVersion` whenever the token changes:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.digitalocean.DedicatedInference;
+ * import com.pulumi.digitalocean.DedicatedInferenceArgs;
+ * import com.pulumi.digitalocean.inputs.DedicatedInferenceModelDeploymentArgs;
+ * import com.pulumi.digitalocean.inputs.DedicatedInferenceModelDeploymentAcceleratorArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var gated = new DedicatedInference("gated", DedicatedInferenceArgs.builder()
+ *             .name("my-gated-inference")
+ *             .region("atl1")
+ *             .huggingFaceTokenWo(huggingFaceToken)
+ *             .huggingFaceTokenWoVersion(1)
+ *             .modelDeployments(DedicatedInferenceModelDeploymentArgs.builder()
+ *                 .modelSlug("meta-llama/Llama-3.1-8B-Instruct")
+ *                 .modelProvider("hugging_face")
+ *                 .providerModelId("meta-llama/Llama-3.1-8B-Instruct")
+ *                 .accelerators(DedicatedInferenceModelDeploymentAcceleratorArgs.builder()
+ *                     .acceleratorSlug("gpu-mi300x1-192gb")
+ *                     .scale(1)
+ *                     .type("prefill_decode")
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * Dedicated inference endpoints can be imported using their `id`, e.g.
@@ -199,18 +250,48 @@ public class DedicatedInference extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enablePublicEndpoint);
     }
     /**
-     * A HuggingFace token for accessing gated models.
+     * A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
      * 
      */
     @Export(name="huggingFaceToken", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> huggingFaceToken;
 
     /**
-     * @return A HuggingFace token for accessing gated models.
+     * @return A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
      * 
      */
     public Output<Optional<String>> huggingFaceToken() {
         return Codegen.optional(this.huggingFaceToken);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+     * 
+     */
+    @Export(name="huggingFaceTokenWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> huggingFaceTokenWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+     * 
+     */
+    public Output<Optional<String>> huggingFaceTokenWo() {
+        return Codegen.optional(this.huggingFaceTokenWo);
+    }
+    /**
+     * An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+     * 
+     */
+    @Export(name="huggingFaceTokenWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> huggingFaceTokenWoVersion;
+
+    /**
+     * @return An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+     * 
+     */
+    public Output<Optional<Integer>> huggingFaceTokenWoVersion() {
+        return Codegen.optional(this.huggingFaceTokenWoVersion);
     }
     /**
      * The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
@@ -365,7 +446,8 @@ public class DedicatedInference extends com.pulumi.resources.CustomResource {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
-                "huggingFaceToken"
+                "huggingFaceToken",
+                "huggingFaceTokenWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

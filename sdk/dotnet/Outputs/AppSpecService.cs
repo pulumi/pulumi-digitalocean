@@ -71,6 +71,10 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly Outputs.AppSpecServiceImage? Image;
         /// <summary>
+        /// Insights configuration for the component.
+        /// </summary>
+        public readonly Outputs.AppSpecServiceInsights? Insights;
+        /// <summary>
         /// The amount of instances that this component should be scaled to.
         /// </summary>
         public readonly int? InstanceCount;
@@ -142,6 +146,8 @@ namespace Pulumi.DigitalOcean.Outputs
 
             Outputs.AppSpecServiceImage? image,
 
+            Outputs.AppSpecServiceInsights? insights,
+
             int? instanceCount,
 
             string? instanceSizeSlug,
@@ -178,6 +184,7 @@ namespace Pulumi.DigitalOcean.Outputs
             HealthCheck = healthCheck;
             HttpPort = httpPort;
             Image = image;
+            Insights = insights;
             InstanceCount = instanceCount;
             InstanceSizeSlug = instanceSizeSlug;
             InternalPorts = internalPorts;

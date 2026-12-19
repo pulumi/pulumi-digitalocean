@@ -24,6 +24,8 @@ class ActionGatewayMcpServerArgs:
                  endpoint: pulumi.Input[_builtins.str],
                  server_ref: pulumi.Input[_builtins.str],
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  credential_ref: pulumi.Input[Optional[_builtins.str]] = None,
                  credential_ref_source: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -32,6 +34,8 @@ class ActionGatewayMcpServerArgs:
                  oauth_authorize_url: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth_client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  oauth_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  oauth_token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  sync_user_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -41,15 +45,21 @@ class ActionGatewayMcpServerArgs:
 
         :param pulumi.Input[_builtins.str] endpoint: The HTTPS URL of the server's MCP endpoint. Its host must resolve only to public IP addresses.
         :param pulumi.Input[_builtins.str] server_ref: The identifier for the server, unique within your team. It must start with a lowercase letter and contain at most 64 characters from `[a-z0-9-]`.
-        :param pulumi.Input[_builtins.str] api_key: For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credential_ref`.
-        :param pulumi.Input[_builtins.str] credential_ref: For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key`.
+        :param pulumi.Input[_builtins.str] api_key: For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credential_ref` and `api_key_wo`.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `api_key_wo_version`.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: The version of `api_key_wo`. Changing it registers the server again with the new key.
+        :param pulumi.Input[_builtins.str] credential_ref: For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key` and `api_key_wo`.
         :param pulumi.Input[_builtins.str] credential_ref_source: How requests to the server authenticate: `none` (the default), `secret`, or `connection`.
         :param pulumi.Input[_builtins.str] description: The description shown on the server's catalog card, at most 1024 characters.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_tools: The slugs of the discovered tools to enable, such as `docs_search`. Every other tool of the server is disabled. When omitted, Terraform does not manage which tools are enabled. Changing this discovers the server's tools again before enabling them.
         :param pulumi.Input[_builtins.int] oauth_authorization_ttl_seconds: How long, in seconds, a user's authorization may be reused before they must consent again. `0` means 30 days.
         :param pulumi.Input[_builtins.str] oauth_authorize_url: For `connection`: the OAuth authorization endpoint, on the endpoint's host or another host under the same registrable domain.
         :param pulumi.Input[_builtins.str] oauth_client_id: For `connection`: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually.
-        :param pulumi.Input[_builtins.str] oauth_client_secret: For `connection`: the client secret of your team's OAuth client. It is write-only.
+        :param pulumi.Input[_builtins.str] oauth_client_secret: For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauth_client_secret_wo`.
+        :param pulumi.Input[_builtins.str] oauth_client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauth_client_secret_wo_version`.
+        :param pulumi.Input[_builtins.int] oauth_client_secret_wo_version: The version of `oauth_client_secret_wo`. Changing it registers the server again with the new secret.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_scopes: For `connection`: the scopes to request from each user, 1 to 64 of them.
         :param pulumi.Input[_builtins.str] oauth_token_url: For `connection`: the OAuth token endpoint, under the same rules as `oauth_authorize_url`.
         :param pulumi.Input[_builtins.str] sync_user_id: For `connection`: the actor ID of a user who has authorized the server. The tools of such a server are discovered and verified as this user, so `enabled_tools` requires it. Adding or changing it discovers the server's tools again.
@@ -59,6 +69,10 @@ class ActionGatewayMcpServerArgs:
         pulumi.set(__self__, "server_ref", server_ref)
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
         if credential_ref is not None:
             pulumi.set(__self__, "credential_ref", credential_ref)
         if credential_ref_source is not None:
@@ -75,6 +89,10 @@ class ActionGatewayMcpServerArgs:
             pulumi.set(__self__, "oauth_client_id", oauth_client_id)
         if oauth_client_secret is not None:
             pulumi.set(__self__, "oauth_client_secret", oauth_client_secret)
+        if oauth_client_secret_wo is not None:
+            pulumi.set(__self__, "oauth_client_secret_wo", oauth_client_secret_wo)
+        if oauth_client_secret_wo_version is not None:
+            pulumi.set(__self__, "oauth_client_secret_wo_version", oauth_client_secret_wo_version)
         if oauth_scopes is not None:
             pulumi.set(__self__, "oauth_scopes", oauth_scopes)
         if oauth_token_url is not None:
@@ -112,7 +130,7 @@ class ActionGatewayMcpServerArgs:
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credential_ref`.
+        For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credential_ref` and `api_key_wo`.
         """
         return pulumi.get(self, "api_key")
 
@@ -121,10 +139,35 @@ class ActionGatewayMcpServerArgs:
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `api_key_wo_version`.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @api_key_wo.setter
+    def api_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of `api_key_wo`. Changing it registers the server again with the new key.
+        """
+        return pulumi.get(self, "api_key_wo_version")
+
+    @api_key_wo_version.setter
+    def api_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "api_key_wo_version", value)
+
+    @_builtins.property
     @pulumi.getter(name="credentialRef")
     def credential_ref(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key`.
+        For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key` and `api_key_wo`.
         """
         return pulumi.get(self, "credential_ref")
 
@@ -208,13 +251,38 @@ class ActionGatewayMcpServerArgs:
     @pulumi.getter(name="oauthClientSecret")
     def oauth_client_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        For `connection`: the client secret of your team's OAuth client. It is write-only.
+        For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauth_client_secret_wo`.
         """
         return pulumi.get(self, "oauth_client_secret")
 
     @oauth_client_secret.setter
     def oauth_client_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "oauth_client_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClientSecretWo")
+    def oauth_client_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauth_client_secret_wo_version`.
+        """
+        return pulumi.get(self, "oauth_client_secret_wo")
+
+    @oauth_client_secret_wo.setter
+    def oauth_client_secret_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "oauth_client_secret_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClientSecretWoVersion")
+    def oauth_client_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of `oauth_client_secret_wo`. Changing it registers the server again with the new secret.
+        """
+        return pulumi.get(self, "oauth_client_secret_wo_version")
+
+    @oauth_client_secret_wo_version.setter
+    def oauth_client_secret_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "oauth_client_secret_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="oauthScopes")
@@ -269,6 +337,8 @@ class ActionGatewayMcpServerArgs:
 class _ActionGatewayMcpServerState:
     def __init__(__self__, *,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  credential_ref: pulumi.Input[Optional[_builtins.str]] = None,
                  credential_ref_source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -281,6 +351,8 @@ class _ActionGatewayMcpServerState:
                  oauth_authorize_url: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth_client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  oauth_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  oauth_token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol_version: pulumi.Input[Optional[_builtins.str]] = None,
@@ -294,9 +366,12 @@ class _ActionGatewayMcpServerState:
         """
         Input properties used for looking up and filtering ActionGatewayMcpServer resources.
 
-        :param pulumi.Input[_builtins.str] api_key: For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credential_ref`.
+        :param pulumi.Input[_builtins.str] api_key: For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credential_ref` and `api_key_wo`.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `api_key_wo_version`.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: The version of `api_key_wo`. Changing it registers the server again with the new key.
         :param pulumi.Input[_builtins.str] created_at: When the server was registered.
-        :param pulumi.Input[_builtins.str] credential_ref: For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key`.
+        :param pulumi.Input[_builtins.str] credential_ref: For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key` and `api_key_wo`.
         :param pulumi.Input[_builtins.str] credential_ref_source: How requests to the server authenticate: `none` (the default), `secret`, or `connection`.
         :param pulumi.Input[_builtins.str] description: The description shown on the server's catalog card, at most 1024 characters.
         :param pulumi.Input[Sequence[pulumi.Input['ActionGatewayMcpServerDiscoveredToolArgs']]] discovered_tools: The tools discovered on the server.
@@ -306,7 +381,10 @@ class _ActionGatewayMcpServerState:
         :param pulumi.Input[_builtins.int] oauth_authorization_ttl_seconds: How long, in seconds, a user's authorization may be reused before they must consent again. `0` means 30 days.
         :param pulumi.Input[_builtins.str] oauth_authorize_url: For `connection`: the OAuth authorization endpoint, on the endpoint's host or another host under the same registrable domain.
         :param pulumi.Input[_builtins.str] oauth_client_id: For `connection`: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually.
-        :param pulumi.Input[_builtins.str] oauth_client_secret: For `connection`: the client secret of your team's OAuth client. It is write-only.
+        :param pulumi.Input[_builtins.str] oauth_client_secret: For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauth_client_secret_wo`.
+        :param pulumi.Input[_builtins.str] oauth_client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauth_client_secret_wo_version`.
+        :param pulumi.Input[_builtins.int] oauth_client_secret_wo_version: The version of `oauth_client_secret_wo`. Changing it registers the server again with the new secret.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_scopes: For `connection`: the scopes to request from each user, 1 to 64 of them.
         :param pulumi.Input[_builtins.str] oauth_token_url: For `connection`: the OAuth token endpoint, under the same rules as `oauth_authorize_url`.
         :param pulumi.Input[_builtins.str] protocol_version: The MCP protocol version the server reported.
@@ -320,6 +398,10 @@ class _ActionGatewayMcpServerState:
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
         if credential_ref is not None:
@@ -344,6 +426,10 @@ class _ActionGatewayMcpServerState:
             pulumi.set(__self__, "oauth_client_id", oauth_client_id)
         if oauth_client_secret is not None:
             pulumi.set(__self__, "oauth_client_secret", oauth_client_secret)
+        if oauth_client_secret_wo is not None:
+            pulumi.set(__self__, "oauth_client_secret_wo", oauth_client_secret_wo)
+        if oauth_client_secret_wo_version is not None:
+            pulumi.set(__self__, "oauth_client_secret_wo_version", oauth_client_secret_wo_version)
         if oauth_scopes is not None:
             pulumi.set(__self__, "oauth_scopes", oauth_scopes)
         if oauth_token_url is not None:
@@ -369,13 +455,38 @@ class _ActionGatewayMcpServerState:
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credential_ref`.
+        For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credential_ref` and `api_key_wo`.
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
     def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `api_key_wo_version`.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @api_key_wo.setter
+    def api_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of `api_key_wo`. Changing it registers the server again with the new key.
+        """
+        return pulumi.get(self, "api_key_wo_version")
+
+    @api_key_wo_version.setter
+    def api_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "api_key_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -393,7 +504,7 @@ class _ActionGatewayMcpServerState:
     @pulumi.getter(name="credentialRef")
     def credential_ref(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key`.
+        For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key` and `api_key_wo`.
         """
         return pulumi.get(self, "credential_ref")
 
@@ -513,13 +624,38 @@ class _ActionGatewayMcpServerState:
     @pulumi.getter(name="oauthClientSecret")
     def oauth_client_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        For `connection`: the client secret of your team's OAuth client. It is write-only.
+        For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauth_client_secret_wo`.
         """
         return pulumi.get(self, "oauth_client_secret")
 
     @oauth_client_secret.setter
     def oauth_client_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "oauth_client_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClientSecretWo")
+    def oauth_client_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauth_client_secret_wo_version`.
+        """
+        return pulumi.get(self, "oauth_client_secret_wo")
+
+    @oauth_client_secret_wo.setter
+    def oauth_client_secret_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "oauth_client_secret_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClientSecretWoVersion")
+    def oauth_client_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of `oauth_client_secret_wo`. Changing it registers the server again with the new secret.
+        """
+        return pulumi.get(self, "oauth_client_secret_wo_version")
+
+    @oauth_client_secret_wo_version.setter
+    def oauth_client_secret_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "oauth_client_secret_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="oauthScopes")
@@ -649,6 +785,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  credential_ref: pulumi.Input[Optional[_builtins.str]] = None,
                  credential_ref_source: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -658,6 +796,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
                  oauth_authorize_url: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth_client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  oauth_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  oauth_token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  server_ref: pulumi.Input[Optional[_builtins.str]] = None,
@@ -690,6 +830,28 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
             ])
         ```
 
+        ### Write-only API key
+
+        Write-only arguments are never stored in state and require Terraform 1.11 or
+        later. Increment `api_key_wo_version` to register the server again with a new
+        key.
+
+        > **Note:** Moving an existing server from `api_key` to `api_key_wo`, or from
+        `oauth_client_secret` to `oauth_client_secret_wo`, registers the server again,
+        because the API cannot update these secrets in place.
+
+        ```python
+        import pulumi
+        import pulumi_digitalocean as digitalocean
+
+        docs = digitalocean.ActionGatewayMcpServer("docs",
+            server_ref="docs",
+            endpoint="https://mcp.example.com/mcp",
+            credential_ref_source="secret",
+            api_key_wo=docs_mcp_api_key,
+            api_key_wo_version=1)
+        ```
+
         ### Per-user OAuth
 
         ```python
@@ -717,11 +879,12 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
         $ pulumi import digitalocean:index/actionGatewayMcpServer:ActionGatewayMcpServer docs docs
         ```
 
-        The write-only arguments `api_key`, `oauth_client_id`, `oauth_client_secret`,
-        and `oauth_token_url` are not imported. Changing any of them registers the
-        server again, so after an import the next plan would replace a server whose
-        configuration sets them. To keep the imported server, ignore the ones your
-        configuration sets:
+        The API never returns `api_key`, `oauth_client_id`, `oauth_client_secret`, or
+        `oauth_token_url`, so they are not imported, and neither are
+        `api_key_wo_version` and `oauth_client_secret_wo_version`. Changing any of them
+        registers the server again, so after an import the next plan would replace a
+        server whose configuration sets them. To keep the imported server, ignore the
+        ones your configuration sets:
 
         ```python
         import pulumi
@@ -730,8 +893,10 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
         docs = digitalocean.ActionGatewayMcpServer("docs")
         ```
 
-        For a server with `credential_ref_source = "connection"`, ignore
-        `oauth_client_id`, `oauth_client_secret`, and `oauth_token_url` instead.
+        With `api_key_wo`, ignore `api_key_wo_version` instead. For a server with
+        `credential_ref_source = "connection"`, ignore `oauth_client_id` and
+        `oauth_token_url`, plus either `oauth_client_secret` or, with
+        `oauth_client_secret_wo`, `oauth_client_secret_wo_version`.
         Terraform then ignores changes to those arguments until you remove them from
         `ignore_changes`, which registers the server again with the configured values.
 
@@ -741,8 +906,11 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] api_key: For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credential_ref`.
-        :param pulumi.Input[_builtins.str] credential_ref: For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key`.
+        :param pulumi.Input[_builtins.str] api_key: For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credential_ref` and `api_key_wo`.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `api_key_wo_version`.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: The version of `api_key_wo`. Changing it registers the server again with the new key.
+        :param pulumi.Input[_builtins.str] credential_ref: For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key` and `api_key_wo`.
         :param pulumi.Input[_builtins.str] credential_ref_source: How requests to the server authenticate: `none` (the default), `secret`, or `connection`.
         :param pulumi.Input[_builtins.str] description: The description shown on the server's catalog card, at most 1024 characters.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_tools: The slugs of the discovered tools to enable, such as `docs_search`. Every other tool of the server is disabled. When omitted, Terraform does not manage which tools are enabled. Changing this discovers the server's tools again before enabling them.
@@ -750,7 +918,10 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] oauth_authorization_ttl_seconds: How long, in seconds, a user's authorization may be reused before they must consent again. `0` means 30 days.
         :param pulumi.Input[_builtins.str] oauth_authorize_url: For `connection`: the OAuth authorization endpoint, on the endpoint's host or another host under the same registrable domain.
         :param pulumi.Input[_builtins.str] oauth_client_id: For `connection`: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually.
-        :param pulumi.Input[_builtins.str] oauth_client_secret: For `connection`: the client secret of your team's OAuth client. It is write-only.
+        :param pulumi.Input[_builtins.str] oauth_client_secret: For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauth_client_secret_wo`.
+        :param pulumi.Input[_builtins.str] oauth_client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauth_client_secret_wo_version`.
+        :param pulumi.Input[_builtins.int] oauth_client_secret_wo_version: The version of `oauth_client_secret_wo`. Changing it registers the server again with the new secret.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_scopes: For `connection`: the scopes to request from each user, 1 to 64 of them.
         :param pulumi.Input[_builtins.str] oauth_token_url: For `connection`: the OAuth token endpoint, under the same rules as `oauth_authorize_url`.
         :param pulumi.Input[_builtins.str] server_ref: The identifier for the server, unique within your team. It must start with a lowercase letter and contain at most 64 characters from `[a-z0-9-]`.
@@ -789,6 +960,28 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
             ])
         ```
 
+        ### Write-only API key
+
+        Write-only arguments are never stored in state and require Terraform 1.11 or
+        later. Increment `api_key_wo_version` to register the server again with a new
+        key.
+
+        > **Note:** Moving an existing server from `api_key` to `api_key_wo`, or from
+        `oauth_client_secret` to `oauth_client_secret_wo`, registers the server again,
+        because the API cannot update these secrets in place.
+
+        ```python
+        import pulumi
+        import pulumi_digitalocean as digitalocean
+
+        docs = digitalocean.ActionGatewayMcpServer("docs",
+            server_ref="docs",
+            endpoint="https://mcp.example.com/mcp",
+            credential_ref_source="secret",
+            api_key_wo=docs_mcp_api_key,
+            api_key_wo_version=1)
+        ```
+
         ### Per-user OAuth
 
         ```python
@@ -816,11 +1009,12 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
         $ pulumi import digitalocean:index/actionGatewayMcpServer:ActionGatewayMcpServer docs docs
         ```
 
-        The write-only arguments `api_key`, `oauth_client_id`, `oauth_client_secret`,
-        and `oauth_token_url` are not imported. Changing any of them registers the
-        server again, so after an import the next plan would replace a server whose
-        configuration sets them. To keep the imported server, ignore the ones your
-        configuration sets:
+        The API never returns `api_key`, `oauth_client_id`, `oauth_client_secret`, or
+        `oauth_token_url`, so they are not imported, and neither are
+        `api_key_wo_version` and `oauth_client_secret_wo_version`. Changing any of them
+        registers the server again, so after an import the next plan would replace a
+        server whose configuration sets them. To keep the imported server, ignore the
+        ones your configuration sets:
 
         ```python
         import pulumi
@@ -829,8 +1023,10 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
         docs = digitalocean.ActionGatewayMcpServer("docs")
         ```
 
-        For a server with `credential_ref_source = "connection"`, ignore
-        `oauth_client_id`, `oauth_client_secret`, and `oauth_token_url` instead.
+        With `api_key_wo`, ignore `api_key_wo_version` instead. For a server with
+        `credential_ref_source = "connection"`, ignore `oauth_client_id` and
+        `oauth_token_url`, plus either `oauth_client_secret` or, with
+        `oauth_client_secret_wo`, `oauth_client_secret_wo_version`.
         Terraform then ignores changes to those arguments until you remove them from
         `ignore_changes`, which registers the server again with the configured values.
 
@@ -854,6 +1050,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  credential_ref: pulumi.Input[Optional[_builtins.str]] = None,
                  credential_ref_source: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -863,6 +1061,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
                  oauth_authorize_url: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth_client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  oauth_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  oauth_token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  server_ref: pulumi.Input[Optional[_builtins.str]] = None,
@@ -878,6 +1078,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
             __props__ = ActionGatewayMcpServerArgs.__new__(ActionGatewayMcpServerArgs)
 
             __props__.__dict__["api_key"] = None if api_key is None else pulumi.Output.secret(api_key)
+            __props__.__dict__["api_key_wo"] = None if api_key_wo is None else pulumi.Output.secret(api_key_wo)
+            __props__.__dict__["api_key_wo_version"] = api_key_wo_version
             __props__.__dict__["credential_ref"] = credential_ref
             __props__.__dict__["credential_ref_source"] = credential_ref_source
             __props__.__dict__["description"] = description
@@ -889,6 +1091,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
             __props__.__dict__["oauth_authorize_url"] = oauth_authorize_url
             __props__.__dict__["oauth_client_id"] = oauth_client_id
             __props__.__dict__["oauth_client_secret"] = None if oauth_client_secret is None else pulumi.Output.secret(oauth_client_secret)
+            __props__.__dict__["oauth_client_secret_wo"] = None if oauth_client_secret_wo is None else pulumi.Output.secret(oauth_client_secret_wo)
+            __props__.__dict__["oauth_client_secret_wo_version"] = oauth_client_secret_wo_version
             __props__.__dict__["oauth_scopes"] = oauth_scopes
             __props__.__dict__["oauth_token_url"] = oauth_token_url
             if server_ref is None and not opts.urn:
@@ -904,7 +1108,7 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
             __props__.__dict__["sync_status"] = None
             __props__.__dict__["tool_count"] = None
             __props__.__dict__["updated_at"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["apiKey", "oauthClientSecret"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["apiKey", "apiKeyWo", "oauthClientSecret", "oauthClientSecretWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(ActionGatewayMcpServer, __self__).__init__(
             'digitalocean:index/actionGatewayMcpServer:ActionGatewayMcpServer',
@@ -917,6 +1121,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             api_key: pulumi.Input[Optional[_builtins.str]] = None,
+            api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             credential_ref: pulumi.Input[Optional[_builtins.str]] = None,
             credential_ref_source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -929,6 +1135,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
             oauth_authorize_url: pulumi.Input[Optional[_builtins.str]] = None,
             oauth_client_id: pulumi.Input[Optional[_builtins.str]] = None,
             oauth_client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+            oauth_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            oauth_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             oauth_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             oauth_token_url: pulumi.Input[Optional[_builtins.str]] = None,
             protocol_version: pulumi.Input[Optional[_builtins.str]] = None,
@@ -946,9 +1154,12 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] api_key: For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credential_ref`.
+        :param pulumi.Input[_builtins.str] api_key: For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credential_ref` and `api_key_wo`.
+        :param pulumi.Input[_builtins.str] api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `api_key_wo_version`.
+        :param pulumi.Input[_builtins.int] api_key_wo_version: The version of `api_key_wo`. Changing it registers the server again with the new key.
         :param pulumi.Input[_builtins.str] created_at: When the server was registered.
-        :param pulumi.Input[_builtins.str] credential_ref: For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key`.
+        :param pulumi.Input[_builtins.str] credential_ref: For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key` and `api_key_wo`.
         :param pulumi.Input[_builtins.str] credential_ref_source: How requests to the server authenticate: `none` (the default), `secret`, or `connection`.
         :param pulumi.Input[_builtins.str] description: The description shown on the server's catalog card, at most 1024 characters.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ActionGatewayMcpServerDiscoveredToolArgs', 'ActionGatewayMcpServerDiscoveredToolArgsDict', 'outputs.ActionGatewayMcpServerDiscoveredTool']]]] discovered_tools: The tools discovered on the server.
@@ -958,7 +1169,10 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] oauth_authorization_ttl_seconds: How long, in seconds, a user's authorization may be reused before they must consent again. `0` means 30 days.
         :param pulumi.Input[_builtins.str] oauth_authorize_url: For `connection`: the OAuth authorization endpoint, on the endpoint's host or another host under the same registrable domain.
         :param pulumi.Input[_builtins.str] oauth_client_id: For `connection`: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually.
-        :param pulumi.Input[_builtins.str] oauth_client_secret: For `connection`: the client secret of your team's OAuth client. It is write-only.
+        :param pulumi.Input[_builtins.str] oauth_client_secret: For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauth_client_secret_wo`.
+        :param pulumi.Input[_builtins.str] oauth_client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauth_client_secret_wo_version`.
+        :param pulumi.Input[_builtins.int] oauth_client_secret_wo_version: The version of `oauth_client_secret_wo`. Changing it registers the server again with the new secret.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_scopes: For `connection`: the scopes to request from each user, 1 to 64 of them.
         :param pulumi.Input[_builtins.str] oauth_token_url: For `connection`: the OAuth token endpoint, under the same rules as `oauth_authorize_url`.
         :param pulumi.Input[_builtins.str] protocol_version: The MCP protocol version the server reported.
@@ -975,6 +1189,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
         __props__ = _ActionGatewayMcpServerState.__new__(_ActionGatewayMcpServerState)
 
         __props__.__dict__["api_key"] = api_key
+        __props__.__dict__["api_key_wo"] = api_key_wo
+        __props__.__dict__["api_key_wo_version"] = api_key_wo_version
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["credential_ref"] = credential_ref
         __props__.__dict__["credential_ref_source"] = credential_ref_source
@@ -987,6 +1203,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
         __props__.__dict__["oauth_authorize_url"] = oauth_authorize_url
         __props__.__dict__["oauth_client_id"] = oauth_client_id
         __props__.__dict__["oauth_client_secret"] = oauth_client_secret
+        __props__.__dict__["oauth_client_secret_wo"] = oauth_client_secret_wo
+        __props__.__dict__["oauth_client_secret_wo_version"] = oauth_client_secret_wo_version
         __props__.__dict__["oauth_scopes"] = oauth_scopes
         __props__.__dict__["oauth_token_url"] = oauth_token_url
         __props__.__dict__["protocol_version"] = protocol_version
@@ -1003,6 +1221,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             api_key: pulumi.Input[Optional[_builtins.str]] = None,
+            api_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            api_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             credential_ref: pulumi.Input[Optional[_builtins.str]] = None,
             credential_ref_source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1015,6 +1235,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
             oauth_authorize_url: pulumi.Input[Optional[_builtins.str]] = None,
             oauth_client_id: pulumi.Input[Optional[_builtins.str]] = None,
             oauth_client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+            oauth_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            oauth_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             oauth_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             oauth_token_url: pulumi.Input[Optional[_builtins.str]] = None,
             protocol_version: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1027,6 +1249,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["apiKey"] = api_key
+        __props__["apiKeyWo"] = api_key_wo
+        __props__["apiKeyWoVersion"] = api_key_wo_version
         __props__["createdAt"] = created_at
         __props__["credentialRef"] = credential_ref
         __props__["credentialRefSource"] = credential_ref_source
@@ -1039,6 +1263,8 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
         __props__["oauthAuthorizeUrl"] = oauth_authorize_url
         __props__["oauthClientId"] = oauth_client_id
         __props__["oauthClientSecret"] = oauth_client_secret
+        __props__["oauthClientSecretWo"] = oauth_client_secret_wo
+        __props__["oauthClientSecretWoVersion"] = oauth_client_secret_wo_version
         __props__["oauthScopes"] = oauth_scopes
         __props__["oauthTokenUrl"] = oauth_token_url
         __props__["protocolVersion"] = protocol_version
@@ -1055,9 +1281,26 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credential_ref`.
+        For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credential_ref` and `api_key_wo`.
         """
         return pulumi.get(self, "api_key")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `api_key_wo_version`.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The version of `api_key_wo`. Changing it registers the server again with the new key.
+        """
+        return pulumi.get(self, "api_key_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -1071,7 +1314,7 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
     @pulumi.getter(name="credentialRef")
     def credential_ref(self) -> pulumi.Output[_builtins.str]:
         """
-        For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key`.
+        For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `api_key` and `api_key_wo`.
         """
         return pulumi.get(self, "credential_ref")
 
@@ -1151,9 +1394,26 @@ class ActionGatewayMcpServer(pulumi.CustomResource):
     @pulumi.getter(name="oauthClientSecret")
     def oauth_client_secret(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        For `connection`: the client secret of your team's OAuth client. It is write-only.
+        For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauth_client_secret_wo`.
         """
         return pulumi.get(self, "oauth_client_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClientSecretWo")
+    def oauth_client_secret_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauth_client_secret_wo_version`.
+        """
+        return pulumi.get(self, "oauth_client_secret_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClientSecretWoVersion")
+    def oauth_client_secret_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The version of `oauth_client_secret_wo`. Changing it registers the server again with the new secret.
+        """
+        return pulumi.get(self, "oauth_client_secret_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="oauthScopes")

@@ -254,6 +254,24 @@ class DatabaseOnlineMigration(pulumi.CustomResource):
                 ]))
         ```
 
+        To keep the source password out of state, use `password_wo` and increment `password_wo_version` whenever the password changes:
+
+        ```python
+        import pulumi
+        import pulumi_digitalocean as digitalocean
+
+        foobar = digitalocean.DatabaseOnlineMigration("foobar",
+            cluster_id=destination["id"],
+            source={
+                "host": source_host,
+                "db_name": source_db_name,
+                "port": source_port,
+                "username": source_username,
+                "password_wo": source_password,
+                "password_wo_version": 1,
+            })
+        ```
+
         ## Import
 
         A MySQL database cluster's online_migration can be imported using the `id` the parent cluster, e.g.
@@ -323,6 +341,24 @@ class DatabaseOnlineMigration(pulumi.CustomResource):
                     source,
                     source_db,
                 ]))
+        ```
+
+        To keep the source password out of state, use `password_wo` and increment `password_wo_version` whenever the password changes:
+
+        ```python
+        import pulumi
+        import pulumi_digitalocean as digitalocean
+
+        foobar = digitalocean.DatabaseOnlineMigration("foobar",
+            cluster_id=destination["id"],
+            source={
+                "host": source_host,
+                "db_name": source_db_name,
+                "port": source_port,
+                "username": source_username,
+                "password_wo": source_password,
+                "password_wo_version": 1,
+            })
         ```
 
         ## Import

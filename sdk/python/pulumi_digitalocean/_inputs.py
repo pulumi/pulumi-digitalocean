@@ -222,6 +222,10 @@ __all__ = [
     'AppSpecJobImageArgsDict',
     'AppSpecJobImageDeployOnPushArgs',
     'AppSpecJobImageDeployOnPushArgsDict',
+    'AppSpecJobInsightsArgs',
+    'AppSpecJobInsightsArgsDict',
+    'AppSpecJobInsightsLogsArgs',
+    'AppSpecJobInsightsLogsArgsDict',
     'AppSpecJobLogDestinationArgs',
     'AppSpecJobLogDestinationArgsDict',
     'AppSpecJobLogDestinationDatadogArgs',
@@ -272,6 +276,10 @@ __all__ = [
     'AppSpecServiceImageArgsDict',
     'AppSpecServiceImageDeployOnPushArgs',
     'AppSpecServiceImageDeployOnPushArgsDict',
+    'AppSpecServiceInsightsArgs',
+    'AppSpecServiceInsightsArgsDict',
+    'AppSpecServiceInsightsLogsArgs',
+    'AppSpecServiceInsightsLogsArgsDict',
     'AppSpecServiceLivenessHealthCheckArgs',
     'AppSpecServiceLivenessHealthCheckArgsDict',
     'AppSpecServiceLogDestinationArgs',
@@ -338,6 +346,10 @@ __all__ = [
     'AppSpecWorkerImageArgsDict',
     'AppSpecWorkerImageDeployOnPushArgs',
     'AppSpecWorkerImageDeployOnPushArgsDict',
+    'AppSpecWorkerInsightsArgs',
+    'AppSpecWorkerInsightsArgsDict',
+    'AppSpecWorkerInsightsLogsArgs',
+    'AppSpecWorkerInsightsLogsArgsDict',
     'AppSpecWorkerLivenessHealthCheckArgs',
     'AppSpecWorkerLivenessHealthCheckArgsDict',
     'AppSpecWorkerLogDestinationArgs',
@@ -540,6 +552,10 @@ __all__ = [
     'MicrovmAutoPauseArgsDict',
     'MicrovmCheckpointSizeArgs',
     'MicrovmCheckpointSizeArgsDict',
+    'MicrovmCheckpointSourceArgs',
+    'MicrovmCheckpointSourceArgsDict',
+    'MicrovmCheckpointSourceRegistryCredentialArgs',
+    'MicrovmCheckpointSourceRegistryCredentialArgsDict',
     'MicrovmEgressPolicyArgs',
     'MicrovmEgressPolicyArgsDict',
     'MicrovmEgressPolicyRuleArgs',
@@ -6785,7 +6801,12 @@ class AgentPlatformCustomModelSourceRefArgsDict(TypedDict):
     """
     hf_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+    HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hf_token_wo to avoid that.
+    """
+    hf_token_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
     """
     prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6807,6 +6828,7 @@ class AgentPlatformCustomModelSourceRefArgs:
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
                  commit_sha: pulumi.Input[Optional[_builtins.str]] = None,
                  hf_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 hf_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_id: pulumi.Input[Optional[_builtins.str]] = None):
@@ -6814,7 +6836,9 @@ class AgentPlatformCustomModelSourceRefArgs:
         :param pulumi.Input[_builtins.str] access_type: Access type for the source repository. One of ACCESS_TYPE_PUBLIC, ACCESS_TYPE_PRIVATE, ACCESS_TYPE_GATED.
         :param pulumi.Input[_builtins.str] bucket: Spaces bucket name for SOURCE_TYPE_SPACES_BUCKET sources.
         :param pulumi.Input[_builtins.str] commit_sha: Commit SHA to pin for the import. If omitted, the API resolves and returns the SHA actually imported.
-        :param pulumi.Input[_builtins.str] hf_token: HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+        :param pulumi.Input[_builtins.str] hf_token: HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hf_token_wo to avoid that.
+        :param pulumi.Input[_builtins.str] hf_token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.str] prefix: Key prefix inside the source bucket.
         :param pulumi.Input[_builtins.str] region: Region of the source bucket.
         :param pulumi.Input[_builtins.str] repo_id: Repository identifier (e.g. the HuggingFace repo). Required for SOURCE_TYPE_HUGGINGFACE sources.
@@ -6827,6 +6851,8 @@ class AgentPlatformCustomModelSourceRefArgs:
             pulumi.set(__self__, "commit_sha", commit_sha)
         if hf_token is not None:
             pulumi.set(__self__, "hf_token", hf_token)
+        if hf_token_wo is not None:
+            pulumi.set(__self__, "hf_token_wo", hf_token_wo)
         if prefix is not None:
             pulumi.set(__self__, "prefix", prefix)
         if region is not None:
@@ -6874,13 +6900,26 @@ class AgentPlatformCustomModelSourceRefArgs:
     @pulumi.getter(name="hfToken")
     def hf_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+        HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hf_token_wo to avoid that.
         """
         return pulumi.get(self, "hf_token")
 
     @hf_token.setter
     def hf_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hf_token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hfTokenWo")
+    def hf_token_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "hf_token_wo")
+
+    @hf_token_wo.setter
+    def hf_token_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hf_token_wo", value)
 
     @_builtins.property
     @pulumi.getter
@@ -11248,6 +11287,10 @@ class AppSpecJobArgsDict(TypedDict):
     """
     An image to use as the component's source. Only one of `git`, `github`, `gitlab`, or `image` may be set.
     """
+    insights: NotRequired[pulumi.Input[Optional['AppSpecJobInsightsArgsDict']]]
+    """
+    Insights configuration for the component.
+    """
     instance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The amount of instances that this component should be scaled to.
@@ -11295,6 +11338,7 @@ class AppSpecJobArgs:
                  github: pulumi.Input[Optional['AppSpecJobGithubArgs']] = None,
                  gitlab: pulumi.Input[Optional['AppSpecJobGitlabArgs']] = None,
                  image: pulumi.Input[Optional['AppSpecJobImageArgs']] = None,
+                 insights: pulumi.Input[Optional['AppSpecJobInsightsArgs']] = None,
                  instance_count: pulumi.Input[Optional[_builtins.int]] = None,
                  instance_size_slug: pulumi.Input[Optional[_builtins.str]] = None,
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
@@ -11314,6 +11358,7 @@ class AppSpecJobArgs:
         :param pulumi.Input['AppSpecJobGithubArgs'] github: A GitHub repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/github/install). Only one of `git`, `github`, `gitlab`, or `image` may be set.
         :param pulumi.Input['AppSpecJobGitlabArgs'] gitlab: A Gitlab repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/gitlab/install). Only one of `git`, `github`, `gitlab`, or `image` may be set.
         :param pulumi.Input['AppSpecJobImageArgs'] image: An image to use as the component's source. Only one of `git`, `github`, `gitlab`, or `image` may be set.
+        :param pulumi.Input['AppSpecJobInsightsArgs'] insights: Insights configuration for the component.
         :param pulumi.Input[_builtins.int] instance_count: The amount of instances that this component should be scaled to.
         :param pulumi.Input[_builtins.str] instance_size_slug: The instance size to use for this component. This determines the plan (basic or professional) and the available CPU and memory. The list of available instance sizes can be [found with the API](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Apps/operation/apps_list_instanceSizes) or using the [doctl CLI](https://docs.digitalocean.com/reference/doctl/) (`doctl apps tier instance-size list`). Default: `basic-xxs`
         :param pulumi.Input[_builtins.str] kind: The type of job and when it will be run during the deployment process. It may be one of:
@@ -11347,6 +11392,8 @@ class AppSpecJobArgs:
             pulumi.set(__self__, "gitlab", gitlab)
         if image is not None:
             pulumi.set(__self__, "image", image)
+        if insights is not None:
+            pulumi.set(__self__, "insights", insights)
         if instance_count is not None:
             pulumi.set(__self__, "instance_count", instance_count)
         if instance_size_slug is not None:
@@ -11493,6 +11540,18 @@ class AppSpecJobArgs:
     @image.setter
     def image(self, value: pulumi.Input[Optional['AppSpecJobImageArgs']]):
         pulumi.set(self, "image", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def insights(self) -> pulumi.Input[Optional['AppSpecJobInsightsArgs']]:
+        """
+        Insights configuration for the component.
+        """
+        return pulumi.get(self, "insights")
+
+    @insights.setter
+    def insights(self, value: pulumi.Input[Optional['AppSpecJobInsightsArgs']]):
+        pulumi.set(self, "insights", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceCount")
@@ -12325,6 +12384,64 @@ class AppSpecJobImageDeployOnPushArgs:
         pulumi.set(self, "enabled", value)
 
 
+class AppSpecJobInsightsArgsDict(TypedDict):
+    logs: NotRequired[pulumi.Input[Optional['AppSpecJobInsightsLogsArgsDict']]]
+    """
+    Runtime logs shipped to Insights.
+    """
+
+@pulumi.input_type
+class AppSpecJobInsightsArgs:
+    def __init__(__self__, *,
+                 logs: pulumi.Input[Optional['AppSpecJobInsightsLogsArgs']] = None):
+        """
+        :param pulumi.Input['AppSpecJobInsightsLogsArgs'] logs: Runtime logs shipped to Insights.
+        """
+        if logs is not None:
+            pulumi.set(__self__, "logs", logs)
+
+    @_builtins.property
+    @pulumi.getter
+    def logs(self) -> pulumi.Input[Optional['AppSpecJobInsightsLogsArgs']]:
+        """
+        Runtime logs shipped to Insights.
+        """
+        return pulumi.get(self, "logs")
+
+    @logs.setter
+    def logs(self, value: pulumi.Input[Optional['AppSpecJobInsightsLogsArgs']]):
+        pulumi.set(self, "logs", value)
+
+
+class AppSpecJobInsightsLogsArgsDict(TypedDict):
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether runtime logs are collected for the component.
+    """
+
+@pulumi.input_type
+class AppSpecJobInsightsLogsArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether runtime logs are collected for the component.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether runtime logs are collected for the component.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
 class AppSpecJobLogDestinationArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     """
@@ -12839,6 +12956,10 @@ class AppSpecServiceArgsDict(TypedDict):
     """
     An image to use as the component's source. Only one of `git`, `github`, `gitlab`, or `image` may be set.
     """
+    insights: NotRequired[pulumi.Input[Optional['AppSpecServiceInsightsArgsDict']]]
+    """
+    Insights configuration for the component.
+    """
     instance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The amount of instances that this component should be scaled to.
@@ -12894,6 +13015,7 @@ class AppSpecServiceArgs:
                  health_check: pulumi.Input[Optional['AppSpecServiceHealthCheckArgs']] = None,
                  http_port: pulumi.Input[Optional[_builtins.int]] = None,
                  image: pulumi.Input[Optional['AppSpecServiceImageArgs']] = None,
+                 insights: pulumi.Input[Optional['AppSpecServiceInsightsArgs']] = None,
                  instance_count: pulumi.Input[Optional[_builtins.int]] = None,
                  instance_size_slug: pulumi.Input[Optional[_builtins.str]] = None,
                  internal_ports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
@@ -12919,6 +13041,7 @@ class AppSpecServiceArgs:
         :param pulumi.Input['AppSpecServiceHealthCheckArgs'] health_check: A health check to determine the availability of this component.
         :param pulumi.Input[_builtins.int] http_port: The internal port on which this service's run command will listen.
         :param pulumi.Input['AppSpecServiceImageArgs'] image: An image to use as the component's source. Only one of `git`, `github`, `gitlab`, or `image` may be set.
+        :param pulumi.Input['AppSpecServiceInsightsArgs'] insights: Insights configuration for the component.
         :param pulumi.Input[_builtins.int] instance_count: The amount of instances that this component should be scaled to.
         :param pulumi.Input[_builtins.str] instance_size_slug: The instance size to use for this component. This determines the plan (basic or professional) and the available CPU and memory. The list of available instance sizes can be [found with the API](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Apps/operation/apps_list_instanceSizes) or using the [doctl CLI](https://docs.digitalocean.com/reference/doctl/) (`doctl apps tier instance-size list`). Default: `basic-xxs`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] internal_ports: A list of ports on which this service will listen for internal traffic.
@@ -12961,6 +13084,8 @@ class AppSpecServiceArgs:
             pulumi.set(__self__, "http_port", http_port)
         if image is not None:
             pulumi.set(__self__, "image", image)
+        if insights is not None:
+            pulumi.set(__self__, "insights", insights)
         if instance_count is not None:
             pulumi.set(__self__, "instance_count", instance_count)
         if instance_size_slug is not None:
@@ -13163,6 +13288,18 @@ class AppSpecServiceArgs:
     @image.setter
     def image(self, value: pulumi.Input[Optional['AppSpecServiceImageArgs']]):
         pulumi.set(self, "image", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def insights(self) -> pulumi.Input[Optional['AppSpecServiceInsightsArgs']]:
+        """
+        Insights configuration for the component.
+        """
+        return pulumi.get(self, "insights")
+
+    @insights.setter
+    def insights(self, value: pulumi.Input[Optional['AppSpecServiceInsightsArgs']]):
+        pulumi.set(self, "insights", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceCount")
@@ -14482,6 +14619,64 @@ class AppSpecServiceImageDeployOnPushArgs:
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to automatically deploy images pushed to DOCR.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class AppSpecServiceInsightsArgsDict(TypedDict):
+    logs: NotRequired[pulumi.Input[Optional['AppSpecServiceInsightsLogsArgsDict']]]
+    """
+    Runtime logs shipped to Insights.
+    """
+
+@pulumi.input_type
+class AppSpecServiceInsightsArgs:
+    def __init__(__self__, *,
+                 logs: pulumi.Input[Optional['AppSpecServiceInsightsLogsArgs']] = None):
+        """
+        :param pulumi.Input['AppSpecServiceInsightsLogsArgs'] logs: Runtime logs shipped to Insights.
+        """
+        if logs is not None:
+            pulumi.set(__self__, "logs", logs)
+
+    @_builtins.property
+    @pulumi.getter
+    def logs(self) -> pulumi.Input[Optional['AppSpecServiceInsightsLogsArgs']]:
+        """
+        Runtime logs shipped to Insights.
+        """
+        return pulumi.get(self, "logs")
+
+    @logs.setter
+    def logs(self, value: pulumi.Input[Optional['AppSpecServiceInsightsLogsArgs']]):
+        pulumi.set(self, "logs", value)
+
+
+class AppSpecServiceInsightsLogsArgsDict(TypedDict):
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether runtime logs are collected for the component.
+    """
+
+@pulumi.input_type
+class AppSpecServiceInsightsLogsArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether runtime logs are collected for the component.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether runtime logs are collected for the component.
         """
         return pulumi.get(self, "enabled")
 
@@ -16107,6 +16302,10 @@ class AppSpecWorkerArgsDict(TypedDict):
     """
     An image to use as the component's source. Only one of `git`, `github`, `gitlab`, or `image` may be set.
     """
+    insights: NotRequired[pulumi.Input[Optional['AppSpecWorkerInsightsArgsDict']]]
+    """
+    Insights configuration for the component.
+    """
     instance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The amount of instances that this component should be scaled to.
@@ -16151,6 +16350,7 @@ class AppSpecWorkerArgs:
                  github: pulumi.Input[Optional['AppSpecWorkerGithubArgs']] = None,
                  gitlab: pulumi.Input[Optional['AppSpecWorkerGitlabArgs']] = None,
                  image: pulumi.Input[Optional['AppSpecWorkerImageArgs']] = None,
+                 insights: pulumi.Input[Optional['AppSpecWorkerInsightsArgs']] = None,
                  instance_count: pulumi.Input[Optional[_builtins.int]] = None,
                  instance_size_slug: pulumi.Input[Optional[_builtins.str]] = None,
                  liveness_health_check: pulumi.Input[Optional['AppSpecWorkerLivenessHealthCheckArgs']] = None,
@@ -16171,6 +16371,7 @@ class AppSpecWorkerArgs:
         :param pulumi.Input['AppSpecWorkerGithubArgs'] github: A GitHub repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/github/install). Only one of `git`, `github`, `gitlab`, or `image` may be set.
         :param pulumi.Input['AppSpecWorkerGitlabArgs'] gitlab: A Gitlab repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/gitlab/install). Only one of `git`, `github`, `gitlab`, or `image` may be set.
         :param pulumi.Input['AppSpecWorkerImageArgs'] image: An image to use as the component's source. Only one of `git`, `github`, `gitlab`, or `image` may be set.
+        :param pulumi.Input['AppSpecWorkerInsightsArgs'] insights: Insights configuration for the component.
         :param pulumi.Input[_builtins.int] instance_count: The amount of instances that this component should be scaled to.
         :param pulumi.Input[_builtins.str] instance_size_slug: The instance size to use for this component. This determines the plan (basic or professional) and the available CPU and memory. The list of available instance sizes can be [found with the API](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Apps/operation/apps_list_instanceSizes) or using the [doctl CLI](https://docs.digitalocean.com/reference/doctl/) (`doctl apps tier instance-size list`). Default: `basic-xxs`
         :param pulumi.Input['AppSpecWorkerLivenessHealthCheckArgs'] liveness_health_check: A liveness health check to determine if the worker should be restarted. Workers do not accept inbound traffic, so only HTTP liveness probes are supported (TCP is not).
@@ -16202,6 +16403,8 @@ class AppSpecWorkerArgs:
             pulumi.set(__self__, "gitlab", gitlab)
         if image is not None:
             pulumi.set(__self__, "image", image)
+        if insights is not None:
+            pulumi.set(__self__, "insights", insights)
         if instance_count is not None:
             pulumi.set(__self__, "instance_count", instance_count)
         if instance_size_slug is not None:
@@ -16360,6 +16563,18 @@ class AppSpecWorkerArgs:
     @image.setter
     def image(self, value: pulumi.Input[Optional['AppSpecWorkerImageArgs']]):
         pulumi.set(self, "image", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def insights(self) -> pulumi.Input[Optional['AppSpecWorkerInsightsArgs']]:
+        """
+        Insights configuration for the component.
+        """
+        return pulumi.get(self, "insights")
+
+    @insights.setter
+    def insights(self, value: pulumi.Input[Optional['AppSpecWorkerInsightsArgs']]):
+        pulumi.set(self, "insights", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceCount")
@@ -17303,6 +17518,64 @@ class AppSpecWorkerImageDeployOnPushArgs:
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to automatically deploy images pushed to DOCR.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class AppSpecWorkerInsightsArgsDict(TypedDict):
+    logs: NotRequired[pulumi.Input[Optional['AppSpecWorkerInsightsLogsArgsDict']]]
+    """
+    Runtime logs shipped to Insights.
+    """
+
+@pulumi.input_type
+class AppSpecWorkerInsightsArgs:
+    def __init__(__self__, *,
+                 logs: pulumi.Input[Optional['AppSpecWorkerInsightsLogsArgs']] = None):
+        """
+        :param pulumi.Input['AppSpecWorkerInsightsLogsArgs'] logs: Runtime logs shipped to Insights.
+        """
+        if logs is not None:
+            pulumi.set(__self__, "logs", logs)
+
+    @_builtins.property
+    @pulumi.getter
+    def logs(self) -> pulumi.Input[Optional['AppSpecWorkerInsightsLogsArgs']]:
+        """
+        Runtime logs shipped to Insights.
+        """
+        return pulumi.get(self, "logs")
+
+    @logs.setter
+    def logs(self, value: pulumi.Input[Optional['AppSpecWorkerInsightsLogsArgs']]):
+        pulumi.set(self, "logs", value)
+
+
+class AppSpecWorkerInsightsLogsArgsDict(TypedDict):
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether runtime logs are collected for the component.
+    """
+
+@pulumi.input_type
+class AppSpecWorkerInsightsLogsArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether runtime logs are collected for the component.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether runtime logs are collected for the component.
         """
         return pulumi.get(self, "enabled")
 
@@ -18577,10 +18850,6 @@ class DatabaseOnlineMigrationSourceArgsDict(TypedDict):
     """
     The FQDN pointing to the database cluster's current primary node.
     """
-    password: pulumi.Input[_builtins.str]
-    """
-    A randomly generated password for the default user.
-    """
     port: pulumi.Input[_builtins.int]
     """
     The port on which the database cluster is listening.
@@ -18589,27 +18858,50 @@ class DatabaseOnlineMigrationSourceArgsDict(TypedDict):
     """
     The default user for the database.
     """
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `password_wo` must be set.
+    """
+    password_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `password_wo_version`.
+    """
+    password_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    An integer version of `password_wo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+    """
 
 @pulumi.input_type
 class DatabaseOnlineMigrationSourceArgs:
     def __init__(__self__, *,
                  db_name: pulumi.Input[_builtins.str],
                  host: pulumi.Input[_builtins.str],
-                 password: pulumi.Input[_builtins.str],
                  port: pulumi.Input[_builtins.int],
-                 username: pulumi.Input[_builtins.str]):
+                 username: pulumi.Input[_builtins.str],
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.str] db_name: The name of the default database
         :param pulumi.Input[_builtins.str] host: The FQDN pointing to the database cluster's current primary node.
-        :param pulumi.Input[_builtins.str] password: A randomly generated password for the default user.
         :param pulumi.Input[_builtins.int] port: The port on which the database cluster is listening.
         :param pulumi.Input[_builtins.str] username: The default user for the database.
+        :param pulumi.Input[_builtins.str] password: The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `password_wo` must be set.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `password_wo_version`.
+        :param pulumi.Input[_builtins.int] password_wo_version: An integer version of `password_wo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
         """
         pulumi.set(__self__, "db_name", db_name)
         pulumi.set(__self__, "host", host)
-        pulumi.set(__self__, "password", password)
         pulumi.set(__self__, "port", port)
         pulumi.set(__self__, "username", username)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
 
     @_builtins.property
     @pulumi.getter(name="dbName")
@@ -18637,18 +18929,6 @@ class DatabaseOnlineMigrationSourceArgs:
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> pulumi.Input[_builtins.str]:
-        """
-        A randomly generated password for the default user.
-        """
-        return pulumi.get(self, "password")
-
-    @password.setter
-    def password(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "password", value)
-
-    @_builtins.property
-    @pulumi.getter
     def port(self) -> pulumi.Input[_builtins.int]:
         """
         The port on which the database cluster is listening.
@@ -18670,6 +18950,43 @@ class DatabaseOnlineMigrationSourceArgs:
     @username.setter
     def username(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "username", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `password_wo` must be set.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `password_wo_version`.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @password_wo.setter
+    def password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        An integer version of `password_wo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+        """
+        return pulumi.get(self, "password_wo_version")
+
+    @password_wo_version.setter
+    def password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_wo_version", value)
 
 
 class DatabasePostgresqlConfigPgbouncerArgsDict(TypedDict):
@@ -26383,11 +26700,11 @@ class KubernetesClusterInsightsArgs:
 class KubernetesClusterKubeConfigArgsDict(TypedDict):
     client_certificate: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+    The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
     """
     client_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+    The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
     """
     cluster_ca_certificate: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -26421,8 +26738,8 @@ class KubernetesClusterKubeConfigArgs:
                  raw_config: pulumi.Input[Optional[_builtins.str]] = None,
                  token: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] client_certificate: The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-        :param pulumi.Input[_builtins.str] client_key: The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        :param pulumi.Input[_builtins.str] client_certificate: The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        :param pulumi.Input[_builtins.str] client_key: The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         :param pulumi.Input[_builtins.str] cluster_ca_certificate: The base64 encoded public certificate for the cluster's certificate authority.
         :param pulumi.Input[_builtins.str] expires_at: The date and time when the credentials will expire and need to be regenerated.
         :param pulumi.Input[_builtins.str] host: The URL of the API server on the Kubernetes master node.
@@ -26448,7 +26765,7 @@ class KubernetesClusterKubeConfigArgs:
     @pulumi.getter(name="clientCertificate")
     def client_certificate(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         """
         return pulumi.get(self, "client_certificate")
 
@@ -26460,7 +26777,7 @@ class KubernetesClusterKubeConfigArgs:
     @pulumi.getter(name="clientKey")
     def client_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+        The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
         """
         return pulumi.get(self, "client_key")
 
@@ -28253,48 +28570,58 @@ class MicrovmAutoPauseArgs:
 
 
 class MicrovmCheckpointSizeArgsDict(TypedDict):
-    cpu: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    cpu: pulumi.Input[_builtins.int]
     """
     The number of vCPUs.
+    """
+    memory: pulumi.Input[_builtins.int]
+    """
+    The amount of memory in MiB.
     """
     disk: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The size of the disk in GB.
     """
-    memory: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    """
-    The amount of memory in MiB.
-    """
 
 @pulumi.input_type
 class MicrovmCheckpointSizeArgs:
     def __init__(__self__, *,
-                 cpu: pulumi.Input[Optional[_builtins.int]] = None,
-                 disk: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory: pulumi.Input[Optional[_builtins.int]] = None):
+                 cpu: pulumi.Input[_builtins.int],
+                 memory: pulumi.Input[_builtins.int],
+                 disk: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] cpu: The number of vCPUs.
-        :param pulumi.Input[_builtins.int] disk: The size of the disk in GB.
         :param pulumi.Input[_builtins.int] memory: The amount of memory in MiB.
+        :param pulumi.Input[_builtins.int] disk: The size of the disk in GB.
         """
-        if cpu is not None:
-            pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory", memory)
         if disk is not None:
             pulumi.set(__self__, "disk", disk)
-        if memory is not None:
-            pulumi.set(__self__, "memory", memory)
 
     @_builtins.property
     @pulumi.getter
-    def cpu(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def cpu(self) -> pulumi.Input[_builtins.int]:
         """
         The number of vCPUs.
         """
         return pulumi.get(self, "cpu")
 
     @cpu.setter
-    def cpu(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def cpu(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "cpu", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def memory(self) -> pulumi.Input[_builtins.int]:
+        """
+        The amount of memory in MiB.
+        """
+        return pulumi.get(self, "memory")
+
+    @memory.setter
+    def memory(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "memory", value)
 
     @_builtins.property
     @pulumi.getter
@@ -28308,17 +28635,103 @@ class MicrovmCheckpointSizeArgs:
     def disk(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "disk", value)
 
+
+class MicrovmCheckpointSourceArgsDict(TypedDict):
+    oci_ref: pulumi.Input[_builtins.str]
+    """
+    The OCI reference of the image. Changing this forces a new checkpoint.
+    """
+    registry_credential: NotRequired[pulumi.Input[Optional['MicrovmCheckpointSourceRegistryCredentialArgsDict']]]
+    """
+    The login for a private image in a registry other than DigitalOcean Container Registry. It is used for the one image pull and is never returned by the API, so changing it does not replace the checkpoint and an imported checkpoint has none.
+    """
+
+@pulumi.input_type
+class MicrovmCheckpointSourceArgs:
+    def __init__(__self__, *,
+                 oci_ref: pulumi.Input[_builtins.str],
+                 registry_credential: pulumi.Input[Optional['MicrovmCheckpointSourceRegistryCredentialArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] oci_ref: The OCI reference of the image. Changing this forces a new checkpoint.
+        :param pulumi.Input['MicrovmCheckpointSourceRegistryCredentialArgs'] registry_credential: The login for a private image in a registry other than DigitalOcean Container Registry. It is used for the one image pull and is never returned by the API, so changing it does not replace the checkpoint and an imported checkpoint has none.
+        """
+        pulumi.set(__self__, "oci_ref", oci_ref)
+        if registry_credential is not None:
+            pulumi.set(__self__, "registry_credential", registry_credential)
+
+    @_builtins.property
+    @pulumi.getter(name="ociRef")
+    def oci_ref(self) -> pulumi.Input[_builtins.str]:
+        """
+        The OCI reference of the image. Changing this forces a new checkpoint.
+        """
+        return pulumi.get(self, "oci_ref")
+
+    @oci_ref.setter
+    def oci_ref(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "oci_ref", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registryCredential")
+    def registry_credential(self) -> pulumi.Input[Optional['MicrovmCheckpointSourceRegistryCredentialArgs']]:
+        """
+        The login for a private image in a registry other than DigitalOcean Container Registry. It is used for the one image pull and is never returned by the API, so changing it does not replace the checkpoint and an imported checkpoint has none.
+        """
+        return pulumi.get(self, "registry_credential")
+
+    @registry_credential.setter
+    def registry_credential(self, value: pulumi.Input[Optional['MicrovmCheckpointSourceRegistryCredentialArgs']]):
+        pulumi.set(self, "registry_credential", value)
+
+
+class MicrovmCheckpointSourceRegistryCredentialArgsDict(TypedDict):
+    password_wo: pulumi.Input[_builtins.str]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The registry password or token. It is sent once when the checkpoint is created and is never stored in the Terraform state or plan. Write-only arguments require Terraform 1.11 or later.
+    """
+    username: pulumi.Input[_builtins.str]
+    """
+    The registry user name.
+    """
+
+@pulumi.input_type
+class MicrovmCheckpointSourceRegistryCredentialArgs:
+    def __init__(__self__, *,
+                 password_wo: pulumi.Input[_builtins.str],
+                 username: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The registry password or token. It is sent once when the checkpoint is created and is never stored in the Terraform state or plan. Write-only arguments require Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.str] username: The registry user name.
+        """
+        pulumi.set(__self__, "password_wo", password_wo)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Input[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The registry password or token. It is sent once when the checkpoint is created and is never stored in the Terraform state or plan. Write-only arguments require Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @password_wo.setter
+    def password_wo(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "password_wo", value)
+
     @_builtins.property
     @pulumi.getter
-    def memory(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def username(self) -> pulumi.Input[_builtins.str]:
         """
-        The amount of memory in MiB.
+        The registry user name.
         """
-        return pulumi.get(self, "memory")
+        return pulumi.get(self, "username")
 
-    @memory.setter
-    def memory(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "memory", value)
+    @username.setter
+    def username(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "username", value)
 
 
 class MicrovmEgressPolicyArgsDict(TypedDict):
@@ -28844,6 +29257,9 @@ class NfsAccessPointAccessPolicyArgs:
 
 class PartnerAttachmentBgpArgsDict(TypedDict):
     auth_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The authentication key for the BGP session. This value is stored in state; use `bgp_auth_key_wo` to avoid that.
+    """
     local_router_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     peer_router_asn: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     peer_router_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -28855,6 +29271,9 @@ class PartnerAttachmentBgpArgs:
                  local_router_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  peer_router_asn: pulumi.Input[Optional[_builtins.int]] = None,
                  peer_router_ip: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] auth_key: The authentication key for the BGP session. This value is stored in state; use `bgp_auth_key_wo` to avoid that.
+        """
         if auth_key is not None:
             pulumi.set(__self__, "auth_key", auth_key)
         if local_router_ip is not None:
@@ -28867,6 +29286,9 @@ class PartnerAttachmentBgpArgs:
     @_builtins.property
     @pulumi.getter(name="authKey")
     def auth_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The authentication key for the BGP session. This value is stored in state; use `bgp_auth_key_wo` to avoid that.
+        """
         return pulumi.get(self, "auth_key")
 
     @auth_key.setter
@@ -39462,8 +39884,8 @@ class GetMicrovmCheckpointsFilterArgsDict(TypedDict):
     key: _builtins.str
     """
     Filter the checkpoints by this key. This may be one of
-    `id`, `name`, `microvm_id`, `microvm_name`, `region`, `status`,
-    `memory_bytes`, `disk_bytes`, or `created_at`.
+    `id`, `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
+    `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
     """
     values: Sequence[_builtins.str]
     """
@@ -39488,8 +39910,8 @@ class GetMicrovmCheckpointsFilterArgs:
                  match_by: Optional[_builtins.str] = None):
         """
         :param _builtins.str key: Filter the checkpoints by this key. This may be one of
-               `id`, `name`, `microvm_id`, `microvm_name`, `region`, `status`,
-               `memory_bytes`, `disk_bytes`, or `created_at`.
+               `id`, `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
+               `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
         :param Sequence[_builtins.str] values: A list of values to match against the `key` field.
         :param _builtins.bool all: Set to `true` to require that a field match all of the
                `values` instead of just one or more of them.
@@ -39507,8 +39929,8 @@ class GetMicrovmCheckpointsFilterArgs:
     def key(self) -> _builtins.str:
         """
         Filter the checkpoints by this key. This may be one of
-        `id`, `name`, `microvm_id`, `microvm_name`, `region`, `status`,
-        `memory_bytes`, `disk_bytes`, or `created_at`.
+        `id`, `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
+        `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
         """
         return pulumi.get(self, "key")
 
@@ -39558,8 +39980,8 @@ class GetMicrovmCheckpointsSortArgsDict(TypedDict):
     key: _builtins.str
     """
     Sort the checkpoints by this key. This may be one of `id`,
-    `name`, `microvm_id`, `microvm_name`, `region`, `status`, `memory_bytes`,
-    `disk_bytes`, or `created_at`.
+    `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
+    `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
     """
     direction: NotRequired[_builtins.str]
     """
@@ -39573,8 +39995,8 @@ class GetMicrovmCheckpointsSortArgs:
                  direction: Optional[_builtins.str] = None):
         """
         :param _builtins.str key: Sort the checkpoints by this key. This may be one of `id`,
-               `name`, `microvm_id`, `microvm_name`, `region`, `status`, `memory_bytes`,
-               `disk_bytes`, or `created_at`.
+               `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
+               `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
         :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
@@ -39586,8 +40008,8 @@ class GetMicrovmCheckpointsSortArgs:
     def key(self) -> _builtins.str:
         """
         Sort the checkpoints by this key. This may be one of `id`,
-        `name`, `microvm_id`, `microvm_name`, `region`, `status`, `memory_bytes`,
-        `disk_bytes`, or `created_at`.
+        `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
+        `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
         """
         return pulumi.get(self, "key")
 

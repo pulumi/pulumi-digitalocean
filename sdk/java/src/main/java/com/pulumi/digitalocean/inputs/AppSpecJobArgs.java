@@ -12,6 +12,7 @@ import com.pulumi.digitalocean.inputs.AppSpecJobGitArgs;
 import com.pulumi.digitalocean.inputs.AppSpecJobGithubArgs;
 import com.pulumi.digitalocean.inputs.AppSpecJobGitlabArgs;
 import com.pulumi.digitalocean.inputs.AppSpecJobImageArgs;
+import com.pulumi.digitalocean.inputs.AppSpecJobInsightsArgs;
 import com.pulumi.digitalocean.inputs.AppSpecJobLogDestinationArgs;
 import com.pulumi.digitalocean.inputs.AppSpecJobTerminationArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -178,6 +179,21 @@ public final class AppSpecJobArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Insights configuration for the component.
+     * 
+     */
+    @Import(name="insights")
+    private @Nullable Output<AppSpecJobInsightsArgs> insights;
+
+    /**
+     * @return Insights configuration for the component.
+     * 
+     */
+    public Optional<Output<AppSpecJobInsightsArgs>> insights() {
+        return Optional.ofNullable(this.insights);
+    }
+
+    /**
      * The amount of instances that this component should be scaled to.
      * 
      */
@@ -318,6 +334,7 @@ public final class AppSpecJobArgs extends com.pulumi.resources.ResourceArgs {
         this.github = $.github;
         this.gitlab = $.gitlab;
         this.image = $.image;
+        this.insights = $.insights;
         this.instanceCount = $.instanceCount;
         this.instanceSizeSlug = $.instanceSizeSlug;
         this.kind = $.kind;
@@ -574,6 +591,27 @@ public final class AppSpecJobArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder image(AppSpecJobImageArgs image) {
             return image(Output.of(image));
+        }
+
+        /**
+         * @param insights Insights configuration for the component.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder insights(@Nullable Output<AppSpecJobInsightsArgs> insights) {
+            $.insights = insights;
+            return this;
+        }
+
+        /**
+         * @param insights Insights configuration for the component.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder insights(AppSpecJobInsightsArgs insights) {
+            return insights(Output.of(insights));
         }
 
         /**

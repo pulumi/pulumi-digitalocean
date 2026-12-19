@@ -13,6 +13,9 @@ namespace Pulumi.DigitalOcean.Outputs
     [OutputType]
     public sealed class PartnerAttachmentBgp
     {
+        /// <summary>
+        /// The authentication key for the BGP session. This value is stored in state; use `BgpAuthKeyWo` to avoid that.
+        /// </summary>
         public readonly string? AuthKey;
         public readonly string? LocalRouterIp;
         public readonly int? PeerRouterAsn;

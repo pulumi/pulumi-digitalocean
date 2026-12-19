@@ -15,6 +15,7 @@ import com.pulumi.digitalocean.inputs.AppSpecServiceGithubArgs;
 import com.pulumi.digitalocean.inputs.AppSpecServiceGitlabArgs;
 import com.pulumi.digitalocean.inputs.AppSpecServiceHealthCheckArgs;
 import com.pulumi.digitalocean.inputs.AppSpecServiceImageArgs;
+import com.pulumi.digitalocean.inputs.AppSpecServiceInsightsArgs;
 import com.pulumi.digitalocean.inputs.AppSpecServiceLivenessHealthCheckArgs;
 import com.pulumi.digitalocean.inputs.AppSpecServiceLogDestinationArgs;
 import com.pulumi.digitalocean.inputs.AppSpecServiceRouteArgs;
@@ -249,6 +250,21 @@ public final class AppSpecServiceArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
+     * Insights configuration for the component.
+     * 
+     */
+    @Import(name="insights")
+    private @Nullable Output<AppSpecServiceInsightsArgs> insights;
+
+    /**
+     * @return Insights configuration for the component.
+     * 
+     */
+    public Optional<Output<AppSpecServiceInsightsArgs>> insights() {
+        return Optional.ofNullable(this.insights);
+    }
+
+    /**
      * The amount of instances that this component should be scaled to.
      * 
      */
@@ -421,6 +437,7 @@ public final class AppSpecServiceArgs extends com.pulumi.resources.ResourceArgs 
         this.healthCheck = $.healthCheck;
         this.httpPort = $.httpPort;
         this.image = $.image;
+        this.insights = $.insights;
         this.instanceCount = $.instanceCount;
         this.instanceSizeSlug = $.instanceSizeSlug;
         this.internalPorts = $.internalPorts;
@@ -769,6 +786,27 @@ public final class AppSpecServiceArgs extends com.pulumi.resources.ResourceArgs 
          */
         public Builder image(AppSpecServiceImageArgs image) {
             return image(Output.of(image));
+        }
+
+        /**
+         * @param insights Insights configuration for the component.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder insights(@Nullable Output<AppSpecServiceInsightsArgs> insights) {
+            $.insights = insights;
+            return this;
+        }
+
+        /**
+         * @param insights Insights configuration for the component.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder insights(AppSpecServiceInsightsArgs insights) {
+            return insights(Output.of(insights));
         }
 
         /**

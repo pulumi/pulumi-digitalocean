@@ -32,8 +32,8 @@ public final class GetMicrovmCheckpointsSort extends com.pulumi.resources.Invoke
 
     /**
      * Sort the checkpoints by this key. This may be one of `id`,
-     * `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-     * `diskBytes`, or `createdAt`.
+     * `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      * 
      */
     @Import(name="key", required=true)
@@ -41,8 +41,8 @@ public final class GetMicrovmCheckpointsSort extends com.pulumi.resources.Invoke
 
     /**
      * @return Sort the checkpoints by this key. This may be one of `id`,
-     * `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-     * `diskBytes`, or `createdAt`.
+     * `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+     * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
      * 
      */
     public String key() {
@@ -87,8 +87,8 @@ public final class GetMicrovmCheckpointsSort extends com.pulumi.resources.Invoke
 
         /**
          * @param key Sort the checkpoints by this key. This may be one of `id`,
-         * `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-         * `diskBytes`, or `createdAt`.
+         * `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+         * `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
          * 
          * @return builder
          * 

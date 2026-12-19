@@ -48,6 +48,11 @@ export class PartnerAttachment extends pulumi.CustomResource {
 
     declare public readonly bgp: pulumi.Output<outputs.PartnerAttachmentBgp>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    declare public readonly bgpAuthKeyWo: pulumi.Output<string | undefined>;
+    /**
      * The children uuids of Partner Attachment
      */
     declare public /*out*/ readonly childrens: pulumi.Output<string[]>;
@@ -102,6 +107,7 @@ export class PartnerAttachment extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as PartnerAttachmentState | undefined;
             resourceInputs["bgp"] = state?.bgp;
+            resourceInputs["bgpAuthKeyWo"] = state?.bgpAuthKeyWo;
             resourceInputs["childrens"] = state?.childrens;
             resourceInputs["connectionBandwidthInMbps"] = state?.connectionBandwidthInMbps;
             resourceInputs["createdAt"] = state?.createdAt;
@@ -127,6 +133,7 @@ export class PartnerAttachment extends pulumi.CustomResource {
                 throw new Error("Missing required property 'vpcIds'");
             }
             resourceInputs["bgp"] = args?.bgp;
+            resourceInputs["bgpAuthKeyWo"] = args?.bgpAuthKeyWo ? pulumi.secret(args.bgpAuthKeyWo) : undefined;
             resourceInputs["connectionBandwidthInMbps"] = args?.connectionBandwidthInMbps;
             resourceInputs["naasProvider"] = args?.naasProvider;
             resourceInputs["name"] = args?.name;
@@ -139,6 +146,8 @@ export class PartnerAttachment extends pulumi.CustomResource {
             resourceInputs["state"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["bgpAuthKeyWo"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(PartnerAttachment.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -148,6 +157,11 @@ export class PartnerAttachment extends pulumi.CustomResource {
  */
 export interface PartnerAttachmentState {
     bgp?: pulumi.Input<inputs.PartnerAttachmentBgp | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    bgpAuthKeyWo?: pulumi.Input<string | undefined>;
     /**
      * The children uuids of Partner Attachment
      */
@@ -195,6 +209,11 @@ export interface PartnerAttachmentState {
  */
 export interface PartnerAttachmentArgs {
     bgp?: pulumi.Input<inputs.PartnerAttachmentBgp | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    bgpAuthKeyWo?: pulumi.Input<string | undefined>;
     /**
      * The connection bandwidth in Mbps
      */

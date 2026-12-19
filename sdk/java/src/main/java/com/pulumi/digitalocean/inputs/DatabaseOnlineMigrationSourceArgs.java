@@ -9,6 +9,8 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class DatabaseOnlineMigrationSourceArgs extends com.pulumi.resources.ResourceArgs {
@@ -46,18 +48,50 @@ public final class DatabaseOnlineMigrationSourceArgs extends com.pulumi.resource
     }
 
     /**
-     * A randomly generated password for the default user.
+     * The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `passwordWo` must be set.
      * 
      */
-    @Import(name="password", required=true)
-    private Output<String> password;
+    @Import(name="password")
+    private @Nullable Output<String> password;
 
     /**
-     * @return A randomly generated password for the default user.
+     * @return The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `passwordWo` must be set.
      * 
      */
-    public Output<String> password() {
-        return this.password;
+    public Optional<Output<String>> password() {
+        return Optional.ofNullable(this.password);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `passwordWoVersion`.
+     * 
+     */
+    @Import(name="passwordWo")
+    private @Nullable Output<String> passwordWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `passwordWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> passwordWo() {
+        return Optional.ofNullable(this.passwordWo);
+    }
+
+    /**
+     * An integer version of `passwordWo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+     * 
+     */
+    @Import(name="passwordWoVersion")
+    private @Nullable Output<Integer> passwordWoVersion;
+
+    /**
+     * @return An integer version of `passwordWo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+     * 
+     */
+    public Optional<Output<Integer>> passwordWoVersion() {
+        return Optional.ofNullable(this.passwordWoVersion);
     }
 
     /**
@@ -96,6 +130,8 @@ public final class DatabaseOnlineMigrationSourceArgs extends com.pulumi.resource
         this.dbName = $.dbName;
         this.host = $.host;
         this.password = $.password;
+        this.passwordWo = $.passwordWo;
+        this.passwordWoVersion = $.passwordWoVersion;
         this.port = $.port;
         this.username = $.username;
     }
@@ -161,24 +197,68 @@ public final class DatabaseOnlineMigrationSourceArgs extends com.pulumi.resource
         }
 
         /**
-         * @param password A randomly generated password for the default user.
+         * @param password The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `passwordWo` must be set.
          * 
          * @return builder
          * 
          */
-        public Builder password(Output<String> password) {
+        public Builder password(@Nullable Output<String> password) {
             $.password = password;
             return this;
         }
 
         /**
-         * @param password A randomly generated password for the default user.
+         * @param password The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `passwordWo` must be set.
          * 
          * @return builder
          * 
          */
         public Builder password(String password) {
             return password(Output.of(password));
+        }
+
+        /**
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `passwordWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(@Nullable Output<String> passwordWo) {
+            $.passwordWo = passwordWo;
+            return this;
+        }
+
+        /**
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `passwordWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(String passwordWo) {
+            return passwordWo(Output.of(passwordWo));
+        }
+
+        /**
+         * @param passwordWoVersion An integer version of `passwordWo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWoVersion(@Nullable Output<Integer> passwordWoVersion) {
+            $.passwordWoVersion = passwordWoVersion;
+            return this;
+        }
+
+        /**
+         * @param passwordWoVersion An integer version of `passwordWo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWoVersion(Integer passwordWoVersion) {
+            return passwordWoVersion(Output.of(passwordWoVersion));
         }
 
         /**
@@ -229,9 +309,6 @@ public final class DatabaseOnlineMigrationSourceArgs extends com.pulumi.resource
             }
             if ($.host == null) {
                 throw new MissingRequiredPropertyException("DatabaseOnlineMigrationSourceArgs", "host");
-            }
-            if ($.password == null) {
-                throw new MissingRequiredPropertyException("DatabaseOnlineMigrationSourceArgs", "password");
             }
             if ($.port == null) {
                 throw new MissingRequiredPropertyException("DatabaseOnlineMigrationSourceArgs", "port");
