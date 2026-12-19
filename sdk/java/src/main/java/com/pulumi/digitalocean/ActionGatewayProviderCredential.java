@@ -11,6 +11,7 @@ import com.pulumi.digitalocean.ActionGatewayProviderCredentialArgs;
 import com.pulumi.digitalocean.Utilities;
 import com.pulumi.digitalocean.inputs.ActionGatewayProviderCredentialState;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -36,7 +37,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **Note:** The API never returns `apiKey` or `clientSecret`. Terraform
  * keeps the values you configure in its state, marked sensitive, so protect the
- * state accordingly.
+ * state accordingly. With Terraform 1.11 or later, use `apiKeyWo` or
+ * `clientSecretWo` instead to keep the secret out of state.
  * 
  * ## Example Usage
  * 
@@ -136,6 +138,56 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Write-only secrets
+ * 
+ * Write-only arguments are never stored in state and require Terraform 1.11 or
+ * later. Terraform cannot tell when a write-only value changes, so increment the
+ * matching `_wo_version` to rotate the secret in place.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.digitalocean.ActionGatewayProviderCredential;
+ * import com.pulumi.digitalocean.ActionGatewayProviderCredentialArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var github = new ActionGatewayProviderCredential("github", ActionGatewayProviderCredentialArgs.builder()
+ *             .toolProvider("github")
+ *             .kind("oauth_client")
+ *             .displayName("Production GitHub app")
+ *             .clientId("Iv1.0123456789abcdef")
+ *             .clientSecretWo(githubClientSecret)
+ *             .clientSecretWoVersion(1)
+ *             .build());
+ * 
+ *         var linear = new ActionGatewayProviderCredential("linear", ActionGatewayProviderCredentialArgs.builder()
+ *             .toolProvider("linear")
+ *             .kind("api_key")
+ *             .displayName("Production key")
+ *             .apiKeyWo(linearApiKey)
+ *             .apiKeyWoVersion(1)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ### API key with credential parameters
  * 
  * <pre>
@@ -183,8 +235,9 @@ import javax.annotation.Nullable;
  * 
  * The API does not return a credential&#39;s secret or its OAuth client ID, so an
  * imported credential has neither in state, and the first plan after an import
- * shows them being set. Applying it sends the configured `apiKey`, or
- * `clientId` and `clientSecret`, as an in-place update that keeps the
+ * shows them being set. Applying it sends the configured `apiKey` or
+ * `apiKeyWo`, or `clientId` with `clientSecret` or `clientSecretWo`, as an
+ * in-place update that keeps the
  * credential and its connections. For an OAuth client the API accepts that update
  * only when `clientId` is the ID the credential was registered with, so a
  * credential imported into the wrong configuration fails to apply instead of
@@ -199,18 +252,48 @@ import javax.annotation.Nullable;
 @ResourceType(type="digitalocean:index/actionGatewayProviderCredential:ActionGatewayProviderCredential")
 public class ActionGatewayProviderCredential extends com.pulumi.resources.CustomResource {
     /**
-     * The key or token sent to the tool provider. Required for `kind = &#34;apiKey&#34;` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+     * The key or token sent to the tool provider. For `kind = &#34;apiKey&#34;`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
      * 
      */
     @Export(name="apiKey", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> apiKey;
 
     /**
-     * @return The key or token sent to the tool provider. Required for `kind = &#34;apiKey&#34;` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+     * @return The key or token sent to the tool provider. For `kind = &#34;apiKey&#34;`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
      * 
      */
     public Output<Optional<String>> apiKey() {
         return Codegen.optional(this.apiKey);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+     * 
+     */
+    @Export(name="apiKeyWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> apiKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+     * 
+     */
+    public Output<Optional<String>> apiKeyWo() {
+        return Codegen.optional(this.apiKeyWo);
+    }
+    /**
+     * The version of `apiKeyWo`. Changing it rotates the key in place.
+     * 
+     */
+    @Export(name="apiKeyWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> apiKeyWoVersion;
+
+    /**
+     * @return The version of `apiKeyWo`. Changing it rotates the key in place.
+     * 
+     */
+    public Output<Optional<Integer>> apiKeyWoVersion() {
+        return Codegen.optional(this.apiKeyWoVersion);
     }
     /**
      * The HTTPS origin of the tool provider&#39;s API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `credentialParameters`. Removing it from the configuration leaves the stored origin in place.
@@ -241,18 +324,48 @@ public class ActionGatewayProviderCredential extends com.pulumi.resources.Custom
         return Codegen.optional(this.clientId);
     }
     /**
-     * The client secret of your OAuth client. Required for `kind = &#34;oauthClient&#34;` and not accepted otherwise. Changing it rotates the secret in place.
+     * The client secret of your OAuth client. For `kind = &#34;oauthClient&#34;`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
      * 
      */
     @Export(name="clientSecret", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> clientSecret;
 
     /**
-     * @return The client secret of your OAuth client. Required for `kind = &#34;oauthClient&#34;` and not accepted otherwise. Changing it rotates the secret in place.
+     * @return The client secret of your OAuth client. For `kind = &#34;oauthClient&#34;`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
      * 
      */
     public Output<Optional<String>> clientSecret() {
         return Codegen.optional(this.clientSecret);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+     * 
+     */
+    @Export(name="clientSecretWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> clientSecretWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+     * 
+     */
+    public Output<Optional<String>> clientSecretWo() {
+        return Codegen.optional(this.clientSecretWo);
+    }
+    /**
+     * The version of `clientSecretWo`. Changing it rotates the secret in place.
+     * 
+     */
+    @Export(name="clientSecretWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> clientSecretWoVersion;
+
+    /**
+     * @return The version of `clientSecretWo`. Changing it rotates the secret in place.
+     * 
+     */
+    public Output<Optional<Integer>> clientSecretWoVersion() {
+        return Codegen.optional(this.clientSecretWoVersion);
     }
     /**
      * When the credential was created.
@@ -450,7 +563,9 @@ public class ActionGatewayProviderCredential extends com.pulumi.resources.Custom
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
                 "apiKey",
-                "clientSecret"
+                "apiKeyWo",
+                "clientSecret",
+                "clientSecretWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

@@ -85,6 +85,33 @@ namespace Pulumi.DigitalOcean
     /// });
     /// ```
     /// 
+    /// To keep the source password out of state, use `PasswordWo` and increment `PasswordWoVersion` whenever the password changes:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using DigitalOcean = Pulumi.DigitalOcean;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var foobar = new DigitalOcean.DatabaseOnlineMigration("foobar", new()
+    ///     {
+    ///         ClusterId = destination.Id,
+    ///         Source = new DigitalOcean.Inputs.DatabaseOnlineMigrationSourceArgs
+    ///         {
+    ///             Host = sourceHost,
+    ///             DbName = sourceDbName,
+    ///             Port = sourcePort,
+    ///             Username = sourceUsername,
+    ///             PasswordWo = sourcePassword,
+    ///             PasswordWoVersion = 1,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// A MySQL database cluster's OnlineMigration can be imported using the `Id` the parent cluster, e.g.

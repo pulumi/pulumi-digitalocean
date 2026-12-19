@@ -9,7 +9,8 @@ import * as utilities from "./utilities";
 
 /**
  * Provides a DigitalOcean MicroVM checkpoint resource. A checkpoint captures the
- * memory and disk state of a running MicroVM, and can be used as the source of a
+ * memory and disk state of a running MicroVM, or holds a container image that was
+ * pulled and unpacked but not started. Either kind can be used as the source of a
  * new `digitalocean.Microvm`.
  *
  * > **Note:** MicroVMs are in public preview.
@@ -34,6 +35,39 @@ import * as utilities from "./utilities";
  * const webMicrovmCheckpoint = new digitalocean.MicrovmCheckpoint("web", {
  *     microvmId: web.id,
  *     name: "web-checkpoint",
+ * });
+ * ```
+ *
+ * ### From An Image
+ *
+ * A checkpoint prepared from an image fixes the image, region, and size. Each
+ * MicroVM created from it starts the container with no image pull, and sets its
+ * own environment, entrypoint, command, and ports.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as digitalocean from "@pulumi/digitalocean";
+ *
+ * const app = new digitalocean.MicrovmCheckpoint("app", {
+ *     name: "app-v1",
+ *     region: "nyc3",
+ *     sizes: [{
+ *         cpu: 2,
+ *         memory: 4096,
+ *     }],
+ *     source: {
+ *         ociRef: "registry.example.com/app:v1",
+ *         registryCredential: {
+ *             username: "robot",
+ *             passwordWo: registryPassword,
+ *         },
+ *     },
+ * });
+ * const appMicrovm = new digitalocean.Microvm("app", {
+ *     name: "app-1",
+ *     source: {
+ *         checkpointId: app.id,
+ *     },
  * });
  * ```
  *
@@ -93,15 +127,19 @@ export class MicrovmCheckpoint extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly diskBytes: pulumi.Output<number>;
     /**
+     * Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+     */
+    declare public /*out*/ readonly failureReason: pulumi.Output<string>;
+    /**
      * The size of the persisted memory image in bytes.
      */
     declare public /*out*/ readonly memoryBytes: pulumi.Output<number>;
     /**
      * The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
      */
-    declare public readonly microvmId: pulumi.Output<string>;
+    declare public readonly microvmId: pulumi.Output<string | undefined>;
     /**
-     * The name of the MicroVM the checkpoint was captured from.
+     * The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      */
     declare public /*out*/ readonly microvmName: pulumi.Output<string>;
     /**
@@ -109,13 +147,21 @@ export class MicrovmCheckpoint extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The slug of the region the checkpoint is stored in.
+     * The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
      */
-    declare public /*out*/ readonly region: pulumi.Output<string>;
+    declare public /*out*/ readonly ociRef: pulumi.Output<string>;
     /**
-     * The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+     * The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
      */
-    declare public /*out*/ readonly sizes: pulumi.Output<outputs.MicrovmCheckpointSize[]>;
+    declare public readonly region: pulumi.Output<string>;
+    /**
+     * The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+     */
+    declare public readonly sizes: pulumi.Output<outputs.MicrovmCheckpointSize[]>;
+    /**
+     * The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+     */
+    declare public readonly source: pulumi.Output<outputs.MicrovmCheckpointSource | undefined>;
     /**
      * The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
      */
@@ -128,7 +174,7 @@ export class MicrovmCheckpoint extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args: MicrovmCheckpointArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args?: MicrovmCheckpointArgs, opts?: pulumi.CustomResourceOptions)
     constructor(name: string, argsOrState?: MicrovmCheckpointArgs | MicrovmCheckpointState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
@@ -136,26 +182,29 @@ export class MicrovmCheckpoint extends pulumi.CustomResource {
             const state = argsOrState as MicrovmCheckpointState | undefined;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["diskBytes"] = state?.diskBytes;
+            resourceInputs["failureReason"] = state?.failureReason;
             resourceInputs["memoryBytes"] = state?.memoryBytes;
             resourceInputs["microvmId"] = state?.microvmId;
             resourceInputs["microvmName"] = state?.microvmName;
             resourceInputs["name"] = state?.name;
+            resourceInputs["ociRef"] = state?.ociRef;
             resourceInputs["region"] = state?.region;
             resourceInputs["sizes"] = state?.sizes;
+            resourceInputs["source"] = state?.source;
             resourceInputs["status"] = state?.status;
         } else {
             const args = argsOrState as MicrovmCheckpointArgs | undefined;
-            if (args?.microvmId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'microvmId'");
-            }
             resourceInputs["microvmId"] = args?.microvmId;
             resourceInputs["name"] = args?.name;
+            resourceInputs["region"] = args?.region;
+            resourceInputs["sizes"] = args?.sizes;
+            resourceInputs["source"] = args?.source;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["diskBytes"] = undefined /*out*/;
+            resourceInputs["failureReason"] = undefined /*out*/;
             resourceInputs["memoryBytes"] = undefined /*out*/;
             resourceInputs["microvmName"] = undefined /*out*/;
-            resourceInputs["region"] = undefined /*out*/;
-            resourceInputs["sizes"] = undefined /*out*/;
+            resourceInputs["ociRef"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -176,6 +225,10 @@ export interface MicrovmCheckpointState {
      */
     diskBytes?: pulumi.Input<number | undefined>;
     /**
+     * Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+     */
+    failureReason?: pulumi.Input<string | undefined>;
+    /**
      * The size of the persisted memory image in bytes.
      */
     memoryBytes?: pulumi.Input<number | undefined>;
@@ -184,7 +237,7 @@ export interface MicrovmCheckpointState {
      */
     microvmId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the MicroVM the checkpoint was captured from.
+     * The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      */
     microvmName?: pulumi.Input<string | undefined>;
     /**
@@ -192,13 +245,21 @@ export interface MicrovmCheckpointState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The slug of the region the checkpoint is stored in.
+     * The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+     */
+    ociRef?: pulumi.Input<string | undefined>;
+    /**
+     * The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `size`.
+     * The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
      */
     sizes?: pulumi.Input<pulumi.Input<inputs.MicrovmCheckpointSize>[] | undefined>;
+    /**
+     * The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+     */
+    source?: pulumi.Input<inputs.MicrovmCheckpointSource | undefined>;
     /**
      * The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
      */
@@ -212,9 +273,21 @@ export interface MicrovmCheckpointArgs {
     /**
      * The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
      */
-    microvmId: pulumi.Input<string>;
+    microvmId?: pulumi.Input<string | undefined>;
     /**
      * A name for the checkpoint. Changing this forces a new checkpoint.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The slug of the region to prepare the checkpoint in, such as `nyc3`. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+     */
+    region?: pulumi.Input<string | undefined>;
+    /**
+     * The size MicroVMs created from the checkpoint get. Required with `source`, and not allowed with `microvmId`. Changing this forces a new checkpoint.
+     */
+    sizes?: pulumi.Input<pulumi.Input<inputs.MicrovmCheckpointSize>[] | undefined>;
+    /**
+     * The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+     */
+    source?: pulumi.Input<inputs.MicrovmCheckpointSource | undefined>;
 }

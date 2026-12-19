@@ -34,7 +34,7 @@ namespace Pulumi.DigitalOcean.Inputs
         private Input<string>? _hfToken;
 
         /// <summary>
-        /// HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+        /// HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use HfTokenWo to avoid that.
         /// </summary>
         public Input<string>? HfToken
         {
@@ -43,6 +43,23 @@ namespace Pulumi.DigitalOcean.Inputs
             {
                 var emptySecret = Output.CreateSecret(0);
                 _hfToken = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("hfTokenWo")]
+        private Input<string>? _hfTokenWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public Input<string>? HfTokenWo
+        {
+            get => _hfTokenWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _hfTokenWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
 

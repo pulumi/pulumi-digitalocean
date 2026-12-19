@@ -293,14 +293,14 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+     * A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
      * 
      */
     @Import(name="kubeConfigs")
     private @Nullable Output<List<KubernetesClusterKubeConfigArgs>> kubeConfigs;
 
     /**
-     * @return A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+     * @return A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
      * 
      */
     public Optional<Output<List<KubernetesClusterKubeConfigArgs>>> kubeConfigs() {
@@ -1068,7 +1068,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
          * 
          * @return builder
          * 
@@ -1079,7 +1079,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
          * 
          * @return builder
          * 
@@ -1089,7 +1089,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`:
+         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
          * 
          * @return builder
          * 

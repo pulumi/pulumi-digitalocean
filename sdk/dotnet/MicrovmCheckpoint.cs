@@ -11,7 +11,8 @@ namespace Pulumi.DigitalOcean
 {
     /// <summary>
     /// Provides a DigitalOcean MicroVM checkpoint resource. A checkpoint captures the
-    /// memory and disk state of a running MicroVM, and can be used as the source of a
+    /// memory and disk state of a running MicroVM, or holds a container image that was
+    /// pulled and unpacked but not started. Either kind can be used as the source of a
     /// new `digitalocean.Microvm`.
     /// 
     /// &gt; **Note:** MicroVMs are in public preview.
@@ -50,6 +51,55 @@ namespace Pulumi.DigitalOcean
     /// });
     /// ```
     /// 
+    /// ### From An Image
+    /// 
+    /// A checkpoint prepared from an image fixes the image, region, and size. Each
+    /// MicroVM created from it starts the container with no image pull, and sets its
+    /// own environment, entrypoint, command, and ports.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using DigitalOcean = Pulumi.DigitalOcean;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var app = new DigitalOcean.MicrovmCheckpoint("app", new()
+    ///     {
+    ///         Name = "app-v1",
+    ///         Region = "nyc3",
+    ///         Sizes = new[]
+    ///         {
+    ///             new DigitalOcean.Inputs.MicrovmCheckpointSizeArgs
+    ///             {
+    ///                 Cpu = 2,
+    ///                 Memory = 4096,
+    ///             },
+    ///         },
+    ///         Source = new DigitalOcean.Inputs.MicrovmCheckpointSourceArgs
+    ///         {
+    ///             OciRef = "registry.example.com/app:v1",
+    ///             RegistryCredential = new DigitalOcean.Inputs.MicrovmCheckpointSourceRegistryCredentialArgs
+    ///             {
+    ///                 Username = "robot",
+    ///                 PasswordWo = registryPassword,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var appMicrovm = new DigitalOcean.Microvm("app", new()
+    ///     {
+    ///         Name = "app-1",
+    ///         Source = new DigitalOcean.Inputs.MicrovmSourceArgs
+    ///         {
+    ///             CheckpointId = app.Id,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// A MicroVM checkpoint can be imported using its `Id`, e.g.
@@ -74,6 +124,12 @@ namespace Pulumi.DigitalOcean
         public Output<int> DiskBytes { get; private set; } = null!;
 
         /// <summary>
+        /// Why the checkpoint failed. Set only when `Status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+        /// </summary>
+        [Output("failureReason")]
+        public Output<string> FailureReason { get; private set; } = null!;
+
+        /// <summary>
         /// The size of the persisted memory image in bytes.
         /// </summary>
         [Output("memoryBytes")]
@@ -83,10 +139,10 @@ namespace Pulumi.DigitalOcean
         /// The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
         /// </summary>
         [Output("microvmId")]
-        public Output<string> MicrovmId { get; private set; } = null!;
+        public Output<string?> MicrovmId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the MicroVM the checkpoint was captured from.
+        /// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         /// </summary>
         [Output("microvmName")]
         public Output<string> MicrovmName { get; private set; } = null!;
@@ -98,16 +154,28 @@ namespace Pulumi.DigitalOcean
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The slug of the region the checkpoint is stored in.
+        /// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+        /// </summary>
+        [Output("ociRef")]
+        public Output<string> OciRef { get; private set; } = null!;
+
+        /// <summary>
+        /// The slug of the region to prepare the checkpoint in, such as `Nyc3`. Required with `Source`, and not allowed with `MicrovmId`. Changing this forces a new checkpoint.
         /// </summary>
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `Size`.
+        /// The size MicroVMs created from the checkpoint get. Required with `Source`, and not allowed with `MicrovmId`. Changing this forces a new checkpoint.
         /// </summary>
         [Output("sizes")]
         public Output<ImmutableArray<Outputs.MicrovmCheckpointSize>> Sizes { get; private set; } = null!;
+
+        /// <summary>
+        /// The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+        /// </summary>
+        [Output("source")]
+        public Output<Outputs.MicrovmCheckpointSource?> Source { get; private set; } = null!;
 
         /// <summary>
         /// The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.
@@ -123,7 +191,7 @@ namespace Pulumi.DigitalOcean
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public MicrovmCheckpoint(string name, MicrovmCheckpointArgs args, CustomResourceOptions? options = null)
+        public MicrovmCheckpoint(string name, MicrovmCheckpointArgs? args = null, CustomResourceOptions? options = null)
             : base("digitalocean:index/microvmCheckpoint:MicrovmCheckpoint", name, args ?? new MicrovmCheckpointArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -164,14 +232,38 @@ namespace Pulumi.DigitalOcean
         /// <summary>
         /// The ID of the running MicroVM to checkpoint. Changing this forces a new checkpoint.
         /// </summary>
-        [Input("microvmId", required: true)]
-        public Input<string> MicrovmId { get; set; } = null!;
+        [Input("microvmId")]
+        public Input<string>? MicrovmId { get; set; }
 
         /// <summary>
         /// A name for the checkpoint. Changing this forces a new checkpoint.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// The slug of the region to prepare the checkpoint in, such as `Nyc3`. Required with `Source`, and not allowed with `MicrovmId`. Changing this forces a new checkpoint.
+        /// </summary>
+        [Input("region")]
+        public Input<string>? Region { get; set; }
+
+        [Input("sizes")]
+        private InputList<Inputs.MicrovmCheckpointSizeArgs>? _sizes;
+
+        /// <summary>
+        /// The size MicroVMs created from the checkpoint get. Required with `Source`, and not allowed with `MicrovmId`. Changing this forces a new checkpoint.
+        /// </summary>
+        public InputList<Inputs.MicrovmCheckpointSizeArgs> Sizes
+        {
+            get => _sizes ?? (_sizes = new InputList<Inputs.MicrovmCheckpointSizeArgs>());
+            set => _sizes = value;
+        }
+
+        /// <summary>
+        /// The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+        /// </summary>
+        [Input("source")]
+        public Input<Inputs.MicrovmCheckpointSourceArgs>? Source { get; set; }
 
         public MicrovmCheckpointArgs()
         {
@@ -194,6 +286,12 @@ namespace Pulumi.DigitalOcean
         public Input<int>? DiskBytes { get; set; }
 
         /// <summary>
+        /// Why the checkpoint failed. Set only when `Status` is `CHECKPOINT_FAILED`; the same reason is shown in the error when a create fails.
+        /// </summary>
+        [Input("failureReason")]
+        public Input<string>? FailureReason { get; set; }
+
+        /// <summary>
         /// The size of the persisted memory image in bytes.
         /// </summary>
         [Input("memoryBytes")]
@@ -206,7 +304,7 @@ namespace Pulumi.DigitalOcean
         public Input<string>? MicrovmId { get; set; }
 
         /// <summary>
-        /// The name of the MicroVM the checkpoint was captured from.
+        /// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         /// </summary>
         [Input("microvmName")]
         public Input<string>? MicrovmName { get; set; }
@@ -218,7 +316,13 @@ namespace Pulumi.DigitalOcean
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The slug of the region the checkpoint is stored in.
+        /// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+        /// </summary>
+        [Input("ociRef")]
+        public Input<string>? OciRef { get; set; }
+
+        /// <summary>
+        /// The slug of the region to prepare the checkpoint in, such as `Nyc3`. Required with `Source`, and not allowed with `MicrovmId`. Changing this forces a new checkpoint.
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
@@ -227,13 +331,19 @@ namespace Pulumi.DigitalOcean
         private InputList<Inputs.MicrovmCheckpointSizeGetArgs>? _sizes;
 
         /// <summary>
-        /// The size a MicroVM restored from this checkpoint inherits. Empty when the checkpoint does not record one, in which case the restored MicroVM must set `Size`.
+        /// The size MicroVMs created from the checkpoint get. Required with `Source`, and not allowed with `MicrovmId`. Changing this forces a new checkpoint.
         /// </summary>
         public InputList<Inputs.MicrovmCheckpointSizeGetArgs> Sizes
         {
             get => _sizes ?? (_sizes = new InputList<Inputs.MicrovmCheckpointSizeGetArgs>());
             set => _sizes = value;
         }
+
+        /// <summary>
+        /// The container image to prepare the checkpoint from. The image is pulled and unpacked but not started.
+        /// </summary>
+        [Input("source")]
+        public Input<Inputs.MicrovmCheckpointSourceGetArgs>? Source { get; set; }
 
         /// <summary>
         /// The status of the checkpoint, such as `CHECKPOINT_AVAILABLE`.

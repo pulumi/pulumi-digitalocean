@@ -87,6 +87,32 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * To keep the client key out of state, use `clientKeyWo` and increment `clientKeyWoVersion` whenever the key changes:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as digitalocean from "@pulumi/digitalocean";
+ * import * as std from "@pulumi/std";
+ *
+ * const example_mtls_write_only = new digitalocean.DatabaseLogsinkRsyslog("example-mtls-write-only", {
+ *     clusterId: postgres_example.id,
+ *     name: "rsyslog-mtls",
+ *     server: "secure-logs.example.com",
+ *     port: 6514,
+ *     tls: true,
+ *     caCert: std.file({
+ *         input: "/path/to/ca.pem",
+ *     }).then(invoke => invoke.result),
+ *     clientCert: std.file({
+ *         input: "/path/to/client.crt",
+ *     }).then(invoke => invoke.result),
+ *     clientKeyWo: std.file({
+ *         input: "/path/to/client.key",
+ *     }).then(invoke => invoke.result),
+ *     clientKeyWoVersion: 1,
+ * });
+ * ```
+ *
  * ### Custom format configuration
  *
  * ```typescript
@@ -162,9 +188,18 @@ export class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
      */
     declare public readonly clientCert: pulumi.Output<string | undefined>;
     /**
-     * Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive.
+     * Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
      */
     declare public readonly clientKey: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
+     */
+    declare public readonly clientKeyWo: pulumi.Output<string | undefined>;
+    /**
+     * An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+     */
+    declare public readonly clientKeyWoVersion: pulumi.Output<number | undefined>;
     /**
      * UUID of the source database cluster that will forward logs.
      */
@@ -218,6 +253,8 @@ export class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
             resourceInputs["caCert"] = state?.caCert;
             resourceInputs["clientCert"] = state?.clientCert;
             resourceInputs["clientKey"] = state?.clientKey;
+            resourceInputs["clientKeyWo"] = state?.clientKeyWo;
+            resourceInputs["clientKeyWoVersion"] = state?.clientKeyWoVersion;
             resourceInputs["clusterId"] = state?.clusterId;
             resourceInputs["format"] = state?.format;
             resourceInputs["logline"] = state?.logline;
@@ -241,6 +278,8 @@ export class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
             resourceInputs["caCert"] = args?.caCert ? pulumi.secret(args.caCert) : undefined;
             resourceInputs["clientCert"] = args?.clientCert;
             resourceInputs["clientKey"] = args?.clientKey ? pulumi.secret(args.clientKey) : undefined;
+            resourceInputs["clientKeyWo"] = args?.clientKeyWo ? pulumi.secret(args.clientKeyWo) : undefined;
+            resourceInputs["clientKeyWoVersion"] = args?.clientKeyWoVersion;
             resourceInputs["clusterId"] = args?.clusterId;
             resourceInputs["format"] = args?.format;
             resourceInputs["logline"] = args?.logline;
@@ -252,7 +291,7 @@ export class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
             resourceInputs["logsinkId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["caCert", "clientKey"] };
+        const secretOpts = { additionalSecretOutputs: ["caCert", "clientKey", "clientKeyWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(DatabaseLogsinkRsyslog.__pulumiType, name, resourceInputs, opts);
     }
@@ -271,9 +310,18 @@ export interface DatabaseLogsinkRsyslogState {
      */
     clientCert?: pulumi.Input<string | undefined>;
     /**
-     * Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive.
+     * Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
      */
     clientKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
+     */
+    clientKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+     */
+    clientKeyWoVersion?: pulumi.Input<number | undefined>;
     /**
      * UUID of the source database cluster that will forward logs.
      */
@@ -325,9 +373,18 @@ export interface DatabaseLogsinkRsyslogArgs {
      */
     clientCert?: pulumi.Input<string | undefined>;
     /**
-     * Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive.
+     * Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
      */
     clientKey?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
+     */
+    clientKeyWo?: pulumi.Input<string | undefined>;
+    /**
+     * An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+     */
+    clientKeyWoVersion?: pulumi.Input<number | undefined>;
     /**
      * UUID of the source database cluster that will forward logs.
      */

@@ -20,8 +20,8 @@ namespace Pulumi.DigitalOcean.Outputs
         public readonly bool? All;
         /// <summary>
         /// Filter the checkpoints by this key. This may be one of
-        /// `Id`, `Name`, `MicrovmId`, `MicrovmName`, `Region`, `Status`,
-        /// `MemoryBytes`, `DiskBytes`, or `CreatedAt`.
+        /// `Id`, `Name`, `MicrovmId`, `MicrovmName`, `OciRef`, `Region`, `Status`,
+        /// `MemoryBytes`, `DiskBytes`, `CreatedAt`, or `FailureReason`.
         /// </summary>
         public readonly string Key;
         /// <summary>

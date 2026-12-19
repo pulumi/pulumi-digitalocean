@@ -13,6 +13,1560 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetAppSpecJobGit struct {
+	// The name of the branch to use.
+	Branch *string `pulumi:"branch"`
+	// The clone URL of the repo.
+	RepoCloneUrl *string `pulumi:"repoCloneUrl"`
+}
+
+// GetAppSpecJobGitInput is an input type that accepts GetAppSpecJobGitArgs and GetAppSpecJobGitOutput values.
+// You can construct a concrete instance of `GetAppSpecJobGitInput` via:
+//
+//	GetAppSpecJobGitArgs{...}
+type GetAppSpecJobGitInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobGitOutput() GetAppSpecJobGitOutput
+	ToGetAppSpecJobGitOutputWithContext(context.Context) GetAppSpecJobGitOutput
+}
+
+type GetAppSpecJobGitArgs struct {
+	// The name of the branch to use.
+	Branch pulumi.StringPtrInput `pulumi:"branch"`
+	// The clone URL of the repo.
+	RepoCloneUrl pulumi.StringPtrInput `pulumi:"repoCloneUrl"`
+}
+
+func (GetAppSpecJobGitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobGit)(nil)).Elem()
+}
+
+func (i GetAppSpecJobGitArgs) ToGetAppSpecJobGitOutput() GetAppSpecJobGitOutput {
+	return i.ToGetAppSpecJobGitOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobGitArgs) ToGetAppSpecJobGitOutputWithContext(ctx context.Context) GetAppSpecJobGitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobGitOutput)
+}
+
+func (i GetAppSpecJobGitArgs) ToGetAppSpecJobGitPtrOutput() GetAppSpecJobGitPtrOutput {
+	return i.ToGetAppSpecJobGitPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobGitArgs) ToGetAppSpecJobGitPtrOutputWithContext(ctx context.Context) GetAppSpecJobGitPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobGitOutput).ToGetAppSpecJobGitPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobGitPtrInput is an input type that accepts GetAppSpecJobGitArgs, GetAppSpecJobGitPtr and GetAppSpecJobGitPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobGitPtrInput` via:
+//
+//	        GetAppSpecJobGitArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobGitPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobGitPtrOutput() GetAppSpecJobGitPtrOutput
+	ToGetAppSpecJobGitPtrOutputWithContext(context.Context) GetAppSpecJobGitPtrOutput
+}
+
+type getAppSpecJobGitPtrType GetAppSpecJobGitArgs
+
+func GetAppSpecJobGitPtr(v *GetAppSpecJobGitArgs) GetAppSpecJobGitPtrInput {
+	return (*getAppSpecJobGitPtrType)(v)
+}
+
+func (*getAppSpecJobGitPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobGit)(nil)).Elem()
+}
+
+func (i *getAppSpecJobGitPtrType) ToGetAppSpecJobGitPtrOutput() GetAppSpecJobGitPtrOutput {
+	return i.ToGetAppSpecJobGitPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobGitPtrType) ToGetAppSpecJobGitPtrOutputWithContext(ctx context.Context) GetAppSpecJobGitPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobGitPtrOutput)
+}
+
+type GetAppSpecJobGitOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobGitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobGit)(nil)).Elem()
+}
+
+func (o GetAppSpecJobGitOutput) ToGetAppSpecJobGitOutput() GetAppSpecJobGitOutput {
+	return o
+}
+
+func (o GetAppSpecJobGitOutput) ToGetAppSpecJobGitOutputWithContext(ctx context.Context) GetAppSpecJobGitOutput {
+	return o
+}
+
+func (o GetAppSpecJobGitOutput) ToGetAppSpecJobGitPtrOutput() GetAppSpecJobGitPtrOutput {
+	return o.ToGetAppSpecJobGitPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobGitOutput) ToGetAppSpecJobGitPtrOutputWithContext(ctx context.Context) GetAppSpecJobGitPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobGit) *GetAppSpecJobGit {
+		return &v
+	}).(GetAppSpecJobGitPtrOutput)
+}
+
+// The name of the branch to use.
+func (o GetAppSpecJobGitOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobGit) *string { return v.Branch }).(pulumi.StringPtrOutput)
+}
+
+// The clone URL of the repo.
+func (o GetAppSpecJobGitOutput) RepoCloneUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobGit) *string { return v.RepoCloneUrl }).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobGitPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobGitPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobGit)(nil)).Elem()
+}
+
+func (o GetAppSpecJobGitPtrOutput) ToGetAppSpecJobGitPtrOutput() GetAppSpecJobGitPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobGitPtrOutput) ToGetAppSpecJobGitPtrOutputWithContext(ctx context.Context) GetAppSpecJobGitPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobGitPtrOutput) Elem() GetAppSpecJobGitOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGit) GetAppSpecJobGit {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobGit
+		return ret
+	}).(GetAppSpecJobGitOutput)
+}
+
+// The name of the branch to use.
+func (o GetAppSpecJobGitPtrOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGit) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Branch
+	}).(pulumi.StringPtrOutput)
+}
+
+// The clone URL of the repo.
+func (o GetAppSpecJobGitPtrOutput) RepoCloneUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGit) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RepoCloneUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobGithub struct {
+	// The name of the branch to use.
+	Branch *string `pulumi:"branch"`
+	// Whether to automatically deploy new commits made to the repo.
+	DeployOnPush *bool `pulumi:"deployOnPush"`
+	// The name of the repo in the format `owner/repo`.
+	Repo *string `pulumi:"repo"`
+}
+
+// GetAppSpecJobGithubInput is an input type that accepts GetAppSpecJobGithubArgs and GetAppSpecJobGithubOutput values.
+// You can construct a concrete instance of `GetAppSpecJobGithubInput` via:
+//
+//	GetAppSpecJobGithubArgs{...}
+type GetAppSpecJobGithubInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobGithubOutput() GetAppSpecJobGithubOutput
+	ToGetAppSpecJobGithubOutputWithContext(context.Context) GetAppSpecJobGithubOutput
+}
+
+type GetAppSpecJobGithubArgs struct {
+	// The name of the branch to use.
+	Branch pulumi.StringPtrInput `pulumi:"branch"`
+	// Whether to automatically deploy new commits made to the repo.
+	DeployOnPush pulumi.BoolPtrInput `pulumi:"deployOnPush"`
+	// The name of the repo in the format `owner/repo`.
+	Repo pulumi.StringPtrInput `pulumi:"repo"`
+}
+
+func (GetAppSpecJobGithubArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobGithub)(nil)).Elem()
+}
+
+func (i GetAppSpecJobGithubArgs) ToGetAppSpecJobGithubOutput() GetAppSpecJobGithubOutput {
+	return i.ToGetAppSpecJobGithubOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobGithubArgs) ToGetAppSpecJobGithubOutputWithContext(ctx context.Context) GetAppSpecJobGithubOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobGithubOutput)
+}
+
+func (i GetAppSpecJobGithubArgs) ToGetAppSpecJobGithubPtrOutput() GetAppSpecJobGithubPtrOutput {
+	return i.ToGetAppSpecJobGithubPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobGithubArgs) ToGetAppSpecJobGithubPtrOutputWithContext(ctx context.Context) GetAppSpecJobGithubPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobGithubOutput).ToGetAppSpecJobGithubPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobGithubPtrInput is an input type that accepts GetAppSpecJobGithubArgs, GetAppSpecJobGithubPtr and GetAppSpecJobGithubPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobGithubPtrInput` via:
+//
+//	        GetAppSpecJobGithubArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobGithubPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobGithubPtrOutput() GetAppSpecJobGithubPtrOutput
+	ToGetAppSpecJobGithubPtrOutputWithContext(context.Context) GetAppSpecJobGithubPtrOutput
+}
+
+type getAppSpecJobGithubPtrType GetAppSpecJobGithubArgs
+
+func GetAppSpecJobGithubPtr(v *GetAppSpecJobGithubArgs) GetAppSpecJobGithubPtrInput {
+	return (*getAppSpecJobGithubPtrType)(v)
+}
+
+func (*getAppSpecJobGithubPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobGithub)(nil)).Elem()
+}
+
+func (i *getAppSpecJobGithubPtrType) ToGetAppSpecJobGithubPtrOutput() GetAppSpecJobGithubPtrOutput {
+	return i.ToGetAppSpecJobGithubPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobGithubPtrType) ToGetAppSpecJobGithubPtrOutputWithContext(ctx context.Context) GetAppSpecJobGithubPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobGithubPtrOutput)
+}
+
+type GetAppSpecJobGithubOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobGithubOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobGithub)(nil)).Elem()
+}
+
+func (o GetAppSpecJobGithubOutput) ToGetAppSpecJobGithubOutput() GetAppSpecJobGithubOutput {
+	return o
+}
+
+func (o GetAppSpecJobGithubOutput) ToGetAppSpecJobGithubOutputWithContext(ctx context.Context) GetAppSpecJobGithubOutput {
+	return o
+}
+
+func (o GetAppSpecJobGithubOutput) ToGetAppSpecJobGithubPtrOutput() GetAppSpecJobGithubPtrOutput {
+	return o.ToGetAppSpecJobGithubPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobGithubOutput) ToGetAppSpecJobGithubPtrOutputWithContext(ctx context.Context) GetAppSpecJobGithubPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobGithub) *GetAppSpecJobGithub {
+		return &v
+	}).(GetAppSpecJobGithubPtrOutput)
+}
+
+// The name of the branch to use.
+func (o GetAppSpecJobGithubOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobGithub) *string { return v.Branch }).(pulumi.StringPtrOutput)
+}
+
+// Whether to automatically deploy new commits made to the repo.
+func (o GetAppSpecJobGithubOutput) DeployOnPush() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobGithub) *bool { return v.DeployOnPush }).(pulumi.BoolPtrOutput)
+}
+
+// The name of the repo in the format `owner/repo`.
+func (o GetAppSpecJobGithubOutput) Repo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobGithub) *string { return v.Repo }).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobGithubPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobGithubPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobGithub)(nil)).Elem()
+}
+
+func (o GetAppSpecJobGithubPtrOutput) ToGetAppSpecJobGithubPtrOutput() GetAppSpecJobGithubPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobGithubPtrOutput) ToGetAppSpecJobGithubPtrOutputWithContext(ctx context.Context) GetAppSpecJobGithubPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobGithubPtrOutput) Elem() GetAppSpecJobGithubOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGithub) GetAppSpecJobGithub {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobGithub
+		return ret
+	}).(GetAppSpecJobGithubOutput)
+}
+
+// The name of the branch to use.
+func (o GetAppSpecJobGithubPtrOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGithub) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Branch
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to automatically deploy new commits made to the repo.
+func (o GetAppSpecJobGithubPtrOutput) DeployOnPush() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGithub) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DeployOnPush
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The name of the repo in the format `owner/repo`.
+func (o GetAppSpecJobGithubPtrOutput) Repo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGithub) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Repo
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobGitlab struct {
+	// The name of the branch to use.
+	Branch *string `pulumi:"branch"`
+	// Whether to automatically deploy new commits made to the repo.
+	DeployOnPush *bool `pulumi:"deployOnPush"`
+	// The name of the repo in the format `owner/repo`.
+	Repo *string `pulumi:"repo"`
+}
+
+// GetAppSpecJobGitlabInput is an input type that accepts GetAppSpecJobGitlabArgs and GetAppSpecJobGitlabOutput values.
+// You can construct a concrete instance of `GetAppSpecJobGitlabInput` via:
+//
+//	GetAppSpecJobGitlabArgs{...}
+type GetAppSpecJobGitlabInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobGitlabOutput() GetAppSpecJobGitlabOutput
+	ToGetAppSpecJobGitlabOutputWithContext(context.Context) GetAppSpecJobGitlabOutput
+}
+
+type GetAppSpecJobGitlabArgs struct {
+	// The name of the branch to use.
+	Branch pulumi.StringPtrInput `pulumi:"branch"`
+	// Whether to automatically deploy new commits made to the repo.
+	DeployOnPush pulumi.BoolPtrInput `pulumi:"deployOnPush"`
+	// The name of the repo in the format `owner/repo`.
+	Repo pulumi.StringPtrInput `pulumi:"repo"`
+}
+
+func (GetAppSpecJobGitlabArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobGitlab)(nil)).Elem()
+}
+
+func (i GetAppSpecJobGitlabArgs) ToGetAppSpecJobGitlabOutput() GetAppSpecJobGitlabOutput {
+	return i.ToGetAppSpecJobGitlabOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobGitlabArgs) ToGetAppSpecJobGitlabOutputWithContext(ctx context.Context) GetAppSpecJobGitlabOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobGitlabOutput)
+}
+
+func (i GetAppSpecJobGitlabArgs) ToGetAppSpecJobGitlabPtrOutput() GetAppSpecJobGitlabPtrOutput {
+	return i.ToGetAppSpecJobGitlabPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobGitlabArgs) ToGetAppSpecJobGitlabPtrOutputWithContext(ctx context.Context) GetAppSpecJobGitlabPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobGitlabOutput).ToGetAppSpecJobGitlabPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobGitlabPtrInput is an input type that accepts GetAppSpecJobGitlabArgs, GetAppSpecJobGitlabPtr and GetAppSpecJobGitlabPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobGitlabPtrInput` via:
+//
+//	        GetAppSpecJobGitlabArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobGitlabPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobGitlabPtrOutput() GetAppSpecJobGitlabPtrOutput
+	ToGetAppSpecJobGitlabPtrOutputWithContext(context.Context) GetAppSpecJobGitlabPtrOutput
+}
+
+type getAppSpecJobGitlabPtrType GetAppSpecJobGitlabArgs
+
+func GetAppSpecJobGitlabPtr(v *GetAppSpecJobGitlabArgs) GetAppSpecJobGitlabPtrInput {
+	return (*getAppSpecJobGitlabPtrType)(v)
+}
+
+func (*getAppSpecJobGitlabPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobGitlab)(nil)).Elem()
+}
+
+func (i *getAppSpecJobGitlabPtrType) ToGetAppSpecJobGitlabPtrOutput() GetAppSpecJobGitlabPtrOutput {
+	return i.ToGetAppSpecJobGitlabPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobGitlabPtrType) ToGetAppSpecJobGitlabPtrOutputWithContext(ctx context.Context) GetAppSpecJobGitlabPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobGitlabPtrOutput)
+}
+
+type GetAppSpecJobGitlabOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobGitlabOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobGitlab)(nil)).Elem()
+}
+
+func (o GetAppSpecJobGitlabOutput) ToGetAppSpecJobGitlabOutput() GetAppSpecJobGitlabOutput {
+	return o
+}
+
+func (o GetAppSpecJobGitlabOutput) ToGetAppSpecJobGitlabOutputWithContext(ctx context.Context) GetAppSpecJobGitlabOutput {
+	return o
+}
+
+func (o GetAppSpecJobGitlabOutput) ToGetAppSpecJobGitlabPtrOutput() GetAppSpecJobGitlabPtrOutput {
+	return o.ToGetAppSpecJobGitlabPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobGitlabOutput) ToGetAppSpecJobGitlabPtrOutputWithContext(ctx context.Context) GetAppSpecJobGitlabPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobGitlab) *GetAppSpecJobGitlab {
+		return &v
+	}).(GetAppSpecJobGitlabPtrOutput)
+}
+
+// The name of the branch to use.
+func (o GetAppSpecJobGitlabOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobGitlab) *string { return v.Branch }).(pulumi.StringPtrOutput)
+}
+
+// Whether to automatically deploy new commits made to the repo.
+func (o GetAppSpecJobGitlabOutput) DeployOnPush() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobGitlab) *bool { return v.DeployOnPush }).(pulumi.BoolPtrOutput)
+}
+
+// The name of the repo in the format `owner/repo`.
+func (o GetAppSpecJobGitlabOutput) Repo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobGitlab) *string { return v.Repo }).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobGitlabPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobGitlabPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobGitlab)(nil)).Elem()
+}
+
+func (o GetAppSpecJobGitlabPtrOutput) ToGetAppSpecJobGitlabPtrOutput() GetAppSpecJobGitlabPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobGitlabPtrOutput) ToGetAppSpecJobGitlabPtrOutputWithContext(ctx context.Context) GetAppSpecJobGitlabPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobGitlabPtrOutput) Elem() GetAppSpecJobGitlabOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGitlab) GetAppSpecJobGitlab {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobGitlab
+		return ret
+	}).(GetAppSpecJobGitlabOutput)
+}
+
+// The name of the branch to use.
+func (o GetAppSpecJobGitlabPtrOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGitlab) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Branch
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to automatically deploy new commits made to the repo.
+func (o GetAppSpecJobGitlabPtrOutput) DeployOnPush() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGitlab) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DeployOnPush
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The name of the repo in the format `owner/repo`.
+func (o GetAppSpecJobGitlabPtrOutput) Repo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobGitlab) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Repo
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobImage struct {
+	// Whether to automatically deploy new commits made to the repo.
+	DeployOnPushes []GetAppSpecJobImageDeployOnPush `pulumi:"deployOnPushes"`
+	// The image digest. Cannot be specified if `tag` is provided.
+	Digest *string `pulumi:"digest"`
+	// The registry name. Must be left empty for the `DOCR` registry type. Required for the `DOCKER_HUB` registry type.
+	Registry *string `pulumi:"registry"`
+	// Access credentials for third-party registries
+	RegistryCredentials *string `pulumi:"registryCredentials"`
+	// The registry type. One of `DOCR` (DigitalOcean container registry) or `DOCKER_HUB`.
+	RegistryType string `pulumi:"registryType"`
+	// The repository name.
+	Repository string `pulumi:"repository"`
+	// The repository tag. Defaults to `latest` if not provided.
+	Tag *string `pulumi:"tag"`
+}
+
+// GetAppSpecJobImageInput is an input type that accepts GetAppSpecJobImageArgs and GetAppSpecJobImageOutput values.
+// You can construct a concrete instance of `GetAppSpecJobImageInput` via:
+//
+//	GetAppSpecJobImageArgs{...}
+type GetAppSpecJobImageInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobImageOutput() GetAppSpecJobImageOutput
+	ToGetAppSpecJobImageOutputWithContext(context.Context) GetAppSpecJobImageOutput
+}
+
+type GetAppSpecJobImageArgs struct {
+	// Whether to automatically deploy new commits made to the repo.
+	DeployOnPushes GetAppSpecJobImageDeployOnPushArrayInput `pulumi:"deployOnPushes"`
+	// The image digest. Cannot be specified if `tag` is provided.
+	Digest pulumi.StringPtrInput `pulumi:"digest"`
+	// The registry name. Must be left empty for the `DOCR` registry type. Required for the `DOCKER_HUB` registry type.
+	Registry pulumi.StringPtrInput `pulumi:"registry"`
+	// Access credentials for third-party registries
+	RegistryCredentials pulumi.StringPtrInput `pulumi:"registryCredentials"`
+	// The registry type. One of `DOCR` (DigitalOcean container registry) or `DOCKER_HUB`.
+	RegistryType pulumi.StringInput `pulumi:"registryType"`
+	// The repository name.
+	Repository pulumi.StringInput `pulumi:"repository"`
+	// The repository tag. Defaults to `latest` if not provided.
+	Tag pulumi.StringPtrInput `pulumi:"tag"`
+}
+
+func (GetAppSpecJobImageArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobImage)(nil)).Elem()
+}
+
+func (i GetAppSpecJobImageArgs) ToGetAppSpecJobImageOutput() GetAppSpecJobImageOutput {
+	return i.ToGetAppSpecJobImageOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobImageArgs) ToGetAppSpecJobImageOutputWithContext(ctx context.Context) GetAppSpecJobImageOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobImageOutput)
+}
+
+func (i GetAppSpecJobImageArgs) ToGetAppSpecJobImagePtrOutput() GetAppSpecJobImagePtrOutput {
+	return i.ToGetAppSpecJobImagePtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobImageArgs) ToGetAppSpecJobImagePtrOutputWithContext(ctx context.Context) GetAppSpecJobImagePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobImageOutput).ToGetAppSpecJobImagePtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobImagePtrInput is an input type that accepts GetAppSpecJobImageArgs, GetAppSpecJobImagePtr and GetAppSpecJobImagePtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobImagePtrInput` via:
+//
+//	        GetAppSpecJobImageArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobImagePtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobImagePtrOutput() GetAppSpecJobImagePtrOutput
+	ToGetAppSpecJobImagePtrOutputWithContext(context.Context) GetAppSpecJobImagePtrOutput
+}
+
+type getAppSpecJobImagePtrType GetAppSpecJobImageArgs
+
+func GetAppSpecJobImagePtr(v *GetAppSpecJobImageArgs) GetAppSpecJobImagePtrInput {
+	return (*getAppSpecJobImagePtrType)(v)
+}
+
+func (*getAppSpecJobImagePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobImage)(nil)).Elem()
+}
+
+func (i *getAppSpecJobImagePtrType) ToGetAppSpecJobImagePtrOutput() GetAppSpecJobImagePtrOutput {
+	return i.ToGetAppSpecJobImagePtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobImagePtrType) ToGetAppSpecJobImagePtrOutputWithContext(ctx context.Context) GetAppSpecJobImagePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobImagePtrOutput)
+}
+
+type GetAppSpecJobImageOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobImageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobImage)(nil)).Elem()
+}
+
+func (o GetAppSpecJobImageOutput) ToGetAppSpecJobImageOutput() GetAppSpecJobImageOutput {
+	return o
+}
+
+func (o GetAppSpecJobImageOutput) ToGetAppSpecJobImageOutputWithContext(ctx context.Context) GetAppSpecJobImageOutput {
+	return o
+}
+
+func (o GetAppSpecJobImageOutput) ToGetAppSpecJobImagePtrOutput() GetAppSpecJobImagePtrOutput {
+	return o.ToGetAppSpecJobImagePtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobImageOutput) ToGetAppSpecJobImagePtrOutputWithContext(ctx context.Context) GetAppSpecJobImagePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobImage) *GetAppSpecJobImage {
+		return &v
+	}).(GetAppSpecJobImagePtrOutput)
+}
+
+// Whether to automatically deploy new commits made to the repo.
+func (o GetAppSpecJobImageOutput) DeployOnPushes() GetAppSpecJobImageDeployOnPushArrayOutput {
+	return o.ApplyT(func(v GetAppSpecJobImage) []GetAppSpecJobImageDeployOnPush { return v.DeployOnPushes }).(GetAppSpecJobImageDeployOnPushArrayOutput)
+}
+
+// The image digest. Cannot be specified if `tag` is provided.
+func (o GetAppSpecJobImageOutput) Digest() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobImage) *string { return v.Digest }).(pulumi.StringPtrOutput)
+}
+
+// The registry name. Must be left empty for the `DOCR` registry type. Required for the `DOCKER_HUB` registry type.
+func (o GetAppSpecJobImageOutput) Registry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobImage) *string { return v.Registry }).(pulumi.StringPtrOutput)
+}
+
+// Access credentials for third-party registries
+func (o GetAppSpecJobImageOutput) RegistryCredentials() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobImage) *string { return v.RegistryCredentials }).(pulumi.StringPtrOutput)
+}
+
+// The registry type. One of `DOCR` (DigitalOcean container registry) or `DOCKER_HUB`.
+func (o GetAppSpecJobImageOutput) RegistryType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobImage) string { return v.RegistryType }).(pulumi.StringOutput)
+}
+
+// The repository name.
+func (o GetAppSpecJobImageOutput) Repository() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobImage) string { return v.Repository }).(pulumi.StringOutput)
+}
+
+// The repository tag. Defaults to `latest` if not provided.
+func (o GetAppSpecJobImageOutput) Tag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobImage) *string { return v.Tag }).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobImagePtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobImagePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobImage)(nil)).Elem()
+}
+
+func (o GetAppSpecJobImagePtrOutput) ToGetAppSpecJobImagePtrOutput() GetAppSpecJobImagePtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobImagePtrOutput) ToGetAppSpecJobImagePtrOutputWithContext(ctx context.Context) GetAppSpecJobImagePtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobImagePtrOutput) Elem() GetAppSpecJobImageOutput {
+	return o.ApplyT(func(v *GetAppSpecJobImage) GetAppSpecJobImage {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobImage
+		return ret
+	}).(GetAppSpecJobImageOutput)
+}
+
+// Whether to automatically deploy new commits made to the repo.
+func (o GetAppSpecJobImagePtrOutput) DeployOnPushes() GetAppSpecJobImageDeployOnPushArrayOutput {
+	return o.ApplyT(func(v *GetAppSpecJobImage) []GetAppSpecJobImageDeployOnPush {
+		if v == nil {
+			return nil
+		}
+		return v.DeployOnPushes
+	}).(GetAppSpecJobImageDeployOnPushArrayOutput)
+}
+
+// The image digest. Cannot be specified if `tag` is provided.
+func (o GetAppSpecJobImagePtrOutput) Digest() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Digest
+	}).(pulumi.StringPtrOutput)
+}
+
+// The registry name. Must be left empty for the `DOCR` registry type. Required for the `DOCKER_HUB` registry type.
+func (o GetAppSpecJobImagePtrOutput) Registry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Registry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Access credentials for third-party registries
+func (o GetAppSpecJobImagePtrOutput) RegistryCredentials() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RegistryCredentials
+	}).(pulumi.StringPtrOutput)
+}
+
+// The registry type. One of `DOCR` (DigitalOcean container registry) or `DOCKER_HUB`.
+func (o GetAppSpecJobImagePtrOutput) RegistryType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobImage) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.RegistryType
+	}).(pulumi.StringPtrOutput)
+}
+
+// The repository name.
+func (o GetAppSpecJobImagePtrOutput) Repository() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobImage) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Repository
+	}).(pulumi.StringPtrOutput)
+}
+
+// The repository tag. Defaults to `latest` if not provided.
+func (o GetAppSpecJobImagePtrOutput) Tag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Tag
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobImageDeployOnPush struct {
+	// Whether to automatically deploy images pushed to DOCR.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// GetAppSpecJobImageDeployOnPushInput is an input type that accepts GetAppSpecJobImageDeployOnPushArgs and GetAppSpecJobImageDeployOnPushOutput values.
+// You can construct a concrete instance of `GetAppSpecJobImageDeployOnPushInput` via:
+//
+//	GetAppSpecJobImageDeployOnPushArgs{...}
+type GetAppSpecJobImageDeployOnPushInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobImageDeployOnPushOutput() GetAppSpecJobImageDeployOnPushOutput
+	ToGetAppSpecJobImageDeployOnPushOutputWithContext(context.Context) GetAppSpecJobImageDeployOnPushOutput
+}
+
+type GetAppSpecJobImageDeployOnPushArgs struct {
+	// Whether to automatically deploy images pushed to DOCR.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (GetAppSpecJobImageDeployOnPushArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobImageDeployOnPush)(nil)).Elem()
+}
+
+func (i GetAppSpecJobImageDeployOnPushArgs) ToGetAppSpecJobImageDeployOnPushOutput() GetAppSpecJobImageDeployOnPushOutput {
+	return i.ToGetAppSpecJobImageDeployOnPushOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobImageDeployOnPushArgs) ToGetAppSpecJobImageDeployOnPushOutputWithContext(ctx context.Context) GetAppSpecJobImageDeployOnPushOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobImageDeployOnPushOutput)
+}
+
+// GetAppSpecJobImageDeployOnPushArrayInput is an input type that accepts GetAppSpecJobImageDeployOnPushArray and GetAppSpecJobImageDeployOnPushArrayOutput values.
+// You can construct a concrete instance of `GetAppSpecJobImageDeployOnPushArrayInput` via:
+//
+//	GetAppSpecJobImageDeployOnPushArray{ GetAppSpecJobImageDeployOnPushArgs{...} }
+type GetAppSpecJobImageDeployOnPushArrayInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobImageDeployOnPushArrayOutput() GetAppSpecJobImageDeployOnPushArrayOutput
+	ToGetAppSpecJobImageDeployOnPushArrayOutputWithContext(context.Context) GetAppSpecJobImageDeployOnPushArrayOutput
+}
+
+type GetAppSpecJobImageDeployOnPushArray []GetAppSpecJobImageDeployOnPushInput
+
+func (GetAppSpecJobImageDeployOnPushArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJobImageDeployOnPush)(nil)).Elem()
+}
+
+func (i GetAppSpecJobImageDeployOnPushArray) ToGetAppSpecJobImageDeployOnPushArrayOutput() GetAppSpecJobImageDeployOnPushArrayOutput {
+	return i.ToGetAppSpecJobImageDeployOnPushArrayOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobImageDeployOnPushArray) ToGetAppSpecJobImageDeployOnPushArrayOutputWithContext(ctx context.Context) GetAppSpecJobImageDeployOnPushArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobImageDeployOnPushArrayOutput)
+}
+
+type GetAppSpecJobImageDeployOnPushOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobImageDeployOnPushOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobImageDeployOnPush)(nil)).Elem()
+}
+
+func (o GetAppSpecJobImageDeployOnPushOutput) ToGetAppSpecJobImageDeployOnPushOutput() GetAppSpecJobImageDeployOnPushOutput {
+	return o
+}
+
+func (o GetAppSpecJobImageDeployOnPushOutput) ToGetAppSpecJobImageDeployOnPushOutputWithContext(ctx context.Context) GetAppSpecJobImageDeployOnPushOutput {
+	return o
+}
+
+// Whether to automatically deploy images pushed to DOCR.
+func (o GetAppSpecJobImageDeployOnPushOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobImageDeployOnPush) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type GetAppSpecJobImageDeployOnPushArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobImageDeployOnPushArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJobImageDeployOnPush)(nil)).Elem()
+}
+
+func (o GetAppSpecJobImageDeployOnPushArrayOutput) ToGetAppSpecJobImageDeployOnPushArrayOutput() GetAppSpecJobImageDeployOnPushArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobImageDeployOnPushArrayOutput) ToGetAppSpecJobImageDeployOnPushArrayOutputWithContext(ctx context.Context) GetAppSpecJobImageDeployOnPushArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobImageDeployOnPushArrayOutput) Index(i pulumi.IntInput) GetAppSpecJobImageDeployOnPushOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecJobImageDeployOnPush {
+		return vs[0].([]GetAppSpecJobImageDeployOnPush)[vs[1].(int)]
+	}).(GetAppSpecJobImageDeployOnPushOutput)
+}
+
+type GetAppSpecJobInsights struct {
+	// Runtime logs shipped to Insights
+	Logs *GetAppSpecJobInsightsLogs `pulumi:"logs"`
+}
+
+// GetAppSpecJobInsightsInput is an input type that accepts GetAppSpecJobInsightsArgs and GetAppSpecJobInsightsOutput values.
+// You can construct a concrete instance of `GetAppSpecJobInsightsInput` via:
+//
+//	GetAppSpecJobInsightsArgs{...}
+type GetAppSpecJobInsightsInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobInsightsOutput() GetAppSpecJobInsightsOutput
+	ToGetAppSpecJobInsightsOutputWithContext(context.Context) GetAppSpecJobInsightsOutput
+}
+
+type GetAppSpecJobInsightsArgs struct {
+	// Runtime logs shipped to Insights
+	Logs GetAppSpecJobInsightsLogsPtrInput `pulumi:"logs"`
+}
+
+func (GetAppSpecJobInsightsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobInsights)(nil)).Elem()
+}
+
+func (i GetAppSpecJobInsightsArgs) ToGetAppSpecJobInsightsOutput() GetAppSpecJobInsightsOutput {
+	return i.ToGetAppSpecJobInsightsOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobInsightsArgs) ToGetAppSpecJobInsightsOutputWithContext(ctx context.Context) GetAppSpecJobInsightsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobInsightsOutput)
+}
+
+func (i GetAppSpecJobInsightsArgs) ToGetAppSpecJobInsightsPtrOutput() GetAppSpecJobInsightsPtrOutput {
+	return i.ToGetAppSpecJobInsightsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobInsightsArgs) ToGetAppSpecJobInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecJobInsightsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobInsightsOutput).ToGetAppSpecJobInsightsPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobInsightsPtrInput is an input type that accepts GetAppSpecJobInsightsArgs, GetAppSpecJobInsightsPtr and GetAppSpecJobInsightsPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobInsightsPtrInput` via:
+//
+//	        GetAppSpecJobInsightsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobInsightsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobInsightsPtrOutput() GetAppSpecJobInsightsPtrOutput
+	ToGetAppSpecJobInsightsPtrOutputWithContext(context.Context) GetAppSpecJobInsightsPtrOutput
+}
+
+type getAppSpecJobInsightsPtrType GetAppSpecJobInsightsArgs
+
+func GetAppSpecJobInsightsPtr(v *GetAppSpecJobInsightsArgs) GetAppSpecJobInsightsPtrInput {
+	return (*getAppSpecJobInsightsPtrType)(v)
+}
+
+func (*getAppSpecJobInsightsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobInsights)(nil)).Elem()
+}
+
+func (i *getAppSpecJobInsightsPtrType) ToGetAppSpecJobInsightsPtrOutput() GetAppSpecJobInsightsPtrOutput {
+	return i.ToGetAppSpecJobInsightsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobInsightsPtrType) ToGetAppSpecJobInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecJobInsightsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobInsightsPtrOutput)
+}
+
+type GetAppSpecJobInsightsOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobInsightsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobInsights)(nil)).Elem()
+}
+
+func (o GetAppSpecJobInsightsOutput) ToGetAppSpecJobInsightsOutput() GetAppSpecJobInsightsOutput {
+	return o
+}
+
+func (o GetAppSpecJobInsightsOutput) ToGetAppSpecJobInsightsOutputWithContext(ctx context.Context) GetAppSpecJobInsightsOutput {
+	return o
+}
+
+func (o GetAppSpecJobInsightsOutput) ToGetAppSpecJobInsightsPtrOutput() GetAppSpecJobInsightsPtrOutput {
+	return o.ToGetAppSpecJobInsightsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobInsightsOutput) ToGetAppSpecJobInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecJobInsightsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobInsights) *GetAppSpecJobInsights {
+		return &v
+	}).(GetAppSpecJobInsightsPtrOutput)
+}
+
+// Runtime logs shipped to Insights
+func (o GetAppSpecJobInsightsOutput) Logs() GetAppSpecJobInsightsLogsPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobInsights) *GetAppSpecJobInsightsLogs { return v.Logs }).(GetAppSpecJobInsightsLogsPtrOutput)
+}
+
+type GetAppSpecJobInsightsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobInsightsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobInsights)(nil)).Elem()
+}
+
+func (o GetAppSpecJobInsightsPtrOutput) ToGetAppSpecJobInsightsPtrOutput() GetAppSpecJobInsightsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobInsightsPtrOutput) ToGetAppSpecJobInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecJobInsightsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobInsightsPtrOutput) Elem() GetAppSpecJobInsightsOutput {
+	return o.ApplyT(func(v *GetAppSpecJobInsights) GetAppSpecJobInsights {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobInsights
+		return ret
+	}).(GetAppSpecJobInsightsOutput)
+}
+
+// Runtime logs shipped to Insights
+func (o GetAppSpecJobInsightsPtrOutput) Logs() GetAppSpecJobInsightsLogsPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobInsights) *GetAppSpecJobInsightsLogs {
+		if v == nil {
+			return nil
+		}
+		return v.Logs
+	}).(GetAppSpecJobInsightsLogsPtrOutput)
+}
+
+type GetAppSpecJobInsightsLogs struct {
+	// Whether to automatically deploy images pushed to DOCR.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// GetAppSpecJobInsightsLogsInput is an input type that accepts GetAppSpecJobInsightsLogsArgs and GetAppSpecJobInsightsLogsOutput values.
+// You can construct a concrete instance of `GetAppSpecJobInsightsLogsInput` via:
+//
+//	GetAppSpecJobInsightsLogsArgs{...}
+type GetAppSpecJobInsightsLogsInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobInsightsLogsOutput() GetAppSpecJobInsightsLogsOutput
+	ToGetAppSpecJobInsightsLogsOutputWithContext(context.Context) GetAppSpecJobInsightsLogsOutput
+}
+
+type GetAppSpecJobInsightsLogsArgs struct {
+	// Whether to automatically deploy images pushed to DOCR.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (GetAppSpecJobInsightsLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobInsightsLogs)(nil)).Elem()
+}
+
+func (i GetAppSpecJobInsightsLogsArgs) ToGetAppSpecJobInsightsLogsOutput() GetAppSpecJobInsightsLogsOutput {
+	return i.ToGetAppSpecJobInsightsLogsOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobInsightsLogsArgs) ToGetAppSpecJobInsightsLogsOutputWithContext(ctx context.Context) GetAppSpecJobInsightsLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobInsightsLogsOutput)
+}
+
+func (i GetAppSpecJobInsightsLogsArgs) ToGetAppSpecJobInsightsLogsPtrOutput() GetAppSpecJobInsightsLogsPtrOutput {
+	return i.ToGetAppSpecJobInsightsLogsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobInsightsLogsArgs) ToGetAppSpecJobInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecJobInsightsLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobInsightsLogsOutput).ToGetAppSpecJobInsightsLogsPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobInsightsLogsPtrInput is an input type that accepts GetAppSpecJobInsightsLogsArgs, GetAppSpecJobInsightsLogsPtr and GetAppSpecJobInsightsLogsPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobInsightsLogsPtrInput` via:
+//
+//	        GetAppSpecJobInsightsLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobInsightsLogsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobInsightsLogsPtrOutput() GetAppSpecJobInsightsLogsPtrOutput
+	ToGetAppSpecJobInsightsLogsPtrOutputWithContext(context.Context) GetAppSpecJobInsightsLogsPtrOutput
+}
+
+type getAppSpecJobInsightsLogsPtrType GetAppSpecJobInsightsLogsArgs
+
+func GetAppSpecJobInsightsLogsPtr(v *GetAppSpecJobInsightsLogsArgs) GetAppSpecJobInsightsLogsPtrInput {
+	return (*getAppSpecJobInsightsLogsPtrType)(v)
+}
+
+func (*getAppSpecJobInsightsLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobInsightsLogs)(nil)).Elem()
+}
+
+func (i *getAppSpecJobInsightsLogsPtrType) ToGetAppSpecJobInsightsLogsPtrOutput() GetAppSpecJobInsightsLogsPtrOutput {
+	return i.ToGetAppSpecJobInsightsLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobInsightsLogsPtrType) ToGetAppSpecJobInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecJobInsightsLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobInsightsLogsPtrOutput)
+}
+
+type GetAppSpecJobInsightsLogsOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobInsightsLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobInsightsLogs)(nil)).Elem()
+}
+
+func (o GetAppSpecJobInsightsLogsOutput) ToGetAppSpecJobInsightsLogsOutput() GetAppSpecJobInsightsLogsOutput {
+	return o
+}
+
+func (o GetAppSpecJobInsightsLogsOutput) ToGetAppSpecJobInsightsLogsOutputWithContext(ctx context.Context) GetAppSpecJobInsightsLogsOutput {
+	return o
+}
+
+func (o GetAppSpecJobInsightsLogsOutput) ToGetAppSpecJobInsightsLogsPtrOutput() GetAppSpecJobInsightsLogsPtrOutput {
+	return o.ToGetAppSpecJobInsightsLogsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobInsightsLogsOutput) ToGetAppSpecJobInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecJobInsightsLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobInsightsLogs) *GetAppSpecJobInsightsLogs {
+		return &v
+	}).(GetAppSpecJobInsightsLogsPtrOutput)
+}
+
+// Whether to automatically deploy images pushed to DOCR.
+func (o GetAppSpecJobInsightsLogsOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobInsightsLogs) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type GetAppSpecJobInsightsLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobInsightsLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobInsightsLogs)(nil)).Elem()
+}
+
+func (o GetAppSpecJobInsightsLogsPtrOutput) ToGetAppSpecJobInsightsLogsPtrOutput() GetAppSpecJobInsightsLogsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobInsightsLogsPtrOutput) ToGetAppSpecJobInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecJobInsightsLogsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobInsightsLogsPtrOutput) Elem() GetAppSpecJobInsightsLogsOutput {
+	return o.ApplyT(func(v *GetAppSpecJobInsightsLogs) GetAppSpecJobInsightsLogs {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobInsightsLogs
+		return ret
+	}).(GetAppSpecJobInsightsLogsOutput)
+}
+
+// Whether to automatically deploy images pushed to DOCR.
+func (o GetAppSpecJobInsightsLogsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobInsightsLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GetAppSpecJobLogDestination struct {
+	// Datadog configuration.
+	Datadog *GetAppSpecJobLogDestinationDatadog `pulumi:"datadog"`
+	// Logtail configuration.
+	Logtail *GetAppSpecJobLogDestinationLogtail `pulumi:"logtail"`
+	// The name of the component.
+	Name string `pulumi:"name"`
+	// OpenSearch configuration.
+	OpenSearch *GetAppSpecJobLogDestinationOpenSearch `pulumi:"openSearch"`
+	// Papertrail configuration.
+	Papertrail *GetAppSpecJobLogDestinationPapertrail `pulumi:"papertrail"`
+}
+
+// GetAppSpecJobLogDestinationInput is an input type that accepts GetAppSpecJobLogDestinationArgs and GetAppSpecJobLogDestinationOutput values.
+// You can construct a concrete instance of `GetAppSpecJobLogDestinationInput` via:
+//
+//	GetAppSpecJobLogDestinationArgs{...}
+type GetAppSpecJobLogDestinationInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobLogDestinationOutput() GetAppSpecJobLogDestinationOutput
+	ToGetAppSpecJobLogDestinationOutputWithContext(context.Context) GetAppSpecJobLogDestinationOutput
+}
+
+type GetAppSpecJobLogDestinationArgs struct {
+	// Datadog configuration.
+	Datadog GetAppSpecJobLogDestinationDatadogPtrInput `pulumi:"datadog"`
+	// Logtail configuration.
+	Logtail GetAppSpecJobLogDestinationLogtailPtrInput `pulumi:"logtail"`
+	// The name of the component.
+	Name pulumi.StringInput `pulumi:"name"`
+	// OpenSearch configuration.
+	OpenSearch GetAppSpecJobLogDestinationOpenSearchPtrInput `pulumi:"openSearch"`
+	// Papertrail configuration.
+	Papertrail GetAppSpecJobLogDestinationPapertrailPtrInput `pulumi:"papertrail"`
+}
+
+func (GetAppSpecJobLogDestinationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobLogDestination)(nil)).Elem()
+}
+
+func (i GetAppSpecJobLogDestinationArgs) ToGetAppSpecJobLogDestinationOutput() GetAppSpecJobLogDestinationOutput {
+	return i.ToGetAppSpecJobLogDestinationOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobLogDestinationArgs) ToGetAppSpecJobLogDestinationOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationOutput)
+}
+
+// GetAppSpecJobLogDestinationArrayInput is an input type that accepts GetAppSpecJobLogDestinationArray and GetAppSpecJobLogDestinationArrayOutput values.
+// You can construct a concrete instance of `GetAppSpecJobLogDestinationArrayInput` via:
+//
+//	GetAppSpecJobLogDestinationArray{ GetAppSpecJobLogDestinationArgs{...} }
+type GetAppSpecJobLogDestinationArrayInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobLogDestinationArrayOutput() GetAppSpecJobLogDestinationArrayOutput
+	ToGetAppSpecJobLogDestinationArrayOutputWithContext(context.Context) GetAppSpecJobLogDestinationArrayOutput
+}
+
+type GetAppSpecJobLogDestinationArray []GetAppSpecJobLogDestinationInput
+
+func (GetAppSpecJobLogDestinationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJobLogDestination)(nil)).Elem()
+}
+
+func (i GetAppSpecJobLogDestinationArray) ToGetAppSpecJobLogDestinationArrayOutput() GetAppSpecJobLogDestinationArrayOutput {
+	return i.ToGetAppSpecJobLogDestinationArrayOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobLogDestinationArray) ToGetAppSpecJobLogDestinationArrayOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationArrayOutput)
+}
+
+type GetAppSpecJobLogDestinationOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobLogDestinationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobLogDestination)(nil)).Elem()
+}
+
+func (o GetAppSpecJobLogDestinationOutput) ToGetAppSpecJobLogDestinationOutput() GetAppSpecJobLogDestinationOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationOutput) ToGetAppSpecJobLogDestinationOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationOutput {
+	return o
+}
+
+// Datadog configuration.
+func (o GetAppSpecJobLogDestinationOutput) Datadog() GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestination) *GetAppSpecJobLogDestinationDatadog { return v.Datadog }).(GetAppSpecJobLogDestinationDatadogPtrOutput)
+}
+
+// Logtail configuration.
+func (o GetAppSpecJobLogDestinationOutput) Logtail() GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestination) *GetAppSpecJobLogDestinationLogtail { return v.Logtail }).(GetAppSpecJobLogDestinationLogtailPtrOutput)
+}
+
+// The name of the component.
+func (o GetAppSpecJobLogDestinationOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestination) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// OpenSearch configuration.
+func (o GetAppSpecJobLogDestinationOutput) OpenSearch() GetAppSpecJobLogDestinationOpenSearchPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestination) *GetAppSpecJobLogDestinationOpenSearch { return v.OpenSearch }).(GetAppSpecJobLogDestinationOpenSearchPtrOutput)
+}
+
+// Papertrail configuration.
+func (o GetAppSpecJobLogDestinationOutput) Papertrail() GetAppSpecJobLogDestinationPapertrailPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestination) *GetAppSpecJobLogDestinationPapertrail { return v.Papertrail }).(GetAppSpecJobLogDestinationPapertrailPtrOutput)
+}
+
+type GetAppSpecJobLogDestinationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobLogDestinationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJobLogDestination)(nil)).Elem()
+}
+
+func (o GetAppSpecJobLogDestinationArrayOutput) ToGetAppSpecJobLogDestinationArrayOutput() GetAppSpecJobLogDestinationArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationArrayOutput) ToGetAppSpecJobLogDestinationArrayOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationArrayOutput) Index(i pulumi.IntInput) GetAppSpecJobLogDestinationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecJobLogDestination {
+		return vs[0].([]GetAppSpecJobLogDestination)[vs[1].(int)]
+	}).(GetAppSpecJobLogDestinationOutput)
+}
+
+type GetAppSpecJobLogDestinationDatadog struct {
+	// Datadog API key.
+	ApiKey string `pulumi:"apiKey"`
+	// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+	Endpoint *string `pulumi:"endpoint"`
+}
+
+// GetAppSpecJobLogDestinationDatadogInput is an input type that accepts GetAppSpecJobLogDestinationDatadogArgs and GetAppSpecJobLogDestinationDatadogOutput values.
+// You can construct a concrete instance of `GetAppSpecJobLogDestinationDatadogInput` via:
+//
+//	GetAppSpecJobLogDestinationDatadogArgs{...}
+type GetAppSpecJobLogDestinationDatadogInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobLogDestinationDatadogOutput() GetAppSpecJobLogDestinationDatadogOutput
+	ToGetAppSpecJobLogDestinationDatadogOutputWithContext(context.Context) GetAppSpecJobLogDestinationDatadogOutput
+}
+
+type GetAppSpecJobLogDestinationDatadogArgs struct {
+	// Datadog API key.
+	ApiKey pulumi.StringInput `pulumi:"apiKey"`
+	// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
+}
+
+func (GetAppSpecJobLogDestinationDatadogArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobLogDestinationDatadog)(nil)).Elem()
+}
+
+func (i GetAppSpecJobLogDestinationDatadogArgs) ToGetAppSpecJobLogDestinationDatadogOutput() GetAppSpecJobLogDestinationDatadogOutput {
+	return i.ToGetAppSpecJobLogDestinationDatadogOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobLogDestinationDatadogArgs) ToGetAppSpecJobLogDestinationDatadogOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationDatadogOutput)
+}
+
+func (i GetAppSpecJobLogDestinationDatadogArgs) ToGetAppSpecJobLogDestinationDatadogPtrOutput() GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return i.ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobLogDestinationDatadogArgs) ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationDatadogOutput).ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobLogDestinationDatadogPtrInput is an input type that accepts GetAppSpecJobLogDestinationDatadogArgs, GetAppSpecJobLogDestinationDatadogPtr and GetAppSpecJobLogDestinationDatadogPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobLogDestinationDatadogPtrInput` via:
+//
+//	        GetAppSpecJobLogDestinationDatadogArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobLogDestinationDatadogPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobLogDestinationDatadogPtrOutput() GetAppSpecJobLogDestinationDatadogPtrOutput
+	ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(context.Context) GetAppSpecJobLogDestinationDatadogPtrOutput
+}
+
+type getAppSpecJobLogDestinationDatadogPtrType GetAppSpecJobLogDestinationDatadogArgs
+
+func GetAppSpecJobLogDestinationDatadogPtr(v *GetAppSpecJobLogDestinationDatadogArgs) GetAppSpecJobLogDestinationDatadogPtrInput {
+	return (*getAppSpecJobLogDestinationDatadogPtrType)(v)
+}
+
+func (*getAppSpecJobLogDestinationDatadogPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobLogDestinationDatadog)(nil)).Elem()
+}
+
+func (i *getAppSpecJobLogDestinationDatadogPtrType) ToGetAppSpecJobLogDestinationDatadogPtrOutput() GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return i.ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobLogDestinationDatadogPtrType) ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationDatadogPtrOutput)
+}
+
+type GetAppSpecJobLogDestinationDatadogOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobLogDestinationDatadogOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobLogDestinationDatadog)(nil)).Elem()
+}
+
+func (o GetAppSpecJobLogDestinationDatadogOutput) ToGetAppSpecJobLogDestinationDatadogOutput() GetAppSpecJobLogDestinationDatadogOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationDatadogOutput) ToGetAppSpecJobLogDestinationDatadogOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationDatadogOutput) ToGetAppSpecJobLogDestinationDatadogPtrOutput() GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return o.ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobLogDestinationDatadogOutput) ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobLogDestinationDatadog) *GetAppSpecJobLogDestinationDatadog {
+		return &v
+	}).(GetAppSpecJobLogDestinationDatadogPtrOutput)
+}
+
+// Datadog API key.
+func (o GetAppSpecJobLogDestinationDatadogOutput) ApiKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestinationDatadog) string { return v.ApiKey }).(pulumi.StringOutput)
+}
+
+// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+func (o GetAppSpecJobLogDestinationDatadogOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestinationDatadog) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobLogDestinationDatadogPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobLogDestinationDatadogPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobLogDestinationDatadog)(nil)).Elem()
+}
+
+func (o GetAppSpecJobLogDestinationDatadogPtrOutput) ToGetAppSpecJobLogDestinationDatadogPtrOutput() GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationDatadogPtrOutput) ToGetAppSpecJobLogDestinationDatadogPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationDatadogPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationDatadogPtrOutput) Elem() GetAppSpecJobLogDestinationDatadogOutput {
+	return o.ApplyT(func(v *GetAppSpecJobLogDestinationDatadog) GetAppSpecJobLogDestinationDatadog {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobLogDestinationDatadog
+		return ret
+	}).(GetAppSpecJobLogDestinationDatadogOutput)
+}
+
+// Datadog API key.
+func (o GetAppSpecJobLogDestinationDatadogPtrOutput) ApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobLogDestinationDatadog) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ApiKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+func (o GetAppSpecJobLogDestinationDatadogPtrOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobLogDestinationDatadog) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Endpoint
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobLogDestinationLogtail struct {
+	// Logtail token.
+	Token string `pulumi:"token"`
+}
+
+// GetAppSpecJobLogDestinationLogtailInput is an input type that accepts GetAppSpecJobLogDestinationLogtailArgs and GetAppSpecJobLogDestinationLogtailOutput values.
+// You can construct a concrete instance of `GetAppSpecJobLogDestinationLogtailInput` via:
+//
+//	GetAppSpecJobLogDestinationLogtailArgs{...}
+type GetAppSpecJobLogDestinationLogtailInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobLogDestinationLogtailOutput() GetAppSpecJobLogDestinationLogtailOutput
+	ToGetAppSpecJobLogDestinationLogtailOutputWithContext(context.Context) GetAppSpecJobLogDestinationLogtailOutput
+}
+
+type GetAppSpecJobLogDestinationLogtailArgs struct {
+	// Logtail token.
+	Token pulumi.StringInput `pulumi:"token"`
+}
+
+func (GetAppSpecJobLogDestinationLogtailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobLogDestinationLogtail)(nil)).Elem()
+}
+
+func (i GetAppSpecJobLogDestinationLogtailArgs) ToGetAppSpecJobLogDestinationLogtailOutput() GetAppSpecJobLogDestinationLogtailOutput {
+	return i.ToGetAppSpecJobLogDestinationLogtailOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobLogDestinationLogtailArgs) ToGetAppSpecJobLogDestinationLogtailOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationLogtailOutput)
+}
+
+func (i GetAppSpecJobLogDestinationLogtailArgs) ToGetAppSpecJobLogDestinationLogtailPtrOutput() GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return i.ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobLogDestinationLogtailArgs) ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationLogtailOutput).ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobLogDestinationLogtailPtrInput is an input type that accepts GetAppSpecJobLogDestinationLogtailArgs, GetAppSpecJobLogDestinationLogtailPtr and GetAppSpecJobLogDestinationLogtailPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobLogDestinationLogtailPtrInput` via:
+//
+//	        GetAppSpecJobLogDestinationLogtailArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobLogDestinationLogtailPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobLogDestinationLogtailPtrOutput() GetAppSpecJobLogDestinationLogtailPtrOutput
+	ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(context.Context) GetAppSpecJobLogDestinationLogtailPtrOutput
+}
+
+type getAppSpecJobLogDestinationLogtailPtrType GetAppSpecJobLogDestinationLogtailArgs
+
+func GetAppSpecJobLogDestinationLogtailPtr(v *GetAppSpecJobLogDestinationLogtailArgs) GetAppSpecJobLogDestinationLogtailPtrInput {
+	return (*getAppSpecJobLogDestinationLogtailPtrType)(v)
+}
+
+func (*getAppSpecJobLogDestinationLogtailPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobLogDestinationLogtail)(nil)).Elem()
+}
+
+func (i *getAppSpecJobLogDestinationLogtailPtrType) ToGetAppSpecJobLogDestinationLogtailPtrOutput() GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return i.ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobLogDestinationLogtailPtrType) ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobLogDestinationLogtailPtrOutput)
+}
+
+type GetAppSpecJobLogDestinationLogtailOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobLogDestinationLogtailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobLogDestinationLogtail)(nil)).Elem()
+}
+
+func (o GetAppSpecJobLogDestinationLogtailOutput) ToGetAppSpecJobLogDestinationLogtailOutput() GetAppSpecJobLogDestinationLogtailOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationLogtailOutput) ToGetAppSpecJobLogDestinationLogtailOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationLogtailOutput) ToGetAppSpecJobLogDestinationLogtailPtrOutput() GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return o.ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobLogDestinationLogtailOutput) ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobLogDestinationLogtail) *GetAppSpecJobLogDestinationLogtail {
+		return &v
+	}).(GetAppSpecJobLogDestinationLogtailPtrOutput)
+}
+
+// Logtail token.
+func (o GetAppSpecJobLogDestinationLogtailOutput) Token() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobLogDestinationLogtail) string { return v.Token }).(pulumi.StringOutput)
+}
+
+type GetAppSpecJobLogDestinationLogtailPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobLogDestinationLogtailPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobLogDestinationLogtail)(nil)).Elem()
+}
+
+func (o GetAppSpecJobLogDestinationLogtailPtrOutput) ToGetAppSpecJobLogDestinationLogtailPtrOutput() GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationLogtailPtrOutput) ToGetAppSpecJobLogDestinationLogtailPtrOutputWithContext(ctx context.Context) GetAppSpecJobLogDestinationLogtailPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobLogDestinationLogtailPtrOutput) Elem() GetAppSpecJobLogDestinationLogtailOutput {
+	return o.ApplyT(func(v *GetAppSpecJobLogDestinationLogtail) GetAppSpecJobLogDestinationLogtail {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobLogDestinationLogtail
+		return ret
+	}).(GetAppSpecJobLogDestinationLogtailOutput)
+}
+
+// Logtail token.
+func (o GetAppSpecJobLogDestinationLogtailPtrOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobLogDestinationLogtail) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetAppSpecJobLogDestinationOpenSearch struct {
 	// OpenSearch basic auth
 	BasicAuth GetAppSpecJobLogDestinationOpenSearchBasicAuth `pulumi:"basicAuth"`
@@ -845,6 +2399,8 @@ type GetAppSpecService struct {
 	HttpPort int `pulumi:"httpPort"`
 	// An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
 	Image *GetAppSpecServiceImage `pulumi:"image"`
+	// Insights configuration for the component
+	Insights *GetAppSpecServiceInsights `pulumi:"insights"`
 	// The amount of instances that this component should be scaled to.
 	InstanceCount *int `pulumi:"instanceCount"`
 	// The instance size to use for this component.
@@ -908,6 +2464,8 @@ type GetAppSpecServiceArgs struct {
 	HttpPort pulumi.IntInput `pulumi:"httpPort"`
 	// An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
 	Image GetAppSpecServiceImagePtrInput `pulumi:"image"`
+	// Insights configuration for the component
+	Insights GetAppSpecServiceInsightsPtrInput `pulumi:"insights"`
 	// The amount of instances that this component should be scaled to.
 	InstanceCount pulumi.IntPtrInput `pulumi:"instanceCount"`
 	// The instance size to use for this component.
@@ -1050,6 +2608,11 @@ func (o GetAppSpecServiceOutput) HttpPort() pulumi.IntOutput {
 // An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
 func (o GetAppSpecServiceOutput) Image() GetAppSpecServiceImagePtrOutput {
 	return o.ApplyT(func(v GetAppSpecService) *GetAppSpecServiceImage { return v.Image }).(GetAppSpecServiceImagePtrOutput)
+}
+
+// Insights configuration for the component
+func (o GetAppSpecServiceOutput) Insights() GetAppSpecServiceInsightsPtrOutput {
+	return o.ApplyT(func(v GetAppSpecService) *GetAppSpecServiceInsights { return v.Insights }).(GetAppSpecServiceInsightsPtrOutput)
 }
 
 // The amount of instances that this component should be scaled to.
@@ -3782,6 +5345,280 @@ func (o GetAppSpecServiceImageDeployOnPushArrayOutput) Index(i pulumi.IntInput) 
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecServiceImageDeployOnPush {
 		return vs[0].([]GetAppSpecServiceImageDeployOnPush)[vs[1].(int)]
 	}).(GetAppSpecServiceImageDeployOnPushOutput)
+}
+
+type GetAppSpecServiceInsights struct {
+	// Runtime logs shipped to Insights
+	Logs *GetAppSpecServiceInsightsLogs `pulumi:"logs"`
+}
+
+// GetAppSpecServiceInsightsInput is an input type that accepts GetAppSpecServiceInsightsArgs and GetAppSpecServiceInsightsOutput values.
+// You can construct a concrete instance of `GetAppSpecServiceInsightsInput` via:
+//
+//	GetAppSpecServiceInsightsArgs{...}
+type GetAppSpecServiceInsightsInput interface {
+	pulumi.Input
+
+	ToGetAppSpecServiceInsightsOutput() GetAppSpecServiceInsightsOutput
+	ToGetAppSpecServiceInsightsOutputWithContext(context.Context) GetAppSpecServiceInsightsOutput
+}
+
+type GetAppSpecServiceInsightsArgs struct {
+	// Runtime logs shipped to Insights
+	Logs GetAppSpecServiceInsightsLogsPtrInput `pulumi:"logs"`
+}
+
+func (GetAppSpecServiceInsightsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecServiceInsights)(nil)).Elem()
+}
+
+func (i GetAppSpecServiceInsightsArgs) ToGetAppSpecServiceInsightsOutput() GetAppSpecServiceInsightsOutput {
+	return i.ToGetAppSpecServiceInsightsOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecServiceInsightsArgs) ToGetAppSpecServiceInsightsOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecServiceInsightsOutput)
+}
+
+func (i GetAppSpecServiceInsightsArgs) ToGetAppSpecServiceInsightsPtrOutput() GetAppSpecServiceInsightsPtrOutput {
+	return i.ToGetAppSpecServiceInsightsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecServiceInsightsArgs) ToGetAppSpecServiceInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecServiceInsightsOutput).ToGetAppSpecServiceInsightsPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecServiceInsightsPtrInput is an input type that accepts GetAppSpecServiceInsightsArgs, GetAppSpecServiceInsightsPtr and GetAppSpecServiceInsightsPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecServiceInsightsPtrInput` via:
+//
+//	        GetAppSpecServiceInsightsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecServiceInsightsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecServiceInsightsPtrOutput() GetAppSpecServiceInsightsPtrOutput
+	ToGetAppSpecServiceInsightsPtrOutputWithContext(context.Context) GetAppSpecServiceInsightsPtrOutput
+}
+
+type getAppSpecServiceInsightsPtrType GetAppSpecServiceInsightsArgs
+
+func GetAppSpecServiceInsightsPtr(v *GetAppSpecServiceInsightsArgs) GetAppSpecServiceInsightsPtrInput {
+	return (*getAppSpecServiceInsightsPtrType)(v)
+}
+
+func (*getAppSpecServiceInsightsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecServiceInsights)(nil)).Elem()
+}
+
+func (i *getAppSpecServiceInsightsPtrType) ToGetAppSpecServiceInsightsPtrOutput() GetAppSpecServiceInsightsPtrOutput {
+	return i.ToGetAppSpecServiceInsightsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecServiceInsightsPtrType) ToGetAppSpecServiceInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecServiceInsightsPtrOutput)
+}
+
+type GetAppSpecServiceInsightsOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecServiceInsightsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecServiceInsights)(nil)).Elem()
+}
+
+func (o GetAppSpecServiceInsightsOutput) ToGetAppSpecServiceInsightsOutput() GetAppSpecServiceInsightsOutput {
+	return o
+}
+
+func (o GetAppSpecServiceInsightsOutput) ToGetAppSpecServiceInsightsOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsOutput {
+	return o
+}
+
+func (o GetAppSpecServiceInsightsOutput) ToGetAppSpecServiceInsightsPtrOutput() GetAppSpecServiceInsightsPtrOutput {
+	return o.ToGetAppSpecServiceInsightsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecServiceInsightsOutput) ToGetAppSpecServiceInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecServiceInsights) *GetAppSpecServiceInsights {
+		return &v
+	}).(GetAppSpecServiceInsightsPtrOutput)
+}
+
+// Runtime logs shipped to Insights
+func (o GetAppSpecServiceInsightsOutput) Logs() GetAppSpecServiceInsightsLogsPtrOutput {
+	return o.ApplyT(func(v GetAppSpecServiceInsights) *GetAppSpecServiceInsightsLogs { return v.Logs }).(GetAppSpecServiceInsightsLogsPtrOutput)
+}
+
+type GetAppSpecServiceInsightsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecServiceInsightsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecServiceInsights)(nil)).Elem()
+}
+
+func (o GetAppSpecServiceInsightsPtrOutput) ToGetAppSpecServiceInsightsPtrOutput() GetAppSpecServiceInsightsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecServiceInsightsPtrOutput) ToGetAppSpecServiceInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecServiceInsightsPtrOutput) Elem() GetAppSpecServiceInsightsOutput {
+	return o.ApplyT(func(v *GetAppSpecServiceInsights) GetAppSpecServiceInsights {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecServiceInsights
+		return ret
+	}).(GetAppSpecServiceInsightsOutput)
+}
+
+// Runtime logs shipped to Insights
+func (o GetAppSpecServiceInsightsPtrOutput) Logs() GetAppSpecServiceInsightsLogsPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecServiceInsights) *GetAppSpecServiceInsightsLogs {
+		if v == nil {
+			return nil
+		}
+		return v.Logs
+	}).(GetAppSpecServiceInsightsLogsPtrOutput)
+}
+
+type GetAppSpecServiceInsightsLogs struct {
+	// Whether to automatically deploy images pushed to DOCR.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// GetAppSpecServiceInsightsLogsInput is an input type that accepts GetAppSpecServiceInsightsLogsArgs and GetAppSpecServiceInsightsLogsOutput values.
+// You can construct a concrete instance of `GetAppSpecServiceInsightsLogsInput` via:
+//
+//	GetAppSpecServiceInsightsLogsArgs{...}
+type GetAppSpecServiceInsightsLogsInput interface {
+	pulumi.Input
+
+	ToGetAppSpecServiceInsightsLogsOutput() GetAppSpecServiceInsightsLogsOutput
+	ToGetAppSpecServiceInsightsLogsOutputWithContext(context.Context) GetAppSpecServiceInsightsLogsOutput
+}
+
+type GetAppSpecServiceInsightsLogsArgs struct {
+	// Whether to automatically deploy images pushed to DOCR.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (GetAppSpecServiceInsightsLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecServiceInsightsLogs)(nil)).Elem()
+}
+
+func (i GetAppSpecServiceInsightsLogsArgs) ToGetAppSpecServiceInsightsLogsOutput() GetAppSpecServiceInsightsLogsOutput {
+	return i.ToGetAppSpecServiceInsightsLogsOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecServiceInsightsLogsArgs) ToGetAppSpecServiceInsightsLogsOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecServiceInsightsLogsOutput)
+}
+
+func (i GetAppSpecServiceInsightsLogsArgs) ToGetAppSpecServiceInsightsLogsPtrOutput() GetAppSpecServiceInsightsLogsPtrOutput {
+	return i.ToGetAppSpecServiceInsightsLogsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecServiceInsightsLogsArgs) ToGetAppSpecServiceInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecServiceInsightsLogsOutput).ToGetAppSpecServiceInsightsLogsPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecServiceInsightsLogsPtrInput is an input type that accepts GetAppSpecServiceInsightsLogsArgs, GetAppSpecServiceInsightsLogsPtr and GetAppSpecServiceInsightsLogsPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecServiceInsightsLogsPtrInput` via:
+//
+//	        GetAppSpecServiceInsightsLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecServiceInsightsLogsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecServiceInsightsLogsPtrOutput() GetAppSpecServiceInsightsLogsPtrOutput
+	ToGetAppSpecServiceInsightsLogsPtrOutputWithContext(context.Context) GetAppSpecServiceInsightsLogsPtrOutput
+}
+
+type getAppSpecServiceInsightsLogsPtrType GetAppSpecServiceInsightsLogsArgs
+
+func GetAppSpecServiceInsightsLogsPtr(v *GetAppSpecServiceInsightsLogsArgs) GetAppSpecServiceInsightsLogsPtrInput {
+	return (*getAppSpecServiceInsightsLogsPtrType)(v)
+}
+
+func (*getAppSpecServiceInsightsLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecServiceInsightsLogs)(nil)).Elem()
+}
+
+func (i *getAppSpecServiceInsightsLogsPtrType) ToGetAppSpecServiceInsightsLogsPtrOutput() GetAppSpecServiceInsightsLogsPtrOutput {
+	return i.ToGetAppSpecServiceInsightsLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecServiceInsightsLogsPtrType) ToGetAppSpecServiceInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecServiceInsightsLogsPtrOutput)
+}
+
+type GetAppSpecServiceInsightsLogsOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecServiceInsightsLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecServiceInsightsLogs)(nil)).Elem()
+}
+
+func (o GetAppSpecServiceInsightsLogsOutput) ToGetAppSpecServiceInsightsLogsOutput() GetAppSpecServiceInsightsLogsOutput {
+	return o
+}
+
+func (o GetAppSpecServiceInsightsLogsOutput) ToGetAppSpecServiceInsightsLogsOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsLogsOutput {
+	return o
+}
+
+func (o GetAppSpecServiceInsightsLogsOutput) ToGetAppSpecServiceInsightsLogsPtrOutput() GetAppSpecServiceInsightsLogsPtrOutput {
+	return o.ToGetAppSpecServiceInsightsLogsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecServiceInsightsLogsOutput) ToGetAppSpecServiceInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecServiceInsightsLogs) *GetAppSpecServiceInsightsLogs {
+		return &v
+	}).(GetAppSpecServiceInsightsLogsPtrOutput)
+}
+
+// Whether to automatically deploy images pushed to DOCR.
+func (o GetAppSpecServiceInsightsLogsOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetAppSpecServiceInsightsLogs) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type GetAppSpecServiceInsightsLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecServiceInsightsLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecServiceInsightsLogs)(nil)).Elem()
+}
+
+func (o GetAppSpecServiceInsightsLogsPtrOutput) ToGetAppSpecServiceInsightsLogsPtrOutput() GetAppSpecServiceInsightsLogsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecServiceInsightsLogsPtrOutput) ToGetAppSpecServiceInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecServiceInsightsLogsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecServiceInsightsLogsPtrOutput) Elem() GetAppSpecServiceInsightsLogsOutput {
+	return o.ApplyT(func(v *GetAppSpecServiceInsightsLogs) GetAppSpecServiceInsightsLogs {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecServiceInsightsLogs
+		return ret
+	}).(GetAppSpecServiceInsightsLogsOutput)
+}
+
+// Whether to automatically deploy images pushed to DOCR.
+func (o GetAppSpecServiceInsightsLogsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecServiceInsightsLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 type GetAppSpecServiceLivenessHealthCheck struct {
@@ -6900,6 +8737,8 @@ type GetAppSpecWorker struct {
 	Gitlab *GetAppSpecWorkerGitlab `pulumi:"gitlab"`
 	// An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
 	Image *GetAppSpecWorkerImage `pulumi:"image"`
+	// Insights configuration for the component
+	Insights *GetAppSpecWorkerInsights `pulumi:"insights"`
 	// The amount of instances that this component should be scaled to.
 	InstanceCount *int `pulumi:"instanceCount"`
 	// The instance size to use for this component.
@@ -6951,6 +8790,8 @@ type GetAppSpecWorkerArgs struct {
 	Gitlab GetAppSpecWorkerGitlabPtrInput `pulumi:"gitlab"`
 	// An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
 	Image GetAppSpecWorkerImagePtrInput `pulumi:"image"`
+	// Insights configuration for the component
+	Insights GetAppSpecWorkerInsightsPtrInput `pulumi:"insights"`
 	// The amount of instances that this component should be scaled to.
 	InstanceCount pulumi.IntPtrInput `pulumi:"instanceCount"`
 	// The instance size to use for this component.
@@ -7072,6 +8913,11 @@ func (o GetAppSpecWorkerOutput) Gitlab() GetAppSpecWorkerGitlabPtrOutput {
 // An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
 func (o GetAppSpecWorkerOutput) Image() GetAppSpecWorkerImagePtrOutput {
 	return o.ApplyT(func(v GetAppSpecWorker) *GetAppSpecWorkerImage { return v.Image }).(GetAppSpecWorkerImagePtrOutput)
+}
+
+// Insights configuration for the component
+func (o GetAppSpecWorkerOutput) Insights() GetAppSpecWorkerInsightsPtrOutput {
+	return o.ApplyT(func(v GetAppSpecWorker) *GetAppSpecWorkerInsights { return v.Insights }).(GetAppSpecWorkerInsightsPtrOutput)
 }
 
 // The amount of instances that this component should be scaled to.
@@ -9128,6 +10974,280 @@ func (o GetAppSpecWorkerImageDeployOnPushArrayOutput) Index(i pulumi.IntInput) G
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecWorkerImageDeployOnPush {
 		return vs[0].([]GetAppSpecWorkerImageDeployOnPush)[vs[1].(int)]
 	}).(GetAppSpecWorkerImageDeployOnPushOutput)
+}
+
+type GetAppSpecWorkerInsights struct {
+	// Runtime logs shipped to Insights
+	Logs *GetAppSpecWorkerInsightsLogs `pulumi:"logs"`
+}
+
+// GetAppSpecWorkerInsightsInput is an input type that accepts GetAppSpecWorkerInsightsArgs and GetAppSpecWorkerInsightsOutput values.
+// You can construct a concrete instance of `GetAppSpecWorkerInsightsInput` via:
+//
+//	GetAppSpecWorkerInsightsArgs{...}
+type GetAppSpecWorkerInsightsInput interface {
+	pulumi.Input
+
+	ToGetAppSpecWorkerInsightsOutput() GetAppSpecWorkerInsightsOutput
+	ToGetAppSpecWorkerInsightsOutputWithContext(context.Context) GetAppSpecWorkerInsightsOutput
+}
+
+type GetAppSpecWorkerInsightsArgs struct {
+	// Runtime logs shipped to Insights
+	Logs GetAppSpecWorkerInsightsLogsPtrInput `pulumi:"logs"`
+}
+
+func (GetAppSpecWorkerInsightsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecWorkerInsights)(nil)).Elem()
+}
+
+func (i GetAppSpecWorkerInsightsArgs) ToGetAppSpecWorkerInsightsOutput() GetAppSpecWorkerInsightsOutput {
+	return i.ToGetAppSpecWorkerInsightsOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecWorkerInsightsArgs) ToGetAppSpecWorkerInsightsOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecWorkerInsightsOutput)
+}
+
+func (i GetAppSpecWorkerInsightsArgs) ToGetAppSpecWorkerInsightsPtrOutput() GetAppSpecWorkerInsightsPtrOutput {
+	return i.ToGetAppSpecWorkerInsightsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecWorkerInsightsArgs) ToGetAppSpecWorkerInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecWorkerInsightsOutput).ToGetAppSpecWorkerInsightsPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecWorkerInsightsPtrInput is an input type that accepts GetAppSpecWorkerInsightsArgs, GetAppSpecWorkerInsightsPtr and GetAppSpecWorkerInsightsPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecWorkerInsightsPtrInput` via:
+//
+//	        GetAppSpecWorkerInsightsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecWorkerInsightsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecWorkerInsightsPtrOutput() GetAppSpecWorkerInsightsPtrOutput
+	ToGetAppSpecWorkerInsightsPtrOutputWithContext(context.Context) GetAppSpecWorkerInsightsPtrOutput
+}
+
+type getAppSpecWorkerInsightsPtrType GetAppSpecWorkerInsightsArgs
+
+func GetAppSpecWorkerInsightsPtr(v *GetAppSpecWorkerInsightsArgs) GetAppSpecWorkerInsightsPtrInput {
+	return (*getAppSpecWorkerInsightsPtrType)(v)
+}
+
+func (*getAppSpecWorkerInsightsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecWorkerInsights)(nil)).Elem()
+}
+
+func (i *getAppSpecWorkerInsightsPtrType) ToGetAppSpecWorkerInsightsPtrOutput() GetAppSpecWorkerInsightsPtrOutput {
+	return i.ToGetAppSpecWorkerInsightsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecWorkerInsightsPtrType) ToGetAppSpecWorkerInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecWorkerInsightsPtrOutput)
+}
+
+type GetAppSpecWorkerInsightsOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecWorkerInsightsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecWorkerInsights)(nil)).Elem()
+}
+
+func (o GetAppSpecWorkerInsightsOutput) ToGetAppSpecWorkerInsightsOutput() GetAppSpecWorkerInsightsOutput {
+	return o
+}
+
+func (o GetAppSpecWorkerInsightsOutput) ToGetAppSpecWorkerInsightsOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsOutput {
+	return o
+}
+
+func (o GetAppSpecWorkerInsightsOutput) ToGetAppSpecWorkerInsightsPtrOutput() GetAppSpecWorkerInsightsPtrOutput {
+	return o.ToGetAppSpecWorkerInsightsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecWorkerInsightsOutput) ToGetAppSpecWorkerInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecWorkerInsights) *GetAppSpecWorkerInsights {
+		return &v
+	}).(GetAppSpecWorkerInsightsPtrOutput)
+}
+
+// Runtime logs shipped to Insights
+func (o GetAppSpecWorkerInsightsOutput) Logs() GetAppSpecWorkerInsightsLogsPtrOutput {
+	return o.ApplyT(func(v GetAppSpecWorkerInsights) *GetAppSpecWorkerInsightsLogs { return v.Logs }).(GetAppSpecWorkerInsightsLogsPtrOutput)
+}
+
+type GetAppSpecWorkerInsightsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecWorkerInsightsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecWorkerInsights)(nil)).Elem()
+}
+
+func (o GetAppSpecWorkerInsightsPtrOutput) ToGetAppSpecWorkerInsightsPtrOutput() GetAppSpecWorkerInsightsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecWorkerInsightsPtrOutput) ToGetAppSpecWorkerInsightsPtrOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecWorkerInsightsPtrOutput) Elem() GetAppSpecWorkerInsightsOutput {
+	return o.ApplyT(func(v *GetAppSpecWorkerInsights) GetAppSpecWorkerInsights {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecWorkerInsights
+		return ret
+	}).(GetAppSpecWorkerInsightsOutput)
+}
+
+// Runtime logs shipped to Insights
+func (o GetAppSpecWorkerInsightsPtrOutput) Logs() GetAppSpecWorkerInsightsLogsPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecWorkerInsights) *GetAppSpecWorkerInsightsLogs {
+		if v == nil {
+			return nil
+		}
+		return v.Logs
+	}).(GetAppSpecWorkerInsightsLogsPtrOutput)
+}
+
+type GetAppSpecWorkerInsightsLogs struct {
+	// Whether to automatically deploy images pushed to DOCR.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// GetAppSpecWorkerInsightsLogsInput is an input type that accepts GetAppSpecWorkerInsightsLogsArgs and GetAppSpecWorkerInsightsLogsOutput values.
+// You can construct a concrete instance of `GetAppSpecWorkerInsightsLogsInput` via:
+//
+//	GetAppSpecWorkerInsightsLogsArgs{...}
+type GetAppSpecWorkerInsightsLogsInput interface {
+	pulumi.Input
+
+	ToGetAppSpecWorkerInsightsLogsOutput() GetAppSpecWorkerInsightsLogsOutput
+	ToGetAppSpecWorkerInsightsLogsOutputWithContext(context.Context) GetAppSpecWorkerInsightsLogsOutput
+}
+
+type GetAppSpecWorkerInsightsLogsArgs struct {
+	// Whether to automatically deploy images pushed to DOCR.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (GetAppSpecWorkerInsightsLogsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecWorkerInsightsLogs)(nil)).Elem()
+}
+
+func (i GetAppSpecWorkerInsightsLogsArgs) ToGetAppSpecWorkerInsightsLogsOutput() GetAppSpecWorkerInsightsLogsOutput {
+	return i.ToGetAppSpecWorkerInsightsLogsOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecWorkerInsightsLogsArgs) ToGetAppSpecWorkerInsightsLogsOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsLogsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecWorkerInsightsLogsOutput)
+}
+
+func (i GetAppSpecWorkerInsightsLogsArgs) ToGetAppSpecWorkerInsightsLogsPtrOutput() GetAppSpecWorkerInsightsLogsPtrOutput {
+	return i.ToGetAppSpecWorkerInsightsLogsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecWorkerInsightsLogsArgs) ToGetAppSpecWorkerInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecWorkerInsightsLogsOutput).ToGetAppSpecWorkerInsightsLogsPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecWorkerInsightsLogsPtrInput is an input type that accepts GetAppSpecWorkerInsightsLogsArgs, GetAppSpecWorkerInsightsLogsPtr and GetAppSpecWorkerInsightsLogsPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecWorkerInsightsLogsPtrInput` via:
+//
+//	        GetAppSpecWorkerInsightsLogsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecWorkerInsightsLogsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecWorkerInsightsLogsPtrOutput() GetAppSpecWorkerInsightsLogsPtrOutput
+	ToGetAppSpecWorkerInsightsLogsPtrOutputWithContext(context.Context) GetAppSpecWorkerInsightsLogsPtrOutput
+}
+
+type getAppSpecWorkerInsightsLogsPtrType GetAppSpecWorkerInsightsLogsArgs
+
+func GetAppSpecWorkerInsightsLogsPtr(v *GetAppSpecWorkerInsightsLogsArgs) GetAppSpecWorkerInsightsLogsPtrInput {
+	return (*getAppSpecWorkerInsightsLogsPtrType)(v)
+}
+
+func (*getAppSpecWorkerInsightsLogsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecWorkerInsightsLogs)(nil)).Elem()
+}
+
+func (i *getAppSpecWorkerInsightsLogsPtrType) ToGetAppSpecWorkerInsightsLogsPtrOutput() GetAppSpecWorkerInsightsLogsPtrOutput {
+	return i.ToGetAppSpecWorkerInsightsLogsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecWorkerInsightsLogsPtrType) ToGetAppSpecWorkerInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsLogsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecWorkerInsightsLogsPtrOutput)
+}
+
+type GetAppSpecWorkerInsightsLogsOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecWorkerInsightsLogsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecWorkerInsightsLogs)(nil)).Elem()
+}
+
+func (o GetAppSpecWorkerInsightsLogsOutput) ToGetAppSpecWorkerInsightsLogsOutput() GetAppSpecWorkerInsightsLogsOutput {
+	return o
+}
+
+func (o GetAppSpecWorkerInsightsLogsOutput) ToGetAppSpecWorkerInsightsLogsOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsLogsOutput {
+	return o
+}
+
+func (o GetAppSpecWorkerInsightsLogsOutput) ToGetAppSpecWorkerInsightsLogsPtrOutput() GetAppSpecWorkerInsightsLogsPtrOutput {
+	return o.ToGetAppSpecWorkerInsightsLogsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecWorkerInsightsLogsOutput) ToGetAppSpecWorkerInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsLogsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecWorkerInsightsLogs) *GetAppSpecWorkerInsightsLogs {
+		return &v
+	}).(GetAppSpecWorkerInsightsLogsPtrOutput)
+}
+
+// Whether to automatically deploy images pushed to DOCR.
+func (o GetAppSpecWorkerInsightsLogsOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetAppSpecWorkerInsightsLogs) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type GetAppSpecWorkerInsightsLogsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecWorkerInsightsLogsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecWorkerInsightsLogs)(nil)).Elem()
+}
+
+func (o GetAppSpecWorkerInsightsLogsPtrOutput) ToGetAppSpecWorkerInsightsLogsPtrOutput() GetAppSpecWorkerInsightsLogsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecWorkerInsightsLogsPtrOutput) ToGetAppSpecWorkerInsightsLogsPtrOutputWithContext(ctx context.Context) GetAppSpecWorkerInsightsLogsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecWorkerInsightsLogsPtrOutput) Elem() GetAppSpecWorkerInsightsLogsOutput {
+	return o.ApplyT(func(v *GetAppSpecWorkerInsightsLogs) GetAppSpecWorkerInsightsLogs {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecWorkerInsightsLogs
+		return ret
+	}).(GetAppSpecWorkerInsightsLogsOutput)
+}
+
+// Whether to automatically deploy images pushed to DOCR.
+func (o GetAppSpecWorkerInsightsLogsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecWorkerInsightsLogs) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 type GetAppSpecWorkerLivenessHealthCheck struct {
@@ -38712,9 +40832,9 @@ func (o GetKubernetesClusterCorednsAutoscalerPtrOutput) Enabled() pulumi.BoolPtr
 }
 
 type GetKubernetesClusterKubeConfig struct {
-	// The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+	// The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 	ClientCertificate string `pulumi:"clientCertificate"`
-	// The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+	// The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 	ClientKey string `pulumi:"clientKey"`
 	// The base64 encoded public certificate for the cluster's certificate authority.
 	ClusterCaCertificate string `pulumi:"clusterCaCertificate"`
@@ -38740,9 +40860,9 @@ type GetKubernetesClusterKubeConfigInput interface {
 }
 
 type GetKubernetesClusterKubeConfigArgs struct {
-	// The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+	// The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 	ClientCertificate pulumi.StringInput `pulumi:"clientCertificate"`
-	// The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+	// The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 	ClientKey pulumi.StringInput `pulumi:"clientKey"`
 	// The base64 encoded public certificate for the cluster's certificate authority.
 	ClusterCaCertificate pulumi.StringInput `pulumi:"clusterCaCertificate"`
@@ -38807,12 +40927,12 @@ func (o GetKubernetesClusterKubeConfigOutput) ToGetKubernetesClusterKubeConfigOu
 	return o
 }
 
-// The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+// The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 func (o GetKubernetesClusterKubeConfigOutput) ClientCertificate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesClusterKubeConfig) string { return v.ClientCertificate }).(pulumi.StringOutput)
 }
 
-// The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+// The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
 func (o GetKubernetesClusterKubeConfigOutput) ClientKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesClusterKubeConfig) string { return v.ClientKey }).(pulumi.StringOutput)
 }
@@ -41349,16 +43469,20 @@ type GetMicrovmCheckpointsCheckpoint struct {
 	CreatedAt string `pulumi:"createdAt"`
 	// The size of the persisted disk image in bytes.
 	DiskBytes int `pulumi:"diskBytes"`
+	// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+	FailureReason string `pulumi:"failureReason"`
 	// The ID of the checkpoint.
 	Id string `pulumi:"id"`
 	// The size of the persisted memory image in bytes.
 	MemoryBytes int `pulumi:"memoryBytes"`
 	// Only return checkpoints captured from this MicroVM.
 	MicrovmId string `pulumi:"microvmId"`
-	// The name of the MicroVM the checkpoint was captured from.
+	// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 	MicrovmName string `pulumi:"microvmName"`
 	// The name of the checkpoint.
 	Name string `pulumi:"name"`
+	// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+	OciRef string `pulumi:"ociRef"`
 	// The slug of the region the checkpoint is stored in.
 	Region string `pulumi:"region"`
 	// The size a MicroVM restored from this checkpoint inherits (`cpu`, `memory`, `disk`). Empty when the checkpoint does not record one.
@@ -41383,16 +43507,20 @@ type GetMicrovmCheckpointsCheckpointArgs struct {
 	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
 	// The size of the persisted disk image in bytes.
 	DiskBytes pulumi.IntInput `pulumi:"diskBytes"`
+	// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+	FailureReason pulumi.StringInput `pulumi:"failureReason"`
 	// The ID of the checkpoint.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The size of the persisted memory image in bytes.
 	MemoryBytes pulumi.IntInput `pulumi:"memoryBytes"`
 	// Only return checkpoints captured from this MicroVM.
 	MicrovmId pulumi.StringInput `pulumi:"microvmId"`
-	// The name of the MicroVM the checkpoint was captured from.
+	// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 	MicrovmName pulumi.StringInput `pulumi:"microvmName"`
 	// The name of the checkpoint.
 	Name pulumi.StringInput `pulumi:"name"`
+	// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+	OciRef pulumi.StringInput `pulumi:"ociRef"`
 	// The slug of the region the checkpoint is stored in.
 	Region pulumi.StringInput `pulumi:"region"`
 	// The size a MicroVM restored from this checkpoint inherits (`cpu`, `memory`, `disk`). Empty when the checkpoint does not record one.
@@ -41462,6 +43590,11 @@ func (o GetMicrovmCheckpointsCheckpointOutput) DiskBytes() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) int { return v.DiskBytes }).(pulumi.IntOutput)
 }
 
+// Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+func (o GetMicrovmCheckpointsCheckpointOutput) FailureReason() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.FailureReason }).(pulumi.StringOutput)
+}
+
 // The ID of the checkpoint.
 func (o GetMicrovmCheckpointsCheckpointOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.Id }).(pulumi.StringOutput)
@@ -41477,7 +43610,7 @@ func (o GetMicrovmCheckpointsCheckpointOutput) MicrovmId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.MicrovmId }).(pulumi.StringOutput)
 }
 
-// The name of the MicroVM the checkpoint was captured from.
+// The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
 func (o GetMicrovmCheckpointsCheckpointOutput) MicrovmName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.MicrovmName }).(pulumi.StringOutput)
 }
@@ -41485,6 +43618,11 @@ func (o GetMicrovmCheckpointsCheckpointOutput) MicrovmName() pulumi.StringOutput
 // The name of the checkpoint.
 func (o GetMicrovmCheckpointsCheckpointOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+func (o GetMicrovmCheckpointsCheckpointOutput) OciRef() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMicrovmCheckpointsCheckpoint) string { return v.OciRef }).(pulumi.StringOutput)
 }
 
 // The slug of the region the checkpoint is stored in.
@@ -41642,8 +43780,8 @@ type GetMicrovmCheckpointsFilter struct {
 	// `values` instead of just one or more of them.
 	All *bool `pulumi:"all"`
 	// Filter the checkpoints by this key. This may be one of
-	// `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-	// `memoryBytes`, `diskBytes`, or `createdAt`.
+	// `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+	// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 	Key string `pulumi:"key"`
 	// One of `exact` (default), `re`, or `substring`.
 	MatchBy *string `pulumi:"matchBy"`
@@ -41667,8 +43805,8 @@ type GetMicrovmCheckpointsFilterArgs struct {
 	// `values` instead of just one or more of them.
 	All pulumi.BoolPtrInput `pulumi:"all"`
 	// Filter the checkpoints by this key. This may be one of
-	// `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-	// `memoryBytes`, `diskBytes`, or `createdAt`.
+	// `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+	// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 	Key pulumi.StringInput `pulumi:"key"`
 	// One of `exact` (default), `re`, or `substring`.
 	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
@@ -41734,8 +43872,8 @@ func (o GetMicrovmCheckpointsFilterOutput) All() pulumi.BoolPtrOutput {
 }
 
 // Filter the checkpoints by this key. This may be one of
-// `id`, `name`, `microvmId`, `microvmName`, `region`, `status`,
-// `memoryBytes`, `diskBytes`, or `createdAt`.
+// `id`, `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 func (o GetMicrovmCheckpointsFilterOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsFilter) string { return v.Key }).(pulumi.StringOutput)
 }
@@ -41774,8 +43912,8 @@ type GetMicrovmCheckpointsSort struct {
 	// The sort direction. This may be either `asc` or `desc`.
 	Direction *string `pulumi:"direction"`
 	// Sort the checkpoints by this key. This may be one of `id`,
-	// `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-	// `diskBytes`, or `createdAt`.
+	// `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+	// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 	Key string `pulumi:"key"`
 }
 
@@ -41794,8 +43932,8 @@ type GetMicrovmCheckpointsSortArgs struct {
 	// The sort direction. This may be either `asc` or `desc`.
 	Direction pulumi.StringPtrInput `pulumi:"direction"`
 	// Sort the checkpoints by this key. This may be one of `id`,
-	// `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-	// `diskBytes`, or `createdAt`.
+	// `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+	// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 	Key pulumi.StringInput `pulumi:"key"`
 }
 
@@ -41856,8 +43994,8 @@ func (o GetMicrovmCheckpointsSortOutput) Direction() pulumi.StringPtrOutput {
 }
 
 // Sort the checkpoints by this key. This may be one of `id`,
-// `name`, `microvmId`, `microvmName`, `region`, `status`, `memoryBytes`,
-// `diskBytes`, or `createdAt`.
+// `name`, `microvmId`, `microvmName`, `ociRef`, `region`, `status`,
+// `memoryBytes`, `diskBytes`, `createdAt`, or `failureReason`.
 func (o GetMicrovmCheckpointsSortOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrovmCheckpointsSort) string { return v.Key }).(pulumi.StringOutput)
 }
@@ -47637,6 +49775,26 @@ func (o GetVpcNatGatewayVpcArrayOutput) Index(i pulumi.IntInput) GetVpcNatGatewa
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobGitInput)(nil)).Elem(), GetAppSpecJobGitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobGitPtrInput)(nil)).Elem(), GetAppSpecJobGitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobGithubInput)(nil)).Elem(), GetAppSpecJobGithubArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobGithubPtrInput)(nil)).Elem(), GetAppSpecJobGithubArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobGitlabInput)(nil)).Elem(), GetAppSpecJobGitlabArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobGitlabPtrInput)(nil)).Elem(), GetAppSpecJobGitlabArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobImageInput)(nil)).Elem(), GetAppSpecJobImageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobImagePtrInput)(nil)).Elem(), GetAppSpecJobImageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobImageDeployOnPushInput)(nil)).Elem(), GetAppSpecJobImageDeployOnPushArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobImageDeployOnPushArrayInput)(nil)).Elem(), GetAppSpecJobImageDeployOnPushArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobInsightsInput)(nil)).Elem(), GetAppSpecJobInsightsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobInsightsPtrInput)(nil)).Elem(), GetAppSpecJobInsightsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobInsightsLogsInput)(nil)).Elem(), GetAppSpecJobInsightsLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobInsightsLogsPtrInput)(nil)).Elem(), GetAppSpecJobInsightsLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationInput)(nil)).Elem(), GetAppSpecJobLogDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationArrayInput)(nil)).Elem(), GetAppSpecJobLogDestinationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationDatadogInput)(nil)).Elem(), GetAppSpecJobLogDestinationDatadogArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationDatadogPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationDatadogArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationLogtailInput)(nil)).Elem(), GetAppSpecJobLogDestinationLogtailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationLogtailPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationLogtailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchInput)(nil)).Elem(), GetAppSpecJobLogDestinationOpenSearchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchPtrInput)(nil)).Elem(), GetAppSpecJobLogDestinationOpenSearchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobLogDestinationOpenSearchBasicAuthInput)(nil)).Elem(), GetAppSpecJobLogDestinationOpenSearchBasicAuthArgs{})
@@ -47681,6 +49839,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecServiceImagePtrInput)(nil)).Elem(), GetAppSpecServiceImageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecServiceImageDeployOnPushInput)(nil)).Elem(), GetAppSpecServiceImageDeployOnPushArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecServiceImageDeployOnPushArrayInput)(nil)).Elem(), GetAppSpecServiceImageDeployOnPushArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecServiceInsightsInput)(nil)).Elem(), GetAppSpecServiceInsightsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecServiceInsightsPtrInput)(nil)).Elem(), GetAppSpecServiceInsightsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecServiceInsightsLogsInput)(nil)).Elem(), GetAppSpecServiceInsightsLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecServiceInsightsLogsPtrInput)(nil)).Elem(), GetAppSpecServiceInsightsLogsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecServiceLivenessHealthCheckInput)(nil)).Elem(), GetAppSpecServiceLivenessHealthCheckArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecServiceLivenessHealthCheckPtrInput)(nil)).Elem(), GetAppSpecServiceLivenessHealthCheckArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecServiceLogDestinationInput)(nil)).Elem(), GetAppSpecServiceLogDestinationArgs{})
@@ -47747,6 +49909,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecWorkerImagePtrInput)(nil)).Elem(), GetAppSpecWorkerImageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecWorkerImageDeployOnPushInput)(nil)).Elem(), GetAppSpecWorkerImageDeployOnPushArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecWorkerImageDeployOnPushArrayInput)(nil)).Elem(), GetAppSpecWorkerImageDeployOnPushArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecWorkerInsightsInput)(nil)).Elem(), GetAppSpecWorkerInsightsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecWorkerInsightsPtrInput)(nil)).Elem(), GetAppSpecWorkerInsightsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecWorkerInsightsLogsInput)(nil)).Elem(), GetAppSpecWorkerInsightsLogsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecWorkerInsightsLogsPtrInput)(nil)).Elem(), GetAppSpecWorkerInsightsLogsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecWorkerLivenessHealthCheckInput)(nil)).Elem(), GetAppSpecWorkerLivenessHealthCheckArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecWorkerLivenessHealthCheckPtrInput)(nil)).Elem(), GetAppSpecWorkerLivenessHealthCheckArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecWorkerLogDestinationInput)(nil)).Elem(), GetAppSpecWorkerLogDestinationArgs{})
@@ -48273,6 +50439,26 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcNatGatewayEgressPublicGatewayArrayInput)(nil)).Elem(), GetVpcNatGatewayEgressPublicGatewayArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcNatGatewayVpcInput)(nil)).Elem(), GetVpcNatGatewayVpcArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcNatGatewayVpcArrayInput)(nil)).Elem(), GetVpcNatGatewayVpcArray{})
+	pulumi.RegisterOutputType(GetAppSpecJobGitOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobGitPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobGithubOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobGithubPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobGitlabOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobGitlabPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobImageOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobImagePtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobImageDeployOnPushOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobImageDeployOnPushArrayOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobInsightsOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobInsightsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobInsightsLogsOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobInsightsLogsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationArrayOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationDatadogOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationDatadogPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationLogtailOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationLogtailPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOpenSearchOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOpenSearchPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobLogDestinationOpenSearchBasicAuthOutput{})
@@ -48317,6 +50503,10 @@ func init() {
 	pulumi.RegisterOutputType(GetAppSpecServiceImagePtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecServiceImageDeployOnPushOutput{})
 	pulumi.RegisterOutputType(GetAppSpecServiceImageDeployOnPushArrayOutput{})
+	pulumi.RegisterOutputType(GetAppSpecServiceInsightsOutput{})
+	pulumi.RegisterOutputType(GetAppSpecServiceInsightsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecServiceInsightsLogsOutput{})
+	pulumi.RegisterOutputType(GetAppSpecServiceInsightsLogsPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecServiceLivenessHealthCheckOutput{})
 	pulumi.RegisterOutputType(GetAppSpecServiceLivenessHealthCheckPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecServiceLogDestinationOutput{})
@@ -48383,6 +50573,10 @@ func init() {
 	pulumi.RegisterOutputType(GetAppSpecWorkerImagePtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecWorkerImageDeployOnPushOutput{})
 	pulumi.RegisterOutputType(GetAppSpecWorkerImageDeployOnPushArrayOutput{})
+	pulumi.RegisterOutputType(GetAppSpecWorkerInsightsOutput{})
+	pulumi.RegisterOutputType(GetAppSpecWorkerInsightsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecWorkerInsightsLogsOutput{})
+	pulumi.RegisterOutputType(GetAppSpecWorkerInsightsLogsPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecWorkerLivenessHealthCheckOutput{})
 	pulumi.RegisterOutputType(GetAppSpecWorkerLivenessHealthCheckPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecWorkerLogDestinationOutput{})

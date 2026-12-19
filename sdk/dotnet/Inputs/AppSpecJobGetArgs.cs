@@ -85,6 +85,12 @@ namespace Pulumi.DigitalOcean.Inputs
         public Input<Inputs.AppSpecJobImageGetArgs>? Image { get; set; }
 
         /// <summary>
+        /// Insights configuration for the component.
+        /// </summary>
+        [Input("insights")]
+        public Input<Inputs.AppSpecJobInsightsGetArgs>? Insights { get; set; }
+
+        /// <summary>
         /// The amount of instances that this component should be scaled to.
         /// </summary>
         [Input("instanceCount")]

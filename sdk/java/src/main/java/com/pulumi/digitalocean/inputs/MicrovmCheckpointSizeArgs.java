@@ -5,6 +5,7 @@ package com.pulumi.digitalocean.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.util.Objects;
 import java.util.Optional;
@@ -19,15 +20,15 @@ public final class MicrovmCheckpointSizeArgs extends com.pulumi.resources.Resour
      * The number of vCPUs.
      * 
      */
-    @Import(name="cpu")
-    private @Nullable Output<Integer> cpu;
+    @Import(name="cpu", required=true)
+    private Output<Integer> cpu;
 
     /**
      * @return The number of vCPUs.
      * 
      */
-    public Optional<Output<Integer>> cpu() {
-        return Optional.ofNullable(this.cpu);
+    public Output<Integer> cpu() {
+        return this.cpu;
     }
 
     /**
@@ -49,15 +50,15 @@ public final class MicrovmCheckpointSizeArgs extends com.pulumi.resources.Resour
      * The amount of memory in MiB.
      * 
      */
-    @Import(name="memory")
-    private @Nullable Output<Integer> memory;
+    @Import(name="memory", required=true)
+    private Output<Integer> memory;
 
     /**
      * @return The amount of memory in MiB.
      * 
      */
-    public Optional<Output<Integer>> memory() {
-        return Optional.ofNullable(this.memory);
+    public Output<Integer> memory() {
+        return this.memory;
     }
 
     private MicrovmCheckpointSizeArgs() {}
@@ -92,7 +93,7 @@ public final class MicrovmCheckpointSizeArgs extends com.pulumi.resources.Resour
          * @return builder
          * 
          */
-        public Builder cpu(@Nullable Output<Integer> cpu) {
+        public Builder cpu(Output<Integer> cpu) {
             $.cpu = cpu;
             return this;
         }
@@ -134,7 +135,7 @@ public final class MicrovmCheckpointSizeArgs extends com.pulumi.resources.Resour
          * @return builder
          * 
          */
-        public Builder memory(@Nullable Output<Integer> memory) {
+        public Builder memory(Output<Integer> memory) {
             $.memory = memory;
             return this;
         }
@@ -150,6 +151,12 @@ public final class MicrovmCheckpointSizeArgs extends com.pulumi.resources.Resour
         }
 
         public MicrovmCheckpointSizeArgs build() {
+            if ($.cpu == null) {
+                throw new MissingRequiredPropertyException("MicrovmCheckpointSizeArgs", "cpu");
+            }
+            if ($.memory == null) {
+                throw new MissingRequiredPropertyException("MicrovmCheckpointSizeArgs", "memory");
+            }
             return $;
         }
     }

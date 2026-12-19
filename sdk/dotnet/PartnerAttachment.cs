@@ -16,6 +16,13 @@ namespace Pulumi.DigitalOcean
         public Output<Outputs.PartnerAttachmentBgp> Bgp { get; private set; } = null!;
 
         /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        [Output("bgpAuthKeyWo")]
+        public Output<string?> BgpAuthKeyWo { get; private set; } = null!;
+
+        /// <summary>
         /// The children uuids of Partner Attachment
         /// </summary>
         [Output("childrens")]
@@ -98,6 +105,10 @@ namespace Pulumi.DigitalOcean
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                AdditionalSecretOutputs =
+                {
+                    "bgpAuthKeyWo",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -123,6 +134,23 @@ namespace Pulumi.DigitalOcean
     {
         [Input("bgp")]
         public Input<Inputs.PartnerAttachmentBgpArgs>? Bgp { get; set; }
+
+        [Input("bgpAuthKeyWo")]
+        private Input<string>? _bgpAuthKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public Input<string>? BgpAuthKeyWo
+        {
+            get => _bgpAuthKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _bgpAuthKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// The connection bandwidth in Mbps
@@ -182,6 +210,23 @@ namespace Pulumi.DigitalOcean
     {
         [Input("bgp")]
         public Input<Inputs.PartnerAttachmentBgpGetArgs>? Bgp { get; set; }
+
+        [Input("bgpAuthKeyWo")]
+        private Input<string>? _bgpAuthKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public Input<string>? BgpAuthKeyWo
+        {
+            get => _bgpAuthKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _bgpAuthKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("childrens")]
         private InputList<string>? _childrens;

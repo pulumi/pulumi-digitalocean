@@ -14,6 +14,7 @@ import com.pulumi.digitalocean.outputs.GetAppSpecServiceGithub;
 import com.pulumi.digitalocean.outputs.GetAppSpecServiceGitlab;
 import com.pulumi.digitalocean.outputs.GetAppSpecServiceHealthCheck;
 import com.pulumi.digitalocean.outputs.GetAppSpecServiceImage;
+import com.pulumi.digitalocean.outputs.GetAppSpecServiceInsights;
 import com.pulumi.digitalocean.outputs.GetAppSpecServiceLivenessHealthCheck;
 import com.pulumi.digitalocean.outputs.GetAppSpecServiceLogDestination;
 import com.pulumi.digitalocean.outputs.GetAppSpecServiceRoute;
@@ -101,6 +102,11 @@ public final class GetAppSpecService {
      * 
      */
     private @Nullable GetAppSpecServiceImage image;
+    /**
+     * @return Insights configuration for the component
+     * 
+     */
+    private @Nullable GetAppSpecServiceInsights insights;
     /**
      * @return The amount of instances that this component should be scaled to.
      * 
@@ -252,6 +258,13 @@ public final class GetAppSpecService {
         return Optional.ofNullable(this.image);
     }
     /**
+     * @return Insights configuration for the component
+     * 
+     */
+    public Optional<GetAppSpecServiceInsights> insights() {
+        return Optional.ofNullable(this.insights);
+    }
+    /**
      * @return The amount of instances that this component should be scaled to.
      * 
      */
@@ -342,6 +355,7 @@ public final class GetAppSpecService {
         private @Nullable GetAppSpecServiceHealthCheck healthCheck;
         private Integer httpPort;
         private @Nullable GetAppSpecServiceImage image;
+        private @Nullable GetAppSpecServiceInsights insights;
         private @Nullable Integer instanceCount;
         private @Nullable String instanceSizeSlug;
         private List<Integer> internalPorts;
@@ -369,6 +383,7 @@ public final class GetAppSpecService {
     	      this.healthCheck = defaults.healthCheck;
     	      this.httpPort = defaults.httpPort;
     	      this.image = defaults.image;
+    	      this.insights = defaults.insights;
     	      this.instanceCount = defaults.instanceCount;
     	      this.instanceSizeSlug = defaults.instanceSizeSlug;
     	      this.internalPorts = defaults.internalPorts;
@@ -474,6 +489,12 @@ public final class GetAppSpecService {
             return this;
         }
         @CustomType.Setter
+        public Builder insights(@Nullable GetAppSpecServiceInsights insights) {
+
+            this.insights = insights;
+            return this;
+        }
+        @CustomType.Setter
         public Builder instanceCount(@Nullable Integer instanceCount) {
 
             this.instanceCount = instanceCount;
@@ -564,6 +585,7 @@ public final class GetAppSpecService {
             _resultValue.healthCheck = healthCheck;
             _resultValue.httpPort = httpPort;
             _resultValue.image = image;
+            _resultValue.insights = insights;
             _resultValue.instanceCount = instanceCount;
             _resultValue.instanceSizeSlug = instanceSizeSlug;
             _resultValue.internalPorts = internalPorts;

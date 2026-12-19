@@ -11,6 +11,7 @@ import com.pulumi.digitalocean.outputs.GetAppSpecJobGit;
 import com.pulumi.digitalocean.outputs.GetAppSpecJobGithub;
 import com.pulumi.digitalocean.outputs.GetAppSpecJobGitlab;
 import com.pulumi.digitalocean.outputs.GetAppSpecJobImage;
+import com.pulumi.digitalocean.outputs.GetAppSpecJobInsights;
 import com.pulumi.digitalocean.outputs.GetAppSpecJobLogDestination;
 import com.pulumi.digitalocean.outputs.GetAppSpecJobTermination;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -73,6 +74,11 @@ public final class GetAppSpecJob {
      * 
      */
     private @Nullable GetAppSpecJobImage image;
+    /**
+     * @return Insights configuration for the component
+     * 
+     */
+    private @Nullable GetAppSpecJobInsights insights;
     /**
      * @return The amount of instances that this component should be scaled to.
      * 
@@ -190,6 +196,13 @@ public final class GetAppSpecJob {
         return Optional.ofNullable(this.image);
     }
     /**
+     * @return Insights configuration for the component
+     * 
+     */
+    public Optional<GetAppSpecJobInsights> insights() {
+        return Optional.ofNullable(this.insights);
+    }
+    /**
      * @return The amount of instances that this component should be scaled to.
      * 
      */
@@ -269,6 +282,7 @@ public final class GetAppSpecJob {
         private @Nullable GetAppSpecJobGithub github;
         private @Nullable GetAppSpecJobGitlab gitlab;
         private @Nullable GetAppSpecJobImage image;
+        private @Nullable GetAppSpecJobInsights insights;
         private @Nullable Integer instanceCount;
         private @Nullable String instanceSizeSlug;
         private @Nullable String kind;
@@ -290,6 +304,7 @@ public final class GetAppSpecJob {
     	      this.github = defaults.github;
     	      this.gitlab = defaults.gitlab;
     	      this.image = defaults.image;
+    	      this.insights = defaults.insights;
     	      this.instanceCount = defaults.instanceCount;
     	      this.instanceSizeSlug = defaults.instanceSizeSlug;
     	      this.kind = defaults.kind;
@@ -367,6 +382,12 @@ public final class GetAppSpecJob {
             return this;
         }
         @CustomType.Setter
+        public Builder insights(@Nullable GetAppSpecJobInsights insights) {
+
+            this.insights = insights;
+            return this;
+        }
+        @CustomType.Setter
         public Builder instanceCount(@Nullable Integer instanceCount) {
 
             this.instanceCount = instanceCount;
@@ -431,6 +452,7 @@ public final class GetAppSpecJob {
             _resultValue.github = github;
             _resultValue.gitlab = gitlab;
             _resultValue.image = image;
+            _resultValue.insights = insights;
             _resultValue.instanceCount = instanceCount;
             _resultValue.instanceSizeSlug = instanceSizeSlug;
             _resultValue.kind = kind;

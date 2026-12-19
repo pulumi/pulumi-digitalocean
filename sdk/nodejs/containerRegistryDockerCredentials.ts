@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
  *
  * An error is triggered if the provided container registry name does not exist.
  *
+ * > **NOTE:** This resource stores `dockerCredentials` in the Terraform state. The [`digitalocean.ContainerRegistryDockerCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/container_registry_docker_credentials) ephemeral resource can be used to consume credentials without storing them.
+ *
  * ## Example Usage
  *
  * ### Basic Example

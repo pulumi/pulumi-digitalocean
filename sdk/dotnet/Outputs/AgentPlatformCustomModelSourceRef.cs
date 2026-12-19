@@ -26,9 +26,14 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly string? CommitSha;
         /// <summary>
-        /// HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+        /// HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use HfTokenWo to avoid that.
         /// </summary>
         public readonly string? HfToken;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public readonly string? HfTokenWo;
         /// <summary>
         /// Key prefix inside the source bucket.
         /// </summary>
@@ -52,6 +57,8 @@ namespace Pulumi.DigitalOcean.Outputs
 
             string? hfToken,
 
+            string? hfTokenWo,
+
             string? prefix,
 
             string? region,
@@ -62,6 +69,7 @@ namespace Pulumi.DigitalOcean.Outputs
             Bucket = bucket;
             CommitSha = commitSha;
             HfToken = hfToken;
+            HfTokenWo = hfTokenWo;
             Prefix = prefix;
             Region = region;
             RepoId = repoId;

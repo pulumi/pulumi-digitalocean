@@ -49,18 +49,50 @@ public final class DatabaseLogsinkRsyslogArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive.
+     * Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
      * 
      */
     @Import(name="clientKey")
     private @Nullable Output<String> clientKey;
 
     /**
-     * @return Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive.
+     * @return Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
      * 
      */
     public Optional<Output<String>> clientKey() {
         return Optional.ofNullable(this.clientKey);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
+     * 
+     */
+    @Import(name="clientKeyWo")
+    private @Nullable Output<String> clientKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
+     * 
+     */
+    public Optional<Output<String>> clientKeyWo() {
+        return Optional.ofNullable(this.clientKeyWo);
+    }
+
+    /**
+     * An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+     * 
+     */
+    @Import(name="clientKeyWoVersion")
+    private @Nullable Output<Integer> clientKeyWoVersion;
+
+    /**
+     * @return An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+     * 
+     */
+    public Optional<Output<Integer>> clientKeyWoVersion() {
+        return Optional.ofNullable(this.clientKeyWoVersion);
     }
 
     /**
@@ -189,6 +221,8 @@ public final class DatabaseLogsinkRsyslogArgs extends com.pulumi.resources.Resou
         this.caCert = $.caCert;
         this.clientCert = $.clientCert;
         this.clientKey = $.clientKey;
+        this.clientKeyWo = $.clientKeyWo;
+        this.clientKeyWoVersion = $.clientKeyWoVersion;
         this.clusterId = $.clusterId;
         this.format = $.format;
         this.logline = $.logline;
@@ -260,7 +294,7 @@ public final class DatabaseLogsinkRsyslogArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param clientKey Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive.
+         * @param clientKey Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
          * 
          * @return builder
          * 
@@ -271,13 +305,57 @@ public final class DatabaseLogsinkRsyslogArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param clientKey Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive.
+         * @param clientKey Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
          * 
          * @return builder
          * 
          */
         public Builder clientKey(String clientKey) {
             return clientKey(Output.of(clientKey));
+        }
+
+        /**
+         * @param clientKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientKeyWo(@Nullable Output<String> clientKeyWo) {
+            $.clientKeyWo = clientKeyWo;
+            return this;
+        }
+
+        /**
+         * @param clientKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientKeyWo(String clientKeyWo) {
+            return clientKeyWo(Output.of(clientKeyWo));
+        }
+
+        /**
+         * @param clientKeyWoVersion An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientKeyWoVersion(@Nullable Output<Integer> clientKeyWoVersion) {
+            $.clientKeyWoVersion = clientKeyWoVersion;
+            return this;
+        }
+
+        /**
+         * @param clientKeyWoVersion An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientKeyWoVersion(Integer clientKeyWoVersion) {
+            return clientKeyWoVersion(Output.of(clientKeyWoVersion));
         }
 
         /**

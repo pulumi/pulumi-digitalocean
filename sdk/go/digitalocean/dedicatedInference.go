@@ -138,6 +138,51 @@ import (
 //
 // ```
 //
+// ### With a Write-Only HuggingFace Token
+//
+// To keep the token out of state, use `huggingFaceTokenWo` and increment `huggingFaceTokenWoVersion` whenever the token changes:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := digitalocean.NewDedicatedInference(ctx, "gated", &digitalocean.DedicatedInferenceArgs{
+//				Name:                      pulumi.String("my-gated-inference"),
+//				Region:                    pulumi.String("atl1"),
+//				HuggingFaceTokenWo:        pulumi.Any(huggingFaceToken),
+//				HuggingFaceTokenWoVersion: pulumi.Int(1),
+//				ModelDeployments: digitalocean.DedicatedInferenceModelDeploymentArray{
+//					&digitalocean.DedicatedInferenceModelDeploymentArgs{
+//						ModelSlug:       pulumi.String("meta-llama/Llama-3.1-8B-Instruct"),
+//						ModelProvider:   pulumi.String("hugging_face"),
+//						ProviderModelId: pulumi.String("meta-llama/Llama-3.1-8B-Instruct"),
+//						Accelerators: digitalocean.DedicatedInferenceModelDeploymentAcceleratorArray{
+//							&digitalocean.DedicatedInferenceModelDeploymentAcceleratorArgs{
+//								AcceleratorSlug: pulumi.String("gpu-mi300x1-192gb"),
+//								Scale:           pulumi.Int(1),
+//								Type:            pulumi.String("prefill_decode"),
+//							},
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // Dedicated inference endpoints can be imported using their `id`, e.g.
@@ -152,8 +197,13 @@ type DedicatedInference struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
 	EnablePublicEndpoint pulumi.BoolPtrOutput `pulumi:"enablePublicEndpoint"`
-	// A HuggingFace token for accessing gated models.
+	// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
 	HuggingFaceToken pulumi.StringPtrOutput `pulumi:"huggingFaceToken"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+	HuggingFaceTokenWo pulumi.StringPtrOutput `pulumi:"huggingFaceTokenWo"`
+	// An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+	HuggingFaceTokenWoVersion pulumi.IntPtrOutput `pulumi:"huggingFaceTokenWoVersion"`
 	// The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
 	ModelDeployments DedicatedInferenceModelDeploymentArrayOutput `pulumi:"modelDeployments"`
 	// A human-readable name for the dedicated inference endpoint.
@@ -188,8 +238,12 @@ func NewDedicatedInference(ctx *pulumi.Context,
 	if args.HuggingFaceToken != nil {
 		args.HuggingFaceToken = pulumi.ToSecret(args.HuggingFaceToken).(pulumi.StringPtrInput)
 	}
+	if args.HuggingFaceTokenWo != nil {
+		args.HuggingFaceTokenWo = pulumi.ToSecret(args.HuggingFaceTokenWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"huggingFaceToken",
+		"huggingFaceTokenWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -219,8 +273,13 @@ type dedicatedInferenceState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
 	EnablePublicEndpoint *bool `pulumi:"enablePublicEndpoint"`
-	// A HuggingFace token for accessing gated models.
+	// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
 	HuggingFaceToken *string `pulumi:"huggingFaceToken"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+	HuggingFaceTokenWo *string `pulumi:"huggingFaceTokenWo"`
+	// An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+	HuggingFaceTokenWoVersion *int `pulumi:"huggingFaceTokenWoVersion"`
 	// The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
 	ModelDeployments []DedicatedInferenceModelDeployment `pulumi:"modelDeployments"`
 	// A human-readable name for the dedicated inference endpoint.
@@ -244,8 +303,13 @@ type DedicatedInferenceState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
 	EnablePublicEndpoint pulumi.BoolPtrInput
-	// A HuggingFace token for accessing gated models.
+	// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
 	HuggingFaceToken pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+	HuggingFaceTokenWo pulumi.StringPtrInput
+	// An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+	HuggingFaceTokenWoVersion pulumi.IntPtrInput
 	// The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
 	ModelDeployments DedicatedInferenceModelDeploymentArrayInput
 	// A human-readable name for the dedicated inference endpoint.
@@ -277,8 +341,13 @@ func DedicatedInferenceExists(ctx *pulumi.Context,
 type dedicatedInferenceArgs struct {
 	// Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
 	EnablePublicEndpoint *bool `pulumi:"enablePublicEndpoint"`
-	// A HuggingFace token for accessing gated models.
+	// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
 	HuggingFaceToken *string `pulumi:"huggingFaceToken"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+	HuggingFaceTokenWo *string `pulumi:"huggingFaceTokenWo"`
+	// An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+	HuggingFaceTokenWoVersion *int `pulumi:"huggingFaceTokenWoVersion"`
 	// The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
 	ModelDeployments []DedicatedInferenceModelDeployment `pulumi:"modelDeployments"`
 	// A human-readable name for the dedicated inference endpoint.
@@ -293,8 +362,13 @@ type dedicatedInferenceArgs struct {
 type DedicatedInferenceArgs struct {
 	// Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
 	EnablePublicEndpoint pulumi.BoolPtrInput
-	// A HuggingFace token for accessing gated models.
+	// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
 	HuggingFaceToken pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+	HuggingFaceTokenWo pulumi.StringPtrInput
+	// An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+	HuggingFaceTokenWoVersion pulumi.IntPtrInput
 	// The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
 	ModelDeployments DedicatedInferenceModelDeploymentArrayInput
 	// A human-readable name for the dedicated inference endpoint.
@@ -402,9 +476,20 @@ func (o DedicatedInferenceOutput) EnablePublicEndpoint() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DedicatedInference) pulumi.BoolPtrOutput { return v.EnablePublicEndpoint }).(pulumi.BoolPtrOutput)
 }
 
-// A HuggingFace token for accessing gated models.
+// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
 func (o DedicatedInferenceOutput) HuggingFaceToken() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedInference) pulumi.StringPtrOutput { return v.HuggingFaceToken }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+func (o DedicatedInferenceOutput) HuggingFaceTokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DedicatedInference) pulumi.StringPtrOutput { return v.HuggingFaceTokenWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+func (o DedicatedInferenceOutput) HuggingFaceTokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DedicatedInference) pulumi.IntPtrOutput { return v.HuggingFaceTokenWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:

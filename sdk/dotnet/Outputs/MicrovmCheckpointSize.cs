@@ -16,7 +16,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// <summary>
         /// The number of vCPUs.
         /// </summary>
-        public readonly int? Cpu;
+        public readonly int Cpu;
         /// <summary>
         /// The size of the disk in GB.
         /// </summary>
@@ -24,15 +24,15 @@ namespace Pulumi.DigitalOcean.Outputs
         /// <summary>
         /// The amount of memory in MiB.
         /// </summary>
-        public readonly int? Memory;
+        public readonly int Memory;
 
         [OutputConstructor]
         private MicrovmCheckpointSize(
-            int? cpu,
+            int cpu,
 
             int? disk,
 
-            int? memory)
+            int memory)
         {
             Cpu = cpu;
             Disk = disk;

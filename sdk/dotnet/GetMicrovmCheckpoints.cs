@@ -281,7 +281,7 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the MicroVM the checkpoint was captured from.
+        /// The ID of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
         /// </summary>
         public readonly string? MicrovmId;
         public readonly ImmutableArray<Outputs.GetMicrovmCheckpointsSortResult> Sorts;

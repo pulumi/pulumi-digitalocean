@@ -61,18 +61,35 @@ public final class AgentPlatformCustomModelSourceRefArgs extends com.pulumi.reso
     }
 
     /**
-     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hfTokenWo to avoid that.
      * 
      */
     @Import(name="hfToken")
     private @Nullable Output<String> hfToken;
 
     /**
-     * @return HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+     * @return HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hfTokenWo to avoid that.
      * 
      */
     public Optional<Output<String>> hfToken() {
         return Optional.ofNullable(this.hfToken);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    @Import(name="hfTokenWo")
+    private @Nullable Output<String> hfTokenWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Optional<Output<String>> hfTokenWo() {
+        return Optional.ofNullable(this.hfTokenWo);
     }
 
     /**
@@ -127,6 +144,7 @@ public final class AgentPlatformCustomModelSourceRefArgs extends com.pulumi.reso
         this.bucket = $.bucket;
         this.commitSha = $.commitSha;
         this.hfToken = $.hfToken;
+        this.hfTokenWo = $.hfTokenWo;
         this.prefix = $.prefix;
         this.region = $.region;
         this.repoId = $.repoId;
@@ -214,7 +232,7 @@ public final class AgentPlatformCustomModelSourceRefArgs extends com.pulumi.reso
         }
 
         /**
-         * @param hfToken HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+         * @param hfToken HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hfTokenWo to avoid that.
          * 
          * @return builder
          * 
@@ -225,13 +243,36 @@ public final class AgentPlatformCustomModelSourceRefArgs extends com.pulumi.reso
         }
 
         /**
-         * @param hfToken HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+         * @param hfToken HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hfTokenWo to avoid that.
          * 
          * @return builder
          * 
          */
         public Builder hfToken(String hfToken) {
             return hfToken(Output.of(hfToken));
+        }
+
+        /**
+         * @param hfTokenWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hfTokenWo(@Nullable Output<String> hfTokenWo) {
+            $.hfTokenWo = hfTokenWo;
+            return this;
+        }
+
+        /**
+         * @param hfTokenWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hfTokenWo(String hfTokenWo) {
+            return hfTokenWo(Output.of(hfTokenWo));
         }
 
         /**

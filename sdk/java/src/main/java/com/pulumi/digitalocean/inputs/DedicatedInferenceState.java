@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.digitalocean.inputs.DedicatedInferenceModelDeploymentArgs;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -49,18 +50,50 @@ public final class DedicatedInferenceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * A HuggingFace token for accessing gated models.
+     * A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
      * 
      */
     @Import(name="huggingFaceToken")
     private @Nullable Output<String> huggingFaceToken;
 
     /**
-     * @return A HuggingFace token for accessing gated models.
+     * @return A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
      * 
      */
     public Optional<Output<String>> huggingFaceToken() {
         return Optional.ofNullable(this.huggingFaceToken);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+     * 
+     */
+    @Import(name="huggingFaceTokenWo")
+    private @Nullable Output<String> huggingFaceTokenWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+     * 
+     */
+    public Optional<Output<String>> huggingFaceTokenWo() {
+        return Optional.ofNullable(this.huggingFaceTokenWo);
+    }
+
+    /**
+     * An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+     * 
+     */
+    @Import(name="huggingFaceTokenWoVersion")
+    private @Nullable Output<Integer> huggingFaceTokenWoVersion;
+
+    /**
+     * @return An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+     * 
+     */
+    public Optional<Output<Integer>> huggingFaceTokenWoVersion() {
+        return Optional.ofNullable(this.huggingFaceTokenWoVersion);
     }
 
     /**
@@ -189,6 +222,8 @@ public final class DedicatedInferenceState extends com.pulumi.resources.Resource
         this.createdAt = $.createdAt;
         this.enablePublicEndpoint = $.enablePublicEndpoint;
         this.huggingFaceToken = $.huggingFaceToken;
+        this.huggingFaceTokenWo = $.huggingFaceTokenWo;
+        this.huggingFaceTokenWoVersion = $.huggingFaceTokenWoVersion;
         this.modelDeployments = $.modelDeployments;
         this.name = $.name;
         this.privateEndpointFqdn = $.privateEndpointFqdn;
@@ -260,7 +295,7 @@ public final class DedicatedInferenceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param huggingFaceToken A HuggingFace token for accessing gated models.
+         * @param huggingFaceToken A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
          * 
          * @return builder
          * 
@@ -271,13 +306,57 @@ public final class DedicatedInferenceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param huggingFaceToken A HuggingFace token for accessing gated models.
+         * @param huggingFaceToken A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
          * 
          * @return builder
          * 
          */
         public Builder huggingFaceToken(String huggingFaceToken) {
             return huggingFaceToken(Output.of(huggingFaceToken));
+        }
+
+        /**
+         * @param huggingFaceTokenWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder huggingFaceTokenWo(@Nullable Output<String> huggingFaceTokenWo) {
+            $.huggingFaceTokenWo = huggingFaceTokenWo;
+            return this;
+        }
+
+        /**
+         * @param huggingFaceTokenWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder huggingFaceTokenWo(String huggingFaceTokenWo) {
+            return huggingFaceTokenWo(Output.of(huggingFaceTokenWo));
+        }
+
+        /**
+         * @param huggingFaceTokenWoVersion An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder huggingFaceTokenWoVersion(@Nullable Output<Integer> huggingFaceTokenWoVersion) {
+            $.huggingFaceTokenWoVersion = huggingFaceTokenWoVersion;
+            return this;
+        }
+
+        /**
+         * @param huggingFaceTokenWoVersion An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder huggingFaceTokenWoVersion(Integer huggingFaceTokenWoVersion) {
+            return huggingFaceTokenWoVersion(Output.of(huggingFaceTokenWoVersion));
         }
 
         /**

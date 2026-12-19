@@ -30,7 +30,8 @@ import (
 //
 // > **Note:** The API never returns `apiKey` or `clientSecret`. Terraform
 // keeps the values you configure in its state, marked sensitive, so protect the
-// state accordingly.
+// state accordingly. With Terraform 1.11 or later, use `apiKeyWo` or
+// `clientSecretWo` instead to keep the secret out of state.
 //
 // ## Example Usage
 //
@@ -118,6 +119,51 @@ import (
 //
 // ```
 //
+// ### Write-only secrets
+//
+// Write-only arguments are never stored in state and require Terraform 1.11 or
+// later. Terraform cannot tell when a write-only value changes, so increment the
+// matching `_wo_version` to rotate the secret in place.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := digitalocean.NewActionGatewayProviderCredential(ctx, "github", &digitalocean.ActionGatewayProviderCredentialArgs{
+//				ToolProvider:          pulumi.String("github"),
+//				Kind:                  pulumi.String("oauth_client"),
+//				DisplayName:           pulumi.String("Production GitHub app"),
+//				ClientId:              pulumi.String("Iv1.0123456789abcdef"),
+//				ClientSecretWo:        pulumi.Any(githubClientSecret),
+//				ClientSecretWoVersion: pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = digitalocean.NewActionGatewayProviderCredential(ctx, "linear", &digitalocean.ActionGatewayProviderCredentialArgs{
+//				ToolProvider:    pulumi.String("linear"),
+//				Kind:            pulumi.String("api_key"),
+//				DisplayName:     pulumi.String("Production key"),
+//				ApiKeyWo:        pulumi.Any(linearApiKey),
+//				ApiKeyWoVersion: pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ### API key with credential parameters
 //
 // ```go
@@ -160,8 +206,9 @@ import (
 //
 // The API does not return a credential's secret or its OAuth client ID, so an
 // imported credential has neither in state, and the first plan after an import
-// shows them being set. Applying it sends the configured `apiKey`, or
-// `clientId` and `clientSecret`, as an in-place update that keeps the
+// shows them being set. Applying it sends the configured `apiKey` or
+// `apiKeyWo`, or `clientId` with `clientSecret` or `clientSecretWo`, as an
+// in-place update that keeps the
 // credential and its connections. For an OAuth client the API accepts that update
 // only when `clientId` is the ID the credential was registered with, so a
 // credential imported into the wrong configuration fails to apply instead of
@@ -174,14 +221,24 @@ import (
 type ActionGatewayProviderCredential struct {
 	pulumi.CustomResourceState
 
-	// The key or token sent to the tool provider. Required for `kind = "apiKey"` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+	// The key or token sent to the tool provider. For `kind = "apiKey"`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
 	ApiKey pulumi.StringPtrOutput `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+	ApiKeyWo pulumi.StringPtrOutput `pulumi:"apiKeyWo"`
+	// The version of `apiKeyWo`. Changing it rotates the key in place.
+	ApiKeyWoVersion pulumi.IntPtrOutput `pulumi:"apiKeyWoVersion"`
 	// The HTTPS origin of the tool provider's API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `credentialParameters`. Removing it from the configuration leaves the stored origin in place.
 	BaseUrl pulumi.StringOutput `pulumi:"baseUrl"`
 	// The client ID of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. A credential is bound to the client ID it was registered with, so changing this replaces the credential.
 	ClientId pulumi.StringPtrOutput `pulumi:"clientId"`
-	// The client secret of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. Changing it rotates the secret in place.
+	// The client secret of your OAuth client. For `kind = "oauthClient"`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
 	ClientSecret pulumi.StringPtrOutput `pulumi:"clientSecret"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+	ClientSecretWo pulumi.StringPtrOutput `pulumi:"clientSecretWo"`
+	// The version of `clientSecretWo`. Changing it rotates the secret in place.
+	ClientSecretWoVersion pulumi.IntPtrOutput `pulumi:"clientSecretWoVersion"`
 	// When the credential was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// A map of values for the credential parameters the tool provider declares, which the [providers API](https://docs.digitalocean.com/reference/api/) lists as `credentialParameters`. The API validates them and derives `baseUrl` from them. Accepted only for `kind = "apiKey"`. Conflicts with `baseUrl`.
@@ -225,12 +282,20 @@ func NewActionGatewayProviderCredential(ctx *pulumi.Context,
 	if args.ApiKey != nil {
 		args.ApiKey = pulumi.ToSecret(args.ApiKey).(pulumi.StringPtrInput)
 	}
+	if args.ApiKeyWo != nil {
+		args.ApiKeyWo = pulumi.ToSecret(args.ApiKeyWo).(pulumi.StringPtrInput)
+	}
 	if args.ClientSecret != nil {
 		args.ClientSecret = pulumi.ToSecret(args.ClientSecret).(pulumi.StringPtrInput)
 	}
+	if args.ClientSecretWo != nil {
+		args.ClientSecretWo = pulumi.ToSecret(args.ClientSecretWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"apiKey",
+		"apiKeyWo",
 		"clientSecret",
+		"clientSecretWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -256,14 +321,24 @@ func GetActionGatewayProviderCredential(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ActionGatewayProviderCredential resources.
 type actionGatewayProviderCredentialState struct {
-	// The key or token sent to the tool provider. Required for `kind = "apiKey"` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+	// The key or token sent to the tool provider. For `kind = "apiKey"`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
 	ApiKey *string `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+	ApiKeyWo *string `pulumi:"apiKeyWo"`
+	// The version of `apiKeyWo`. Changing it rotates the key in place.
+	ApiKeyWoVersion *int `pulumi:"apiKeyWoVersion"`
 	// The HTTPS origin of the tool provider's API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `credentialParameters`. Removing it from the configuration leaves the stored origin in place.
 	BaseUrl *string `pulumi:"baseUrl"`
 	// The client ID of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. A credential is bound to the client ID it was registered with, so changing this replaces the credential.
 	ClientId *string `pulumi:"clientId"`
-	// The client secret of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. Changing it rotates the secret in place.
+	// The client secret of your OAuth client. For `kind = "oauthClient"`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
 	ClientSecret *string `pulumi:"clientSecret"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+	ClientSecretWo *string `pulumi:"clientSecretWo"`
+	// The version of `clientSecretWo`. Changing it rotates the secret in place.
+	ClientSecretWoVersion *int `pulumi:"clientSecretWoVersion"`
 	// When the credential was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// A map of values for the credential parameters the tool provider declares, which the [providers API](https://docs.digitalocean.com/reference/api/) lists as `credentialParameters`. The API validates them and derives `baseUrl` from them. Accepted only for `kind = "apiKey"`. Conflicts with `baseUrl`.
@@ -289,14 +364,24 @@ type actionGatewayProviderCredentialState struct {
 }
 
 type ActionGatewayProviderCredentialState struct {
-	// The key or token sent to the tool provider. Required for `kind = "apiKey"` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+	// The key or token sent to the tool provider. For `kind = "apiKey"`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
 	ApiKey pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+	ApiKeyWo pulumi.StringPtrInput
+	// The version of `apiKeyWo`. Changing it rotates the key in place.
+	ApiKeyWoVersion pulumi.IntPtrInput
 	// The HTTPS origin of the tool provider's API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `credentialParameters`. Removing it from the configuration leaves the stored origin in place.
 	BaseUrl pulumi.StringPtrInput
 	// The client ID of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. A credential is bound to the client ID it was registered with, so changing this replaces the credential.
 	ClientId pulumi.StringPtrInput
-	// The client secret of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. Changing it rotates the secret in place.
+	// The client secret of your OAuth client. For `kind = "oauthClient"`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
 	ClientSecret pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+	ClientSecretWo pulumi.StringPtrInput
+	// The version of `clientSecretWo`. Changing it rotates the secret in place.
+	ClientSecretWoVersion pulumi.IntPtrInput
 	// When the credential was created.
 	CreatedAt pulumi.StringPtrInput
 	// A map of values for the credential parameters the tool provider declares, which the [providers API](https://docs.digitalocean.com/reference/api/) lists as `credentialParameters`. The API validates them and derives `baseUrl` from them. Accepted only for `kind = "apiKey"`. Conflicts with `baseUrl`.
@@ -332,14 +417,24 @@ func ActionGatewayProviderCredentialExists(ctx *pulumi.Context,
 }
 
 type actionGatewayProviderCredentialArgs struct {
-	// The key or token sent to the tool provider. Required for `kind = "apiKey"` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+	// The key or token sent to the tool provider. For `kind = "apiKey"`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
 	ApiKey *string `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+	ApiKeyWo *string `pulumi:"apiKeyWo"`
+	// The version of `apiKeyWo`. Changing it rotates the key in place.
+	ApiKeyWoVersion *int `pulumi:"apiKeyWoVersion"`
 	// The HTTPS origin of the tool provider's API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `credentialParameters`. Removing it from the configuration leaves the stored origin in place.
 	BaseUrl *string `pulumi:"baseUrl"`
 	// The client ID of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. A credential is bound to the client ID it was registered with, so changing this replaces the credential.
 	ClientId *string `pulumi:"clientId"`
-	// The client secret of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. Changing it rotates the secret in place.
+	// The client secret of your OAuth client. For `kind = "oauthClient"`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
 	ClientSecret *string `pulumi:"clientSecret"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+	ClientSecretWo *string `pulumi:"clientSecretWo"`
+	// The version of `clientSecretWo`. Changing it rotates the secret in place.
+	ClientSecretWoVersion *int `pulumi:"clientSecretWoVersion"`
 	// A map of values for the credential parameters the tool provider declares, which the [providers API](https://docs.digitalocean.com/reference/api/) lists as `credentialParameters`. The API validates them and derives `baseUrl` from them. Accepted only for `kind = "apiKey"`. Conflicts with `baseUrl`.
 	CredentialParameters map[string]string `pulumi:"credentialParameters"`
 	// A label of 1 to 255 characters, unique among your team's credentials for the tool provider, ignoring case.
@@ -356,14 +451,24 @@ type actionGatewayProviderCredentialArgs struct {
 
 // The set of arguments for constructing a ActionGatewayProviderCredential resource.
 type ActionGatewayProviderCredentialArgs struct {
-	// The key or token sent to the tool provider. Required for `kind = "apiKey"` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+	// The key or token sent to the tool provider. For `kind = "apiKey"`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
 	ApiKey pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+	ApiKeyWo pulumi.StringPtrInput
+	// The version of `apiKeyWo`. Changing it rotates the key in place.
+	ApiKeyWoVersion pulumi.IntPtrInput
 	// The HTTPS origin of the tool provider's API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `credentialParameters`. Removing it from the configuration leaves the stored origin in place.
 	BaseUrl pulumi.StringPtrInput
 	// The client ID of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. A credential is bound to the client ID it was registered with, so changing this replaces the credential.
 	ClientId pulumi.StringPtrInput
-	// The client secret of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. Changing it rotates the secret in place.
+	// The client secret of your OAuth client. For `kind = "oauthClient"`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
 	ClientSecret pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+	ClientSecretWo pulumi.StringPtrInput
+	// The version of `clientSecretWo`. Changing it rotates the secret in place.
+	ClientSecretWoVersion pulumi.IntPtrInput
 	// A map of values for the credential parameters the tool provider declares, which the [providers API](https://docs.digitalocean.com/reference/api/) lists as `credentialParameters`. The API validates them and derives `baseUrl` from them. Accepted only for `kind = "apiKey"`. Conflicts with `baseUrl`.
 	CredentialParameters pulumi.StringMapInput
 	// A label of 1 to 255 characters, unique among your team's credentials for the tool provider, ignoring case.
@@ -465,9 +570,20 @@ func (o ActionGatewayProviderCredentialOutput) ToActionGatewayProviderCredential
 	return o
 }
 
-// The key or token sent to the tool provider. Required for `kind = "apiKey"` and not accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call.
+// The key or token sent to the tool provider. For `kind = "apiKey"`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
 func (o ActionGatewayProviderCredentialOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ActionGatewayProviderCredential) pulumi.StringPtrOutput { return v.ApiKey }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+func (o ActionGatewayProviderCredentialOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ActionGatewayProviderCredential) pulumi.StringPtrOutput { return v.ApiKeyWo }).(pulumi.StringPtrOutput)
+}
+
+// The version of `apiKeyWo`. Changing it rotates the key in place.
+func (o ActionGatewayProviderCredentialOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ActionGatewayProviderCredential) pulumi.IntPtrOutput { return v.ApiKeyWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // The HTTPS origin of the tool provider's API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `credentialParameters`. Removing it from the configuration leaves the stored origin in place.
@@ -480,9 +596,20 @@ func (o ActionGatewayProviderCredentialOutput) ClientId() pulumi.StringPtrOutput
 	return o.ApplyT(func(v *ActionGatewayProviderCredential) pulumi.StringPtrOutput { return v.ClientId }).(pulumi.StringPtrOutput)
 }
 
-// The client secret of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. Changing it rotates the secret in place.
+// The client secret of your OAuth client. For `kind = "oauthClient"`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
 func (o ActionGatewayProviderCredentialOutput) ClientSecret() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ActionGatewayProviderCredential) pulumi.StringPtrOutput { return v.ClientSecret }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
+func (o ActionGatewayProviderCredentialOutput) ClientSecretWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ActionGatewayProviderCredential) pulumi.StringPtrOutput { return v.ClientSecretWo }).(pulumi.StringPtrOutput)
+}
+
+// The version of `clientSecretWo`. Changing it rotates the secret in place.
+func (o ActionGatewayProviderCredentialOutput) ClientSecretWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ActionGatewayProviderCredential) pulumi.IntPtrOutput { return v.ClientSecretWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // When the credential was created.

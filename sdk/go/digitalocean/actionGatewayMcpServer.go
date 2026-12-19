@@ -53,6 +53,44 @@ import (
 //
 // ```
 //
+// ### Write-only API key
+//
+// Write-only arguments are never stored in state and require Terraform 1.11 or
+// later. Increment `apiKeyWoVersion` to register the server again with a new
+// key.
+//
+// > **Note:** Moving an existing server from `apiKey` to `apiKeyWo`, or from
+// `oauthClientSecret` to `oauthClientSecretWo`, registers the server again,
+// because the API cannot update these secrets in place.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := digitalocean.NewActionGatewayMcpServer(ctx, "docs", &digitalocean.ActionGatewayMcpServerArgs{
+//				ServerRef:           pulumi.String("docs"),
+//				Endpoint:            pulumi.String("https://mcp.example.com/mcp"),
+//				CredentialRefSource: pulumi.String("secret"),
+//				ApiKeyWo:            pulumi.Any(docsMcpApiKey),
+//				ApiKeyWoVersion:     pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ### Per-user OAuth
 //
 // ```go
@@ -100,11 +138,12 @@ import (
 // $ pulumi import digitalocean:index/actionGatewayMcpServer:ActionGatewayMcpServer docs docs
 // ```
 //
-// The write-only arguments `apiKey`, `oauthClientId`, `oauthClientSecret`,
-// and `oauthTokenUrl` are not imported. Changing any of them registers the
-// server again, so after an import the next plan would replace a server whose
-// configuration sets them. To keep the imported server, ignore the ones your
-// configuration sets:
+// The API never returns `apiKey`, `oauthClientId`, `oauthClientSecret`, or
+// `oauthTokenUrl`, so they are not imported, and neither are
+// `apiKeyWoVersion` and `oauthClientSecretWoVersion`. Changing any of them
+// registers the server again, so after an import the next plan would replace a
+// server whose configuration sets them. To keep the imported server, ignore the
+// ones your configuration sets:
 //
 // ```go
 // package main
@@ -128,8 +167,10 @@ import (
 //
 // ```
 //
-// For a server with `credentialRefSource = "connection"`, ignore
-// `oauthClientId`, `oauthClientSecret`, and `oauthTokenUrl` instead.
+// With `apiKeyWo`, ignore `apiKeyWoVersion` instead. For a server with
+// `credentialRefSource = "connection"`, ignore `oauthClientId` and
+// `oauthTokenUrl`, plus either `oauthClientSecret` or, with
+// `oauthClientSecretWo`, `oauthClientSecretWoVersion`.
 // Terraform then ignores changes to those arguments until you remove them from
 // `ignoreChanges`, which registers the server again with the configured values.
 //
@@ -138,11 +179,16 @@ import (
 type ActionGatewayMcpServer struct {
 	pulumi.CustomResourceState
 
-	// For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credentialRef`.
+	// For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
 	ApiKey pulumi.StringPtrOutput `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+	ApiKeyWo pulumi.StringPtrOutput `pulumi:"apiKeyWo"`
+	// The version of `apiKeyWo`. Changing it registers the server again with the new key.
+	ApiKeyWoVersion pulumi.IntPtrOutput `pulumi:"apiKeyWoVersion"`
 	// When the server was registered.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey`.
+	// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
 	CredentialRef pulumi.StringOutput `pulumi:"credentialRef"`
 	// How requests to the server authenticate: `none` (the default), `secret`, or `connection`.
 	CredentialRefSource pulumi.StringOutput `pulumi:"credentialRefSource"`
@@ -162,8 +208,13 @@ type ActionGatewayMcpServer struct {
 	OauthAuthorizeUrl pulumi.StringPtrOutput `pulumi:"oauthAuthorizeUrl"`
 	// For `connection`: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually.
 	OauthClientId pulumi.StringPtrOutput `pulumi:"oauthClientId"`
-	// For `connection`: the client secret of your team's OAuth client. It is write-only.
+	// For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
 	OauthClientSecret pulumi.StringPtrOutput `pulumi:"oauthClientSecret"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
+	OauthClientSecretWo pulumi.StringPtrOutput `pulumi:"oauthClientSecretWo"`
+	// The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
+	OauthClientSecretWoVersion pulumi.IntPtrOutput `pulumi:"oauthClientSecretWoVersion"`
 	// For `connection`: the scopes to request from each user, 1 to 64 of them.
 	OauthScopes pulumi.StringArrayOutput `pulumi:"oauthScopes"`
 	// For `connection`: the OAuth token endpoint, under the same rules as `oauthAuthorizeUrl`.
@@ -202,12 +253,20 @@ func NewActionGatewayMcpServer(ctx *pulumi.Context,
 	if args.ApiKey != nil {
 		args.ApiKey = pulumi.ToSecret(args.ApiKey).(pulumi.StringPtrInput)
 	}
+	if args.ApiKeyWo != nil {
+		args.ApiKeyWo = pulumi.ToSecret(args.ApiKeyWo).(pulumi.StringPtrInput)
+	}
 	if args.OauthClientSecret != nil {
 		args.OauthClientSecret = pulumi.ToSecret(args.OauthClientSecret).(pulumi.StringPtrInput)
 	}
+	if args.OauthClientSecretWo != nil {
+		args.OauthClientSecretWo = pulumi.ToSecret(args.OauthClientSecretWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"apiKey",
+		"apiKeyWo",
 		"oauthClientSecret",
+		"oauthClientSecretWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -233,11 +292,16 @@ func GetActionGatewayMcpServer(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ActionGatewayMcpServer resources.
 type actionGatewayMcpServerState struct {
-	// For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credentialRef`.
+	// For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
 	ApiKey *string `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+	ApiKeyWo *string `pulumi:"apiKeyWo"`
+	// The version of `apiKeyWo`. Changing it registers the server again with the new key.
+	ApiKeyWoVersion *int `pulumi:"apiKeyWoVersion"`
 	// When the server was registered.
 	CreatedAt *string `pulumi:"createdAt"`
-	// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey`.
+	// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
 	CredentialRef *string `pulumi:"credentialRef"`
 	// How requests to the server authenticate: `none` (the default), `secret`, or `connection`.
 	CredentialRefSource *string `pulumi:"credentialRefSource"`
@@ -257,8 +321,13 @@ type actionGatewayMcpServerState struct {
 	OauthAuthorizeUrl *string `pulumi:"oauthAuthorizeUrl"`
 	// For `connection`: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually.
 	OauthClientId *string `pulumi:"oauthClientId"`
-	// For `connection`: the client secret of your team's OAuth client. It is write-only.
+	// For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
 	OauthClientSecret *string `pulumi:"oauthClientSecret"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
+	OauthClientSecretWo *string `pulumi:"oauthClientSecretWo"`
+	// The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
+	OauthClientSecretWoVersion *int `pulumi:"oauthClientSecretWoVersion"`
 	// For `connection`: the scopes to request from each user, 1 to 64 of them.
 	OauthScopes []string `pulumi:"oauthScopes"`
 	// For `connection`: the OAuth token endpoint, under the same rules as `oauthAuthorizeUrl`.
@@ -282,11 +351,16 @@ type actionGatewayMcpServerState struct {
 }
 
 type ActionGatewayMcpServerState struct {
-	// For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credentialRef`.
+	// For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
 	ApiKey pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+	ApiKeyWo pulumi.StringPtrInput
+	// The version of `apiKeyWo`. Changing it registers the server again with the new key.
+	ApiKeyWoVersion pulumi.IntPtrInput
 	// When the server was registered.
 	CreatedAt pulumi.StringPtrInput
-	// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey`.
+	// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
 	CredentialRef pulumi.StringPtrInput
 	// How requests to the server authenticate: `none` (the default), `secret`, or `connection`.
 	CredentialRefSource pulumi.StringPtrInput
@@ -306,8 +380,13 @@ type ActionGatewayMcpServerState struct {
 	OauthAuthorizeUrl pulumi.StringPtrInput
 	// For `connection`: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually.
 	OauthClientId pulumi.StringPtrInput
-	// For `connection`: the client secret of your team's OAuth client. It is write-only.
+	// For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
 	OauthClientSecret pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
+	OauthClientSecretWo pulumi.StringPtrInput
+	// The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
+	OauthClientSecretWoVersion pulumi.IntPtrInput
 	// For `connection`: the scopes to request from each user, 1 to 64 of them.
 	OauthScopes pulumi.StringArrayInput
 	// For `connection`: the OAuth token endpoint, under the same rules as `oauthAuthorizeUrl`.
@@ -341,9 +420,14 @@ func ActionGatewayMcpServerExists(ctx *pulumi.Context,
 }
 
 type actionGatewayMcpServerArgs struct {
-	// For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credentialRef`.
+	// For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
 	ApiKey *string `pulumi:"apiKey"`
-	// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey`.
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+	ApiKeyWo *string `pulumi:"apiKeyWo"`
+	// The version of `apiKeyWo`. Changing it registers the server again with the new key.
+	ApiKeyWoVersion *int `pulumi:"apiKeyWoVersion"`
+	// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
 	CredentialRef *string `pulumi:"credentialRef"`
 	// How requests to the server authenticate: `none` (the default), `secret`, or `connection`.
 	CredentialRefSource *string `pulumi:"credentialRefSource"`
@@ -359,8 +443,13 @@ type actionGatewayMcpServerArgs struct {
 	OauthAuthorizeUrl *string `pulumi:"oauthAuthorizeUrl"`
 	// For `connection`: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually.
 	OauthClientId *string `pulumi:"oauthClientId"`
-	// For `connection`: the client secret of your team's OAuth client. It is write-only.
+	// For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
 	OauthClientSecret *string `pulumi:"oauthClientSecret"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
+	OauthClientSecretWo *string `pulumi:"oauthClientSecretWo"`
+	// The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
+	OauthClientSecretWoVersion *int `pulumi:"oauthClientSecretWoVersion"`
 	// For `connection`: the scopes to request from each user, 1 to 64 of them.
 	OauthScopes []string `pulumi:"oauthScopes"`
 	// For `connection`: the OAuth token endpoint, under the same rules as `oauthAuthorizeUrl`.
@@ -375,9 +464,14 @@ type actionGatewayMcpServerArgs struct {
 
 // The set of arguments for constructing a ActionGatewayMcpServer resource.
 type ActionGatewayMcpServerArgs struct {
-	// For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credentialRef`.
+	// For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
 	ApiKey pulumi.StringPtrInput
-	// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey`.
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+	ApiKeyWo pulumi.StringPtrInput
+	// The version of `apiKeyWo`. Changing it registers the server again with the new key.
+	ApiKeyWoVersion pulumi.IntPtrInput
+	// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
 	CredentialRef pulumi.StringPtrInput
 	// How requests to the server authenticate: `none` (the default), `secret`, or `connection`.
 	CredentialRefSource pulumi.StringPtrInput
@@ -393,8 +487,13 @@ type ActionGatewayMcpServerArgs struct {
 	OauthAuthorizeUrl pulumi.StringPtrInput
 	// For `connection`: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually.
 	OauthClientId pulumi.StringPtrInput
-	// For `connection`: the client secret of your team's OAuth client. It is write-only.
+	// For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
 	OauthClientSecret pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
+	OauthClientSecretWo pulumi.StringPtrInput
+	// The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
+	OauthClientSecretWoVersion pulumi.IntPtrInput
 	// For `connection`: the scopes to request from each user, 1 to 64 of them.
 	OauthScopes pulumi.StringArrayInput
 	// For `connection`: the OAuth token endpoint, under the same rules as `oauthAuthorizeUrl`.
@@ -494,9 +593,20 @@ func (o ActionGatewayMcpServerOutput) ToActionGatewayMcpServerOutputWithContext(
 	return o
 }
 
-// For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credentialRef`.
+// For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
 func (o ActionGatewayMcpServerOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ActionGatewayMcpServer) pulumi.StringPtrOutput { return v.ApiKey }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+func (o ActionGatewayMcpServerOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ActionGatewayMcpServer) pulumi.StringPtrOutput { return v.ApiKeyWo }).(pulumi.StringPtrOutput)
+}
+
+// The version of `apiKeyWo`. Changing it registers the server again with the new key.
+func (o ActionGatewayMcpServerOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ActionGatewayMcpServer) pulumi.IntPtrOutput { return v.ApiKeyWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // When the server was registered.
@@ -504,7 +614,7 @@ func (o ActionGatewayMcpServerOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ActionGatewayMcpServer) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey`.
+// For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
 func (o ActionGatewayMcpServerOutput) CredentialRef() pulumi.StringOutput {
 	return o.ApplyT(func(v *ActionGatewayMcpServer) pulumi.StringOutput { return v.CredentialRef }).(pulumi.StringOutput)
 }
@@ -556,9 +666,20 @@ func (o ActionGatewayMcpServerOutput) OauthClientId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ActionGatewayMcpServer) pulumi.StringPtrOutput { return v.OauthClientId }).(pulumi.StringPtrOutput)
 }
 
-// For `connection`: the client secret of your team's OAuth client. It is write-only.
+// For `connection`: the client secret of your team's OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
 func (o ActionGatewayMcpServerOutput) OauthClientSecret() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ActionGatewayMcpServer) pulumi.StringPtrOutput { return v.OauthClientSecret }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
+func (o ActionGatewayMcpServerOutput) OauthClientSecretWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ActionGatewayMcpServer) pulumi.StringPtrOutput { return v.OauthClientSecretWo }).(pulumi.StringPtrOutput)
+}
+
+// The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
+func (o ActionGatewayMcpServerOutput) OauthClientSecretWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ActionGatewayMcpServer) pulumi.IntPtrOutput { return v.OauthClientSecretWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // For `connection`: the scopes to request from each user, 1 to 64 of them.

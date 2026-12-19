@@ -26,6 +26,22 @@ public class PartnerAttachment extends com.pulumi.resources.CustomResource {
         return this.bgp;
     }
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    @Export(name="bgpAuthKeyWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> bgpAuthKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Output<Optional<String>> bgpAuthKeyWo() {
+        return Codegen.optional(this.bgpAuthKeyWo);
+    }
+    /**
      * The children uuids of Partner Attachment
      * 
      */
@@ -205,6 +221,9 @@ public class PartnerAttachment extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .additionalSecretOutputs(List.of(
+                "bgpAuthKeyWo"
+            ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

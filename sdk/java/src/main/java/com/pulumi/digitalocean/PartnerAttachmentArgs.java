@@ -27,6 +27,23 @@ public final class PartnerAttachmentArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    @Import(name="bgpAuthKeyWo")
+    private @Nullable Output<String> bgpAuthKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Optional<Output<String>> bgpAuthKeyWo() {
+        return Optional.ofNullable(this.bgpAuthKeyWo);
+    }
+
+    /**
      * The connection bandwidth in Mbps
      * 
      */
@@ -135,6 +152,7 @@ public final class PartnerAttachmentArgs extends com.pulumi.resources.ResourceAr
 
     private PartnerAttachmentArgs(PartnerAttachmentArgs $) {
         this.bgp = $.bgp;
+        this.bgpAuthKeyWo = $.bgpAuthKeyWo;
         this.connectionBandwidthInMbps = $.connectionBandwidthInMbps;
         this.naasProvider = $.naasProvider;
         this.name = $.name;
@@ -169,6 +187,29 @@ public final class PartnerAttachmentArgs extends com.pulumi.resources.ResourceAr
 
         public Builder bgp(PartnerAttachmentBgpArgs bgp) {
             return bgp(Output.of(bgp));
+        }
+
+        /**
+         * @param bgpAuthKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder bgpAuthKeyWo(@Nullable Output<String> bgpAuthKeyWo) {
+            $.bgpAuthKeyWo = bgpAuthKeyWo;
+            return this;
+        }
+
+        /**
+         * @param bgpAuthKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder bgpAuthKeyWo(String bgpAuthKeyWo) {
+            return bgpAuthKeyWo(Output.of(bgpAuthKeyWo));
         }
 
         /**

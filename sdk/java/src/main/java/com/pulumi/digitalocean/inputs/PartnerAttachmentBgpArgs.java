@@ -16,9 +16,17 @@ public final class PartnerAttachmentBgpArgs extends com.pulumi.resources.Resourc
 
     public static final PartnerAttachmentBgpArgs Empty = new PartnerAttachmentBgpArgs();
 
+    /**
+     * The authentication key for the BGP session. This value is stored in state; use `bgpAuthKeyWo` to avoid that.
+     * 
+     */
     @Import(name="authKey")
     private @Nullable Output<String> authKey;
 
+    /**
+     * @return The authentication key for the BGP session. This value is stored in state; use `bgpAuthKeyWo` to avoid that.
+     * 
+     */
     public Optional<Output<String>> authKey() {
         return Optional.ofNullable(this.authKey);
     }
@@ -71,11 +79,23 @@ public final class PartnerAttachmentBgpArgs extends com.pulumi.resources.Resourc
             $ = new PartnerAttachmentBgpArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param authKey The authentication key for the BGP session. This value is stored in state; use `bgpAuthKeyWo` to avoid that.
+         * 
+         * @return builder
+         * 
+         */
         public Builder authKey(@Nullable Output<String> authKey) {
             $.authKey = authKey;
             return this;
         }
 
+        /**
+         * @param authKey The authentication key for the BGP session. This value is stored in state; use `bgpAuthKeyWo` to avoid that.
+         * 
+         * @return builder
+         * 
+         */
         public Builder authKey(String authKey) {
             return authKey(Output.of(authKey));
         }

@@ -91,6 +91,40 @@ import (
 //
 // ```
 //
+// To keep the source password out of state, use `passwordWo` and increment `passwordWoVersion` whenever the password changes:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := digitalocean.NewDatabaseOnlineMigration(ctx, "foobar", &digitalocean.DatabaseOnlineMigrationArgs{
+//				ClusterId: pulumi.Any(destination.Id),
+//				Source: &digitalocean.DatabaseOnlineMigrationSourceArgs{
+//					Host:              pulumi.Any(sourceHost),
+//					DbName:            pulumi.Any(sourceDbName),
+//					Port:              pulumi.Any(sourcePort),
+//					Username:          pulumi.Any(sourceUsername),
+//					PasswordWo:        pulumi.Any(sourcePassword),
+//					PasswordWoVersion: pulumi.Int(1),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // A MySQL database cluster's onlineMigration can be imported using the `id` the parent cluster, e.g.

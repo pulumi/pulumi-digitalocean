@@ -14,6 +14,10 @@ namespace Pulumi.DigitalOcean.Inputs
     {
         [Input("authKey")]
         private Input<string>? _authKey;
+
+        /// <summary>
+        /// The authentication key for the BGP session. This value is stored in state; use `BgpAuthKeyWo` to avoid that.
+        /// </summary>
         public Input<string>? AuthKey
         {
             get => _authKey;

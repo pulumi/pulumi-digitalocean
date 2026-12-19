@@ -8,6 +8,8 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class DatabaseOnlineMigrationSource {
@@ -22,10 +24,21 @@ public final class DatabaseOnlineMigrationSource {
      */
     private String host;
     /**
-     * @return A randomly generated password for the default user.
+     * @return The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `passwordWo` must be set.
      * 
      */
-    private String password;
+    private @Nullable String password;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `passwordWoVersion`.
+     * 
+     */
+    private @Nullable String passwordWo;
+    /**
+     * @return An integer version of `passwordWo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+     * 
+     */
+    private @Nullable Integer passwordWoVersion;
     /**
      * @return The port on which the database cluster is listening.
      * 
@@ -53,11 +66,26 @@ public final class DatabaseOnlineMigrationSource {
         return this.host;
     }
     /**
-     * @return A randomly generated password for the default user.
+     * @return The password for the source database user. This value is stored in the Terraform state. Exactly one of `password` or `passwordWo` must be set.
      * 
      */
-    public String password() {
-        return this.password;
+    public Optional<String> password() {
+        return Optional.ofNullable(this.password);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The password for the source database user as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `passwordWoVersion`.
+     * 
+     */
+    public Optional<String> passwordWo() {
+        return Optional.ofNullable(this.passwordWo);
+    }
+    /**
+     * @return An integer version of `passwordWo`. Terraform cannot detect changes to write-only values, so change this value to update the password.
+     * 
+     */
+    public Optional<Integer> passwordWoVersion() {
+        return Optional.ofNullable(this.passwordWoVersion);
     }
     /**
      * @return The port on which the database cluster is listening.
@@ -85,7 +113,9 @@ public final class DatabaseOnlineMigrationSource {
     public static final class Builder {
         private String dbName;
         private String host;
-        private String password;
+        private @Nullable String password;
+        private @Nullable String passwordWo;
+        private @Nullable Integer passwordWoVersion;
         private Integer port;
         private String username;
         public Builder() {}
@@ -94,6 +124,8 @@ public final class DatabaseOnlineMigrationSource {
     	      this.dbName = defaults.dbName;
     	      this.host = defaults.host;
     	      this.password = defaults.password;
+    	      this.passwordWo = defaults.passwordWo;
+    	      this.passwordWoVersion = defaults.passwordWoVersion;
     	      this.port = defaults.port;
     	      this.username = defaults.username;
         }
@@ -115,11 +147,21 @@ public final class DatabaseOnlineMigrationSource {
             return this;
         }
         @CustomType.Setter
-        public Builder password(String password) {
-            if (password == null) {
-              throw new MissingRequiredPropertyException("DatabaseOnlineMigrationSource", "password");
-            }
+        public Builder password(@Nullable String password) {
+
             this.password = password;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder passwordWo(@Nullable String passwordWo) {
+
+            this.passwordWo = passwordWo;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder passwordWoVersion(@Nullable Integer passwordWoVersion) {
+
+            this.passwordWoVersion = passwordWoVersion;
             return this;
         }
         @CustomType.Setter
@@ -143,6 +185,8 @@ public final class DatabaseOnlineMigrationSource {
             _resultValue.dbName = dbName;
             _resultValue.host = host;
             _resultValue.password = password;
+            _resultValue.passwordWo = passwordWo;
+            _resultValue.passwordWoVersion = passwordWoVersion;
             _resultValue.port = port;
             _resultValue.username = username;
             return _resultValue;

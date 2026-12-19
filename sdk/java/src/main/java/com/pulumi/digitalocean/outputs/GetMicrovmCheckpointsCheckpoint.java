@@ -24,6 +24,11 @@ public final class GetMicrovmCheckpointsCheckpoint {
      */
     private Integer diskBytes;
     /**
+     * @return Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+     * 
+     */
+    private String failureReason;
+    /**
      * @return The ID of the checkpoint.
      * 
      */
@@ -39,7 +44,7 @@ public final class GetMicrovmCheckpointsCheckpoint {
      */
     private String microvmId;
     /**
-     * @return The name of the MicroVM the checkpoint was captured from.
+     * @return The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      * 
      */
     private String microvmName;
@@ -48,6 +53,11 @@ public final class GetMicrovmCheckpointsCheckpoint {
      * 
      */
     private String name;
+    /**
+     * @return The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+     * 
+     */
+    private String ociRef;
     /**
      * @return The slug of the region the checkpoint is stored in.
      * 
@@ -80,6 +90,13 @@ public final class GetMicrovmCheckpointsCheckpoint {
         return this.diskBytes;
     }
     /**
+     * @return Why the checkpoint failed. Set only when `status` is `CHECKPOINT_FAILED`.
+     * 
+     */
+    public String failureReason() {
+        return this.failureReason;
+    }
+    /**
      * @return The ID of the checkpoint.
      * 
      */
@@ -101,7 +118,7 @@ public final class GetMicrovmCheckpointsCheckpoint {
         return this.microvmId;
     }
     /**
-     * @return The name of the MicroVM the checkpoint was captured from.
+     * @return The name of the MicroVM the checkpoint was captured from. Empty for a checkpoint prepared from an image.
      * 
      */
     public String microvmName() {
@@ -113,6 +130,13 @@ public final class GetMicrovmCheckpointsCheckpoint {
      */
     public String name() {
         return this.name;
+    }
+    /**
+     * @return The image the checkpoint was prepared from. Empty for a checkpoint captured from a MicroVM.
+     * 
+     */
+    public String ociRef() {
+        return this.ociRef;
     }
     /**
      * @return The slug of the region the checkpoint is stored in.
@@ -147,11 +171,13 @@ public final class GetMicrovmCheckpointsCheckpoint {
     public static final class Builder {
         private String createdAt;
         private Integer diskBytes;
+        private String failureReason;
         private String id;
         private Integer memoryBytes;
         private String microvmId;
         private String microvmName;
         private String name;
+        private String ociRef;
         private String region;
         private List<GetMicrovmCheckpointsCheckpointSize> sizes;
         private String status;
@@ -160,11 +186,13 @@ public final class GetMicrovmCheckpointsCheckpoint {
     	      Objects.requireNonNull(defaults);
     	      this.createdAt = defaults.createdAt;
     	      this.diskBytes = defaults.diskBytes;
+    	      this.failureReason = defaults.failureReason;
     	      this.id = defaults.id;
     	      this.memoryBytes = defaults.memoryBytes;
     	      this.microvmId = defaults.microvmId;
     	      this.microvmName = defaults.microvmName;
     	      this.name = defaults.name;
+    	      this.ociRef = defaults.ociRef;
     	      this.region = defaults.region;
     	      this.sizes = defaults.sizes;
     	      this.status = defaults.status;
@@ -184,6 +212,14 @@ public final class GetMicrovmCheckpointsCheckpoint {
               throw new MissingRequiredPropertyException("GetMicrovmCheckpointsCheckpoint", "diskBytes");
             }
             this.diskBytes = diskBytes;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder failureReason(String failureReason) {
+            if (failureReason == null) {
+              throw new MissingRequiredPropertyException("GetMicrovmCheckpointsCheckpoint", "failureReason");
+            }
+            this.failureReason = failureReason;
             return this;
         }
         @CustomType.Setter
@@ -227,6 +263,14 @@ public final class GetMicrovmCheckpointsCheckpoint {
             return this;
         }
         @CustomType.Setter
+        public Builder ociRef(String ociRef) {
+            if (ociRef == null) {
+              throw new MissingRequiredPropertyException("GetMicrovmCheckpointsCheckpoint", "ociRef");
+            }
+            this.ociRef = ociRef;
+            return this;
+        }
+        @CustomType.Setter
         public Builder region(String region) {
             if (region == null) {
               throw new MissingRequiredPropertyException("GetMicrovmCheckpointsCheckpoint", "region");
@@ -257,11 +301,13 @@ public final class GetMicrovmCheckpointsCheckpoint {
             final var _resultValue = new GetMicrovmCheckpointsCheckpoint();
             _resultValue.createdAt = createdAt;
             _resultValue.diskBytes = diskBytes;
+            _resultValue.failureReason = failureReason;
             _resultValue.id = id;
             _resultValue.memoryBytes = memoryBytes;
             _resultValue.microvmId = microvmId;
             _resultValue.microvmName = microvmName;
             _resultValue.name = name;
+            _resultValue.ociRef = ociRef;
             _resultValue.region = region;
             _resultValue.sizes = sizes;
             _resultValue.status = status;

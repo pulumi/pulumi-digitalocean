@@ -4,6 +4,7 @@
 package com.pulumi.digitalocean.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.util.Objects;
 import java.util.Optional;
@@ -15,7 +16,7 @@ public final class MicrovmCheckpointSize {
      * @return The number of vCPUs.
      * 
      */
-    private @Nullable Integer cpu;
+    private Integer cpu;
     /**
      * @return The size of the disk in GB.
      * 
@@ -25,15 +26,15 @@ public final class MicrovmCheckpointSize {
      * @return The amount of memory in MiB.
      * 
      */
-    private @Nullable Integer memory;
+    private Integer memory;
 
     private MicrovmCheckpointSize() {}
     /**
      * @return The number of vCPUs.
      * 
      */
-    public Optional<Integer> cpu() {
-        return Optional.ofNullable(this.cpu);
+    public Integer cpu() {
+        return this.cpu;
     }
     /**
      * @return The size of the disk in GB.
@@ -46,8 +47,8 @@ public final class MicrovmCheckpointSize {
      * @return The amount of memory in MiB.
      * 
      */
-    public Optional<Integer> memory() {
-        return Optional.ofNullable(this.memory);
+    public Integer memory() {
+        return this.memory;
     }
 
     public static Builder builder() {
@@ -59,9 +60,9 @@ public final class MicrovmCheckpointSize {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable Integer cpu;
+        private Integer cpu;
         private @Nullable Integer disk;
-        private @Nullable Integer memory;
+        private Integer memory;
         public Builder() {}
         public Builder(MicrovmCheckpointSize defaults) {
     	      Objects.requireNonNull(defaults);
@@ -71,8 +72,10 @@ public final class MicrovmCheckpointSize {
         }
 
         @CustomType.Setter
-        public Builder cpu(@Nullable Integer cpu) {
-
+        public Builder cpu(Integer cpu) {
+            if (cpu == null) {
+              throw new MissingRequiredPropertyException("MicrovmCheckpointSize", "cpu");
+            }
             this.cpu = cpu;
             return this;
         }
@@ -83,8 +86,10 @@ public final class MicrovmCheckpointSize {
             return this;
         }
         @CustomType.Setter
-        public Builder memory(@Nullable Integer memory) {
-
+        public Builder memory(Integer memory) {
+            if (memory == null) {
+              throw new MissingRequiredPropertyException("MicrovmCheckpointSize", "memory");
+            }
             this.memory = memory;
             return this;
         }

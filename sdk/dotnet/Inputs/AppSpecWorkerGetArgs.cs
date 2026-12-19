@@ -91,6 +91,12 @@ namespace Pulumi.DigitalOcean.Inputs
         public Input<Inputs.AppSpecWorkerImageGetArgs>? Image { get; set; }
 
         /// <summary>
+        /// Insights configuration for the component.
+        /// </summary>
+        [Input("insights")]
+        public Input<Inputs.AppSpecWorkerInsightsGetArgs>? Insights { get; set; }
+
+        /// <summary>
         /// The amount of instances that this component should be scaled to.
         /// </summary>
         [Input("instanceCount")]

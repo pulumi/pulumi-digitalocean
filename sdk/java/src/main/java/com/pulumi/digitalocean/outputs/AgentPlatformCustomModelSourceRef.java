@@ -27,10 +27,16 @@ public final class AgentPlatformCustomModelSourceRef {
      */
     private @Nullable String commitSha;
     /**
-     * @return HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+     * @return HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hfTokenWo to avoid that.
      * 
      */
     private @Nullable String hfToken;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    private @Nullable String hfTokenWo;
     /**
      * @return Key prefix inside the source bucket.
      * 
@@ -70,11 +76,19 @@ public final class AgentPlatformCustomModelSourceRef {
         return Optional.ofNullable(this.commitSha);
     }
     /**
-     * @return HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. Write-only.
+     * @return HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories. The API never returns it, but it is stored in state; use hfTokenWo to avoid that.
      * 
      */
     public Optional<String> hfToken() {
         return Optional.ofNullable(this.hfToken);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * HuggingFace token used to access ACCESS_TYPE_PRIVATE or ACCESS_TYPE_GATED repositories, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Optional<String> hfTokenWo() {
+        return Optional.ofNullable(this.hfTokenWo);
     }
     /**
      * @return Key prefix inside the source bucket.
@@ -111,6 +125,7 @@ public final class AgentPlatformCustomModelSourceRef {
         private @Nullable String bucket;
         private @Nullable String commitSha;
         private @Nullable String hfToken;
+        private @Nullable String hfTokenWo;
         private @Nullable String prefix;
         private @Nullable String region;
         private @Nullable String repoId;
@@ -121,6 +136,7 @@ public final class AgentPlatformCustomModelSourceRef {
     	      this.bucket = defaults.bucket;
     	      this.commitSha = defaults.commitSha;
     	      this.hfToken = defaults.hfToken;
+    	      this.hfTokenWo = defaults.hfTokenWo;
     	      this.prefix = defaults.prefix;
     	      this.region = defaults.region;
     	      this.repoId = defaults.repoId;
@@ -151,6 +167,12 @@ public final class AgentPlatformCustomModelSourceRef {
             return this;
         }
         @CustomType.Setter
+        public Builder hfTokenWo(@Nullable String hfTokenWo) {
+
+            this.hfTokenWo = hfTokenWo;
+            return this;
+        }
+        @CustomType.Setter
         public Builder prefix(@Nullable String prefix) {
 
             this.prefix = prefix;
@@ -174,6 +196,7 @@ public final class AgentPlatformCustomModelSourceRef {
             _resultValue.bucket = bucket;
             _resultValue.commitSha = commitSha;
             _resultValue.hfToken = hfToken;
+            _resultValue.hfTokenWo = hfTokenWo;
             _resultValue.prefix = prefix;
             _resultValue.region = region;
             _resultValue.repoId = repoId;

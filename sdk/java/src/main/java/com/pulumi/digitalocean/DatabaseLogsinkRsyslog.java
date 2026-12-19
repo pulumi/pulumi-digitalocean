@@ -171,6 +171,55 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * To keep the client key out of state, use `clientKeyWo` and increment `clientKeyWoVersion` whenever the key changes:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.digitalocean.DatabaseLogsinkRsyslog;
+ * import com.pulumi.digitalocean.DatabaseLogsinkRsyslogArgs;
+ * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.std.inputs.FileArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example_mtls_write_only = new DatabaseLogsinkRsyslog("example-mtls-write-only", DatabaseLogsinkRsyslogArgs.builder()
+ *             .clusterId(postgres_example.get("id"))
+ *             .name("rsyslog-mtls")
+ *             .server("secure-logs.example.com")
+ *             .port(6514)
+ *             .tls(true)
+ *             .caCert(StdFunctions.file(FileArgs.builder()
+ *                 .input("/path/to/ca.pem")
+ *                 .build()).result())
+ *             .clientCert(StdFunctions.file(FileArgs.builder()
+ *                 .input("/path/to/client.crt")
+ *                 .build()).result())
+ *             .clientKeyWo(StdFunctions.file(FileArgs.builder()
+ *                 .input("/path/to/client.key")
+ *                 .build()).result())
+ *             .clientKeyWoVersion(1)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ### Custom format configuration
  * 
  * <pre>
@@ -252,18 +301,48 @@ public class DatabaseLogsinkRsyslog extends com.pulumi.resources.CustomResource 
         return Codegen.optional(this.clientCert);
     }
     /**
-     * Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive.
+     * Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
      * 
      */
     @Export(name="clientKey", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> clientKey;
 
     /**
-     * @return Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive.
+     * @return Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
      * 
      */
     public Output<Optional<String>> clientKey() {
         return Codegen.optional(this.clientKey);
+    }
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
+     * 
+     */
+    @Export(name="clientKeyWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> clientKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
+     * 
+     */
+    public Output<Optional<String>> clientKeyWo() {
+        return Codegen.optional(this.clientKeyWo);
+    }
+    /**
+     * An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+     * 
+     */
+    @Export(name="clientKeyWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> clientKeyWoVersion;
+
+    /**
+     * @return An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+     * 
+     */
+    public Output<Optional<Integer>> clientKeyWoVersion() {
+        return Codegen.optional(this.clientKeyWoVersion);
     }
     /**
      * UUID of the source database cluster that will forward logs.
@@ -433,7 +512,8 @@ public class DatabaseLogsinkRsyslog extends com.pulumi.resources.CustomResource 
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
                 "caCert",
-                "clientKey"
+                "clientKey",
+                "clientKeyWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

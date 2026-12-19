@@ -19,14 +19,14 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
     public static final ActionGatewayMcpServerArgs Empty = new ActionGatewayMcpServerArgs();
 
     /**
-     * For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credentialRef`.
+     * For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
      * 
      */
     @Import(name="apiKey")
     private @Nullable Output<String> apiKey;
 
     /**
-     * @return For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credentialRef`.
+     * @return For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
      * 
      */
     public Optional<Output<String>> apiKey() {
@@ -34,14 +34,46 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey`.
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+     * 
+     */
+    @Import(name="apiKeyWo")
+    private @Nullable Output<String> apiKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> apiKeyWo() {
+        return Optional.ofNullable(this.apiKeyWo);
+    }
+
+    /**
+     * The version of `apiKeyWo`. Changing it registers the server again with the new key.
+     * 
+     */
+    @Import(name="apiKeyWoVersion")
+    private @Nullable Output<Integer> apiKeyWoVersion;
+
+    /**
+     * @return The version of `apiKeyWo`. Changing it registers the server again with the new key.
+     * 
+     */
+    public Optional<Output<Integer>> apiKeyWoVersion() {
+        return Optional.ofNullable(this.apiKeyWoVersion);
+    }
+
+    /**
+     * For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
      * 
      */
     @Import(name="credentialRef")
     private @Nullable Output<String> credentialRef;
 
     /**
-     * @return For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey`.
+     * @return For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
      * 
      */
     public Optional<Output<String>> credentialRef() {
@@ -154,18 +186,50 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * For `connection`: the client secret of your team&#39;s OAuth client. It is write-only.
+     * For `connection`: the client secret of your team&#39;s OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
      * 
      */
     @Import(name="oauthClientSecret")
     private @Nullable Output<String> oauthClientSecret;
 
     /**
-     * @return For `connection`: the client secret of your team&#39;s OAuth client. It is write-only.
+     * @return For `connection`: the client secret of your team&#39;s OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
      * 
      */
     public Optional<Output<String>> oauthClientSecret() {
         return Optional.ofNullable(this.oauthClientSecret);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
+     * 
+     */
+    @Import(name="oauthClientSecretWo")
+    private @Nullable Output<String> oauthClientSecretWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> oauthClientSecretWo() {
+        return Optional.ofNullable(this.oauthClientSecretWo);
+    }
+
+    /**
+     * The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
+     * 
+     */
+    @Import(name="oauthClientSecretWoVersion")
+    private @Nullable Output<Integer> oauthClientSecretWoVersion;
+
+    /**
+     * @return The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
+     * 
+     */
+    public Optional<Output<Integer>> oauthClientSecretWoVersion() {
+        return Optional.ofNullable(this.oauthClientSecretWoVersion);
     }
 
     /**
@@ -247,6 +311,8 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
 
     private ActionGatewayMcpServerArgs(ActionGatewayMcpServerArgs $) {
         this.apiKey = $.apiKey;
+        this.apiKeyWo = $.apiKeyWo;
+        this.apiKeyWoVersion = $.apiKeyWoVersion;
         this.credentialRef = $.credentialRef;
         this.credentialRefSource = $.credentialRefSource;
         this.description = $.description;
@@ -256,6 +322,8 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
         this.oauthAuthorizeUrl = $.oauthAuthorizeUrl;
         this.oauthClientId = $.oauthClientId;
         this.oauthClientSecret = $.oauthClientSecret;
+        this.oauthClientSecretWo = $.oauthClientSecretWo;
+        this.oauthClientSecretWoVersion = $.oauthClientSecretWoVersion;
         this.oauthScopes = $.oauthScopes;
         this.oauthTokenUrl = $.oauthTokenUrl;
         this.serverRef = $.serverRef;
@@ -282,7 +350,7 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param apiKey For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credentialRef`.
+         * @param apiKey For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
          * 
          * @return builder
          * 
@@ -293,7 +361,7 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param apiKey For `secret`: the key or token itself, sent in the `Authorization` header. It is write-only, so Terraform cannot detect changes made outside of Terraform. Conflicts with `credentialRef`.
+         * @param apiKey For `secret`: the key or token itself, sent in the `Authorization` header. The API never returns it, so Terraform cannot detect changes made outside of Terraform, but it is stored in state. Conflicts with `credentialRef` and `apiKeyWo`.
          * 
          * @return builder
          * 
@@ -303,7 +371,51 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param credentialRef For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey`.
+         * @param apiKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWo(@Nullable Output<String> apiKeyWo) {
+            $.apiKeyWo = apiKeyWo;
+            return this;
+        }
+
+        /**
+         * @param apiKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * For `secret`: the key or token, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWo(String apiKeyWo) {
+            return apiKeyWo(Output.of(apiKeyWo));
+        }
+
+        /**
+         * @param apiKeyWoVersion The version of `apiKeyWo`. Changing it registers the server again with the new key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWoVersion(@Nullable Output<Integer> apiKeyWoVersion) {
+            $.apiKeyWoVersion = apiKeyWoVersion;
+            return this;
+        }
+
+        /**
+         * @param apiKeyWoVersion The version of `apiKeyWo`. Changing it registers the server again with the new key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWoVersion(Integer apiKeyWoVersion) {
+            return apiKeyWoVersion(Output.of(apiKeyWoVersion));
+        }
+
+        /**
+         * @param credentialRef For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
          * 
          * @return builder
          * 
@@ -314,7 +426,7 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param credentialRef For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey`.
+         * @param credentialRef For `secret`: a reference to a secret your team stores with DigitalOcean. Conflicts with `apiKey` and `apiKeyWo`.
          * 
          * @return builder
          * 
@@ -481,7 +593,7 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param oauthClientSecret For `connection`: the client secret of your team&#39;s OAuth client. It is write-only.
+         * @param oauthClientSecret For `connection`: the client secret of your team&#39;s OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
          * 
          * @return builder
          * 
@@ -492,13 +604,57 @@ public final class ActionGatewayMcpServerArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param oauthClientSecret For `connection`: the client secret of your team&#39;s OAuth client. It is write-only.
+         * @param oauthClientSecret For `connection`: the client secret of your team&#39;s OAuth client. The API never returns it, but it is stored in state. Conflicts with `oauthClientSecretWo`.
          * 
          * @return builder
          * 
          */
         public Builder oauthClientSecret(String oauthClientSecret) {
             return oauthClientSecret(Output.of(oauthClientSecret));
+        }
+
+        /**
+         * @param oauthClientSecretWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthClientSecretWo(@Nullable Output<String> oauthClientSecretWo) {
+            $.oauthClientSecretWo = oauthClientSecretWo;
+            return this;
+        }
+
+        /**
+         * @param oauthClientSecretWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * For `connection`: the client secret, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `oauthClientSecretWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthClientSecretWo(String oauthClientSecretWo) {
+            return oauthClientSecretWo(Output.of(oauthClientSecretWo));
+        }
+
+        /**
+         * @param oauthClientSecretWoVersion The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthClientSecretWoVersion(@Nullable Output<Integer> oauthClientSecretWoVersion) {
+            $.oauthClientSecretWoVersion = oauthClientSecretWoVersion;
+            return this;
+        }
+
+        /**
+         * @param oauthClientSecretWoVersion The version of `oauthClientSecretWo`. Changing it registers the server again with the new secret.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthClientSecretWoVersion(Integer oauthClientSecretWoVersion) {
+            return oauthClientSecretWoVersion(Output.of(oauthClientSecretWoVersion));
         }
 
         /**

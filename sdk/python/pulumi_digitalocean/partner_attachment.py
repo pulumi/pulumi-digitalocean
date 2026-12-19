@@ -26,6 +26,7 @@ class PartnerAttachmentArgs:
                  region: pulumi.Input[_builtins.str],
                  vpc_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  bgp: pulumi.Input[Optional['PartnerAttachmentBgpArgs']] = None,
+                 bgp_auth_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  redundancy_zone: pulumi.Input[Optional[_builtins.str]] = None):
@@ -36,6 +37,8 @@ class PartnerAttachmentArgs:
         :param pulumi.Input[_builtins.str] naas_provider: The NaaS provider
         :param pulumi.Input[_builtins.str] region: The region where the Partner Attachment will be created
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_ids: The list of VPC IDs to attach the Partner Attachment to
+        :param pulumi.Input[_builtins.str] bgp_auth_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.str] name: The name of the Partner Attachment
         :param pulumi.Input[_builtins.str] parent_uuid: The UUID of the Parent Partner Attachment
         :param pulumi.Input[_builtins.str] redundancy_zone: The redundancy zone for the NaaS
@@ -46,6 +49,8 @@ class PartnerAttachmentArgs:
         pulumi.set(__self__, "vpc_ids", vpc_ids)
         if bgp is not None:
             pulumi.set(__self__, "bgp", bgp)
+        if bgp_auth_key_wo is not None:
+            pulumi.set(__self__, "bgp_auth_key_wo", bgp_auth_key_wo)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if parent_uuid is not None:
@@ -111,6 +116,19 @@ class PartnerAttachmentArgs:
         pulumi.set(self, "bgp", value)
 
     @_builtins.property
+    @pulumi.getter(name="bgpAuthKeyWo")
+    def bgp_auth_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "bgp_auth_key_wo")
+
+    @bgp_auth_key_wo.setter
+    def bgp_auth_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bgp_auth_key_wo", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -151,6 +169,7 @@ class PartnerAttachmentArgs:
 class _PartnerAttachmentState:
     def __init__(__self__, *,
                  bgp: pulumi.Input[Optional['PartnerAttachmentBgpArgs']] = None,
+                 bgp_auth_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  childrens: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  connection_bandwidth_in_mbps: pulumi.Input[Optional[_builtins.int]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -164,6 +183,8 @@ class _PartnerAttachmentState:
         """
         Input properties used for looking up and filtering PartnerAttachment resources.
 
+        :param pulumi.Input[_builtins.str] bgp_auth_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] childrens: The children uuids of Partner Attachment
         :param pulumi.Input[_builtins.int] connection_bandwidth_in_mbps: The connection bandwidth in Mbps
         :param pulumi.Input[_builtins.str] created_at: The date and time when the Partner Attachment was created
@@ -177,6 +198,8 @@ class _PartnerAttachmentState:
         """
         if bgp is not None:
             pulumi.set(__self__, "bgp", bgp)
+        if bgp_auth_key_wo is not None:
+            pulumi.set(__self__, "bgp_auth_key_wo", bgp_auth_key_wo)
         if childrens is not None:
             pulumi.set(__self__, "childrens", childrens)
         if connection_bandwidth_in_mbps is not None:
@@ -206,6 +229,19 @@ class _PartnerAttachmentState:
     @bgp.setter
     def bgp(self, value: pulumi.Input[Optional['PartnerAttachmentBgpArgs']]):
         pulumi.set(self, "bgp", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bgpAuthKeyWo")
+    def bgp_auth_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "bgp_auth_key_wo")
+
+    @bgp_auth_key_wo.setter
+    def bgp_auth_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bgp_auth_key_wo", value)
 
     @_builtins.property
     @pulumi.getter
@@ -335,6 +371,7 @@ class PartnerAttachment(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  bgp: pulumi.Input[Optional[Union['PartnerAttachmentBgpArgs', 'PartnerAttachmentBgpArgsDict', 'outputs.PartnerAttachmentBgp']]] = None,
+                 bgp_auth_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  connection_bandwidth_in_mbps: pulumi.Input[Optional[_builtins.int]] = None,
                  naas_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -348,6 +385,8 @@ class PartnerAttachment(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] bgp_auth_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.int] connection_bandwidth_in_mbps: The connection bandwidth in Mbps
         :param pulumi.Input[_builtins.str] naas_provider: The NaaS provider
         :param pulumi.Input[_builtins.str] name: The name of the Partner Attachment
@@ -381,6 +420,7 @@ class PartnerAttachment(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  bgp: pulumi.Input[Optional[Union['PartnerAttachmentBgpArgs', 'PartnerAttachmentBgpArgsDict', 'outputs.PartnerAttachmentBgp']]] = None,
+                 bgp_auth_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  connection_bandwidth_in_mbps: pulumi.Input[Optional[_builtins.int]] = None,
                  naas_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -398,6 +438,7 @@ class PartnerAttachment(pulumi.CustomResource):
             __props__ = PartnerAttachmentArgs.__new__(PartnerAttachmentArgs)
 
             __props__.__dict__["bgp"] = bgp
+            __props__.__dict__["bgp_auth_key_wo"] = None if bgp_auth_key_wo is None else pulumi.Output.secret(bgp_auth_key_wo)
             if connection_bandwidth_in_mbps is None and not opts.urn:
                 raise TypeError("Missing required property 'connection_bandwidth_in_mbps'")
             __props__.__dict__["connection_bandwidth_in_mbps"] = connection_bandwidth_in_mbps
@@ -416,6 +457,8 @@ class PartnerAttachment(pulumi.CustomResource):
             __props__.__dict__["childrens"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["state"] = None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["bgpAuthKeyWo"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(PartnerAttachment, __self__).__init__(
             'digitalocean:index/partnerAttachment:PartnerAttachment',
             resource_name,
@@ -427,6 +470,7 @@ class PartnerAttachment(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             bgp: pulumi.Input[Optional[Union['PartnerAttachmentBgpArgs', 'PartnerAttachmentBgpArgsDict', 'outputs.PartnerAttachmentBgp']]] = None,
+            bgp_auth_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
             childrens: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             connection_bandwidth_in_mbps: pulumi.Input[Optional[_builtins.int]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -444,6 +488,8 @@ class PartnerAttachment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] bgp_auth_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] childrens: The children uuids of Partner Attachment
         :param pulumi.Input[_builtins.int] connection_bandwidth_in_mbps: The connection bandwidth in Mbps
         :param pulumi.Input[_builtins.str] created_at: The date and time when the Partner Attachment was created
@@ -460,6 +506,7 @@ class PartnerAttachment(pulumi.CustomResource):
         __props__ = _PartnerAttachmentState.__new__(_PartnerAttachmentState)
 
         __props__.__dict__["bgp"] = bgp
+        __props__.__dict__["bgp_auth_key_wo"] = bgp_auth_key_wo
         __props__.__dict__["childrens"] = childrens
         __props__.__dict__["connection_bandwidth_in_mbps"] = connection_bandwidth_in_mbps
         __props__.__dict__["created_at"] = created_at
@@ -476,6 +523,7 @@ class PartnerAttachment(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             bgp: pulumi.Input[Optional[Union['PartnerAttachmentBgpArgs', 'PartnerAttachmentBgpArgsDict', 'outputs.PartnerAttachmentBgp']]] = None,
+            bgp_auth_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
             childrens: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             connection_bandwidth_in_mbps: pulumi.Input[Optional[_builtins.int]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -488,6 +536,7 @@ class PartnerAttachment(pulumi.CustomResource):
             vpc_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["bgp"] = bgp
+        __props__["bgpAuthKeyWo"] = bgp_auth_key_wo
         __props__["childrens"] = childrens
         __props__["connectionBandwidthInMbps"] = connection_bandwidth_in_mbps
         __props__["createdAt"] = created_at
@@ -504,6 +553,15 @@ class PartnerAttachment(pulumi.CustomResource):
     @pulumi.getter
     def bgp(self) -> pulumi.Output['outputs.PartnerAttachmentBgp']:
         return pulumi.get(self, "bgp")
+
+    @_builtins.property
+    @pulumi.getter(name="bgpAuthKeyWo")
+    def bgp_auth_key_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The authentication key for the BGP session as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "bgp_auth_key_wo")
 
     @_builtins.property
     @pulumi.getter

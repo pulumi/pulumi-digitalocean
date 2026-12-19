@@ -77,6 +77,32 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ### With a Write-Only HuggingFace Token
+ *
+ * To keep the token out of state, use `huggingFaceTokenWo` and increment `huggingFaceTokenWoVersion` whenever the token changes:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as digitalocean from "@pulumi/digitalocean";
+ *
+ * const gated = new digitalocean.DedicatedInference("gated", {
+ *     name: "my-gated-inference",
+ *     region: "atl1",
+ *     huggingFaceTokenWo: huggingFaceToken,
+ *     huggingFaceTokenWoVersion: 1,
+ *     modelDeployments: [{
+ *         modelSlug: "meta-llama/Llama-3.1-8B-Instruct",
+ *         modelProvider: "hugging_face",
+ *         providerModelId: "meta-llama/Llama-3.1-8B-Instruct",
+ *         accelerators: [{
+ *             acceleratorSlug: "gpu-mi300x1-192gb",
+ *             scale: 1,
+ *             type: "prefill_decode",
+ *         }],
+ *     }],
+ * });
+ * ```
+ *
  * ## Import
  *
  * Dedicated inference endpoints can be imported using their `id`, e.g.
@@ -133,9 +159,18 @@ export class DedicatedInference extends pulumi.CustomResource {
      */
     declare public readonly enablePublicEndpoint: pulumi.Output<boolean | undefined>;
     /**
-     * A HuggingFace token for accessing gated models.
+     * A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
      */
     declare public readonly huggingFaceToken: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+     */
+    declare public readonly huggingFaceTokenWo: pulumi.Output<string | undefined>;
+    /**
+     * An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+     */
+    declare public readonly huggingFaceTokenWoVersion: pulumi.Output<number | undefined>;
     /**
      * The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
      */
@@ -185,6 +220,8 @@ export class DedicatedInference extends pulumi.CustomResource {
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["enablePublicEndpoint"] = state?.enablePublicEndpoint;
             resourceInputs["huggingFaceToken"] = state?.huggingFaceToken;
+            resourceInputs["huggingFaceTokenWo"] = state?.huggingFaceTokenWo;
+            resourceInputs["huggingFaceTokenWoVersion"] = state?.huggingFaceTokenWoVersion;
             resourceInputs["modelDeployments"] = state?.modelDeployments;
             resourceInputs["name"] = state?.name;
             resourceInputs["privateEndpointFqdn"] = state?.privateEndpointFqdn;
@@ -203,6 +240,8 @@ export class DedicatedInference extends pulumi.CustomResource {
             }
             resourceInputs["enablePublicEndpoint"] = args?.enablePublicEndpoint;
             resourceInputs["huggingFaceToken"] = args?.huggingFaceToken ? pulumi.secret(args.huggingFaceToken) : undefined;
+            resourceInputs["huggingFaceTokenWo"] = args?.huggingFaceTokenWo ? pulumi.secret(args.huggingFaceTokenWo) : undefined;
+            resourceInputs["huggingFaceTokenWoVersion"] = args?.huggingFaceTokenWoVersion;
             resourceInputs["modelDeployments"] = args?.modelDeployments;
             resourceInputs["name"] = args?.name;
             resourceInputs["region"] = args?.region;
@@ -214,7 +253,7 @@ export class DedicatedInference extends pulumi.CustomResource {
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["huggingFaceToken"] };
+        const secretOpts = { additionalSecretOutputs: ["huggingFaceToken", "huggingFaceTokenWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(DedicatedInference.__pulumiType, name, resourceInputs, opts);
     }
@@ -233,9 +272,18 @@ export interface DedicatedInferenceState {
      */
     enablePublicEndpoint?: pulumi.Input<boolean | undefined>;
     /**
-     * A HuggingFace token for accessing gated models.
+     * A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
      */
     huggingFaceToken?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+     */
+    huggingFaceTokenWo?: pulumi.Input<string | undefined>;
+    /**
+     * An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+     */
+    huggingFaceTokenWoVersion?: pulumi.Input<number | undefined>;
     /**
      * The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
      */
@@ -279,9 +327,18 @@ export interface DedicatedInferenceArgs {
      */
     enablePublicEndpoint?: pulumi.Input<boolean | undefined>;
     /**
-     * A HuggingFace token for accessing gated models.
+     * A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
      */
     huggingFaceToken?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+     */
+    huggingFaceTokenWo?: pulumi.Input<string | undefined>;
+    /**
+     * An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+     */
+    huggingFaceTokenWoVersion?: pulumi.Input<number | undefined>;
     /**
      * The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
      */

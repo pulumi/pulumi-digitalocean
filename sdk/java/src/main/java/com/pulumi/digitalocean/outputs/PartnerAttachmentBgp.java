@@ -12,12 +12,20 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class PartnerAttachmentBgp {
+    /**
+     * @return The authentication key for the BGP session. This value is stored in state; use `bgpAuthKeyWo` to avoid that.
+     * 
+     */
     private @Nullable String authKey;
     private @Nullable String localRouterIp;
     private @Nullable Integer peerRouterAsn;
     private @Nullable String peerRouterIp;
 
     private PartnerAttachmentBgp() {}
+    /**
+     * @return The authentication key for the BGP session. This value is stored in state; use `bgpAuthKeyWo` to avoid that.
+     * 
+     */
     public Optional<String> authKey() {
         return Optional.ofNullable(this.authKey);
     }
