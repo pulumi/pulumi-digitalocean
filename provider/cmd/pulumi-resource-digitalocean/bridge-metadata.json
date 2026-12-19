@@ -635,6 +635,16 @@
                                                     }
                                                 }
                                             },
+                                            "insights": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "logs": {
+                                                            "maxItemsOne": true
+                                                        }
+                                                    }
+                                                }
+                                            },
                                             "log_destination": {
                                                 "maxItemsOne": false,
                                                 "elem": {
@@ -754,6 +764,16 @@
                                                     "fields": {
                                                         "deploy_on_push": {
                                                             "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "insights": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "logs": {
+                                                            "maxItemsOne": true
                                                         }
                                                     }
                                                 }
@@ -908,6 +928,16 @@
                                                     "fields": {
                                                         "deploy_on_push": {
                                                             "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "insights": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "logs": {
+                                                            "maxItemsOne": true
                                                         }
                                                     }
                                                 }
@@ -1518,6 +1548,16 @@
                 "fields": {
                     "size": {
                         "maxItemsOne": false
+                    },
+                    "source": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "registry_credential": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -3086,6 +3126,16 @@
                                                     }
                                                 }
                                             },
+                                            "insights": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "logs": {
+                                                            "maxItemsOne": true
+                                                        }
+                                                    }
+                                                }
+                                            },
                                             "log_destination": {
                                                 "maxItemsOne": false,
                                                 "elem": {
@@ -3205,6 +3255,16 @@
                                                     "fields": {
                                                         "deploy_on_push": {
                                                             "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "insights": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "logs": {
+                                                            "maxItemsOne": true
                                                         }
                                                     }
                                                 }
@@ -3359,6 +3419,16 @@
                                                     "fields": {
                                                         "deploy_on_push": {
                                                             "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "insights": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "logs": {
+                                                            "maxItemsOne": true
                                                         }
                                                     }
                                                 }
@@ -4502,6 +4572,11 @@
             "digitalocean_kubernetes_cluster": {
                 "maxItemsOneOverrides": {
                     "sso": false
+                }
+            },
+            "digitalocean_microvm_checkpoint": {
+                "maxItemsOneOverrides": {
+                    "size": false
                 }
             },
             "digitalocean_vpc_nat_gateway": {
