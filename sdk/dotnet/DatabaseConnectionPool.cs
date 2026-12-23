@@ -119,6 +119,12 @@ namespace Pulumi.DigitalOcean
         public Output<int> Size { get; private set; } = null!;
 
         /// <summary>
+        /// When `True`, `Password`, `Uri`, and `PrivateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Output("skipCredentials")]
+        public Output<bool?> SkipCredentials { get; private set; } = null!;
+
+        /// <summary>
         /// The full URI for connecting to the database connection pool.
         /// </summary>
         [Output("uri")]
@@ -213,6 +219,12 @@ namespace Pulumi.DigitalOcean
         public Input<int> Size { get; set; } = null!;
 
         /// <summary>
+        /// When `True`, `Password`, `Uri`, and `PrivateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Input("skipCredentials")]
+        public Input<bool>? SkipCredentials { get; set; }
+
+        /// <summary>
         /// The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
         /// </summary>
         [Input("user")]
@@ -305,6 +317,12 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         [Input("size")]
         public Input<int>? Size { get; set; }
+
+        /// <summary>
+        /// When `True`, `Password`, `Uri`, and `PrivateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Input("skipCredentials")]
+        public Input<bool>? SkipCredentials { get; set; }
 
         [Input("uri")]
         private Input<string>? _uri;

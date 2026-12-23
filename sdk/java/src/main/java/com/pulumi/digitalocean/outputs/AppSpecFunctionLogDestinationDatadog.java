@@ -4,7 +4,7 @@
 package com.pulumi.digitalocean.outputs;
 
 import com.pulumi.core.annotations.CustomType;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -13,10 +13,21 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AppSpecFunctionLogDestinationDatadog {
     /**
-     * @return Datadog API key.
+     * @return Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
      * 
      */
-    private String apiKey;
+    private @Nullable String apiKey;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+     * 
+     */
+    private @Nullable String apiKeyWo;
+    /**
+     * @return An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    private @Nullable Integer apiKeyWoVersion;
     /**
      * @return Datadog HTTP log intake endpoint.
      * 
@@ -25,11 +36,26 @@ public final class AppSpecFunctionLogDestinationDatadog {
 
     private AppSpecFunctionLogDestinationDatadog() {}
     /**
-     * @return Datadog API key.
+     * @return Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
      * 
      */
-    public String apiKey() {
-        return this.apiKey;
+    public Optional<String> apiKey() {
+        return Optional.ofNullable(this.apiKey);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+     * 
+     */
+    public Optional<String> apiKeyWo() {
+        return Optional.ofNullable(this.apiKeyWo);
+    }
+    /**
+     * @return An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    public Optional<Integer> apiKeyWoVersion() {
+        return Optional.ofNullable(this.apiKeyWoVersion);
     }
     /**
      * @return Datadog HTTP log intake endpoint.
@@ -48,21 +74,35 @@ public final class AppSpecFunctionLogDestinationDatadog {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String apiKey;
+        private @Nullable String apiKey;
+        private @Nullable String apiKeyWo;
+        private @Nullable Integer apiKeyWoVersion;
         private @Nullable String endpoint;
         public Builder() {}
         public Builder(AppSpecFunctionLogDestinationDatadog defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.apiKey = defaults.apiKey;
+    	      this.apiKeyWo = defaults.apiKeyWo;
+    	      this.apiKeyWoVersion = defaults.apiKeyWoVersion;
     	      this.endpoint = defaults.endpoint;
         }
 
         @CustomType.Setter
-        public Builder apiKey(String apiKey) {
-            if (apiKey == null) {
-              throw new MissingRequiredPropertyException("AppSpecFunctionLogDestinationDatadog", "apiKey");
-            }
+        public Builder apiKey(@Nullable String apiKey) {
+
             this.apiKey = apiKey;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder apiKeyWo(@Nullable String apiKeyWo) {
+
+            this.apiKeyWo = apiKeyWo;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder apiKeyWoVersion(@Nullable Integer apiKeyWoVersion) {
+
+            this.apiKeyWoVersion = apiKeyWoVersion;
             return this;
         }
         @CustomType.Setter
@@ -74,6 +114,8 @@ public final class AppSpecFunctionLogDestinationDatadog {
         public AppSpecFunctionLogDestinationDatadog build() {
             final var _resultValue = new AppSpecFunctionLogDestinationDatadog();
             _resultValue.apiKey = apiKey;
+            _resultValue.apiKeyWo = apiKeyWo;
+            _resultValue.apiKeyWoVersion = apiKeyWoVersion;
             _resultValue.endpoint = endpoint;
             return _resultValue;
         }

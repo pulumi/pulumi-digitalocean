@@ -13,6 +13,7 @@ import com.pulumi.digitalocean.inputs.DatabaseClusterState;
 import com.pulumi.digitalocean.outputs.DatabaseClusterBackupRestore;
 import com.pulumi.digitalocean.outputs.DatabaseClusterMaintenanceWindow;
 import com.pulumi.digitalocean.outputs.DatabaseClusterStorageAutoscale;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -556,6 +557,20 @@ public class DatabaseCluster extends com.pulumi.resources.CustomResource {
      */
     public Output<String> size() {
         return this.size;
+    }
+    /**
+     * When true, passwords and connection URIs are not stored in state.
+     * 
+     */
+    @Export(name="skipCredentials", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> skipCredentials;
+
+    /**
+     * @return When true, passwords and connection URIs are not stored in state.
+     * 
+     */
+    public Output<Optional<Boolean>> skipCredentials() {
+        return Codegen.optional(this.skipCredentials);
     }
     /**
      * A comma separated string specifying the  SQL modes for a MySQL cluster.

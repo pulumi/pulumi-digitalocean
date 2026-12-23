@@ -333,7 +333,7 @@ namespace Pulumi.DigitalOcean
         public Output<bool?> IsolatedWorkers { get; private set; } = null!;
 
         /// <summary>
-        /// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `True`. These values are stored in the Terraform state. The [`DigitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `KubeConfig` in state:
+        /// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `SkipKubeConfig` is `True`, and empty when `sso.required` is `True`:
         /// </summary>
         [Output("kubeConfigs")]
         public Output<ImmutableArray<Outputs.KubernetesClusterKubeConfig>> KubeConfigs { get; private set; } = null!;
@@ -421,6 +421,12 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         [Output("serviceSubnet")]
         public Output<string> ServiceSubnet { get; private set; } = null!;
+
+        /// <summary>
+        /// When `True`, `KubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Output("skipKubeConfig")]
+        public Output<bool?> SkipKubeConfig { get; private set; } = null!;
 
         /// <summary>
         /// Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
@@ -688,6 +694,12 @@ namespace Pulumi.DigitalOcean
         [Input("serviceSubnet")]
         public Input<string>? ServiceSubnet { get; set; }
 
+        /// <summary>
+        /// When `True`, `KubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Input("skipKubeConfig")]
+        public Input<bool>? SkipKubeConfig { get; set; }
+
         [Input("ssos")]
         private InputList<Inputs.KubernetesClusterSsoArgs>? _ssos;
 
@@ -856,7 +868,7 @@ namespace Pulumi.DigitalOcean
         private InputList<Inputs.KubernetesClusterKubeConfigGetArgs>? _kubeConfigs;
 
         /// <summary>
-        /// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `True`. These values are stored in the Terraform state. The [`DigitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `KubeConfig` in state:
+        /// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `SkipKubeConfig` is `True`, and empty when `sso.required` is `True`:
         /// </summary>
         public InputList<Inputs.KubernetesClusterKubeConfigGetArgs> KubeConfigs
         {
@@ -951,6 +963,12 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         [Input("serviceSubnet")]
         public Input<string>? ServiceSubnet { get; set; }
+
+        /// <summary>
+        /// When `True`, `KubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Input("skipKubeConfig")]
+        public Input<bool>? SkipKubeConfig { get; set; }
 
         [Input("ssos")]
         private InputList<Inputs.KubernetesClusterSsoGetArgs>? _ssos;

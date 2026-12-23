@@ -27,7 +27,7 @@ class GetMicrovmResult:
     """
     A collection of values returned by getMicrovm.
     """
-    def __init__(__self__, auto_pauses=None, auto_resume=None, created_at=None, current_state=None, egress_policies=None, environment=None, failure_reason=None, http_port=None, http_protocol=None, id=None, ingress_enabled=None, name=None, networking=None, ports=None, region=None, sizes=None, sources=None, state=None, tags=None, urls=None, urn=None, vpc_uuid=None):
+    def __init__(__self__, auto_pauses=None, auto_resume=None, created_at=None, current_state=None, egress_policies=None, environment=None, failure_reason=None, http_port=None, http_protocol=None, id=None, ingress_enabled=None, name=None, networking=None, ports=None, privileged=None, region=None, sizes=None, sources=None, state=None, tags=None, urls=None, urn=None, vpc_uuid=None):
         if auto_pauses and not isinstance(auto_pauses, list):
             raise TypeError("Expected argument 'auto_pauses' to be a list")
         pulumi.set(__self__, "auto_pauses", auto_pauses)
@@ -70,6 +70,9 @@ class GetMicrovmResult:
         if ports and not isinstance(ports, list):
             raise TypeError("Expected argument 'ports' to be a list")
         pulumi.set(__self__, "ports", ports)
+        if privileged and not isinstance(privileged, bool):
+            raise TypeError("Expected argument 'privileged' to be a bool")
+        pulumi.set(__self__, "privileged", privileged)
         if region and not isinstance(region, str):
             raise TypeError("Expected argument 'region' to be a str")
         pulumi.set(__self__, "region", region)
@@ -200,6 +203,14 @@ class GetMicrovmResult:
 
     @_builtins.property
     @pulumi.getter
+    def privileged(self) -> _builtins.bool:
+        """
+        Whether the workload runs under the privileged profile.
+        """
+        return pulumi.get(self, "privileged")
+
+    @_builtins.property
+    @pulumi.getter
     def region(self) -> _builtins.str:
         """
         The slug of the region the MicroVM is in.
@@ -277,6 +288,7 @@ class AwaitableGetMicrovmResult(GetMicrovmResult):
             name=self.name,
             networking=self.networking,
             ports=self.ports,
+            privileged=self.privileged,
             region=self.region,
             sizes=self.sizes,
             sources=self.sources,
@@ -345,6 +357,7 @@ def get_microvm(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         networking=pulumi.get(__ret__, 'networking'),
         ports=pulumi.get(__ret__, 'ports'),
+        privileged=pulumi.get(__ret__, 'privileged'),
         region=pulumi.get(__ret__, 'region'),
         sizes=pulumi.get(__ret__, 'sizes'),
         sources=pulumi.get(__ret__, 'sources'),
@@ -410,6 +423,7 @@ def get_microvm_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = Non
         name=pulumi.get(__response__, 'name'),
         networking=pulumi.get(__response__, 'networking'),
         ports=pulumi.get(__response__, 'ports'),
+        privileged=pulumi.get(__response__, 'privileged'),
         region=pulumi.get(__response__, 'region'),
         sizes=pulumi.get(__response__, 'sizes'),
         sources=pulumi.get(__response__, 'sources'),

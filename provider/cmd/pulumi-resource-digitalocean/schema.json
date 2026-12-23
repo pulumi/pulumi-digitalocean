@@ -2903,29 +2903,41 @@
             "properties": {
                 "apiKey": {
                     "type": "string",
-                    "description": "Datadog API key.\n"
+                    "description": "Datadog API key. Stored in the Terraform state; use \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e to avoid that. One of \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e is required.\n"
+                },
+                "apiKeyWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nDatadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`apiKeyWoVersion`\" pulumi-lang-dotnet=\"`ApiKeyWoVersion`\" pulumi-lang-go=\"`apiKeyWoVersion`\" pulumi-lang-python=\"`api_key_wo_version`\" pulumi-lang-yaml=\"`apiKeyWoVersion`\" pulumi-lang-java=\"`apiKeyWoVersion`\" pulumi-lang-hcl=\"`api_key_wo_version`\"\u003e`apiKeyWoVersion`\u003c/span\u003e. Conflicts with \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "apiKeyWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
                 },
                 "endpoint": {
                     "type": "string",
                     "description": "Datadog HTTP log intake endpoint.\n"
                 }
             },
-            "type": "object",
-            "required": [
-                "apiKey"
-            ]
+            "type": "object"
         },
         "digitalocean:index/AppSpecFunctionLogDestinationLogtail:AppSpecFunctionLogDestinationLogtail": {
             "properties": {
                 "token": {
                     "type": "string",
-                    "description": "Logtail token.\n"
+                    "description": "Logtail token. Stored in the Terraform state; use \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e to avoid that. One of \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e is required.\n"
+                },
+                "tokenWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nLogtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`tokenWoVersion`\" pulumi-lang-dotnet=\"`TokenWoVersion`\" pulumi-lang-go=\"`tokenWoVersion`\" pulumi-lang-python=\"`token_wo_version`\" pulumi-lang-yaml=\"`tokenWoVersion`\" pulumi-lang-java=\"`tokenWoVersion`\" pulumi-lang-hcl=\"`token_wo_version`\"\u003e`tokenWoVersion`\u003c/span\u003e. Conflicts with \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "tokenWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
                 }
             },
-            "type": "object",
-            "required": [
-                "token"
-            ]
+            "type": "object"
         },
         "digitalocean:index/AppSpecFunctionLogDestinationOpenSearch:AppSpecFunctionLogDestinationOpenSearch": {
             "properties": {
@@ -2955,8 +2967,17 @@
             "properties": {
                 "password": {
                     "type": "string",
-                    "description": "Password for basic authentication.\n",
+                    "description": "Password for basic authentication. This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`passwordWo`\" pulumi-lang-dotnet=\"`PasswordWo`\" pulumi-lang-go=\"`passwordWo`\" pulumi-lang-python=\"`password_wo`\" pulumi-lang-yaml=\"`passwordWo`\" pulumi-lang-java=\"`passwordWo`\" pulumi-lang-hcl=\"`password_wo`\"\u003e`passwordWo`\u003c/span\u003e to avoid that.\n",
                     "secret": true
+                },
+                "passwordWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nPassword for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.\n",
+                    "secret": true
+                },
+                "passwordWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`passwordWo`\" pulumi-lang-dotnet=\"`PasswordWo`\" pulumi-lang-go=\"`passwordWo`\" pulumi-lang-python=\"`password_wo`\" pulumi-lang-yaml=\"`passwordWo`\" pulumi-lang-java=\"`passwordWo`\" pulumi-lang-hcl=\"`password_wo`\"\u003e`passwordWo`\u003c/span\u003e. Required with it; change this value to send a new value.\n"
                 },
                 "user": {
                     "type": "string",
@@ -3533,29 +3554,41 @@
             "properties": {
                 "apiKey": {
                     "type": "string",
-                    "description": "Datadog API key.\n"
+                    "description": "Datadog API key. Stored in the Terraform state; use \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e to avoid that. One of \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e is required.\n"
+                },
+                "apiKeyWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nDatadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`apiKeyWoVersion`\" pulumi-lang-dotnet=\"`ApiKeyWoVersion`\" pulumi-lang-go=\"`apiKeyWoVersion`\" pulumi-lang-python=\"`api_key_wo_version`\" pulumi-lang-yaml=\"`apiKeyWoVersion`\" pulumi-lang-java=\"`apiKeyWoVersion`\" pulumi-lang-hcl=\"`api_key_wo_version`\"\u003e`apiKeyWoVersion`\u003c/span\u003e. Conflicts with \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "apiKeyWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
                 },
                 "endpoint": {
                     "type": "string",
                     "description": "Datadog HTTP log intake endpoint.\n"
                 }
             },
-            "type": "object",
-            "required": [
-                "apiKey"
-            ]
+            "type": "object"
         },
         "digitalocean:index/AppSpecJobLogDestinationLogtail:AppSpecJobLogDestinationLogtail": {
             "properties": {
                 "token": {
                     "type": "string",
-                    "description": "Logtail token.\n"
+                    "description": "Logtail token. Stored in the Terraform state; use \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e to avoid that. One of \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e is required.\n"
+                },
+                "tokenWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nLogtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`tokenWoVersion`\" pulumi-lang-dotnet=\"`TokenWoVersion`\" pulumi-lang-go=\"`tokenWoVersion`\" pulumi-lang-python=\"`token_wo_version`\" pulumi-lang-yaml=\"`tokenWoVersion`\" pulumi-lang-java=\"`tokenWoVersion`\" pulumi-lang-hcl=\"`token_wo_version`\"\u003e`tokenWoVersion`\u003c/span\u003e. Conflicts with \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "tokenWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
                 }
             },
-            "type": "object",
-            "required": [
-                "token"
-            ]
+            "type": "object"
         },
         "digitalocean:index/AppSpecJobLogDestinationOpenSearch:AppSpecJobLogDestinationOpenSearch": {
             "properties": {
@@ -3585,8 +3618,17 @@
             "properties": {
                 "password": {
                     "type": "string",
-                    "description": "Password for basic authentication.\n",
+                    "description": "Password for basic authentication. This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`passwordWo`\" pulumi-lang-dotnet=\"`PasswordWo`\" pulumi-lang-go=\"`passwordWo`\" pulumi-lang-python=\"`password_wo`\" pulumi-lang-yaml=\"`passwordWo`\" pulumi-lang-java=\"`passwordWo`\" pulumi-lang-hcl=\"`password_wo`\"\u003e`passwordWo`\u003c/span\u003e to avoid that.\n",
                     "secret": true
+                },
+                "passwordWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nPassword for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.\n",
+                    "secret": true
+                },
+                "passwordWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`passwordWo`\" pulumi-lang-dotnet=\"`PasswordWo`\" pulumi-lang-go=\"`passwordWo`\" pulumi-lang-python=\"`password_wo`\" pulumi-lang-yaml=\"`passwordWo`\" pulumi-lang-java=\"`passwordWo`\" pulumi-lang-hcl=\"`password_wo`\"\u003e`passwordWo`\u003c/span\u003e. Required with it; change this value to send a new value.\n"
                 },
                 "user": {
                     "type": "string",
@@ -4206,29 +4248,41 @@
             "properties": {
                 "apiKey": {
                     "type": "string",
-                    "description": "Datadog API key.\n"
+                    "description": "Datadog API key. Stored in the Terraform state; use \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e to avoid that. One of \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e is required.\n"
+                },
+                "apiKeyWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nDatadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`apiKeyWoVersion`\" pulumi-lang-dotnet=\"`ApiKeyWoVersion`\" pulumi-lang-go=\"`apiKeyWoVersion`\" pulumi-lang-python=\"`api_key_wo_version`\" pulumi-lang-yaml=\"`apiKeyWoVersion`\" pulumi-lang-java=\"`apiKeyWoVersion`\" pulumi-lang-hcl=\"`api_key_wo_version`\"\u003e`apiKeyWoVersion`\u003c/span\u003e. Conflicts with \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "apiKeyWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
                 },
                 "endpoint": {
                     "type": "string",
                     "description": "Datadog HTTP log intake endpoint.\n"
                 }
             },
-            "type": "object",
-            "required": [
-                "apiKey"
-            ]
+            "type": "object"
         },
         "digitalocean:index/AppSpecServiceLogDestinationLogtail:AppSpecServiceLogDestinationLogtail": {
             "properties": {
                 "token": {
                     "type": "string",
-                    "description": "Logtail token.\n"
+                    "description": "Logtail token. Stored in the Terraform state; use \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e to avoid that. One of \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e is required.\n"
+                },
+                "tokenWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nLogtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`tokenWoVersion`\" pulumi-lang-dotnet=\"`TokenWoVersion`\" pulumi-lang-go=\"`tokenWoVersion`\" pulumi-lang-python=\"`token_wo_version`\" pulumi-lang-yaml=\"`tokenWoVersion`\" pulumi-lang-java=\"`tokenWoVersion`\" pulumi-lang-hcl=\"`token_wo_version`\"\u003e`tokenWoVersion`\u003c/span\u003e. Conflicts with \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "tokenWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
                 }
             },
-            "type": "object",
-            "required": [
-                "token"
-            ]
+            "type": "object"
         },
         "digitalocean:index/AppSpecServiceLogDestinationOpenSearch:AppSpecServiceLogDestinationOpenSearch": {
             "properties": {
@@ -4258,8 +4312,17 @@
             "properties": {
                 "password": {
                     "type": "string",
-                    "description": "Password for basic authentication.\n",
+                    "description": "Password for basic authentication. This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`passwordWo`\" pulumi-lang-dotnet=\"`PasswordWo`\" pulumi-lang-go=\"`passwordWo`\" pulumi-lang-python=\"`password_wo`\" pulumi-lang-yaml=\"`passwordWo`\" pulumi-lang-java=\"`passwordWo`\" pulumi-lang-hcl=\"`password_wo`\"\u003e`passwordWo`\u003c/span\u003e to avoid that.\n",
                     "secret": true
+                },
+                "passwordWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nPassword for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.\n",
+                    "secret": true
+                },
+                "passwordWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`passwordWo`\" pulumi-lang-dotnet=\"`PasswordWo`\" pulumi-lang-go=\"`passwordWo`\" pulumi-lang-python=\"`password_wo`\" pulumi-lang-yaml=\"`passwordWo`\" pulumi-lang-java=\"`passwordWo`\" pulumi-lang-hcl=\"`password_wo`\"\u003e`passwordWo`\u003c/span\u003e. Required with it; change this value to send a new value.\n"
                 },
                 "user": {
                     "type": "string",
@@ -5014,29 +5077,41 @@
             "properties": {
                 "apiKey": {
                     "type": "string",
-                    "description": "Datadog API key.\n"
+                    "description": "Datadog API key. Stored in the Terraform state; use \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e to avoid that. One of \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e is required.\n"
+                },
+                "apiKeyWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nDatadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`apiKeyWoVersion`\" pulumi-lang-dotnet=\"`ApiKeyWoVersion`\" pulumi-lang-go=\"`apiKeyWoVersion`\" pulumi-lang-python=\"`api_key_wo_version`\" pulumi-lang-yaml=\"`apiKeyWoVersion`\" pulumi-lang-java=\"`apiKeyWoVersion`\" pulumi-lang-hcl=\"`api_key_wo_version`\"\u003e`apiKeyWoVersion`\u003c/span\u003e. Conflicts with \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "apiKeyWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`apiKeyWo`\" pulumi-lang-dotnet=\"`ApiKeyWo`\" pulumi-lang-go=\"`apiKeyWo`\" pulumi-lang-python=\"`api_key_wo`\" pulumi-lang-yaml=\"`apiKeyWo`\" pulumi-lang-java=\"`apiKeyWo`\" pulumi-lang-hcl=\"`api_key_wo`\"\u003e`apiKeyWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
                 },
                 "endpoint": {
                     "type": "string",
                     "description": "Datadog HTTP log intake endpoint.\n"
                 }
             },
-            "type": "object",
-            "required": [
-                "apiKey"
-            ]
+            "type": "object"
         },
         "digitalocean:index/AppSpecWorkerLogDestinationLogtail:AppSpecWorkerLogDestinationLogtail": {
             "properties": {
                 "token": {
                     "type": "string",
-                    "description": "Logtail token.\n"
+                    "description": "Logtail token. Stored in the Terraform state; use \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e to avoid that. One of \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e is required.\n"
+                },
+                "tokenWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nLogtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`tokenWoVersion`\" pulumi-lang-dotnet=\"`TokenWoVersion`\" pulumi-lang-go=\"`tokenWoVersion`\" pulumi-lang-python=\"`token_wo_version`\" pulumi-lang-yaml=\"`tokenWoVersion`\" pulumi-lang-java=\"`tokenWoVersion`\" pulumi-lang-hcl=\"`token_wo_version`\"\u003e`tokenWoVersion`\u003c/span\u003e. Conflicts with \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\" pulumi-lang-hcl=\"`token`\"\u003e`token`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "tokenWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`tokenWo`\" pulumi-lang-dotnet=\"`TokenWo`\" pulumi-lang-go=\"`tokenWo`\" pulumi-lang-python=\"`token_wo`\" pulumi-lang-yaml=\"`tokenWo`\" pulumi-lang-java=\"`tokenWo`\" pulumi-lang-hcl=\"`token_wo`\"\u003e`tokenWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
                 }
             },
-            "type": "object",
-            "required": [
-                "token"
-            ]
+            "type": "object"
         },
         "digitalocean:index/AppSpecWorkerLogDestinationOpenSearch:AppSpecWorkerLogDestinationOpenSearch": {
             "properties": {
@@ -5066,8 +5141,17 @@
             "properties": {
                 "password": {
                     "type": "string",
-                    "description": "Password for basic authentication.\n",
+                    "description": "Password for basic authentication. This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`passwordWo`\" pulumi-lang-dotnet=\"`PasswordWo`\" pulumi-lang-go=\"`passwordWo`\" pulumi-lang-python=\"`password_wo`\" pulumi-lang-yaml=\"`passwordWo`\" pulumi-lang-java=\"`passwordWo`\" pulumi-lang-hcl=\"`password_wo`\"\u003e`passwordWo`\u003c/span\u003e to avoid that.\n",
                     "secret": true
+                },
+                "passwordWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nPassword for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.\n",
+                    "secret": true
+                },
+                "passwordWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`passwordWo`\" pulumi-lang-dotnet=\"`PasswordWo`\" pulumi-lang-go=\"`passwordWo`\" pulumi-lang-python=\"`password_wo`\" pulumi-lang-yaml=\"`passwordWo`\" pulumi-lang-java=\"`passwordWo`\" pulumi-lang-hcl=\"`password_wo`\"\u003e`passwordWo`\u003c/span\u003e. Required with it; change this value to send a new value.\n"
                 },
                 "user": {
                     "type": "string",
@@ -5101,7 +5185,7 @@
             "properties": {
                 "backupCreatedAt": {
                     "type": "string",
-                    "description": "The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.\n\nThis resource supports customized create and delete timeouts. The default timeout is 30 minutes.\n"
+                    "description": "The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.\n"
                 },
                 "databaseName": {
                     "type": "string",
@@ -5630,7 +5714,16 @@
                 },
                 "userData": {
                     "type": "string",
-                    "description": "Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a \ncloud init script that user may configure to setup their application workload.\n"
+                    "description": "Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a \ncloud init script that user may configure to setup their application workload. Stored in the Terraform state; use \u003cspan pulumi-lang-nodejs=\"`userDataWo`\" pulumi-lang-dotnet=\"`UserDataWo`\" pulumi-lang-go=\"`userDataWo`\" pulumi-lang-python=\"`user_data_wo`\" pulumi-lang-yaml=\"`userDataWo`\" pulumi-lang-java=\"`userDataWo`\" pulumi-lang-hcl=\"`user_data_wo`\"\u003e`userDataWo`\u003c/span\u003e to avoid that.\n"
+                },
+                "userDataWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`userDataWoVersion`\" pulumi-lang-dotnet=\"`UserDataWoVersion`\" pulumi-lang-go=\"`userDataWoVersion`\" pulumi-lang-python=\"`user_data_wo_version`\" pulumi-lang-yaml=\"`userDataWoVersion`\" pulumi-lang-java=\"`userDataWoVersion`\" pulumi-lang-hcl=\"`user_data_wo_version`\"\u003e`userDataWoVersion`\u003c/span\u003e. Conflicts with \u003cspan pulumi-lang-nodejs=\"`userData`\" pulumi-lang-dotnet=\"`UserData`\" pulumi-lang-go=\"`userData`\" pulumi-lang-python=\"`user_data`\" pulumi-lang-yaml=\"`userData`\" pulumi-lang-java=\"`userData`\" pulumi-lang-hcl=\"`user_data`\"\u003e`userData`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "userDataWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`userDataWo`\" pulumi-lang-dotnet=\"`UserDataWo`\" pulumi-lang-go=\"`userDataWo`\" pulumi-lang-python=\"`user_data_wo`\" pulumi-lang-yaml=\"`userDataWo`\" pulumi-lang-java=\"`userDataWo`\" pulumi-lang-hcl=\"`user_data_wo`\"\u003e`userDataWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
                 },
                 "vpcUuid": {
                     "type": "string",
@@ -8439,13 +8532,21 @@
                 },
                 "url": {
                     "type": "string",
-                    "description": "The webhook URL for Slack\n"
+                    "description": "The webhook URL for Slack This value is stored in state; use \u003cspan pulumi-lang-nodejs=\"`urlWo`\" pulumi-lang-dotnet=\"`UrlWo`\" pulumi-lang-go=\"`urlWo`\" pulumi-lang-python=\"`url_wo`\" pulumi-lang-yaml=\"`urlWo`\" pulumi-lang-java=\"`urlWo`\" pulumi-lang-hcl=\"`url_wo`\"\u003e`urlWo`\u003c/span\u003e to avoid that.\n"
+                },
+                "urlWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.\n",
+                    "secret": true
+                },
+                "urlWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`urlWo`\" pulumi-lang-dotnet=\"`UrlWo`\" pulumi-lang-go=\"`urlWo`\" pulumi-lang-python=\"`url_wo`\" pulumi-lang-yaml=\"`urlWo`\" pulumi-lang-java=\"`urlWo`\" pulumi-lang-hcl=\"`url_wo`\"\u003e`urlWo`\u003c/span\u003e. Required with it; change this value to send a new value.\n"
                 }
             },
             "type": "object",
             "required": [
-                "channel",
-                "url"
+                "channel"
             ]
         },
         "digitalocean:index/NfsAccessPointAccessPolicy:NfsAccessPointAccessPolicy": {
@@ -8692,13 +8793,21 @@
                 },
                 "url": {
                     "type": "string",
-                    "description": "The webhook URL for Slack.\n"
+                    "description": "The webhook URL for Slack. Stored in the Terraform state; use \u003cspan pulumi-lang-nodejs=\"`urlWo`\" pulumi-lang-dotnet=\"`UrlWo`\" pulumi-lang-go=\"`urlWo`\" pulumi-lang-python=\"`url_wo`\" pulumi-lang-yaml=\"`urlWo`\" pulumi-lang-java=\"`urlWo`\" pulumi-lang-hcl=\"`url_wo`\"\u003e`urlWo`\u003c/span\u003e to avoid that. One of \u003cspan pulumi-lang-nodejs=\"`url`\" pulumi-lang-dotnet=\"`Url`\" pulumi-lang-go=\"`url`\" pulumi-lang-python=\"`url`\" pulumi-lang-yaml=\"`url`\" pulumi-lang-java=\"`url`\" pulumi-lang-hcl=\"`url`\"\u003e`url`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`urlWo`\" pulumi-lang-dotnet=\"`UrlWo`\" pulumi-lang-go=\"`urlWo`\" pulumi-lang-python=\"`url_wo`\" pulumi-lang-yaml=\"`urlWo`\" pulumi-lang-java=\"`urlWo`\" pulumi-lang-hcl=\"`url_wo`\"\u003e`urlWo`\u003c/span\u003e is required.\n"
+                },
+                "urlWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`urlWoVersion`\" pulumi-lang-dotnet=\"`UrlWoVersion`\" pulumi-lang-go=\"`urlWoVersion`\" pulumi-lang-python=\"`url_wo_version`\" pulumi-lang-yaml=\"`urlWoVersion`\" pulumi-lang-java=\"`urlWoVersion`\" pulumi-lang-hcl=\"`url_wo_version`\"\u003e`urlWoVersion`\u003c/span\u003e. Conflicts with \u003cspan pulumi-lang-nodejs=\"`url`\" pulumi-lang-dotnet=\"`Url`\" pulumi-lang-go=\"`url`\" pulumi-lang-python=\"`url`\" pulumi-lang-yaml=\"`url`\" pulumi-lang-java=\"`url`\" pulumi-lang-hcl=\"`url`\"\u003e`url`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "urlWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`urlWo`\" pulumi-lang-dotnet=\"`UrlWo`\" pulumi-lang-go=\"`urlWo`\" pulumi-lang-python=\"`url_wo`\" pulumi-lang-yaml=\"`urlWo`\" pulumi-lang-java=\"`urlWo`\" pulumi-lang-hcl=\"`url_wo`\"\u003e`urlWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
                 }
             },
             "type": "object",
             "required": [
-                "channel",
-                "url"
+                "channel"
             ]
         },
         "digitalocean:index/VectorDatabaseConfig:VectorDatabaseConfig": {
@@ -27206,6 +27315,10 @@
                     },
                     "description": "Guest ports open for ingress. Defaults to just\u003cspan pulumi-lang-nodejs=\" httpPort \" pulumi-lang-dotnet=\" HttpPort \" pulumi-lang-go=\" httpPort \" pulumi-lang-python=\" http_port \" pulumi-lang-yaml=\" httpPort \" pulumi-lang-java=\" httpPort \" pulumi-lang-hcl=\" http_port \"\u003e httpPort \u003c/span\u003ewhen omitted.\n"
                 },
+                "privileged": {
+                    "type": "boolean",
+                    "description": "Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, the team's default applies: privileged when Docker workloads are enabled for the team. Set to false to create an unprivileged MicroVM on such a team. Only valid with source.oci_ref. This is a create-time option, so a change forces recreation.\n"
+                },
                 "region": {
                     "type": "string",
                     "description": "Only return MicroVMs in this region.\n"
@@ -27266,6 +27379,7 @@
                 "name",
                 "networking",
                 "ports",
+                "privileged",
                 "region",
                 "sizes",
                 "sources",
@@ -33358,6 +33472,10 @@
                     "type": "string",
                     "description": "Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).\n"
                 },
+                "skipCredentials": {
+                    "type": "boolean",
+                    "description": "When true, passwords and connection URIs are not stored in state."
+                },
                 "sqlMode": {
                     "type": "string",
                     "description": "A comma separated string specifying the  SQL modes for a MySQL cluster.\n"
@@ -33508,6 +33626,10 @@
                     ],
                     "description": "Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).\n"
                 },
+                "skipCredentials": {
+                    "type": "boolean",
+                    "description": "When true, passwords and connection URIs are not stored in state."
+                },
                 "sqlMode": {
                     "type": "string",
                     "description": "A comma separated string specifying the  SQL modes for a MySQL cluster.\n"
@@ -33642,6 +33764,10 @@
                         ],
                         "description": "Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).\n"
                     },
+                    "skipCredentials": {
+                        "type": "boolean",
+                        "description": "When true, passwords and connection URIs are not stored in state."
+                    },
                     "sqlMode": {
                         "type": "string",
                         "description": "A comma separated string specifying the  SQL modes for a MySQL cluster.\n"
@@ -33749,6 +33875,10 @@
                     "type": "integer",
                     "description": "The desired size of the PGBouncer connection pool.\n"
                 },
+                "skipCredentials": {
+                    "type": "boolean",
+                    "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`uri`\" pulumi-lang-dotnet=\"`Uri`\" pulumi-lang-go=\"`uri`\" pulumi-lang-python=\"`uri`\" pulumi-lang-yaml=\"`uri`\" pulumi-lang-java=\"`uri`\" pulumi-lang-hcl=\"`uri`\"\u003e`uri`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`privateUri`\" pulumi-lang-dotnet=\"`PrivateUri`\" pulumi-lang-go=\"`privateUri`\" pulumi-lang-python=\"`private_uri`\" pulumi-lang-yaml=\"`privateUri`\" pulumi-lang-java=\"`privateUri`\" pulumi-lang-hcl=\"`private_uri`\"\u003e`privateUri`\u003c/span\u003e are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
+                },
                 "uri": {
                     "type": "string",
                     "description": "The full URI for connecting to the database connection pool.\n",
@@ -33797,6 +33927,10 @@
                     "type": "integer",
                     "description": "The desired size of the PGBouncer connection pool.\n",
                     "willReplaceOnChanges": true
+                },
+                "skipCredentials": {
+                    "type": "boolean",
+                    "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`uri`\" pulumi-lang-dotnet=\"`Uri`\" pulumi-lang-go=\"`uri`\" pulumi-lang-python=\"`uri`\" pulumi-lang-yaml=\"`uri`\" pulumi-lang-java=\"`uri`\" pulumi-lang-hcl=\"`uri`\"\u003e`uri`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`privateUri`\" pulumi-lang-dotnet=\"`PrivateUri`\" pulumi-lang-go=\"`privateUri`\" pulumi-lang-python=\"`private_uri`\" pulumi-lang-yaml=\"`privateUri`\" pulumi-lang-java=\"`privateUri`\" pulumi-lang-hcl=\"`private_uri`\"\u003e`privateUri`\u003c/span\u003e are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
                 },
                 "user": {
                     "type": "string",
@@ -33859,6 +33993,10 @@
                         "type": "integer",
                         "description": "The desired size of the PGBouncer connection pool.\n",
                         "willReplaceOnChanges": true
+                    },
+                    "skipCredentials": {
+                        "type": "boolean",
+                        "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`uri`\" pulumi-lang-dotnet=\"`Uri`\" pulumi-lang-go=\"`uri`\" pulumi-lang-python=\"`uri`\" pulumi-lang-yaml=\"`uri`\" pulumi-lang-java=\"`uri`\" pulumi-lang-hcl=\"`uri`\"\u003e`uri`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`privateUri`\" pulumi-lang-dotnet=\"`PrivateUri`\" pulumi-lang-go=\"`privateUri`\" pulumi-lang-python=\"`private_uri`\" pulumi-lang-yaml=\"`privateUri`\" pulumi-lang-java=\"`privateUri`\" pulumi-lang-hcl=\"`private_uri`\"\u003e`privateUri`\u003c/span\u003e are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
                     },
                     "uri": {
                         "type": "string",
@@ -36796,6 +36934,10 @@
                     "type": "string",
                     "description": "Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.\n"
                 },
+                "skipCredentials": {
+                    "type": "boolean",
+                    "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`uri`\" pulumi-lang-dotnet=\"`Uri`\" pulumi-lang-go=\"`uri`\" pulumi-lang-python=\"`uri`\" pulumi-lang-yaml=\"`uri`\" pulumi-lang-java=\"`uri`\" pulumi-lang-hcl=\"`uri`\"\u003e`uri`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`privateUri`\" pulumi-lang-dotnet=\"`PrivateUri`\" pulumi-lang-go=\"`privateUri`\" pulumi-lang-python=\"`private_uri`\" pulumi-lang-yaml=\"`privateUri`\" pulumi-lang-java=\"`privateUri`\" pulumi-lang-hcl=\"`private_uri`\"\u003e`privateUri`\u003c/span\u003e are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
+                },
                 "storageSizeMib": {
                     "type": "string"
                 },
@@ -36877,6 +37019,10 @@
                         }
                     ],
                     "description": "Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.\n"
+                },
+                "skipCredentials": {
+                    "type": "boolean",
+                    "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`uri`\" pulumi-lang-dotnet=\"`Uri`\" pulumi-lang-go=\"`uri`\" pulumi-lang-python=\"`uri`\" pulumi-lang-yaml=\"`uri`\" pulumi-lang-java=\"`uri`\" pulumi-lang-hcl=\"`uri`\"\u003e`uri`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`privateUri`\" pulumi-lang-dotnet=\"`PrivateUri`\" pulumi-lang-go=\"`privateUri`\" pulumi-lang-python=\"`private_uri`\" pulumi-lang-yaml=\"`privateUri`\" pulumi-lang-java=\"`privateUri`\" pulumi-lang-hcl=\"`private_uri`\"\u003e`privateUri`\u003c/span\u003e are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
                 },
                 "storageSizeMib": {
                     "type": "string"
@@ -36964,6 +37110,10 @@
                         ],
                         "description": "Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.\n"
                     },
+                    "skipCredentials": {
+                        "type": "boolean",
+                        "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`uri`\" pulumi-lang-dotnet=\"`Uri`\" pulumi-lang-go=\"`uri`\" pulumi-lang-python=\"`uri`\" pulumi-lang-yaml=\"`uri`\" pulumi-lang-java=\"`uri`\" pulumi-lang-hcl=\"`uri`\"\u003e`uri`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`privateUri`\" pulumi-lang-dotnet=\"`PrivateUri`\" pulumi-lang-go=\"`privateUri`\" pulumi-lang-python=\"`private_uri`\" pulumi-lang-yaml=\"`privateUri`\" pulumi-lang-java=\"`privateUri`\" pulumi-lang-hcl=\"`private_uri`\"\u003e`privateUri`\u003c/span\u003e are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
+                    },
                     "storageSizeMib": {
                         "type": "string"
                     },
@@ -36994,7 +37144,7 @@
             }
         },
         "digitalocean:index/databaseUser:DatabaseUser": {
-            "description": "Provides a DigitalOcean database user resource. When creating a new database cluster, a default admin user with name \u003cspan pulumi-lang-nodejs=\"`doadmin`\" pulumi-lang-dotnet=\"`Doadmin`\" pulumi-lang-go=\"`doadmin`\" pulumi-lang-python=\"`doadmin`\" pulumi-lang-yaml=\"`doadmin`\" pulumi-lang-java=\"`doadmin`\" pulumi-lang-hcl=\"`doadmin`\"\u003e`doadmin`\u003c/span\u003e will be created. Then, this resource can be used to provide additional normal users inside the cluster.\n\n\u003e **NOTE:** Any new users created will always have \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e role, only the default user that comes with database cluster creation has \u003cspan pulumi-lang-nodejs=\"`primary`\" pulumi-lang-dotnet=\"`Primary`\" pulumi-lang-go=\"`primary`\" pulumi-lang-python=\"`primary`\" pulumi-lang-yaml=\"`primary`\" pulumi-lang-java=\"`primary`\" pulumi-lang-hcl=\"`primary`\"\u003e`primary`\u003c/span\u003e role. Additional permissions must be managed manually.\n\n\u003e **NOTE:** This resource stores the generated database user \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e in the Terraform state. The [\u003cspan pulumi-lang-nodejs=\"`digitalocean.DatabaseUser`\" pulumi-lang-dotnet=\"`digitalocean.DatabaseUser`\" pulumi-lang-go=\"`DatabaseUser`\" pulumi-lang-python=\"`DatabaseUser`\" pulumi-lang-yaml=\"`digitalocean.DatabaseUser`\" pulumi-lang-java=\"`digitalocean.DatabaseUser`\" pulumi-lang-hcl=\"`digitalocean_database_user`\"\u003e`digitalocean.DatabaseUser`\u003c/span\u003e](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource can read credentials without storing them, but creating a user with this resource still stores the generated password.\n\n## Example Usage\n\n### Create a new PostgreSQL database user\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst postgres_example = new digitalocean.DatabaseCluster(\"postgres-example\", {\n    name: \"example-postgres-cluster\",\n    engine: \"pg\",\n    version: \"15\",\n    size: digitalocean.DatabaseSlug.DB_1VPCU1GB,\n    region: digitalocean.Region.NYC1,\n    nodeCount: 1,\n});\nconst user_example = new digitalocean.DatabaseUser(\"user-example\", {\n    clusterId: postgres_example.id,\n    name: \"foobar\",\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\npostgres_example = digitalocean.DatabaseCluster(\"postgres-example\",\n    name=\"example-postgres-cluster\",\n    engine=\"pg\",\n    version=\"15\",\n    size=digitalocean.DatabaseSlug.D_B_1_VPCU1_GB,\n    region=digitalocean.Region.NYC1,\n    node_count=1)\nuser_example = digitalocean.DatabaseUser(\"user-example\",\n    cluster_id=postgres_example.id,\n    name=\"foobar\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var postgres_example = new DigitalOcean.DatabaseCluster(\"postgres-example\", new()\n    {\n        Name = \"example-postgres-cluster\",\n        Engine = \"pg\",\n        Version = \"15\",\n        Size = DigitalOcean.DatabaseSlug.DB_1VPCU1GB,\n        Region = DigitalOcean.Region.NYC1,\n        NodeCount = 1,\n    });\n\n    var user_example = new DigitalOcean.DatabaseUser(\"user-example\", new()\n    {\n        ClusterId = postgres_example.Id,\n        Name = \"foobar\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tpostgres_example, err := digitalocean.NewDatabaseCluster(ctx, \"postgres-example\", \u0026digitalocean.DatabaseClusterArgs{\n\t\t\tName:      pulumi.String(\"example-postgres-cluster\"),\n\t\t\tEngine:    pulumi.String(\"pg\"),\n\t\t\tVersion:   pulumi.String(\"15\"),\n\t\t\tSize:      pulumi.String(digitalocean.DatabaseSlug_DB_1VPCU1GB),\n\t\t\tRegion:    pulumi.String(digitalocean.RegionNYC1),\n\t\t\tNodeCount: pulumi.Int(1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = digitalocean.NewDatabaseUser(ctx, \"user-example\", \u0026digitalocean.DatabaseUserArgs{\n\t\t\tClusterId: postgres_example.ID(),\n\t\t\tName:      pulumi.String(\"foobar\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_database_user\" \"user-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cluster_id = digitalocean_database_cluster.postgres-example.id\n  name       = \"foobar\"\n}\nresource \"digitalocean_database_cluster\" \"postgres-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name       = \"example-postgres-cluster\"\n  engine     = \"pg\"\n  version    = \"15\"\n  size       = \"db-s-1vcpu-1gb\"\n  region     = \"nyc1\"\n  node_count = 1\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.DatabaseCluster;\nimport com.pulumi.digitalocean.DatabaseClusterArgs;\nimport com.pulumi.digitalocean.DatabaseUser;\nimport com.pulumi.digitalocean.DatabaseUserArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var postgres_example = new DatabaseCluster(\"postgres-example\", DatabaseClusterArgs.builder()\n            .name(\"example-postgres-cluster\")\n            .engine(\"pg\")\n            .version(\"15\")\n            .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .nodeCount(1)\n            .build());\n\n        var user_example = new DatabaseUser(\"user-example\", DatabaseUserArgs.builder()\n            .clusterId(postgres_example.id())\n            .name(\"foobar\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  user-example:\n    type: digitalocean:DatabaseUser\n    properties:\n      clusterId: ${[\"postgres-example\"].id}\n      name: foobar\n  postgres-example:\n    type: digitalocean:DatabaseCluster\n    properties:\n      name: example-postgres-cluster\n      engine: pg\n      version: '15'\n      size: db-s-1vcpu-1gb\n      region: nyc1\n      nodeCount: 1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Create a new user for a PostgreSQL database replica \n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst postgres_example = new digitalocean.DatabaseCluster(\"postgres-example\", {\n    name: \"example-postgres-cluster\",\n    engine: \"pg\",\n    version: \"15\",\n    size: digitalocean.DatabaseSlug.DB_1VPCU1GB,\n    region: digitalocean.Region.NYC1,\n    nodeCount: 1,\n});\nconst replica_example = new digitalocean.DatabaseReplica(\"replica-example\", {\n    clusterId: postgres_example.id,\n    name: \"replica-example\",\n    size: digitalocean.DatabaseSlug.DB_1VPCU1GB,\n    region: digitalocean.Region.NYC1,\n});\nconst user_example = new digitalocean.DatabaseUser(\"user-example\", {\n    clusterId: replica_example.uuid,\n    name: \"foobar\",\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\npostgres_example = digitalocean.DatabaseCluster(\"postgres-example\",\n    name=\"example-postgres-cluster\",\n    engine=\"pg\",\n    version=\"15\",\n    size=digitalocean.DatabaseSlug.D_B_1_VPCU1_GB,\n    region=digitalocean.Region.NYC1,\n    node_count=1)\nreplica_example = digitalocean.DatabaseReplica(\"replica-example\",\n    cluster_id=postgres_example.id,\n    name=\"replica-example\",\n    size=digitalocean.DatabaseSlug.D_B_1_VPCU1_GB,\n    region=digitalocean.Region.NYC1)\nuser_example = digitalocean.DatabaseUser(\"user-example\",\n    cluster_id=replica_example.uuid,\n    name=\"foobar\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var postgres_example = new DigitalOcean.DatabaseCluster(\"postgres-example\", new()\n    {\n        Name = \"example-postgres-cluster\",\n        Engine = \"pg\",\n        Version = \"15\",\n        Size = DigitalOcean.DatabaseSlug.DB_1VPCU1GB,\n        Region = DigitalOcean.Region.NYC1,\n        NodeCount = 1,\n    });\n\n    var replica_example = new DigitalOcean.DatabaseReplica(\"replica-example\", new()\n    {\n        ClusterId = postgres_example.Id,\n        Name = \"replica-example\",\n        Size = DigitalOcean.DatabaseSlug.DB_1VPCU1GB,\n        Region = DigitalOcean.Region.NYC1,\n    });\n\n    var user_example = new DigitalOcean.DatabaseUser(\"user-example\", new()\n    {\n        ClusterId = replica_example.Uuid,\n        Name = \"foobar\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tpostgres_example, err := digitalocean.NewDatabaseCluster(ctx, \"postgres-example\", \u0026digitalocean.DatabaseClusterArgs{\n\t\t\tName:      pulumi.String(\"example-postgres-cluster\"),\n\t\t\tEngine:    pulumi.String(\"pg\"),\n\t\t\tVersion:   pulumi.String(\"15\"),\n\t\t\tSize:      pulumi.String(digitalocean.DatabaseSlug_DB_1VPCU1GB),\n\t\t\tRegion:    pulumi.String(digitalocean.RegionNYC1),\n\t\t\tNodeCount: pulumi.Int(1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treplica_example, err := digitalocean.NewDatabaseReplica(ctx, \"replica-example\", \u0026digitalocean.DatabaseReplicaArgs{\n\t\t\tClusterId: postgres_example.ID(),\n\t\t\tName:      pulumi.String(\"replica-example\"),\n\t\t\tSize:      pulumi.String(digitalocean.DatabaseSlug_DB_1VPCU1GB),\n\t\t\tRegion:    pulumi.String(digitalocean.RegionNYC1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = digitalocean.NewDatabaseUser(ctx, \"user-example\", \u0026digitalocean.DatabaseUserArgs{\n\t\t\tClusterId: replica_example.Uuid,\n\t\t\tName:      pulumi.String(\"foobar\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_database_cluster\" \"postgres-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name       = \"example-postgres-cluster\"\n  engine     = \"pg\"\n  version    = \"15\"\n  size       = \"db-s-1vcpu-1gb\"\n  region     = \"nyc1\"\n  node_count = 1\n}\nresource \"digitalocean_database_replica\" \"replica-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cluster_id = digitalocean_database_cluster.postgres-example.id\n  name       = \"replica-example\"\n  size       = \"db-s-1vcpu-1gb\"\n  region     = \"nyc1\"\n}\nresource \"digitalocean_database_user\" \"user-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cluster_id = digitalocean_database_replica.replica-example.uuid\n  name       = \"foobar\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.DatabaseCluster;\nimport com.pulumi.digitalocean.DatabaseClusterArgs;\nimport com.pulumi.digitalocean.DatabaseReplica;\nimport com.pulumi.digitalocean.DatabaseReplicaArgs;\nimport com.pulumi.digitalocean.DatabaseUser;\nimport com.pulumi.digitalocean.DatabaseUserArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var postgres_example = new DatabaseCluster(\"postgres-example\", DatabaseClusterArgs.builder()\n            .name(\"example-postgres-cluster\")\n            .engine(\"pg\")\n            .version(\"15\")\n            .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .nodeCount(1)\n            .build());\n\n        var replica_example = new DatabaseReplica(\"replica-example\", DatabaseReplicaArgs.builder()\n            .clusterId(postgres_example.id())\n            .name(\"replica-example\")\n            .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .build());\n\n        var user_example = new DatabaseUser(\"user-example\", DatabaseUserArgs.builder()\n            .clusterId(replica_example.uuid())\n            .name(\"foobar\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  postgres-example:\n    type: digitalocean:DatabaseCluster\n    properties:\n      name: example-postgres-cluster\n      engine: pg\n      version: '15'\n      size: db-s-1vcpu-1gb\n      region: nyc1\n      nodeCount: 1\n  replica-example:\n    type: digitalocean:DatabaseReplica\n    properties:\n      clusterId: ${[\"postgres-example\"].id}\n      name: replica-example\n      size: db-s-1vcpu-1gb\n      region: nyc1\n  user-example:\n    type: digitalocean:DatabaseUser\n    properties:\n      clusterId: ${[\"replica-example\"].uuid}\n      name: foobar\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Create a new user for a Kafka database cluster \n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst kafka_example = new digitalocean.DatabaseCluster(\"kafka-example\", {\n    name: \"example-kafka-cluster\",\n    engine: \"kafka\",\n    version: \"3.5\",\n    size: \"db-s-2vcpu-2gb\",\n    region: digitalocean.Region.NYC1,\n    nodeCount: 3,\n});\nconst foobarTopic = new digitalocean.DatabaseKafkaTopic(\"foobar_topic\", {\n    clusterId: foobar.id,\n    name: \"topic-1\",\n});\nconst foobarUser = new digitalocean.DatabaseUser(\"foobar_user\", {\n    clusterId: foobar.id,\n    name: \"example-user\",\n    settings: [{\n        acls: [\n            {\n                topic: \"topic-1\",\n                permission: \"produce\",\n            },\n            {\n                topic: \"topic-2\",\n                permission: \"produceconsume\",\n            },\n            {\n                topic: \"topic-*\",\n                permission: \"consume\",\n            },\n        ],\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\nkafka_example = digitalocean.DatabaseCluster(\"kafka-example\",\n    name=\"example-kafka-cluster\",\n    engine=\"kafka\",\n    version=\"3.5\",\n    size=\"db-s-2vcpu-2gb\",\n    region=digitalocean.Region.NYC1,\n    node_count=3)\nfoobar_topic = digitalocean.DatabaseKafkaTopic(\"foobar_topic\",\n    cluster_id=foobar[\"id\"],\n    name=\"topic-1\")\nfoobar_user = digitalocean.DatabaseUser(\"foobar_user\",\n    cluster_id=foobar[\"id\"],\n    name=\"example-user\",\n    settings=[{\n        \"acls\": [\n            {\n                \"topic\": \"topic-1\",\n                \"permission\": \"produce\",\n            },\n            {\n                \"topic\": \"topic-2\",\n                \"permission\": \"produceconsume\",\n            },\n            {\n                \"topic\": \"topic-*\",\n                \"permission\": \"consume\",\n            },\n        ],\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var kafka_example = new DigitalOcean.DatabaseCluster(\"kafka-example\", new()\n    {\n        Name = \"example-kafka-cluster\",\n        Engine = \"kafka\",\n        Version = \"3.5\",\n        Size = \"db-s-2vcpu-2gb\",\n        Region = DigitalOcean.Region.NYC1,\n        NodeCount = 3,\n    });\n\n    var foobarTopic = new DigitalOcean.DatabaseKafkaTopic(\"foobar_topic\", new()\n    {\n        ClusterId = foobar.Id,\n        Name = \"topic-1\",\n    });\n\n    var foobarUser = new DigitalOcean.DatabaseUser(\"foobar_user\", new()\n    {\n        ClusterId = foobar.Id,\n        Name = \"example-user\",\n        Settings = new[]\n        {\n            new DigitalOcean.Inputs.DatabaseUserSettingArgs\n            {\n                Acls = new[]\n                {\n                    new DigitalOcean.Inputs.DatabaseUserSettingAclArgs\n                    {\n                        Topic = \"topic-1\",\n                        Permission = \"produce\",\n                    },\n                    new DigitalOcean.Inputs.DatabaseUserSettingAclArgs\n                    {\n                        Topic = \"topic-2\",\n                        Permission = \"produceconsume\",\n                    },\n                    new DigitalOcean.Inputs.DatabaseUserSettingAclArgs\n                    {\n                        Topic = \"topic-*\",\n                        Permission = \"consume\",\n                    },\n                },\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := digitalocean.NewDatabaseCluster(ctx, \"kafka-example\", \u0026digitalocean.DatabaseClusterArgs{\n\t\t\tName:      pulumi.String(\"example-kafka-cluster\"),\n\t\t\tEngine:    pulumi.String(\"kafka\"),\n\t\t\tVersion:   pulumi.String(\"3.5\"),\n\t\t\tSize:      pulumi.String(\"db-s-2vcpu-2gb\"),\n\t\t\tRegion:    pulumi.String(digitalocean.RegionNYC1),\n\t\t\tNodeCount: pulumi.Int(3),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = digitalocean.NewDatabaseKafkaTopic(ctx, \"foobar_topic\", \u0026digitalocean.DatabaseKafkaTopicArgs{\n\t\t\tClusterId: pulumi.Any(foobar.Id),\n\t\t\tName:      pulumi.String(\"topic-1\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = digitalocean.NewDatabaseUser(ctx, \"foobar_user\", \u0026digitalocean.DatabaseUserArgs{\n\t\t\tClusterId: pulumi.Any(foobar.Id),\n\t\t\tName:      pulumi.String(\"example-user\"),\n\t\t\tSettings: digitalocean.DatabaseUserSettingArray{\n\t\t\t\t\u0026digitalocean.DatabaseUserSettingArgs{\n\t\t\t\t\tAcls: digitalocean.DatabaseUserSettingAclArray{\n\t\t\t\t\t\t\u0026digitalocean.DatabaseUserSettingAclArgs{\n\t\t\t\t\t\t\tTopic:      pulumi.String(\"topic-1\"),\n\t\t\t\t\t\t\tPermission: pulumi.String(\"produce\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t\t\u0026digitalocean.DatabaseUserSettingAclArgs{\n\t\t\t\t\t\t\tTopic:      pulumi.String(\"topic-2\"),\n\t\t\t\t\t\t\tPermission: pulumi.String(\"produceconsume\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t\t\u0026digitalocean.DatabaseUserSettingAclArgs{\n\t\t\t\t\t\t\tTopic:      pulumi.String(\"topic-*\"),\n\t\t\t\t\t\t\tPermission: pulumi.String(\"consume\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_database_cluster\" \"kafka-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name       = \"example-kafka-cluster\"\n  engine     = \"kafka\"\n  version    = \"3.5\"\n  size       = \"db-s-2vcpu-2gb\"\n  region     = \"nyc1\"\n  node_count = 3\n}\nresource \"digitalocean_database_kafka_topic\" \"foobar_topic\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cluster_id = foobar.id\n  name       = \"topic-1\"\n}\nresource \"digitalocean_database_user\" \"foobar_user\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cluster_id = foobar.id\n  name       = \"example-user\"\n  settings {\n    acl {\n      topic      = \"topic-1\"\n      permission = \"produce\"\n    }\n    acl {\n      topic      = \"topic-2\"\n      permission = \"produceconsume\"\n    }\n    acl {\n      topic      = \"topic-*\"\n      permission = \"consume\"\n    }\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.DatabaseCluster;\nimport com.pulumi.digitalocean.DatabaseClusterArgs;\nimport com.pulumi.digitalocean.DatabaseKafkaTopic;\nimport com.pulumi.digitalocean.DatabaseKafkaTopicArgs;\nimport com.pulumi.digitalocean.DatabaseUser;\nimport com.pulumi.digitalocean.DatabaseUserArgs;\nimport com.pulumi.digitalocean.inputs.DatabaseUserSettingArgs;\nimport com.pulumi.digitalocean.inputs.DatabaseUserSettingAclArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var kafka_example = new DatabaseCluster(\"kafka-example\", DatabaseClusterArgs.builder()\n            .name(\"example-kafka-cluster\")\n            .engine(\"kafka\")\n            .version(\"3.5\")\n            .size(\"db-s-2vcpu-2gb\")\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .nodeCount(3)\n            .build());\n\n        var foobarTopic = new DatabaseKafkaTopic(\"foobarTopic\", DatabaseKafkaTopicArgs.builder()\n            .clusterId(foobar.get(\"id\"))\n            .name(\"topic-1\")\n            .build());\n\n        var foobarUser = new DatabaseUser(\"foobarUser\", DatabaseUserArgs.builder()\n            .clusterId(foobar.get(\"id\"))\n            .name(\"example-user\")\n            .settings(DatabaseUserSettingArgs.builder()\n                .acls(                \n                    DatabaseUserSettingAclArgs.builder()\n                        .topic(\"topic-1\")\n                        .permission(\"produce\")\n                        .build(),\n                    DatabaseUserSettingAclArgs.builder()\n                        .topic(\"topic-2\")\n                        .permission(\"produceconsume\")\n                        .build(),\n                    DatabaseUserSettingAclArgs.builder()\n                        .topic(\"topic-*\")\n                        .permission(\"consume\")\n                        .build())\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  kafka-example:\n    type: digitalocean:DatabaseCluster\n    properties:\n      name: example-kafka-cluster\n      engine: kafka\n      version: '3.5'\n      size: db-s-2vcpu-2gb\n      region: nyc1\n      nodeCount: 3\n  foobarTopic:\n    type: digitalocean:DatabaseKafkaTopic\n    name: foobar_topic\n    properties:\n      clusterId: ${foobar.id}\n      name: topic-1\n  foobarUser:\n    type: digitalocean:DatabaseUser\n    name: foobar_user\n    properties:\n      clusterId: ${foobar.id}\n      name: example-user\n      settings:\n        - acls:\n            - topic: topic-1\n              permission: produce\n            - topic: topic-2\n              permission: produceconsume\n            - topic: topic-*\n              permission: consume\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nDatabase user can be imported using the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e of the source database cluster\nand the \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e of the user joined with a comma. For example:\n\n```sh\n$ pulumi import digitalocean:index/databaseUser:DatabaseUser user-example 245bcfd0-7f31-4ce6-a2bc-475a116cca97,foobar\n```\n\n\u003e **Note:** MongoDB user passwords are only available when the user is created. An existing MongoDB user that is imported will not have its \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e attribute exported. Recreate the user if it is necessary to access the password with Terraform.\n\n",
+            "description": "Provides a DigitalOcean database user resource. When creating a new database cluster, a default admin user with name \u003cspan pulumi-lang-nodejs=\"`doadmin`\" pulumi-lang-dotnet=\"`Doadmin`\" pulumi-lang-go=\"`doadmin`\" pulumi-lang-python=\"`doadmin`\" pulumi-lang-yaml=\"`doadmin`\" pulumi-lang-java=\"`doadmin`\" pulumi-lang-hcl=\"`doadmin`\"\u003e`doadmin`\u003c/span\u003e will be created. Then, this resource can be used to provide additional normal users inside the cluster.\n\n\u003e **NOTE:** Any new users created will always have \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e role, only the default user that comes with database cluster creation has \u003cspan pulumi-lang-nodejs=\"`primary`\" pulumi-lang-dotnet=\"`Primary`\" pulumi-lang-go=\"`primary`\" pulumi-lang-python=\"`primary`\" pulumi-lang-yaml=\"`primary`\" pulumi-lang-java=\"`primary`\" pulumi-lang-hcl=\"`primary`\"\u003e`primary`\u003c/span\u003e role. Additional permissions must be managed manually.\n\n\u003e **NOTE:** This resource stores the generated database user \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e in the Terraform state unless \u003cspan pulumi-lang-nodejs=\"`skipCredentials`\" pulumi-lang-dotnet=\"`SkipCredentials`\" pulumi-lang-go=\"`skipCredentials`\" pulumi-lang-python=\"`skip_credentials`\" pulumi-lang-yaml=\"`skipCredentials`\" pulumi-lang-java=\"`skipCredentials`\" pulumi-lang-hcl=\"`skip_credentials`\"\u003e`skipCredentials`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e. Use the [\u003cspan pulumi-lang-nodejs=\"`digitalocean.DatabaseUser`\" pulumi-lang-dotnet=\"`digitalocean.DatabaseUser`\" pulumi-lang-go=\"`DatabaseUser`\" pulumi-lang-python=\"`DatabaseUser`\" pulumi-lang-yaml=\"`digitalocean.DatabaseUser`\" pulumi-lang-java=\"`digitalocean.DatabaseUser`\" pulumi-lang-hcl=\"`digitalocean_database_user`\"\u003e`digitalocean.DatabaseUser`\u003c/span\u003e](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource to read credentials without storing them.\n\n## Example Usage\n\n### Create a new PostgreSQL database user\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst postgres_example = new digitalocean.DatabaseCluster(\"postgres-example\", {\n    name: \"example-postgres-cluster\",\n    engine: \"pg\",\n    version: \"15\",\n    size: digitalocean.DatabaseSlug.DB_1VPCU1GB,\n    region: digitalocean.Region.NYC1,\n    nodeCount: 1,\n});\nconst user_example = new digitalocean.DatabaseUser(\"user-example\", {\n    clusterId: postgres_example.id,\n    name: \"foobar\",\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\npostgres_example = digitalocean.DatabaseCluster(\"postgres-example\",\n    name=\"example-postgres-cluster\",\n    engine=\"pg\",\n    version=\"15\",\n    size=digitalocean.DatabaseSlug.D_B_1_VPCU1_GB,\n    region=digitalocean.Region.NYC1,\n    node_count=1)\nuser_example = digitalocean.DatabaseUser(\"user-example\",\n    cluster_id=postgres_example.id,\n    name=\"foobar\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var postgres_example = new DigitalOcean.DatabaseCluster(\"postgres-example\", new()\n    {\n        Name = \"example-postgres-cluster\",\n        Engine = \"pg\",\n        Version = \"15\",\n        Size = DigitalOcean.DatabaseSlug.DB_1VPCU1GB,\n        Region = DigitalOcean.Region.NYC1,\n        NodeCount = 1,\n    });\n\n    var user_example = new DigitalOcean.DatabaseUser(\"user-example\", new()\n    {\n        ClusterId = postgres_example.Id,\n        Name = \"foobar\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tpostgres_example, err := digitalocean.NewDatabaseCluster(ctx, \"postgres-example\", \u0026digitalocean.DatabaseClusterArgs{\n\t\t\tName:      pulumi.String(\"example-postgres-cluster\"),\n\t\t\tEngine:    pulumi.String(\"pg\"),\n\t\t\tVersion:   pulumi.String(\"15\"),\n\t\t\tSize:      pulumi.String(digitalocean.DatabaseSlug_DB_1VPCU1GB),\n\t\t\tRegion:    pulumi.String(digitalocean.RegionNYC1),\n\t\t\tNodeCount: pulumi.Int(1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = digitalocean.NewDatabaseUser(ctx, \"user-example\", \u0026digitalocean.DatabaseUserArgs{\n\t\t\tClusterId: postgres_example.ID(),\n\t\t\tName:      pulumi.String(\"foobar\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_database_user\" \"user-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cluster_id = digitalocean_database_cluster.postgres-example.id\n  name       = \"foobar\"\n}\nresource \"digitalocean_database_cluster\" \"postgres-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name       = \"example-postgres-cluster\"\n  engine     = \"pg\"\n  version    = \"15\"\n  size       = \"db-s-1vcpu-1gb\"\n  region     = \"nyc1\"\n  node_count = 1\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.DatabaseCluster;\nimport com.pulumi.digitalocean.DatabaseClusterArgs;\nimport com.pulumi.digitalocean.DatabaseUser;\nimport com.pulumi.digitalocean.DatabaseUserArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var postgres_example = new DatabaseCluster(\"postgres-example\", DatabaseClusterArgs.builder()\n            .name(\"example-postgres-cluster\")\n            .engine(\"pg\")\n            .version(\"15\")\n            .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .nodeCount(1)\n            .build());\n\n        var user_example = new DatabaseUser(\"user-example\", DatabaseUserArgs.builder()\n            .clusterId(postgres_example.id())\n            .name(\"foobar\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  user-example:\n    type: digitalocean:DatabaseUser\n    properties:\n      clusterId: ${[\"postgres-example\"].id}\n      name: foobar\n  postgres-example:\n    type: digitalocean:DatabaseCluster\n    properties:\n      name: example-postgres-cluster\n      engine: pg\n      version: '15'\n      size: db-s-1vcpu-1gb\n      region: nyc1\n      nodeCount: 1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Create a new user for a PostgreSQL database replica \n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst postgres_example = new digitalocean.DatabaseCluster(\"postgres-example\", {\n    name: \"example-postgres-cluster\",\n    engine: \"pg\",\n    version: \"15\",\n    size: digitalocean.DatabaseSlug.DB_1VPCU1GB,\n    region: digitalocean.Region.NYC1,\n    nodeCount: 1,\n});\nconst replica_example = new digitalocean.DatabaseReplica(\"replica-example\", {\n    clusterId: postgres_example.id,\n    name: \"replica-example\",\n    size: digitalocean.DatabaseSlug.DB_1VPCU1GB,\n    region: digitalocean.Region.NYC1,\n});\nconst user_example = new digitalocean.DatabaseUser(\"user-example\", {\n    clusterId: replica_example.uuid,\n    name: \"foobar\",\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\npostgres_example = digitalocean.DatabaseCluster(\"postgres-example\",\n    name=\"example-postgres-cluster\",\n    engine=\"pg\",\n    version=\"15\",\n    size=digitalocean.DatabaseSlug.D_B_1_VPCU1_GB,\n    region=digitalocean.Region.NYC1,\n    node_count=1)\nreplica_example = digitalocean.DatabaseReplica(\"replica-example\",\n    cluster_id=postgres_example.id,\n    name=\"replica-example\",\n    size=digitalocean.DatabaseSlug.D_B_1_VPCU1_GB,\n    region=digitalocean.Region.NYC1)\nuser_example = digitalocean.DatabaseUser(\"user-example\",\n    cluster_id=replica_example.uuid,\n    name=\"foobar\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var postgres_example = new DigitalOcean.DatabaseCluster(\"postgres-example\", new()\n    {\n        Name = \"example-postgres-cluster\",\n        Engine = \"pg\",\n        Version = \"15\",\n        Size = DigitalOcean.DatabaseSlug.DB_1VPCU1GB,\n        Region = DigitalOcean.Region.NYC1,\n        NodeCount = 1,\n    });\n\n    var replica_example = new DigitalOcean.DatabaseReplica(\"replica-example\", new()\n    {\n        ClusterId = postgres_example.Id,\n        Name = \"replica-example\",\n        Size = DigitalOcean.DatabaseSlug.DB_1VPCU1GB,\n        Region = DigitalOcean.Region.NYC1,\n    });\n\n    var user_example = new DigitalOcean.DatabaseUser(\"user-example\", new()\n    {\n        ClusterId = replica_example.Uuid,\n        Name = \"foobar\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tpostgres_example, err := digitalocean.NewDatabaseCluster(ctx, \"postgres-example\", \u0026digitalocean.DatabaseClusterArgs{\n\t\t\tName:      pulumi.String(\"example-postgres-cluster\"),\n\t\t\tEngine:    pulumi.String(\"pg\"),\n\t\t\tVersion:   pulumi.String(\"15\"),\n\t\t\tSize:      pulumi.String(digitalocean.DatabaseSlug_DB_1VPCU1GB),\n\t\t\tRegion:    pulumi.String(digitalocean.RegionNYC1),\n\t\t\tNodeCount: pulumi.Int(1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treplica_example, err := digitalocean.NewDatabaseReplica(ctx, \"replica-example\", \u0026digitalocean.DatabaseReplicaArgs{\n\t\t\tClusterId: postgres_example.ID(),\n\t\t\tName:      pulumi.String(\"replica-example\"),\n\t\t\tSize:      pulumi.String(digitalocean.DatabaseSlug_DB_1VPCU1GB),\n\t\t\tRegion:    pulumi.String(digitalocean.RegionNYC1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = digitalocean.NewDatabaseUser(ctx, \"user-example\", \u0026digitalocean.DatabaseUserArgs{\n\t\t\tClusterId: replica_example.Uuid,\n\t\t\tName:      pulumi.String(\"foobar\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_database_cluster\" \"postgres-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name       = \"example-postgres-cluster\"\n  engine     = \"pg\"\n  version    = \"15\"\n  size       = \"db-s-1vcpu-1gb\"\n  region     = \"nyc1\"\n  node_count = 1\n}\nresource \"digitalocean_database_replica\" \"replica-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cluster_id = digitalocean_database_cluster.postgres-example.id\n  name       = \"replica-example\"\n  size       = \"db-s-1vcpu-1gb\"\n  region     = \"nyc1\"\n}\nresource \"digitalocean_database_user\" \"user-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cluster_id = digitalocean_database_replica.replica-example.uuid\n  name       = \"foobar\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.DatabaseCluster;\nimport com.pulumi.digitalocean.DatabaseClusterArgs;\nimport com.pulumi.digitalocean.DatabaseReplica;\nimport com.pulumi.digitalocean.DatabaseReplicaArgs;\nimport com.pulumi.digitalocean.DatabaseUser;\nimport com.pulumi.digitalocean.DatabaseUserArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var postgres_example = new DatabaseCluster(\"postgres-example\", DatabaseClusterArgs.builder()\n            .name(\"example-postgres-cluster\")\n            .engine(\"pg\")\n            .version(\"15\")\n            .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .nodeCount(1)\n            .build());\n\n        var replica_example = new DatabaseReplica(\"replica-example\", DatabaseReplicaArgs.builder()\n            .clusterId(postgres_example.id())\n            .name(\"replica-example\")\n            .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .build());\n\n        var user_example = new DatabaseUser(\"user-example\", DatabaseUserArgs.builder()\n            .clusterId(replica_example.uuid())\n            .name(\"foobar\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  postgres-example:\n    type: digitalocean:DatabaseCluster\n    properties:\n      name: example-postgres-cluster\n      engine: pg\n      version: '15'\n      size: db-s-1vcpu-1gb\n      region: nyc1\n      nodeCount: 1\n  replica-example:\n    type: digitalocean:DatabaseReplica\n    properties:\n      clusterId: ${[\"postgres-example\"].id}\n      name: replica-example\n      size: db-s-1vcpu-1gb\n      region: nyc1\n  user-example:\n    type: digitalocean:DatabaseUser\n    properties:\n      clusterId: ${[\"replica-example\"].uuid}\n      name: foobar\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Create a new user for a Kafka database cluster \n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as digitalocean from \"@pulumi/digitalocean\";\n\nconst kafka_example = new digitalocean.DatabaseCluster(\"kafka-example\", {\n    name: \"example-kafka-cluster\",\n    engine: \"kafka\",\n    version: \"3.5\",\n    size: \"db-s-2vcpu-2gb\",\n    region: digitalocean.Region.NYC1,\n    nodeCount: 3,\n});\nconst foobarTopic = new digitalocean.DatabaseKafkaTopic(\"foobar_topic\", {\n    clusterId: foobar.id,\n    name: \"topic-1\",\n});\nconst foobarUser = new digitalocean.DatabaseUser(\"foobar_user\", {\n    clusterId: foobar.id,\n    name: \"example-user\",\n    settings: [{\n        acls: [\n            {\n                topic: \"topic-1\",\n                permission: \"produce\",\n            },\n            {\n                topic: \"topic-2\",\n                permission: \"produceconsume\",\n            },\n            {\n                topic: \"topic-*\",\n                permission: \"consume\",\n            },\n        ],\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_digitalocean as digitalocean\n\nkafka_example = digitalocean.DatabaseCluster(\"kafka-example\",\n    name=\"example-kafka-cluster\",\n    engine=\"kafka\",\n    version=\"3.5\",\n    size=\"db-s-2vcpu-2gb\",\n    region=digitalocean.Region.NYC1,\n    node_count=3)\nfoobar_topic = digitalocean.DatabaseKafkaTopic(\"foobar_topic\",\n    cluster_id=foobar[\"id\"],\n    name=\"topic-1\")\nfoobar_user = digitalocean.DatabaseUser(\"foobar_user\",\n    cluster_id=foobar[\"id\"],\n    name=\"example-user\",\n    settings=[{\n        \"acls\": [\n            {\n                \"topic\": \"topic-1\",\n                \"permission\": \"produce\",\n            },\n            {\n                \"topic\": \"topic-2\",\n                \"permission\": \"produceconsume\",\n            },\n            {\n                \"topic\": \"topic-*\",\n                \"permission\": \"consume\",\n            },\n        ],\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing DigitalOcean = Pulumi.DigitalOcean;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var kafka_example = new DigitalOcean.DatabaseCluster(\"kafka-example\", new()\n    {\n        Name = \"example-kafka-cluster\",\n        Engine = \"kafka\",\n        Version = \"3.5\",\n        Size = \"db-s-2vcpu-2gb\",\n        Region = DigitalOcean.Region.NYC1,\n        NodeCount = 3,\n    });\n\n    var foobarTopic = new DigitalOcean.DatabaseKafkaTopic(\"foobar_topic\", new()\n    {\n        ClusterId = foobar.Id,\n        Name = \"topic-1\",\n    });\n\n    var foobarUser = new DigitalOcean.DatabaseUser(\"foobar_user\", new()\n    {\n        ClusterId = foobar.Id,\n        Name = \"example-user\",\n        Settings = new[]\n        {\n            new DigitalOcean.Inputs.DatabaseUserSettingArgs\n            {\n                Acls = new[]\n                {\n                    new DigitalOcean.Inputs.DatabaseUserSettingAclArgs\n                    {\n                        Topic = \"topic-1\",\n                        Permission = \"produce\",\n                    },\n                    new DigitalOcean.Inputs.DatabaseUserSettingAclArgs\n                    {\n                        Topic = \"topic-2\",\n                        Permission = \"produceconsume\",\n                    },\n                    new DigitalOcean.Inputs.DatabaseUserSettingAclArgs\n                    {\n                        Topic = \"topic-*\",\n                        Permission = \"consume\",\n                    },\n                },\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := digitalocean.NewDatabaseCluster(ctx, \"kafka-example\", \u0026digitalocean.DatabaseClusterArgs{\n\t\t\tName:      pulumi.String(\"example-kafka-cluster\"),\n\t\t\tEngine:    pulumi.String(\"kafka\"),\n\t\t\tVersion:   pulumi.String(\"3.5\"),\n\t\t\tSize:      pulumi.String(\"db-s-2vcpu-2gb\"),\n\t\t\tRegion:    pulumi.String(digitalocean.RegionNYC1),\n\t\t\tNodeCount: pulumi.Int(3),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = digitalocean.NewDatabaseKafkaTopic(ctx, \"foobar_topic\", \u0026digitalocean.DatabaseKafkaTopicArgs{\n\t\t\tClusterId: pulumi.Any(foobar.Id),\n\t\t\tName:      pulumi.String(\"topic-1\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = digitalocean.NewDatabaseUser(ctx, \"foobar_user\", \u0026digitalocean.DatabaseUserArgs{\n\t\t\tClusterId: pulumi.Any(foobar.Id),\n\t\t\tName:      pulumi.String(\"example-user\"),\n\t\t\tSettings: digitalocean.DatabaseUserSettingArray{\n\t\t\t\t\u0026digitalocean.DatabaseUserSettingArgs{\n\t\t\t\t\tAcls: digitalocean.DatabaseUserSettingAclArray{\n\t\t\t\t\t\t\u0026digitalocean.DatabaseUserSettingAclArgs{\n\t\t\t\t\t\t\tTopic:      pulumi.String(\"topic-1\"),\n\t\t\t\t\t\t\tPermission: pulumi.String(\"produce\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t\t\u0026digitalocean.DatabaseUserSettingAclArgs{\n\t\t\t\t\t\t\tTopic:      pulumi.String(\"topic-2\"),\n\t\t\t\t\t\t\tPermission: pulumi.String(\"produceconsume\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t\t\u0026digitalocean.DatabaseUserSettingAclArgs{\n\t\t\t\t\t\t\tTopic:      pulumi.String(\"topic-*\"),\n\t\t\t\t\t\t\tPermission: pulumi.String(\"consume\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    digitalocean = {\n      source = \"pulumi/digitalocean\"\n    }\n  }\n}\n\nresource \"digitalocean_database_cluster\" \"kafka-example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name       = \"example-kafka-cluster\"\n  engine     = \"kafka\"\n  version    = \"3.5\"\n  size       = \"db-s-2vcpu-2gb\"\n  region     = \"nyc1\"\n  node_count = 3\n}\nresource \"digitalocean_database_kafka_topic\" \"foobar_topic\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cluster_id = foobar.id\n  name       = \"topic-1\"\n}\nresource \"digitalocean_database_user\" \"foobar_user\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cluster_id = foobar.id\n  name       = \"example-user\"\n  settings {\n    acl {\n      topic      = \"topic-1\"\n      permission = \"produce\"\n    }\n    acl {\n      topic      = \"topic-2\"\n      permission = \"produceconsume\"\n    }\n    acl {\n      topic      = \"topic-*\"\n      permission = \"consume\"\n    }\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.digitalocean.DatabaseCluster;\nimport com.pulumi.digitalocean.DatabaseClusterArgs;\nimport com.pulumi.digitalocean.DatabaseKafkaTopic;\nimport com.pulumi.digitalocean.DatabaseKafkaTopicArgs;\nimport com.pulumi.digitalocean.DatabaseUser;\nimport com.pulumi.digitalocean.DatabaseUserArgs;\nimport com.pulumi.digitalocean.inputs.DatabaseUserSettingArgs;\nimport com.pulumi.digitalocean.inputs.DatabaseUserSettingAclArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var kafka_example = new DatabaseCluster(\"kafka-example\", DatabaseClusterArgs.builder()\n            .name(\"example-kafka-cluster\")\n            .engine(\"kafka\")\n            .version(\"3.5\")\n            .size(\"db-s-2vcpu-2gb\")\n            .region(com.pulumi.digitalocean.enums.Region.NYC1)\n            .nodeCount(3)\n            .build());\n\n        var foobarTopic = new DatabaseKafkaTopic(\"foobarTopic\", DatabaseKafkaTopicArgs.builder()\n            .clusterId(foobar.get(\"id\"))\n            .name(\"topic-1\")\n            .build());\n\n        var foobarUser = new DatabaseUser(\"foobarUser\", DatabaseUserArgs.builder()\n            .clusterId(foobar.get(\"id\"))\n            .name(\"example-user\")\n            .settings(DatabaseUserSettingArgs.builder()\n                .acls(                \n                    DatabaseUserSettingAclArgs.builder()\n                        .topic(\"topic-1\")\n                        .permission(\"produce\")\n                        .build(),\n                    DatabaseUserSettingAclArgs.builder()\n                        .topic(\"topic-2\")\n                        .permission(\"produceconsume\")\n                        .build(),\n                    DatabaseUserSettingAclArgs.builder()\n                        .topic(\"topic-*\")\n                        .permission(\"consume\")\n                        .build())\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  kafka-example:\n    type: digitalocean:DatabaseCluster\n    properties:\n      name: example-kafka-cluster\n      engine: kafka\n      version: '3.5'\n      size: db-s-2vcpu-2gb\n      region: nyc1\n      nodeCount: 3\n  foobarTopic:\n    type: digitalocean:DatabaseKafkaTopic\n    name: foobar_topic\n    properties:\n      clusterId: ${foobar.id}\n      name: topic-1\n  foobarUser:\n    type: digitalocean:DatabaseUser\n    name: foobar_user\n    properties:\n      clusterId: ${foobar.id}\n      name: example-user\n      settings:\n        - acls:\n            - topic: topic-1\n              permission: produce\n            - topic: topic-2\n              permission: produceconsume\n            - topic: topic-*\n              permission: consume\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nDatabase user can be imported using the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e of the source database cluster\nand the \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e of the user joined with a comma. For example:\n\n```sh\n$ pulumi import digitalocean:index/databaseUser:DatabaseUser user-example 245bcfd0-7f31-4ce6-a2bc-475a116cca97,foobar\n```\n\n\u003e **Note:** MongoDB user passwords are only available when the user is created. An existing MongoDB user that is imported will not have its \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e attribute exported. Recreate the user if it is necessary to access the password with Terraform.\n\n",
             "properties": {
                 "accessCert": {
                     "type": "string",
@@ -37033,6 +37183,10 @@
                         "$ref": "#/types/digitalocean:index/DatabaseUserSetting:DatabaseUserSetting"
                     },
                     "description": "Contains optional settings for the user.\nThe \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\" pulumi-lang-hcl=\"`settings`\"\u003e`settings`\u003c/span\u003e block is documented below.\n"
+                },
+                "skipCredentials": {
+                    "type": "boolean",
+                    "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`accessCert`\" pulumi-lang-dotnet=\"`AccessCert`\" pulumi-lang-go=\"`accessCert`\" pulumi-lang-python=\"`access_cert`\" pulumi-lang-yaml=\"`accessCert`\" pulumi-lang-java=\"`accessCert`\" pulumi-lang-hcl=\"`access_cert`\"\u003e`accessCert`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`accessKey`\" pulumi-lang-dotnet=\"`AccessKey`\" pulumi-lang-go=\"`accessKey`\" pulumi-lang-python=\"`access_key`\" pulumi-lang-yaml=\"`accessKey`\" pulumi-lang-java=\"`accessKey`\" pulumi-lang-hcl=\"`access_key`\"\u003e`accessKey`\u003c/span\u003e are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
                 }
             },
             "required": [
@@ -37064,6 +37218,10 @@
                         "$ref": "#/types/digitalocean:index/DatabaseUserSetting:DatabaseUserSetting"
                     },
                     "description": "Contains optional settings for the user.\nThe \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\" pulumi-lang-hcl=\"`settings`\"\u003e`settings`\u003c/span\u003e block is documented below.\n"
+                },
+                "skipCredentials": {
+                    "type": "boolean",
+                    "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`accessCert`\" pulumi-lang-dotnet=\"`AccessCert`\" pulumi-lang-go=\"`accessCert`\" pulumi-lang-python=\"`access_cert`\" pulumi-lang-yaml=\"`accessCert`\" pulumi-lang-java=\"`accessCert`\" pulumi-lang-hcl=\"`access_cert`\"\u003e`accessCert`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`accessKey`\" pulumi-lang-dotnet=\"`AccessKey`\" pulumi-lang-go=\"`accessKey`\" pulumi-lang-python=\"`access_key`\" pulumi-lang-yaml=\"`accessKey`\" pulumi-lang-java=\"`accessKey`\" pulumi-lang-hcl=\"`access_key`\"\u003e`accessKey`\u003c/span\u003e are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
                 }
             },
             "requiredInputs": [
@@ -37111,6 +37269,10 @@
                             "$ref": "#/types/digitalocean:index/DatabaseUserSetting:DatabaseUserSetting"
                         },
                         "description": "Contains optional settings for the user.\nThe \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\" pulumi-lang-hcl=\"`settings`\"\u003e`settings`\u003c/span\u003e block is documented below.\n"
+                    },
+                    "skipCredentials": {
+                        "type": "boolean",
+                        "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`password`\" pulumi-lang-dotnet=\"`Password`\" pulumi-lang-go=\"`password`\" pulumi-lang-python=\"`password`\" pulumi-lang-yaml=\"`password`\" pulumi-lang-java=\"`password`\" pulumi-lang-hcl=\"`password`\"\u003e`password`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`accessCert`\" pulumi-lang-dotnet=\"`AccessCert`\" pulumi-lang-go=\"`accessCert`\" pulumi-lang-python=\"`access_cert`\" pulumi-lang-yaml=\"`accessCert`\" pulumi-lang-java=\"`accessCert`\" pulumi-lang-hcl=\"`access_cert`\"\u003e`accessCert`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`accessKey`\" pulumi-lang-dotnet=\"`AccessKey`\" pulumi-lang-go=\"`accessKey`\" pulumi-lang-python=\"`access_key`\" pulumi-lang-yaml=\"`accessKey`\" pulumi-lang-java=\"`accessKey`\" pulumi-lang-hcl=\"`access_key`\"\u003e`accessKey`\u003c/span\u003e are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
                     }
                 },
                 "type": "object"
@@ -40482,7 +40644,7 @@
                     "items": {
                         "$ref": "#/types/digitalocean:index/KubernetesClusterKubeConfig:KubernetesClusterKubeConfig"
                     },
-                    "description": "A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e. These values are stored in the Terraform state. The [\u003cspan pulumi-lang-nodejs=\"`digitaloceanKubernetesClusterCredentials`\" pulumi-lang-dotnet=\"`DigitaloceanKubernetesClusterCredentials`\" pulumi-lang-go=\"`digitaloceanKubernetesClusterCredentials`\" pulumi-lang-python=\"`digitalocean_kubernetes_cluster_credentials`\" pulumi-lang-yaml=\"`digitaloceanKubernetesClusterCredentials`\" pulumi-lang-java=\"`digitaloceanKubernetesClusterCredentials`\" pulumi-lang-hcl=\"`digitalocean_kubernetes_cluster_credentials`\"\u003e`digitaloceanKubernetesClusterCredentials`\u003c/span\u003e](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores \u003cspan pulumi-lang-nodejs=\"`kubeConfig`\" pulumi-lang-dotnet=\"`KubeConfig`\" pulumi-lang-go=\"`kubeConfig`\" pulumi-lang-python=\"`kube_config`\" pulumi-lang-yaml=\"`kubeConfig`\" pulumi-lang-java=\"`kubeConfig`\" pulumi-lang-hcl=\"`kube_config`\"\u003e`kubeConfig`\u003c/span\u003e in state:\n",
+                    "description": "A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless \u003cspan pulumi-lang-nodejs=\"`skipKubeConfig`\" pulumi-lang-dotnet=\"`SkipKubeConfig`\" pulumi-lang-go=\"`skipKubeConfig`\" pulumi-lang-python=\"`skip_kube_config`\" pulumi-lang-yaml=\"`skipKubeConfig`\" pulumi-lang-java=\"`skipKubeConfig`\" pulumi-lang-hcl=\"`skip_kube_config`\"\u003e`skipKubeConfig`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, and empty when `sso.required` is \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e:\n",
                     "secret": true
                 },
                 "kubeconfigExpireSeconds": {
@@ -40540,6 +40702,10 @@
                 "serviceSubnet": {
                     "type": "string",
                     "description": "The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).\n"
+                },
+                "skipKubeConfig": {
+                    "type": "boolean",
+                    "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`kubeConfig`\" pulumi-lang-dotnet=\"`KubeConfig`\" pulumi-lang-go=\"`kubeConfig`\" pulumi-lang-python=\"`kube_config`\" pulumi-lang-yaml=\"`kubeConfig`\" pulumi-lang-java=\"`kubeConfig`\" pulumi-lang-hcl=\"`kube_config`\"\u003e`kubeConfig`\u003c/span\u003e is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
                 },
                 "ssos": {
                     "type": "array",
@@ -40738,6 +40904,10 @@
                     "description": "The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).\n",
                     "willReplaceOnChanges": true
                 },
+                "skipKubeConfig": {
+                    "type": "boolean",
+                    "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`kubeConfig`\" pulumi-lang-dotnet=\"`KubeConfig`\" pulumi-lang-go=\"`kubeConfig`\" pulumi-lang-python=\"`kube_config`\" pulumi-lang-yaml=\"`kubeConfig`\" pulumi-lang-java=\"`kubeConfig`\" pulumi-lang-hcl=\"`kube_config`\"\u003e`kubeConfig`\u003c/span\u003e is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
+                },
                 "ssos": {
                     "type": "array",
                     "items": {
@@ -40857,7 +41027,7 @@
                         "items": {
                             "$ref": "#/types/digitalocean:index/KubernetesClusterKubeConfig:KubernetesClusterKubeConfig"
                         },
-                        "description": "A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e. These values are stored in the Terraform state. The [\u003cspan pulumi-lang-nodejs=\"`digitaloceanKubernetesClusterCredentials`\" pulumi-lang-dotnet=\"`DigitaloceanKubernetesClusterCredentials`\" pulumi-lang-go=\"`digitaloceanKubernetesClusterCredentials`\" pulumi-lang-python=\"`digitalocean_kubernetes_cluster_credentials`\" pulumi-lang-yaml=\"`digitaloceanKubernetesClusterCredentials`\" pulumi-lang-java=\"`digitaloceanKubernetesClusterCredentials`\" pulumi-lang-hcl=\"`digitalocean_kubernetes_cluster_credentials`\"\u003e`digitaloceanKubernetesClusterCredentials`\u003c/span\u003e](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores \u003cspan pulumi-lang-nodejs=\"`kubeConfig`\" pulumi-lang-dotnet=\"`KubeConfig`\" pulumi-lang-go=\"`kubeConfig`\" pulumi-lang-python=\"`kube_config`\" pulumi-lang-yaml=\"`kubeConfig`\" pulumi-lang-java=\"`kubeConfig`\" pulumi-lang-hcl=\"`kube_config`\"\u003e`kubeConfig`\u003c/span\u003e in state:\n",
+                        "description": "A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless \u003cspan pulumi-lang-nodejs=\"`skipKubeConfig`\" pulumi-lang-dotnet=\"`SkipKubeConfig`\" pulumi-lang-go=\"`skipKubeConfig`\" pulumi-lang-python=\"`skip_kube_config`\" pulumi-lang-yaml=\"`skipKubeConfig`\" pulumi-lang-java=\"`skipKubeConfig`\" pulumi-lang-hcl=\"`skip_kube_config`\"\u003e`skipKubeConfig`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, and empty when `sso.required` is \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e:\n",
                         "secret": true
                     },
                     "kubeconfigExpireSeconds": {
@@ -40927,6 +41097,10 @@
                         "type": "string",
                         "description": "The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).\n",
                         "willReplaceOnChanges": true
+                    },
+                    "skipKubeConfig": {
+                        "type": "boolean",
+                        "description": "When \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`kubeConfig`\" pulumi-lang-dotnet=\"`KubeConfig`\" pulumi-lang-go=\"`kubeConfig`\" pulumi-lang-python=\"`kube_config`\" pulumi-lang-yaml=\"`kubeConfig`\" pulumi-lang-java=\"`kubeConfig`\" pulumi-lang-hcl=\"`kube_config`\"\u003e`kubeConfig`\u003c/span\u003e is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e\n"
                     },
                     "ssos": {
                         "type": "array",
@@ -41732,6 +41906,10 @@
                     },
                     "description": "A list of guest ports to open for ingress. Defaults to \u003cspan pulumi-lang-nodejs=\"`httpPort`\" pulumi-lang-dotnet=\"`HttpPort`\" pulumi-lang-go=\"`httpPort`\" pulumi-lang-python=\"`http_port`\" pulumi-lang-yaml=\"`httpPort`\" pulumi-lang-java=\"`httpPort`\" pulumi-lang-hcl=\"`http_port`\"\u003e`httpPort`\u003c/span\u003e only.\n"
                 },
+                "privileged": {
+                    "type": "boolean",
+                    "description": "Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.\n"
+                },
                 "region": {
                     "type": "string",
                     "description": "The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.\n"
@@ -41778,6 +41956,7 @@
                 "name",
                 "networking",
                 "ports",
+                "privileged",
                 "region",
                 "size",
                 "source",
@@ -41838,6 +42017,11 @@
                         "type": "integer"
                     },
                     "description": "A list of guest ports to open for ingress. Defaults to \u003cspan pulumi-lang-nodejs=\"`httpPort`\" pulumi-lang-dotnet=\"`HttpPort`\" pulumi-lang-go=\"`httpPort`\" pulumi-lang-python=\"`http_port`\" pulumi-lang-yaml=\"`httpPort`\" pulumi-lang-java=\"`httpPort`\" pulumi-lang-hcl=\"`http_port`\"\u003e`httpPort`\u003c/span\u003e only.\n",
+                    "willReplaceOnChanges": true
+                },
+                "privileged": {
+                    "type": "boolean",
+                    "description": "Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.\n",
                     "willReplaceOnChanges": true
                 },
                 "region": {
@@ -41946,6 +42130,11 @@
                             "type": "integer"
                         },
                         "description": "A list of guest ports to open for ingress. Defaults to \u003cspan pulumi-lang-nodejs=\"`httpPort`\" pulumi-lang-dotnet=\"`HttpPort`\" pulumi-lang-go=\"`httpPort`\" pulumi-lang-python=\"`http_port`\" pulumi-lang-yaml=\"`httpPort`\" pulumi-lang-java=\"`httpPort`\" pulumi-lang-hcl=\"`http_port`\"\u003e`httpPort`\u003c/span\u003e only.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "privileged": {
+                        "type": "boolean",
+                        "description": "Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.\n",
                         "willReplaceOnChanges": true
                     },
                     "region": {
@@ -42237,7 +42426,7 @@
             "properties": {
                 "alerts": {
                     "$ref": "#/types/digitalocean:index/MonitorAlertAlerts:MonitorAlertAlerts",
-                    "description": "How to send notifications about the alerts. This is a list with one element, .\nNote that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can\nread more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)\n"
+                    "description": "How to send notifications about the alerts. This is a list with one element, .\nNote that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can\nread more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)\n* `alerts.slack` - (Optional) Slack channels to notify. Each has:\n"
                 },
                 "compare": {
                     "type": "string",
@@ -42294,7 +42483,7 @@
             "inputProperties": {
                 "alerts": {
                     "$ref": "#/types/digitalocean:index/MonitorAlertAlerts:MonitorAlertAlerts",
-                    "description": "How to send notifications about the alerts. This is a list with one element, .\nNote that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can\nread more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)\n"
+                    "description": "How to send notifications about the alerts. This is a list with one element, .\nNote that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can\nread more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)\n* `alerts.slack` - (Optional) Slack channels to notify. Each has:\n"
                 },
                 "compare": {
                     "type": "string",
@@ -42348,7 +42537,7 @@
                 "properties": {
                     "alerts": {
                         "$ref": "#/types/digitalocean:index/MonitorAlertAlerts:MonitorAlertAlerts",
-                        "description": "How to send notifications about the alerts. This is a list with one element, .\nNote that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can\nread more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)\n"
+                        "description": "How to send notifications about the alerts. This is a list with one element, .\nNote that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can\nread more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)\n* `alerts.slack` - (Optional) Slack channels to notify. Each has:\n"
                     },
                     "compare": {
                         "type": "string",
@@ -50796,6 +50985,10 @@
                         },
                         "type": "array"
                     },
+                    "privileged": {
+                        "description": "Whether the workload runs under the privileged profile.\n",
+                        "type": "boolean"
+                    },
                     "region": {
                         "description": "The slug of the region the MicroVM is in.\n",
                         "type": "string"
@@ -50854,6 +51047,7 @@
                     "name",
                     "networking",
                     "ports",
+                    "privileged",
                     "region",
                     "sizes",
                     "sources",

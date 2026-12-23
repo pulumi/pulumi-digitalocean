@@ -116,6 +116,10 @@ export interface GetMicrovmResult {
      */
     readonly ports: number[];
     /**
+     * Whether the workload runs under the privileged profile.
+     */
+    readonly privileged: boolean;
+    /**
      * The slug of the region the MicroVM is in.
      */
     readonly region: string;

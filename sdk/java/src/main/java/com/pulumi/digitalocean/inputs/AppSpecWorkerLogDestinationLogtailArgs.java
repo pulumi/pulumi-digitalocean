@@ -5,9 +5,11 @@ package com.pulumi.digitalocean.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class AppSpecWorkerLogDestinationLogtailArgs extends com.pulumi.resources.ResourceArgs {
@@ -15,24 +17,58 @@ public final class AppSpecWorkerLogDestinationLogtailArgs extends com.pulumi.res
     public static final AppSpecWorkerLogDestinationLogtailArgs Empty = new AppSpecWorkerLogDestinationLogtailArgs();
 
     /**
-     * Logtail token.
+     * Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
      * 
      */
-    @Import(name="token", required=true)
-    private Output<String> token;
+    @Import(name="token")
+    private @Nullable Output<String> token;
 
     /**
-     * @return Logtail token.
+     * @return Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
      * 
      */
-    public Output<String> token() {
-        return this.token;
+    public Optional<Output<String>> token() {
+        return Optional.ofNullable(this.token);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+     * 
+     */
+    @Import(name="tokenWo")
+    private @Nullable Output<String> tokenWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+     * 
+     */
+    public Optional<Output<String>> tokenWo() {
+        return Optional.ofNullable(this.tokenWo);
+    }
+
+    /**
+     * An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    @Import(name="tokenWoVersion")
+    private @Nullable Output<Integer> tokenWoVersion;
+
+    /**
+     * @return An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    public Optional<Output<Integer>> tokenWoVersion() {
+        return Optional.ofNullable(this.tokenWoVersion);
     }
 
     private AppSpecWorkerLogDestinationLogtailArgs() {}
 
     private AppSpecWorkerLogDestinationLogtailArgs(AppSpecWorkerLogDestinationLogtailArgs $) {
         this.token = $.token;
+        this.tokenWo = $.tokenWo;
+        this.tokenWoVersion = $.tokenWoVersion;
     }
 
     public static Builder builder() {
@@ -54,18 +90,18 @@ public final class AppSpecWorkerLogDestinationLogtailArgs extends com.pulumi.res
         }
 
         /**
-         * @param token Logtail token.
+         * @param token Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
          * 
          * @return builder
          * 
          */
-        public Builder token(Output<String> token) {
+        public Builder token(@Nullable Output<String> token) {
             $.token = token;
             return this;
         }
 
         /**
-         * @param token Logtail token.
+         * @param token Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
          * 
          * @return builder
          * 
@@ -74,10 +110,51 @@ public final class AppSpecWorkerLogDestinationLogtailArgs extends com.pulumi.res
             return token(Output.of(token));
         }
 
+        /**
+         * @param tokenWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tokenWo(@Nullable Output<String> tokenWo) {
+            $.tokenWo = tokenWo;
+            return this;
+        }
+
+        /**
+         * @param tokenWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tokenWo(String tokenWo) {
+            return tokenWo(Output.of(tokenWo));
+        }
+
+        /**
+         * @param tokenWoVersion An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tokenWoVersion(@Nullable Output<Integer> tokenWoVersion) {
+            $.tokenWoVersion = tokenWoVersion;
+            return this;
+        }
+
+        /**
+         * @param tokenWoVersion An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tokenWoVersion(Integer tokenWoVersion) {
+            return tokenWoVersion(Output.of(tokenWoVersion));
+        }
+
         public AppSpecWorkerLogDestinationLogtailArgs build() {
-            if ($.token == null) {
-                throw new MissingRequiredPropertyException("AppSpecWorkerLogDestinationLogtailArgs", "token");
-            }
             return $;
         }
     }

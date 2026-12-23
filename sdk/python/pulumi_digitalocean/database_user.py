@@ -24,7 +24,8 @@ class DatabaseUserArgs:
                  cluster_id: pulumi.Input[_builtins.str],
                  mysql_auth_plugin: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 settings: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseUserSettingArgs']]]] = None):
+                 settings: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseUserSettingArgs']]]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a DatabaseUser resource.
 
@@ -33,6 +34,7 @@ class DatabaseUserArgs:
         :param pulumi.Input[_builtins.str] name: The name for the database user.
         :param pulumi.Input[Sequence[pulumi.Input['DatabaseUserSettingArgs']]] settings: Contains optional settings for the user.
                The `settings` block is documented below.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `access_cert`, and `access_key` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         if mysql_auth_plugin is not None:
@@ -41,6 +43,8 @@ class DatabaseUserArgs:
             pulumi.set(__self__, "name", name)
         if settings is not None:
             pulumi.set(__self__, "settings", settings)
+        if skip_credentials is not None:
+            pulumi.set(__self__, "skip_credentials", skip_credentials)
 
     @_builtins.property
     @pulumi.getter(name="clusterId")
@@ -91,6 +95,18 @@ class DatabaseUserArgs:
     def settings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseUserSettingArgs']]]]):
         pulumi.set(self, "settings", value)
 
+    @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, `password`, `access_cert`, and `access_key` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_credentials")
+
+    @skip_credentials.setter
+    def skip_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_credentials", value)
+
 
 @pulumi.input_type
 class _DatabaseUserState:
@@ -102,7 +118,8 @@ class _DatabaseUserState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  role: pulumi.Input[Optional[_builtins.str]] = None,
-                 settings: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseUserSettingArgs']]]] = None):
+                 settings: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseUserSettingArgs']]]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering DatabaseUser resources.
 
@@ -115,6 +132,7 @@ class _DatabaseUserState:
         :param pulumi.Input[_builtins.str] role: Role for the database user. The value will be either "primary" or "normal".
         :param pulumi.Input[Sequence[pulumi.Input['DatabaseUserSettingArgs']]] settings: Contains optional settings for the user.
                The `settings` block is documented below.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `access_cert`, and `access_key` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         """
         if access_cert is not None:
             pulumi.set(__self__, "access_cert", access_cert)
@@ -132,6 +150,8 @@ class _DatabaseUserState:
             pulumi.set(__self__, "role", role)
         if settings is not None:
             pulumi.set(__self__, "settings", settings)
+        if skip_credentials is not None:
+            pulumi.set(__self__, "skip_credentials", skip_credentials)
 
     @_builtins.property
     @pulumi.getter(name="accessCert")
@@ -230,6 +250,18 @@ class _DatabaseUserState:
     def settings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseUserSettingArgs']]]]):
         pulumi.set(self, "settings", value)
 
+    @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, `password`, `access_cert`, and `access_key` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_credentials")
+
+    @skip_credentials.setter
+    def skip_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_credentials", value)
+
 
 @pulumi.type_token("digitalocean:index/databaseUser:DatabaseUser")
 class DatabaseUser(pulumi.CustomResource):
@@ -241,13 +273,14 @@ class DatabaseUser(pulumi.CustomResource):
                  mysql_auth_plugin: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  settings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseUserSettingArgs', 'DatabaseUserSettingArgsDict', 'outputs.DatabaseUserSetting']]]]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         Provides a DigitalOcean database user resource. When creating a new database cluster, a default admin user with name `doadmin` will be created. Then, this resource can be used to provide additional normal users inside the cluster.
 
         > **NOTE:** Any new users created will always have `normal` role, only the default user that comes with database cluster creation has `primary` role. Additional permissions must be managed manually.
 
-        > **NOTE:** This resource stores the generated database user `password` in the Terraform state. The [`DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource can read credentials without storing them, but creating a user with this resource still stores the generated password.
+        > **NOTE:** This resource stores the generated database user `password` in the Terraform state unless `skip_credentials` is `true`. Use the [`DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource to read credentials without storing them.
 
         ## Example Usage
 
@@ -345,6 +378,7 @@ class DatabaseUser(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name for the database user.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DatabaseUserSettingArgs', 'DatabaseUserSettingArgsDict', 'outputs.DatabaseUserSetting']]]] settings: Contains optional settings for the user.
                The `settings` block is documented below.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `access_cert`, and `access_key` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         """
         ...
     @overload
@@ -357,7 +391,7 @@ class DatabaseUser(pulumi.CustomResource):
 
         > **NOTE:** Any new users created will always have `normal` role, only the default user that comes with database cluster creation has `primary` role. Additional permissions must be managed manually.
 
-        > **NOTE:** This resource stores the generated database user `password` in the Terraform state. The [`DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource can read credentials without storing them, but creating a user with this resource still stores the generated password.
+        > **NOTE:** This resource stores the generated database user `password` in the Terraform state unless `skip_credentials` is `true`. Use the [`DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource to read credentials without storing them.
 
         ## Example Usage
 
@@ -467,6 +501,7 @@ class DatabaseUser(pulumi.CustomResource):
                  mysql_auth_plugin: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  settings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseUserSettingArgs', 'DatabaseUserSettingArgsDict', 'outputs.DatabaseUserSetting']]]]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -482,6 +517,7 @@ class DatabaseUser(pulumi.CustomResource):
             __props__.__dict__["mysql_auth_plugin"] = mysql_auth_plugin
             __props__.__dict__["name"] = name
             __props__.__dict__["settings"] = settings
+            __props__.__dict__["skip_credentials"] = skip_credentials
             __props__.__dict__["access_cert"] = None
             __props__.__dict__["access_key"] = None
             __props__.__dict__["password"] = None
@@ -505,7 +541,8 @@ class DatabaseUser(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
             role: pulumi.Input[Optional[_builtins.str]] = None,
-            settings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseUserSettingArgs', 'DatabaseUserSettingArgsDict', 'outputs.DatabaseUserSetting']]]]] = None) -> 'DatabaseUser':
+            settings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseUserSettingArgs', 'DatabaseUserSettingArgsDict', 'outputs.DatabaseUserSetting']]]]] = None,
+            skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None) -> 'DatabaseUser':
         """
         Get an existing DatabaseUser resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -522,6 +559,7 @@ class DatabaseUser(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] role: Role for the database user. The value will be either "primary" or "normal".
         :param pulumi.Input[Sequence[pulumi.Input[Union['DatabaseUserSettingArgs', 'DatabaseUserSettingArgsDict', 'outputs.DatabaseUserSetting']]]] settings: Contains optional settings for the user.
                The `settings` block is documented below.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `access_cert`, and `access_key` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -535,6 +573,7 @@ class DatabaseUser(pulumi.CustomResource):
         __props__.__dict__["password"] = password
         __props__.__dict__["role"] = role
         __props__.__dict__["settings"] = settings
+        __props__.__dict__["skip_credentials"] = skip_credentials
         return DatabaseUser(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -547,7 +586,8 @@ class DatabaseUser(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
             role: pulumi.Input[Optional[_builtins.str]] = None,
-            settings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseUserSettingArgs', 'DatabaseUserSettingArgsDict', 'outputs.DatabaseUserSetting']]]]] = None) -> pulumi.Output[bool]:
+            settings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseUserSettingArgs', 'DatabaseUserSettingArgsDict', 'outputs.DatabaseUserSetting']]]]] = None,
+            skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accessCert"] = access_cert
         __props__["accessKey"] = access_key
@@ -557,6 +597,7 @@ class DatabaseUser(pulumi.CustomResource):
         __props__["password"] = password
         __props__["role"] = role
         __props__["settings"] = settings
+        __props__["skipCredentials"] = skip_credentials
         return pulumi.runtime.exists_resource(None, 'digitalocean:index/databaseUser:DatabaseUser', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -623,4 +664,12 @@ class DatabaseUser(pulumi.CustomResource):
         The `settings` block is documented below.
         """
         return pulumi.get(self, "settings")
+
+    @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When `true`, `password`, `access_cert`, and `access_key` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_credentials")
 

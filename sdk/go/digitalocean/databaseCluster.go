@@ -294,6 +294,8 @@ type DatabaseCluster struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
 	Size pulumi.StringOutput `pulumi:"size"`
+	// When true, passwords and connection URIs are not stored in state.
+	SkipCredentials pulumi.BoolPtrOutput `pulumi:"skipCredentials"`
 	// A comma separated string specifying the  SQL modes for a MySQL cluster.
 	SqlMode pulumi.StringPtrOutput `pulumi:"sqlMode"`
 	// Storage autoscaling configuration for the database cluster.
@@ -408,6 +410,8 @@ type databaseClusterState struct {
 	Region *string `pulumi:"region"`
 	// Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
 	Size *string `pulumi:"size"`
+	// When true, passwords and connection URIs are not stored in state.
+	SkipCredentials *bool `pulumi:"skipCredentials"`
 	// A comma separated string specifying the  SQL modes for a MySQL cluster.
 	SqlMode *string `pulumi:"sqlMode"`
 	// Storage autoscaling configuration for the database cluster.
@@ -473,6 +477,8 @@ type DatabaseClusterState struct {
 	Region pulumi.StringPtrInput
 	// Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
 	Size pulumi.StringPtrInput
+	// When true, passwords and connection URIs are not stored in state.
+	SkipCredentials pulumi.BoolPtrInput
 	// A comma separated string specifying the  SQL modes for a MySQL cluster.
 	SqlMode pulumi.StringPtrInput
 	// Storage autoscaling configuration for the database cluster.
@@ -532,6 +538,8 @@ type databaseClusterArgs struct {
 	Region string `pulumi:"region"`
 	// Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
 	Size string `pulumi:"size"`
+	// When true, passwords and connection URIs are not stored in state.
+	SkipCredentials *bool `pulumi:"skipCredentials"`
 	// A comma separated string specifying the  SQL modes for a MySQL cluster.
 	SqlMode *string `pulumi:"sqlMode"`
 	// Storage autoscaling configuration for the database cluster.
@@ -566,6 +574,8 @@ type DatabaseClusterArgs struct {
 	Region pulumi.StringInput
 	// Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
 	Size pulumi.StringInput
+	// When true, passwords and connection URIs are not stored in state.
+	SkipCredentials pulumi.BoolPtrInput
 	// A comma separated string specifying the  SQL modes for a MySQL cluster.
 	SqlMode pulumi.StringPtrInput
 	// Storage autoscaling configuration for the database cluster.
@@ -753,6 +763,11 @@ func (o DatabaseClusterOutput) Region() pulumi.StringOutput {
 // Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
 func (o DatabaseClusterOutput) Size() pulumi.StringOutput {
 	return o.ApplyT(func(v *DatabaseCluster) pulumi.StringOutput { return v.Size }).(pulumi.StringOutput)
+}
+
+// When true, passwords and connection URIs are not stored in state.
+func (o DatabaseClusterOutput) SkipCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DatabaseCluster) pulumi.BoolPtrOutput { return v.SkipCredentials }).(pulumi.BoolPtrOutput)
 }
 
 // A comma separated string specifying the  SQL modes for a MySQL cluster.

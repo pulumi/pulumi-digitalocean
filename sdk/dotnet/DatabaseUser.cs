@@ -14,7 +14,7 @@ namespace Pulumi.DigitalOcean
     /// 
     /// &gt; **NOTE:** Any new users created will always have `Normal` role, only the default user that comes with database cluster creation has `Primary` role. Additional permissions must be managed manually.
     /// 
-    /// &gt; **NOTE:** This resource stores the generated database user `Password` in the Terraform state. The [`digitalocean.DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource can read credentials without storing them, but creating a user with this resource still stores the generated password.
+    /// &gt; **NOTE:** This resource stores the generated database user `Password` in the Terraform state unless `SkipCredentials` is `True`. Use the [`digitalocean.DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource to read credentials without storing them.
     /// 
     /// ## Example Usage
     /// 
@@ -203,6 +203,12 @@ namespace Pulumi.DigitalOcean
         [Output("settings")]
         public Output<ImmutableArray<Outputs.DatabaseUserSetting>> Settings { get; private set; } = null!;
 
+        /// <summary>
+        /// When `True`, `Password`, `AccessCert`, and `AccessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Output("skipCredentials")]
+        public Output<bool?> SkipCredentials { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a DatabaseUser resource with the given unique name, arguments, and options.
@@ -285,6 +291,12 @@ namespace Pulumi.DigitalOcean
             get => _settings ?? (_settings = new InputList<Inputs.DatabaseUserSettingArgs>());
             set => _settings = value;
         }
+
+        /// <summary>
+        /// When `True`, `Password`, `AccessCert`, and `AccessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Input("skipCredentials")]
+        public Input<bool>? SkipCredentials { get; set; }
 
         public DatabaseUserArgs()
         {
@@ -378,6 +390,12 @@ namespace Pulumi.DigitalOcean
             get => _settings ?? (_settings = new InputList<Inputs.DatabaseUserSettingGetArgs>());
             set => _settings = value;
         }
+
+        /// <summary>
+        /// When `True`, `Password`, `AccessCert`, and `AccessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Input("skipCredentials")]
+        public Input<bool>? SkipCredentials { get; set; }
 
         public DatabaseUserState()
         {

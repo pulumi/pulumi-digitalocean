@@ -175,6 +175,21 @@ public final class MicrovmArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team&#39;s default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+     * 
+     */
+    @Import(name="privileged")
+    private @Nullable Output<Boolean> privileged;
+
+    /**
+     * @return Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team&#39;s default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+     * 
+     */
+    public Optional<Output<Boolean>> privileged() {
+        return Optional.ofNullable(this.privileged);
+    }
+
+    /**
      * The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
      * 
      */
@@ -277,6 +292,7 @@ public final class MicrovmArgs extends com.pulumi.resources.ResourceArgs {
         this.name = $.name;
         this.networking = $.networking;
         this.ports = $.ports;
+        this.privileged = $.privileged;
         this.region = $.region;
         this.size = $.size;
         this.source = $.source;
@@ -521,6 +537,27 @@ public final class MicrovmArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder ports(Integer... ports) {
             return ports(List.of(ports));
+        }
+
+        /**
+         * @param privileged Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team&#39;s default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder privileged(@Nullable Output<Boolean> privileged) {
+            $.privileged = privileged;
+            return this;
+        }
+
+        /**
+         * @param privileged Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team&#39;s default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder privileged(Boolean privileged) {
+            return privileged(Output.of(privileged));
         }
 
         /**

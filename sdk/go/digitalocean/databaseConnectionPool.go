@@ -88,6 +88,8 @@ type DatabaseConnectionPool struct {
 	PrivateUri pulumi.StringOutput `pulumi:"privateUri"`
 	// The desired size of the PGBouncer connection pool.
 	Size pulumi.IntOutput `pulumi:"size"`
+	// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials pulumi.BoolPtrOutput `pulumi:"skipCredentials"`
 	// The full URI for connecting to the database connection pool.
 	Uri pulumi.StringOutput `pulumi:"uri"`
 	// The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
@@ -162,6 +164,8 @@ type databaseConnectionPoolState struct {
 	PrivateUri *string `pulumi:"privateUri"`
 	// The desired size of the PGBouncer connection pool.
 	Size *int `pulumi:"size"`
+	// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials *bool `pulumi:"skipCredentials"`
 	// The full URI for connecting to the database connection pool.
 	Uri *string `pulumi:"uri"`
 	// The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
@@ -189,6 +193,8 @@ type DatabaseConnectionPoolState struct {
 	PrivateUri pulumi.StringPtrInput
 	// The desired size of the PGBouncer connection pool.
 	Size pulumi.IntPtrInput
+	// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials pulumi.BoolPtrInput
 	// The full URI for connecting to the database connection pool.
 	Uri pulumi.StringPtrInput
 	// The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
@@ -216,6 +222,8 @@ type databaseConnectionPoolArgs struct {
 	Name *string `pulumi:"name"`
 	// The desired size of the PGBouncer connection pool.
 	Size int `pulumi:"size"`
+	// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials *bool `pulumi:"skipCredentials"`
 	// The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
 	User *string `pulumi:"user"`
 }
@@ -232,6 +240,8 @@ type DatabaseConnectionPoolArgs struct {
 	Name pulumi.StringPtrInput
 	// The desired size of the PGBouncer connection pool.
 	Size pulumi.IntInput
+	// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials pulumi.BoolPtrInput
 	// The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
 	User pulumi.StringPtrInput
 }
@@ -371,6 +381,11 @@ func (o DatabaseConnectionPoolOutput) PrivateUri() pulumi.StringOutput {
 // The desired size of the PGBouncer connection pool.
 func (o DatabaseConnectionPoolOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v *DatabaseConnectionPool) pulumi.IntOutput { return v.Size }).(pulumi.IntOutput)
+}
+
+// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+func (o DatabaseConnectionPoolOutput) SkipCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DatabaseConnectionPool) pulumi.BoolPtrOutput { return v.SkipCredentials }).(pulumi.BoolPtrOutput)
 }
 
 // The full URI for connecting to the database connection pool.

@@ -279,6 +279,12 @@ namespace Pulumi.DigitalOcean
         public Output<ImmutableArray<int>> Ports { get; private set; } = null!;
 
         /// <summary>
+        /// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `False` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+        /// </summary>
+        [Output("privileged")]
+        public Output<bool> Privileged { get; private set; } = null!;
+
+        /// <summary>
         /// The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
         /// </summary>
         [Output("region")]
@@ -439,6 +445,12 @@ namespace Pulumi.DigitalOcean
         }
 
         /// <summary>
+        /// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `False` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+        /// </summary>
+        [Input("privileged")]
+        public Input<bool>? Privileged { get; set; }
+
+        /// <summary>
         /// The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
         /// </summary>
         [Input("region")]
@@ -583,6 +595,12 @@ namespace Pulumi.DigitalOcean
             get => _ports ?? (_ports = new InputList<int>());
             set => _ports = value;
         }
+
+        /// <summary>
+        /// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `False` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+        /// </summary>
+        [Input("privileged")]
+        public Input<bool>? Privileged { get; set; }
 
         /// <summary>
         /// The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.

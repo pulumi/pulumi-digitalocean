@@ -14,8 +14,6 @@ namespace Pulumi.DigitalOcean.Inputs
     {
         /// <summary>
         /// The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-        /// 
-        /// This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
         /// </summary>
         [Input("backupCreatedAt")]
         public Input<string>? BackupCreatedAt { get; set; }

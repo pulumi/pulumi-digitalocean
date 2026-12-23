@@ -6,8 +6,11 @@ package com.pulumi.digitalocean.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class UptimeAlertNotificationSlackArgs extends com.pulumi.resources.ResourceArgs {
@@ -30,18 +33,50 @@ public final class UptimeAlertNotificationSlackArgs extends com.pulumi.resources
     }
 
     /**
-     * The webhook URL for Slack.
+     * The webhook URL for Slack. Stored in the Terraform state; use `urlWo` to avoid that. One of `url` or `urlWo` is required.
      * 
      */
-    @Import(name="url", required=true)
-    private Output<String> url;
+    @Import(name="url")
+    private @Nullable Output<String> url;
 
     /**
-     * @return The webhook URL for Slack.
+     * @return The webhook URL for Slack. Stored in the Terraform state; use `urlWo` to avoid that. One of `url` or `urlWo` is required.
      * 
      */
-    public Output<String> url() {
-        return this.url;
+    public Optional<Output<String>> url() {
+        return Optional.ofNullable(this.url);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `urlWoVersion`. Conflicts with `url`.
+     * 
+     */
+    @Import(name="urlWo")
+    private @Nullable Output<String> urlWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `urlWoVersion`. Conflicts with `url`.
+     * 
+     */
+    public Optional<Output<String>> urlWo() {
+        return Optional.ofNullable(this.urlWo);
+    }
+
+    /**
+     * An integer version of `urlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    @Import(name="urlWoVersion")
+    private @Nullable Output<Integer> urlWoVersion;
+
+    /**
+     * @return An integer version of `urlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    public Optional<Output<Integer>> urlWoVersion() {
+        return Optional.ofNullable(this.urlWoVersion);
     }
 
     private UptimeAlertNotificationSlackArgs() {}
@@ -49,6 +84,8 @@ public final class UptimeAlertNotificationSlackArgs extends com.pulumi.resources
     private UptimeAlertNotificationSlackArgs(UptimeAlertNotificationSlackArgs $) {
         this.channel = $.channel;
         this.url = $.url;
+        this.urlWo = $.urlWo;
+        this.urlWoVersion = $.urlWoVersion;
     }
 
     public static Builder builder() {
@@ -91,18 +128,18 @@ public final class UptimeAlertNotificationSlackArgs extends com.pulumi.resources
         }
 
         /**
-         * @param url The webhook URL for Slack.
+         * @param url The webhook URL for Slack. Stored in the Terraform state; use `urlWo` to avoid that. One of `url` or `urlWo` is required.
          * 
          * @return builder
          * 
          */
-        public Builder url(Output<String> url) {
+        public Builder url(@Nullable Output<String> url) {
             $.url = url;
             return this;
         }
 
         /**
-         * @param url The webhook URL for Slack.
+         * @param url The webhook URL for Slack. Stored in the Terraform state; use `urlWo` to avoid that. One of `url` or `urlWo` is required.
          * 
          * @return builder
          * 
@@ -111,12 +148,53 @@ public final class UptimeAlertNotificationSlackArgs extends com.pulumi.resources
             return url(Output.of(url));
         }
 
+        /**
+         * @param urlWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `urlWoVersion`. Conflicts with `url`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWo(@Nullable Output<String> urlWo) {
+            $.urlWo = urlWo;
+            return this;
+        }
+
+        /**
+         * @param urlWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `urlWoVersion`. Conflicts with `url`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWo(String urlWo) {
+            return urlWo(Output.of(urlWo));
+        }
+
+        /**
+         * @param urlWoVersion An integer version of `urlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWoVersion(@Nullable Output<Integer> urlWoVersion) {
+            $.urlWoVersion = urlWoVersion;
+            return this;
+        }
+
+        /**
+         * @param urlWoVersion An integer version of `urlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWoVersion(Integer urlWoVersion) {
+            return urlWoVersion(Output.of(urlWoVersion));
+        }
+
         public UptimeAlertNotificationSlackArgs build() {
             if ($.channel == null) {
                 throw new MissingRequiredPropertyException("UptimeAlertNotificationSlackArgs", "channel");
-            }
-            if ($.url == null) {
-                throw new MissingRequiredPropertyException("UptimeAlertNotificationSlackArgs", "url");
             }
             return $;
         }

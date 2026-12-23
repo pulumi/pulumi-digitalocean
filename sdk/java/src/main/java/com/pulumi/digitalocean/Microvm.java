@@ -453,6 +453,20 @@ public class Microvm extends com.pulumi.resources.CustomResource {
         return this.ports;
     }
     /**
+     * Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team&#39;s default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+     * 
+     */
+    @Export(name="privileged", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> privileged;
+
+    /**
+     * @return Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team&#39;s default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+     * 
+     */
+    public Output<Boolean> privileged() {
+        return this.privileged;
+    }
+    /**
      * The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
      * 
      */

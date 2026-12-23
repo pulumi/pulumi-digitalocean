@@ -5,7 +5,7 @@ package com.pulumi.digitalocean.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -17,18 +17,50 @@ public final class AppSpecWorkerLogDestinationDatadogArgs extends com.pulumi.res
     public static final AppSpecWorkerLogDestinationDatadogArgs Empty = new AppSpecWorkerLogDestinationDatadogArgs();
 
     /**
-     * Datadog API key.
+     * Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
      * 
      */
-    @Import(name="apiKey", required=true)
-    private Output<String> apiKey;
+    @Import(name="apiKey")
+    private @Nullable Output<String> apiKey;
 
     /**
-     * @return Datadog API key.
+     * @return Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
      * 
      */
-    public Output<String> apiKey() {
-        return this.apiKey;
+    public Optional<Output<String>> apiKey() {
+        return Optional.ofNullable(this.apiKey);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+     * 
+     */
+    @Import(name="apiKeyWo")
+    private @Nullable Output<String> apiKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+     * 
+     */
+    public Optional<Output<String>> apiKeyWo() {
+        return Optional.ofNullable(this.apiKeyWo);
+    }
+
+    /**
+     * An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    @Import(name="apiKeyWoVersion")
+    private @Nullable Output<Integer> apiKeyWoVersion;
+
+    /**
+     * @return An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    public Optional<Output<Integer>> apiKeyWoVersion() {
+        return Optional.ofNullable(this.apiKeyWoVersion);
     }
 
     /**
@@ -50,6 +82,8 @@ public final class AppSpecWorkerLogDestinationDatadogArgs extends com.pulumi.res
 
     private AppSpecWorkerLogDestinationDatadogArgs(AppSpecWorkerLogDestinationDatadogArgs $) {
         this.apiKey = $.apiKey;
+        this.apiKeyWo = $.apiKeyWo;
+        this.apiKeyWoVersion = $.apiKeyWoVersion;
         this.endpoint = $.endpoint;
     }
 
@@ -72,24 +106,68 @@ public final class AppSpecWorkerLogDestinationDatadogArgs extends com.pulumi.res
         }
 
         /**
-         * @param apiKey Datadog API key.
+         * @param apiKey Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
          * 
          * @return builder
          * 
          */
-        public Builder apiKey(Output<String> apiKey) {
+        public Builder apiKey(@Nullable Output<String> apiKey) {
             $.apiKey = apiKey;
             return this;
         }
 
         /**
-         * @param apiKey Datadog API key.
+         * @param apiKey Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
          * 
          * @return builder
          * 
          */
         public Builder apiKey(String apiKey) {
             return apiKey(Output.of(apiKey));
+        }
+
+        /**
+         * @param apiKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWo(@Nullable Output<String> apiKeyWo) {
+            $.apiKeyWo = apiKeyWo;
+            return this;
+        }
+
+        /**
+         * @param apiKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWo(String apiKeyWo) {
+            return apiKeyWo(Output.of(apiKeyWo));
+        }
+
+        /**
+         * @param apiKeyWoVersion An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWoVersion(@Nullable Output<Integer> apiKeyWoVersion) {
+            $.apiKeyWoVersion = apiKeyWoVersion;
+            return this;
+        }
+
+        /**
+         * @param apiKeyWoVersion An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder apiKeyWoVersion(Integer apiKeyWoVersion) {
+            return apiKeyWoVersion(Output.of(apiKeyWoVersion));
         }
 
         /**
@@ -114,9 +192,6 @@ public final class AppSpecWorkerLogDestinationDatadogArgs extends com.pulumi.res
         }
 
         public AppSpecWorkerLogDestinationDatadogArgs build() {
-            if ($.apiKey == null) {
-                throw new MissingRequiredPropertyException("AppSpecWorkerLogDestinationDatadogArgs", "apiKey");
-            }
             return $;
         }
     }

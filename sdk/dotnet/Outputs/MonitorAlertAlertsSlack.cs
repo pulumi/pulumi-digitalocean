@@ -18,18 +18,33 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly string Channel;
         /// <summary>
-        /// The webhook URL for Slack
+        /// The webhook URL for Slack This value is stored in state; use `UrlWo` to avoid that.
         /// </summary>
-        public readonly string Url;
+        public readonly string? Url;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public readonly string? UrlWo;
+        /// <summary>
+        /// Version of `UrlWo`. Required with it; change this value to send a new value.
+        /// </summary>
+        public readonly int? UrlWoVersion;
 
         [OutputConstructor]
         private MonitorAlertAlertsSlack(
             string channel,
 
-            string url)
+            string? url,
+
+            string? urlWo,
+
+            int? urlWoVersion)
         {
             Channel = channel;
             Url = url;
+            UrlWo = urlWo;
+            UrlWoVersion = urlWoVersion;
         }
     }
 }

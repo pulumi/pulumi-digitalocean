@@ -10,6 +10,7 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.digitalocean.DatabaseConnectionPoolArgs;
 import com.pulumi.digitalocean.Utilities;
 import com.pulumi.digitalocean.inputs.DatabaseConnectionPoolState;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -220,6 +221,20 @@ public class DatabaseConnectionPool extends com.pulumi.resources.CustomResource 
      */
     public Output<Integer> size() {
         return this.size;
+    }
+    /**
+     * When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    @Export(name="skipCredentials", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> skipCredentials;
+
+    /**
+     * @return When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    public Output<Optional<Boolean>> skipCredentials() {
+        return Codegen.optional(this.skipCredentials);
     }
     /**
      * The full URI for connecting to the database connection pool.

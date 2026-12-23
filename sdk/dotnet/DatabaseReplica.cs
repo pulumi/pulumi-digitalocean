@@ -140,6 +140,12 @@ namespace Pulumi.DigitalOcean
         [Output("size")]
         public Output<string?> Size { get; private set; } = null!;
 
+        /// <summary>
+        /// When `True`, `Password`, `Uri`, and `PrivateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Output("skipCredentials")]
+        public Output<bool?> SkipCredentials { get; private set; } = null!;
+
         [Output("storageSizeMib")]
         public Output<string> StorageSizeMib { get; private set; } = null!;
 
@@ -249,6 +255,12 @@ namespace Pulumi.DigitalOcean
         [Input("size")]
         public InputUnion<string, Pulumi.DigitalOcean.DatabaseSlug>? Size { get; set; }
 
+        /// <summary>
+        /// When `True`, `Password`, `Uri`, and `PrivateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Input("skipCredentials")]
+        public Input<bool>? SkipCredentials { get; set; }
+
         [Input("storageSizeMib")]
         public Input<string>? StorageSizeMib { get; set; }
 
@@ -357,6 +369,12 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         [Input("size")]
         public InputUnion<string, Pulumi.DigitalOcean.DatabaseSlug>? Size { get; set; }
+
+        /// <summary>
+        /// When `True`, `Password`, `Uri`, and `PrivateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `False`
+        /// </summary>
+        [Input("skipCredentials")]
+        public Input<bool>? SkipCredentials { get; set; }
 
         [Input("storageSizeMib")]
         public Input<string>? StorageSizeMib { get; set; }

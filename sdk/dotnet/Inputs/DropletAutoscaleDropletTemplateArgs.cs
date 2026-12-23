@@ -74,10 +74,33 @@ namespace Pulumi.DigitalOcean.Inputs
 
         /// <summary>
         /// Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-        /// cloud init script that user may configure to setup their application workload.
+        /// cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `UserDataWo` to avoid that.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }
+
+        [Input("userDataWo")]
+        private Input<string>? _userDataWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `UserDataWoVersion`. Conflicts with `UserData`.
+        /// </summary>
+        public Input<string>? UserDataWo
+        {
+            get => _userDataWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _userDataWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// An integer version of `UserDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        /// </summary>
+        [Input("userDataWoVersion")]
+        public Input<int>? UserDataWoVersion { get; set; }
 
         /// <summary>
         /// VPC UUID to create the Droplet Autoscale pool underlying resource(s). If not provided, this is inferred

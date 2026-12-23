@@ -314,6 +314,12 @@ namespace Pulumi.DigitalOcean
         public Output<string> Size { get; private set; } = null!;
 
         /// <summary>
+        /// When true, passwords and connection URIs are not stored in state.
+        /// </summary>
+        [Output("skipCredentials")]
+        public Output<bool?> SkipCredentials { get; private set; } = null!;
+
+        /// <summary>
         /// A comma separated string specifying the  SQL modes for a MySQL cluster.
         /// </summary>
         [Output("sqlMode")]
@@ -510,6 +516,12 @@ namespace Pulumi.DigitalOcean
         public InputUnion<string, Pulumi.DigitalOcean.DatabaseSlug> Size { get; set; } = null!;
 
         /// <summary>
+        /// When true, passwords and connection URIs are not stored in state.
+        /// </summary>
+        [Input("skipCredentials")]
+        public Input<bool>? SkipCredentials { get; set; }
+
+        /// <summary>
         /// A comma separated string specifying the  SQL modes for a MySQL cluster.
         /// </summary>
         [Input("sqlMode")]
@@ -690,6 +702,12 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         [Input("size")]
         public InputUnion<string, Pulumi.DigitalOcean.DatabaseSlug>? Size { get; set; }
+
+        /// <summary>
+        /// When true, passwords and connection URIs are not stored in state.
+        /// </summary>
+        [Input("skipCredentials")]
+        public Input<bool>? SkipCredentials { get; set; }
 
         /// <summary>
         /// A comma separated string specifying the  SQL modes for a MySQL cluster.

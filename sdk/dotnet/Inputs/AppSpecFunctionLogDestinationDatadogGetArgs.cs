@@ -13,10 +13,33 @@ namespace Pulumi.DigitalOcean.Inputs
     public sealed class AppSpecFunctionLogDestinationDatadogGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Datadog API key.
+        /// Datadog API key. Stored in the Terraform state; use `ApiKeyWo` to avoid that. One of `ApiKey` or `ApiKeyWo` is required.
         /// </summary>
-        [Input("apiKey", required: true)]
-        public Input<string> ApiKey { get; set; } = null!;
+        [Input("apiKey")]
+        public Input<string>? ApiKey { get; set; }
+
+        [Input("apiKeyWo")]
+        private Input<string>? _apiKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `ApiKeyWoVersion`. Conflicts with `ApiKey`.
+        /// </summary>
+        public Input<string>? ApiKeyWo
+        {
+            get => _apiKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _apiKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// An integer version of `ApiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        /// </summary>
+        [Input("apiKeyWoVersion")]
+        public Input<int>? ApiKeyWoVersion { get; set; }
 
         /// <summary>
         /// Datadog HTTP log intake endpoint.

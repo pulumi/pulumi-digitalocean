@@ -70,6 +70,10 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly ImmutableArray<int> Ports;
         /// <summary>
+        /// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, the team's default applies: privileged when Docker workloads are enabled for the team. Set to false to create an unprivileged MicroVM on such a team. Only valid with source.oci_ref. This is a create-time option, so a change forces recreation.
+        /// </summary>
+        public readonly bool Privileged;
+        /// <summary>
         /// Only return MicroVMs in this region.
         /// </summary>
         public readonly string Region;
@@ -129,6 +133,8 @@ namespace Pulumi.DigitalOcean.Outputs
 
             ImmutableArray<int> ports,
 
+            bool privileged,
+
             string region,
 
             ImmutableArray<Outputs.GetMicrovmsMicroVmSizeResult> sizes,
@@ -159,6 +165,7 @@ namespace Pulumi.DigitalOcean.Outputs
             Name = name;
             Networking = networking;
             Ports = ports;
+            Privileged = privileged;
             Region = region;
             Sizes = sizes;
             Sources = sources;

@@ -250,6 +250,10 @@ export class DatabaseCluster extends pulumi.CustomResource {
      */
     declare public readonly size: pulumi.Output<string>;
     /**
+     * When true, passwords and connection URIs are not stored in state.
+     */
+    declare public readonly skipCredentials: pulumi.Output<boolean | undefined>;
+    /**
      * A comma separated string specifying the  SQL modes for a MySQL cluster.
      */
     declare public readonly sqlMode: pulumi.Output<string | undefined>;
@@ -334,6 +338,7 @@ export class DatabaseCluster extends pulumi.CustomResource {
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["region"] = state?.region;
             resourceInputs["size"] = state?.size;
+            resourceInputs["skipCredentials"] = state?.skipCredentials;
             resourceInputs["sqlMode"] = state?.sqlMode;
             resourceInputs["storageAutoscale"] = state?.storageAutoscale;
             resourceInputs["storageSizeMib"] = state?.storageSizeMib;
@@ -371,6 +376,7 @@ export class DatabaseCluster extends pulumi.CustomResource {
             resourceInputs["projectId"] = args?.projectId;
             resourceInputs["region"] = args?.region;
             resourceInputs["size"] = args?.size;
+            resourceInputs["skipCredentials"] = args?.skipCredentials;
             resourceInputs["sqlMode"] = args?.sqlMode;
             resourceInputs["storageAutoscale"] = args?.storageAutoscale;
             resourceInputs["storageSizeMib"] = args?.storageSizeMib;
@@ -474,6 +480,10 @@ export interface DatabaseClusterState {
      */
     size?: pulumi.Input<string | enums.DatabaseSlug | undefined>;
     /**
+     * When true, passwords and connection URIs are not stored in state.
+     */
+    skipCredentials?: pulumi.Input<boolean | undefined>;
+    /**
      * A comma separated string specifying the  SQL modes for a MySQL cluster.
      */
     sqlMode?: pulumi.Input<string | undefined>;
@@ -569,6 +579,10 @@ export interface DatabaseClusterArgs {
      * Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
      */
     size: pulumi.Input<string | enums.DatabaseSlug>;
+    /**
+     * When true, passwords and connection URIs are not stored in state.
+     */
+    skipCredentials?: pulumi.Input<boolean | undefined>;
     /**
      * A comma separated string specifying the  SQL modes for a MySQL cluster.
      */

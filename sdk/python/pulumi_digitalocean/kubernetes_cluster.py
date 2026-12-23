@@ -50,6 +50,7 @@ class KubernetesClusterArgs:
                  registry_integration: pulumi.Input[Optional[_builtins.bool]] = None,
                  routing_agent: pulumi.Input[Optional['KubernetesClusterRoutingAgentArgs']] = None,
                  service_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 skip_kube_config: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssos: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterSsoArgs']]]] = None,
                  surge_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -86,6 +87,7 @@ class KubernetesClusterArgs:
         :param pulumi.Input[_builtins.bool] registry_integration: Enables or disables the DigitalOcean container registry integration for the cluster. This requires that a container registry has first been created for the account. Default: false
         :param pulumi.Input['KubernetesClusterRoutingAgentArgs'] routing_agent: Block containing options for the routing-agent component. If not specified, the routing-agent component will not be installed in the cluster.
         :param pulumi.Input[_builtins.str] service_subnet: The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
+        :param pulumi.Input[_builtins.bool] skip_kube_config: When `true`, `kube_config` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesClusterSsoArgs']]] ssos: Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
         :param pulumi.Input[_builtins.bool] surge_upgrade: Enable/disable surge upgrades for a cluster. Default: true
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tag names to be applied to the Kubernetes cluster.
@@ -145,6 +147,8 @@ class KubernetesClusterArgs:
             pulumi.set(__self__, "routing_agent", routing_agent)
         if service_subnet is not None:
             pulumi.set(__self__, "service_subnet", service_subnet)
+        if skip_kube_config is not None:
+            pulumi.set(__self__, "skip_kube_config", skip_kube_config)
         if ssos is not None:
             pulumi.set(__self__, "ssos", ssos)
         if surge_upgrade is not None:
@@ -493,6 +497,18 @@ class KubernetesClusterArgs:
         pulumi.set(self, "service_subnet", value)
 
     @_builtins.property
+    @pulumi.getter(name="skipKubeConfig")
+    def skip_kube_config(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, `kube_config` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_kube_config")
+
+    @skip_kube_config.setter
+    def skip_kube_config(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_kube_config", value)
+
+    @_builtins.property
     @pulumi.getter
     def ssos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterSsoArgs']]]]:
         """
@@ -588,6 +604,7 @@ class _KubernetesClusterState:
                  registry_integration: pulumi.Input[Optional[_builtins.bool]] = None,
                  routing_agent: pulumi.Input[Optional['KubernetesClusterRoutingAgentArgs']] = None,
                  service_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 skip_kube_config: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssos: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterSsoArgs']]]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  surge_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -616,7 +633,7 @@ class _KubernetesClusterState:
         :param pulumi.Input['KubernetesClusterInsightsArgs'] insights: Block containing the Insights telemetry the cluster opts in to. This can only be set when the cluster is created and is not returned by the API, so changes made after creation (or after importing the cluster) are ignored.
         :param pulumi.Input[_builtins.str] ipv4_address: The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
         :param pulumi.Input[_builtins.bool] isolated_workers: Enable/disable isolated worker nodes for the cluster. When enabled, each worker node runs on dedicated hardware. This can only be set at creation time. The cluster's VPC must have a NAT gateway attached. Default: false
-        :param pulumi.Input[Sequence[pulumi.Input['KubernetesClusterKubeConfigArgs']]] kube_configs: A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitalocean_kubernetes_cluster_credentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kube_config` in state:
+        :param pulumi.Input[Sequence[pulumi.Input['KubernetesClusterKubeConfigArgs']]] kube_configs: A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `skip_kube_config` is `true`, and empty when `sso.required` is `true`:
         :param pulumi.Input[_builtins.int] kubeconfig_expire_seconds: The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry.
         :param pulumi.Input['KubernetesClusterMaintenancePolicyArgs'] maintenance_policy: A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `auto_upgrade` must be set to `true` for this to have an effect.
         :param pulumi.Input[_builtins.int] max_pods_per_node: The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
@@ -631,6 +648,7 @@ class _KubernetesClusterState:
         :param pulumi.Input[_builtins.bool] registry_integration: Enables or disables the DigitalOcean container registry integration for the cluster. This requires that a container registry has first been created for the account. Default: false
         :param pulumi.Input['KubernetesClusterRoutingAgentArgs'] routing_agent: Block containing options for the routing-agent component. If not specified, the routing-agent component will not be installed in the cluster.
         :param pulumi.Input[_builtins.str] service_subnet: The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
+        :param pulumi.Input[_builtins.bool] skip_kube_config: When `true`, `kube_config` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesClusterSsoArgs']]] ssos: Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
         :param pulumi.Input[_builtins.str] status: A string indicating the current status of the individual node.
         :param pulumi.Input[_builtins.bool] surge_upgrade: Enable/disable surge upgrades for a cluster. Default: true
@@ -704,6 +722,8 @@ class _KubernetesClusterState:
             pulumi.set(__self__, "routing_agent", routing_agent)
         if service_subnet is not None:
             pulumi.set(__self__, "service_subnet", service_subnet)
+        if skip_kube_config is not None:
+            pulumi.set(__self__, "skip_kube_config", skip_kube_config)
         if ssos is not None:
             pulumi.set(__self__, "ssos", ssos)
         if status is not None:
@@ -929,7 +949,7 @@ class _KubernetesClusterState:
     @pulumi.getter(name="kubeConfigs")
     def kube_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterKubeConfigArgs']]]]:
         """
-        A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitalocean_kubernetes_cluster_credentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kube_config` in state:
+        A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `skip_kube_config` is `true`, and empty when `sso.required` is `true`:
         """
         return pulumi.get(self, "kube_configs")
 
@@ -1106,6 +1126,18 @@ class _KubernetesClusterState:
         pulumi.set(self, "service_subnet", value)
 
     @_builtins.property
+    @pulumi.getter(name="skipKubeConfig")
+    def skip_kube_config(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, `kube_config` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_kube_config")
+
+    @skip_kube_config.setter
+    def skip_kube_config(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_kube_config", value)
+
+    @_builtins.property
     @pulumi.getter
     def ssos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesClusterSsoArgs']]]]:
         """
@@ -1235,6 +1267,7 @@ class KubernetesCluster(pulumi.CustomResource):
                  registry_integration: pulumi.Input[Optional[_builtins.bool]] = None,
                  routing_agent: pulumi.Input[Optional[Union['KubernetesClusterRoutingAgentArgs', 'KubernetesClusterRoutingAgentArgsDict', 'outputs.KubernetesClusterRoutingAgent']]] = None,
                  service_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 skip_kube_config: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesClusterSsoArgs', 'KubernetesClusterSsoArgsDict', 'outputs.KubernetesClusterSso']]]]] = None,
                  surge_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1430,6 +1463,7 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] registry_integration: Enables or disables the DigitalOcean container registry integration for the cluster. This requires that a container registry has first been created for the account. Default: false
         :param pulumi.Input[Union['KubernetesClusterRoutingAgentArgs', 'KubernetesClusterRoutingAgentArgsDict', 'outputs.KubernetesClusterRoutingAgent']] routing_agent: Block containing options for the routing-agent component. If not specified, the routing-agent component will not be installed in the cluster.
         :param pulumi.Input[_builtins.str] service_subnet: The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
+        :param pulumi.Input[_builtins.bool] skip_kube_config: When `true`, `kube_config` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesClusterSsoArgs', 'KubernetesClusterSsoArgsDict', 'outputs.KubernetesClusterSso']]]] ssos: Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
         :param pulumi.Input[_builtins.bool] surge_upgrade: Enable/disable surge upgrades for a cluster. Default: true
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tag names to be applied to the Kubernetes cluster.
@@ -1644,6 +1678,7 @@ class KubernetesCluster(pulumi.CustomResource):
                  registry_integration: pulumi.Input[Optional[_builtins.bool]] = None,
                  routing_agent: pulumi.Input[Optional[Union['KubernetesClusterRoutingAgentArgs', 'KubernetesClusterRoutingAgentArgsDict', 'outputs.KubernetesClusterRoutingAgent']]] = None,
                  service_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 skip_kube_config: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesClusterSsoArgs', 'KubernetesClusterSsoArgsDict', 'outputs.KubernetesClusterSso']]]]] = None,
                  surge_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1690,6 +1725,7 @@ class KubernetesCluster(pulumi.CustomResource):
             __props__.__dict__["registry_integration"] = registry_integration
             __props__.__dict__["routing_agent"] = routing_agent
             __props__.__dict__["service_subnet"] = service_subnet
+            __props__.__dict__["skip_kube_config"] = skip_kube_config
             __props__.__dict__["ssos"] = ssos
             __props__.__dict__["surge_upgrade"] = surge_upgrade
             __props__.__dict__["tags"] = tags
@@ -1749,6 +1785,7 @@ class KubernetesCluster(pulumi.CustomResource):
             registry_integration: pulumi.Input[Optional[_builtins.bool]] = None,
             routing_agent: pulumi.Input[Optional[Union['KubernetesClusterRoutingAgentArgs', 'KubernetesClusterRoutingAgentArgsDict', 'outputs.KubernetesClusterRoutingAgent']]] = None,
             service_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+            skip_kube_config: pulumi.Input[Optional[_builtins.bool]] = None,
             ssos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesClusterSsoArgs', 'KubernetesClusterSsoArgsDict', 'outputs.KubernetesClusterSso']]]]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             surge_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1781,7 +1818,7 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[Union['KubernetesClusterInsightsArgs', 'KubernetesClusterInsightsArgsDict', 'outputs.KubernetesClusterInsights']] insights: Block containing the Insights telemetry the cluster opts in to. This can only be set when the cluster is created and is not returned by the API, so changes made after creation (or after importing the cluster) are ignored.
         :param pulumi.Input[_builtins.str] ipv4_address: The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
         :param pulumi.Input[_builtins.bool] isolated_workers: Enable/disable isolated worker nodes for the cluster. When enabled, each worker node runs on dedicated hardware. This can only be set at creation time. The cluster's VPC must have a NAT gateway attached. Default: false
-        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesClusterKubeConfigArgs', 'KubernetesClusterKubeConfigArgsDict', 'outputs.KubernetesClusterKubeConfig']]]] kube_configs: A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitalocean_kubernetes_cluster_credentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kube_config` in state:
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesClusterKubeConfigArgs', 'KubernetesClusterKubeConfigArgsDict', 'outputs.KubernetesClusterKubeConfig']]]] kube_configs: A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `skip_kube_config` is `true`, and empty when `sso.required` is `true`:
         :param pulumi.Input[_builtins.int] kubeconfig_expire_seconds: The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry.
         :param pulumi.Input[Union['KubernetesClusterMaintenancePolicyArgs', 'KubernetesClusterMaintenancePolicyArgsDict', 'outputs.KubernetesClusterMaintenancePolicy']] maintenance_policy: A block representing the cluster's maintenance window. Updates will be applied within this window. If not specified, a default maintenance window will be chosen. `auto_upgrade` must be set to `true` for this to have an effect.
         :param pulumi.Input[_builtins.int] max_pods_per_node: The maximum number of pods per worker node. Supported values are `110`, `220` and `450`. This can only be set at creation time; changing it forces a new cluster to be created. Default: 110
@@ -1796,6 +1833,7 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] registry_integration: Enables or disables the DigitalOcean container registry integration for the cluster. This requires that a container registry has first been created for the account. Default: false
         :param pulumi.Input[Union['KubernetesClusterRoutingAgentArgs', 'KubernetesClusterRoutingAgentArgsDict', 'outputs.KubernetesClusterRoutingAgent']] routing_agent: Block containing options for the routing-agent component. If not specified, the routing-agent component will not be installed in the cluster.
         :param pulumi.Input[_builtins.str] service_subnet: The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
+        :param pulumi.Input[_builtins.bool] skip_kube_config: When `true`, `kube_config` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesClusterSsoArgs', 'KubernetesClusterSsoArgsDict', 'outputs.KubernetesClusterSso']]]] ssos: Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
         :param pulumi.Input[_builtins.str] status: A string indicating the current status of the individual node.
         :param pulumi.Input[_builtins.bool] surge_upgrade: Enable/disable surge upgrades for a cluster. Default: true
@@ -1841,6 +1879,7 @@ class KubernetesCluster(pulumi.CustomResource):
         __props__.__dict__["registry_integration"] = registry_integration
         __props__.__dict__["routing_agent"] = routing_agent
         __props__.__dict__["service_subnet"] = service_subnet
+        __props__.__dict__["skip_kube_config"] = skip_kube_config
         __props__.__dict__["ssos"] = ssos
         __props__.__dict__["status"] = status
         __props__.__dict__["surge_upgrade"] = surge_upgrade
@@ -1886,6 +1925,7 @@ class KubernetesCluster(pulumi.CustomResource):
             registry_integration: pulumi.Input[Optional[_builtins.bool]] = None,
             routing_agent: pulumi.Input[Optional[Union['KubernetesClusterRoutingAgentArgs', 'KubernetesClusterRoutingAgentArgsDict', 'outputs.KubernetesClusterRoutingAgent']]] = None,
             service_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+            skip_kube_config: pulumi.Input[Optional[_builtins.bool]] = None,
             ssos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesClusterSsoArgs', 'KubernetesClusterSsoArgsDict', 'outputs.KubernetesClusterSso']]]]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             surge_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1927,6 +1967,7 @@ class KubernetesCluster(pulumi.CustomResource):
         __props__["registryIntegration"] = registry_integration
         __props__["routingAgent"] = routing_agent
         __props__["serviceSubnet"] = service_subnet
+        __props__["skipKubeConfig"] = skip_kube_config
         __props__["ssos"] = ssos
         __props__["status"] = status
         __props__["surgeUpgrade"] = surge_upgrade
@@ -2077,7 +2118,7 @@ class KubernetesCluster(pulumi.CustomResource):
     @pulumi.getter(name="kubeConfigs")
     def kube_configs(self) -> pulumi.Output[Sequence['outputs.KubernetesClusterKubeConfig']]:
         """
-        A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitalocean_kubernetes_cluster_credentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kube_config` in state:
+        A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `skip_kube_config` is `true`, and empty when `sso.required` is `true`:
         """
         return pulumi.get(self, "kube_configs")
 
@@ -2192,6 +2233,14 @@ class KubernetesCluster(pulumi.CustomResource):
         The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
         """
         return pulumi.get(self, "service_subnet")
+
+    @_builtins.property
+    @pulumi.getter(name="skipKubeConfig")
+    def skip_kube_config(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When `true`, `kube_config` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_kube_config")
 
     @_builtins.property
     @pulumi.getter

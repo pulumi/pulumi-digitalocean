@@ -5,6 +5,7 @@ package com.pulumi.digitalocean.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -16,18 +17,50 @@ public final class AppSpecFunctionLogDestinationOpenSearchBasicAuthArgs extends 
     public static final AppSpecFunctionLogDestinationOpenSearchBasicAuthArgs Empty = new AppSpecFunctionLogDestinationOpenSearchBasicAuthArgs();
 
     /**
-     * Password for basic authentication.
+     * Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return Password for basic authentication.
+     * @return Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
      * 
      */
     public Optional<Output<String>> password() {
         return Optional.ofNullable(this.password);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    @Import(name="passwordWo")
+    private @Nullable Output<String> passwordWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Optional<Output<String>> passwordWo() {
+        return Optional.ofNullable(this.passwordWo);
+    }
+
+    /**
+     * Version of `passwordWo`. Required with it; change this value to send a new value.
+     * 
+     */
+    @Import(name="passwordWoVersion")
+    private @Nullable Output<Integer> passwordWoVersion;
+
+    /**
+     * @return Version of `passwordWo`. Required with it; change this value to send a new value.
+     * 
+     */
+    public Optional<Output<Integer>> passwordWoVersion() {
+        return Optional.ofNullable(this.passwordWoVersion);
     }
 
     /**
@@ -49,6 +82,8 @@ public final class AppSpecFunctionLogDestinationOpenSearchBasicAuthArgs extends 
 
     private AppSpecFunctionLogDestinationOpenSearchBasicAuthArgs(AppSpecFunctionLogDestinationOpenSearchBasicAuthArgs $) {
         this.password = $.password;
+        this.passwordWo = $.passwordWo;
+        this.passwordWoVersion = $.passwordWoVersion;
         this.user = $.user;
     }
 
@@ -71,7 +106,7 @@ public final class AppSpecFunctionLogDestinationOpenSearchBasicAuthArgs extends 
         }
 
         /**
-         * @param password Password for basic authentication.
+         * @param password Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
          * 
          * @return builder
          * 
@@ -82,13 +117,57 @@ public final class AppSpecFunctionLogDestinationOpenSearchBasicAuthArgs extends 
         }
 
         /**
-         * @param password Password for basic authentication.
+         * @param password Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
          * 
          * @return builder
          * 
          */
         public Builder password(String password) {
             return password(Output.of(password));
+        }
+
+        /**
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(@Nullable Output<String> passwordWo) {
+            $.passwordWo = passwordWo;
+            return this;
+        }
+
+        /**
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(String passwordWo) {
+            return passwordWo(Output.of(passwordWo));
+        }
+
+        /**
+         * @param passwordWoVersion Version of `passwordWo`. Required with it; change this value to send a new value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWoVersion(@Nullable Output<Integer> passwordWoVersion) {
+            $.passwordWoVersion = passwordWoVersion;
+            return this;
+        }
+
+        /**
+         * @param passwordWoVersion Version of `passwordWo`. Required with it; change this value to send a new value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWoVersion(Integer passwordWoVersion) {
+            return passwordWoVersion(Output.of(passwordWoVersion));
         }
 
         /**

@@ -306,7 +306,7 @@ type KubernetesCluster struct {
 	Ipv4Address pulumi.StringOutput `pulumi:"ipv4Address"`
 	// Enable/disable isolated worker nodes for the cluster. When enabled, each worker node runs on dedicated hardware. This can only be set at creation time. The cluster's VPC must have a NAT gateway attached. Default: false
 	IsolatedWorkers pulumi.BoolPtrOutput `pulumi:"isolatedWorkers"`
-	// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
+	// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `skipKubeConfig` is `true`, and empty when `sso.required` is `true`:
 	KubeConfigs KubernetesClusterKubeConfigArrayOutput `pulumi:"kubeConfigs"`
 	// The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry.
 	KubeconfigExpireSeconds pulumi.IntPtrOutput `pulumi:"kubeconfigExpireSeconds"`
@@ -336,6 +336,8 @@ type KubernetesCluster struct {
 	RoutingAgent KubernetesClusterRoutingAgentOutput `pulumi:"routingAgent"`
 	// The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
 	ServiceSubnet pulumi.StringOutput `pulumi:"serviceSubnet"`
+	// When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipKubeConfig pulumi.BoolPtrOutput `pulumi:"skipKubeConfig"`
 	// Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
 	Ssos KubernetesClusterSsoArrayOutput `pulumi:"ssos"`
 	// A string indicating the current status of the individual node.
@@ -431,7 +433,7 @@ type kubernetesClusterState struct {
 	Ipv4Address *string `pulumi:"ipv4Address"`
 	// Enable/disable isolated worker nodes for the cluster. When enabled, each worker node runs on dedicated hardware. This can only be set at creation time. The cluster's VPC must have a NAT gateway attached. Default: false
 	IsolatedWorkers *bool `pulumi:"isolatedWorkers"`
-	// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
+	// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `skipKubeConfig` is `true`, and empty when `sso.required` is `true`:
 	KubeConfigs []KubernetesClusterKubeConfig `pulumi:"kubeConfigs"`
 	// The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry.
 	KubeconfigExpireSeconds *int `pulumi:"kubeconfigExpireSeconds"`
@@ -461,6 +463,8 @@ type kubernetesClusterState struct {
 	RoutingAgent *KubernetesClusterRoutingAgent `pulumi:"routingAgent"`
 	// The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
 	ServiceSubnet *string `pulumi:"serviceSubnet"`
+	// When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipKubeConfig *bool `pulumi:"skipKubeConfig"`
 	// Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
 	Ssos []KubernetesClusterSso `pulumi:"ssos"`
 	// A string indicating the current status of the individual node.
@@ -514,7 +518,7 @@ type KubernetesClusterState struct {
 	Ipv4Address pulumi.StringPtrInput
 	// Enable/disable isolated worker nodes for the cluster. When enabled, each worker node runs on dedicated hardware. This can only be set at creation time. The cluster's VPC must have a NAT gateway attached. Default: false
 	IsolatedWorkers pulumi.BoolPtrInput
-	// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
+	// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `skipKubeConfig` is `true`, and empty when `sso.required` is `true`:
 	KubeConfigs KubernetesClusterKubeConfigArrayInput
 	// The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry.
 	KubeconfigExpireSeconds pulumi.IntPtrInput
@@ -544,6 +548,8 @@ type KubernetesClusterState struct {
 	RoutingAgent KubernetesClusterRoutingAgentPtrInput
 	// The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
 	ServiceSubnet pulumi.StringPtrInput
+	// When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipKubeConfig pulumi.BoolPtrInput
 	// Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
 	Ssos KubernetesClusterSsoArrayInput
 	// A string indicating the current status of the individual node.
@@ -627,6 +633,8 @@ type kubernetesClusterArgs struct {
 	RoutingAgent *KubernetesClusterRoutingAgent `pulumi:"routingAgent"`
 	// The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
 	ServiceSubnet *string `pulumi:"serviceSubnet"`
+	// When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipKubeConfig *bool `pulumi:"skipKubeConfig"`
 	// Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
 	Ssos []KubernetesClusterSso `pulumi:"ssos"`
 	// Enable/disable surge upgrades for a cluster. Default: true
@@ -697,6 +705,8 @@ type KubernetesClusterArgs struct {
 	RoutingAgent KubernetesClusterRoutingAgentPtrInput
 	// The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
 	ServiceSubnet pulumi.StringPtrInput
+	// When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipKubeConfig pulumi.BoolPtrInput
 	// Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
 	Ssos KubernetesClusterSsoArrayInput
 	// Enable/disable surge upgrades for a cluster. Default: true
@@ -887,7 +897,7 @@ func (o KubernetesClusterOutput) IsolatedWorkers() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.BoolPtrOutput { return v.IsolatedWorkers }).(pulumi.BoolPtrOutput)
 }
 
-// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
+// A representation of the Kubernetes cluster's kubeconfig with the following attributes. Stored in the Terraform state unless `skipKubeConfig` is `true`, and empty when `sso.required` is `true`:
 func (o KubernetesClusterOutput) KubeConfigs() KubernetesClusterKubeConfigArrayOutput {
 	return o.ApplyT(func(v *KubernetesCluster) KubernetesClusterKubeConfigArrayOutput { return v.KubeConfigs }).(KubernetesClusterKubeConfigArrayOutput)
 }
@@ -964,6 +974,11 @@ func (o KubernetesClusterOutput) RoutingAgent() KubernetesClusterRoutingAgentOut
 // The range of assignable IP addresses for services running in the Kubernetes cluster. For more information, see [here](https://docs.digitalocean.com/products/kubernetes/how-to/create-clusters/#create-with-vpc-native).
 func (o KubernetesClusterOutput) ServiceSubnet() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.ServiceSubnet }).(pulumi.StringOutput)
+}
+
+// When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+func (o KubernetesClusterOutput) SkipKubeConfig() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) pulumi.BoolPtrOutput { return v.SkipKubeConfig }).(pulumi.BoolPtrOutput)
 }
 
 // Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).

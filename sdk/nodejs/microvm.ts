@@ -235,6 +235,10 @@ export class Microvm extends pulumi.CustomResource {
      */
     declare public readonly ports: pulumi.Output<number[]>;
     /**
+     * Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+     */
+    declare public readonly privileged: pulumi.Output<boolean>;
+    /**
      * The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
      */
     declare public readonly region: pulumi.Output<string>;
@@ -290,6 +294,7 @@ export class Microvm extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["networking"] = state?.networking;
             resourceInputs["ports"] = state?.ports;
+            resourceInputs["privileged"] = state?.privileged;
             resourceInputs["region"] = state?.region;
             resourceInputs["size"] = state?.size;
             resourceInputs["source"] = state?.source;
@@ -312,6 +317,7 @@ export class Microvm extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["networking"] = args?.networking;
             resourceInputs["ports"] = args?.ports;
+            resourceInputs["privileged"] = args?.privileged;
             resourceInputs["region"] = args?.region;
             resourceInputs["size"] = args?.size;
             resourceInputs["source"] = args?.source;
@@ -390,6 +396,10 @@ export interface MicrovmState {
      */
     ports?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
+     * Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+     */
+    privileged?: pulumi.Input<boolean | undefined>;
+    /**
      * The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
      */
     region?: pulumi.Input<string | undefined>;
@@ -463,6 +473,10 @@ export interface MicrovmArgs {
      * A list of guest ports to open for ingress. Defaults to `httpPort` only.
      */
     ports?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+    /**
+     * Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+     */
+    privileged?: pulumi.Input<boolean | undefined>;
     /**
      * The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
      */

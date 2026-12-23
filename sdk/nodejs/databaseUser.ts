@@ -12,7 +12,7 @@ import * as utilities from "./utilities";
  *
  * > **NOTE:** Any new users created will always have `normal` role, only the default user that comes with database cluster creation has `primary` role. Additional permissions must be managed manually.
  *
- * > **NOTE:** This resource stores the generated database user `password` in the Terraform state. The [`digitalocean.DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource can read credentials without storing them, but creating a user with this resource still stores the generated password.
+ * > **NOTE:** This resource stores the generated database user `password` in the Terraform state unless `skipCredentials` is `true`. Use the [`digitalocean.DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource to read credentials without storing them.
  *
  * ## Example Usage
  *
@@ -182,6 +182,10 @@ export class DatabaseUser extends pulumi.CustomResource {
      * The `settings` block is documented below.
      */
     declare public readonly settings: pulumi.Output<outputs.DatabaseUserSetting[] | undefined>;
+    /**
+     * When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     */
+    declare public readonly skipCredentials: pulumi.Output<boolean | undefined>;
 
     /**
      * Create a DatabaseUser resource with the given unique name, arguments, and options.
@@ -204,6 +208,7 @@ export class DatabaseUser extends pulumi.CustomResource {
             resourceInputs["password"] = state?.password;
             resourceInputs["role"] = state?.role;
             resourceInputs["settings"] = state?.settings;
+            resourceInputs["skipCredentials"] = state?.skipCredentials;
         } else {
             const args = argsOrState as DatabaseUserArgs | undefined;
             if (args?.clusterId === undefined && !opts.urn) {
@@ -213,6 +218,7 @@ export class DatabaseUser extends pulumi.CustomResource {
             resourceInputs["mysqlAuthPlugin"] = args?.mysqlAuthPlugin;
             resourceInputs["name"] = args?.name;
             resourceInputs["settings"] = args?.settings;
+            resourceInputs["skipCredentials"] = args?.skipCredentials;
             resourceInputs["accessCert"] = undefined /*out*/;
             resourceInputs["accessKey"] = undefined /*out*/;
             resourceInputs["password"] = undefined /*out*/;
@@ -262,6 +268,10 @@ export interface DatabaseUserState {
      * The `settings` block is documented below.
      */
     settings?: pulumi.Input<pulumi.Input<inputs.DatabaseUserSetting>[] | undefined>;
+    /**
+     * When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     */
+    skipCredentials?: pulumi.Input<boolean | undefined>;
 }
 
 /**
@@ -285,4 +295,8 @@ export interface DatabaseUserArgs {
      * The `settings` block is documented below.
      */
     settings?: pulumi.Input<pulumi.Input<inputs.DatabaseUserSetting>[] | undefined>;
+    /**
+     * When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     */
+    skipCredentials?: pulumi.Input<boolean | undefined>;
 }

@@ -7934,6 +7934,10 @@ class AppSpecFunctionLogDestinationDatadog(dict):
         suggest = None
         if key == "apiKey":
             suggest = "api_key"
+        elif key == "apiKeyWo":
+            suggest = "api_key_wo"
+        elif key == "apiKeyWoVersion":
+            suggest = "api_key_wo_version"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AppSpecFunctionLogDestinationDatadog. Access the value via the '{suggest}' property getter instead.")
@@ -7947,23 +7951,50 @@ class AppSpecFunctionLogDestinationDatadog(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 api_key: _builtins.str,
+                 api_key: Optional[_builtins.str] = None,
+                 api_key_wo: Optional[_builtins.str] = None,
+                 api_key_wo_version: Optional[_builtins.int] = None,
                  endpoint: Optional[_builtins.str] = None):
         """
-        :param _builtins.str api_key: Datadog API key.
+        :param _builtins.str api_key: Datadog API key. Stored in the Terraform state; use `api_key_wo` to avoid that. One of `api_key` or `api_key_wo` is required.
+        :param _builtins.str api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `api_key_wo_version`. Conflicts with `api_key`.
+        :param _builtins.int api_key_wo_version: An integer version of `api_key_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
         :param _builtins.str endpoint: Datadog HTTP log intake endpoint.
         """
-        pulumi.set(__self__, "api_key", api_key)
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
         if endpoint is not None:
             pulumi.set(__self__, "endpoint", endpoint)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> Optional[_builtins.str]:
         """
-        Datadog API key.
+        Datadog API key. Stored in the Terraform state; use `api_key_wo` to avoid that. One of `api_key` or `api_key_wo` is required.
         """
         return pulumi.get(self, "api_key")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `api_key_wo_version`. Conflicts with `api_key`.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> Optional[_builtins.int]:
+        """
+        An integer version of `api_key_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "api_key_wo_version")
 
     @_builtins.property
     @pulumi.getter
@@ -7976,20 +8007,66 @@ class AppSpecFunctionLogDestinationDatadog(dict):
 
 @pulumi.output_type
 class AppSpecFunctionLogDestinationLogtail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tokenWo":
+            suggest = "token_wo"
+        elif key == "tokenWoVersion":
+            suggest = "token_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppSpecFunctionLogDestinationLogtail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppSpecFunctionLogDestinationLogtail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppSpecFunctionLogDestinationLogtail.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
-                 token: _builtins.str):
+                 token: Optional[_builtins.str] = None,
+                 token_wo: Optional[_builtins.str] = None,
+                 token_wo_version: Optional[_builtins.int] = None):
         """
-        :param _builtins.str token: Logtail token.
+        :param _builtins.str token: Logtail token. Stored in the Terraform state; use `token_wo` to avoid that. One of `token` or `token_wo` is required.
+        :param _builtins.str token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `token_wo_version`. Conflicts with `token`.
+        :param _builtins.int token_wo_version: An integer version of `token_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
         """
-        pulumi.set(__self__, "token", token)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> _builtins.str:
+    def token(self) -> Optional[_builtins.str]:
         """
-        Logtail token.
+        Logtail token. Stored in the Terraform state; use `token_wo` to avoid that. One of `token` or `token_wo` is required.
         """
         return pulumi.get(self, "token")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `token_wo_version`. Conflicts with `token`.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> Optional[_builtins.int]:
+        """
+        An integer version of `token_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "token_wo_version")
 
 
 @pulumi.output_type
@@ -8069,15 +8146,43 @@ class AppSpecFunctionLogDestinationOpenSearch(dict):
 
 @pulumi.output_type
 class AppSpecFunctionLogDestinationOpenSearchBasicAuth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "passwordWo":
+            suggest = "password_wo"
+        elif key == "passwordWoVersion":
+            suggest = "password_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppSpecFunctionLogDestinationOpenSearchBasicAuth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppSpecFunctionLogDestinationOpenSearchBasicAuth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppSpecFunctionLogDestinationOpenSearchBasicAuth.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  password: Optional[_builtins.str] = None,
+                 password_wo: Optional[_builtins.str] = None,
+                 password_wo_version: Optional[_builtins.int] = None,
                  user: Optional[_builtins.str] = None):
         """
-        :param _builtins.str password: Password for basic authentication.
+        :param _builtins.str password: Password for basic authentication. This value is stored in state; use `password_wo` to avoid that.
+        :param _builtins.str password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        :param _builtins.int password_wo_version: Version of `password_wo`. Required with it; change this value to send a new value.
         :param _builtins.str user: user for basic authentication.
         """
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if user is not None:
             pulumi.set(__self__, "user", user)
 
@@ -8085,9 +8190,26 @@ class AppSpecFunctionLogDestinationOpenSearchBasicAuth(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        Password for basic authentication.
+        Password for basic authentication. This value is stored in state; use `password_wo` to avoid that.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> Optional[_builtins.int]:
+        """
+        Version of `password_wo`. Required with it; change this value to send a new value.
+        """
+        return pulumi.get(self, "password_wo_version")
 
     @_builtins.property
     @pulumi.getter
@@ -9618,6 +9740,10 @@ class AppSpecJobLogDestinationDatadog(dict):
         suggest = None
         if key == "apiKey":
             suggest = "api_key"
+        elif key == "apiKeyWo":
+            suggest = "api_key_wo"
+        elif key == "apiKeyWoVersion":
+            suggest = "api_key_wo_version"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AppSpecJobLogDestinationDatadog. Access the value via the '{suggest}' property getter instead.")
@@ -9631,23 +9757,50 @@ class AppSpecJobLogDestinationDatadog(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 api_key: _builtins.str,
+                 api_key: Optional[_builtins.str] = None,
+                 api_key_wo: Optional[_builtins.str] = None,
+                 api_key_wo_version: Optional[_builtins.int] = None,
                  endpoint: Optional[_builtins.str] = None):
         """
-        :param _builtins.str api_key: Datadog API key.
+        :param _builtins.str api_key: Datadog API key. Stored in the Terraform state; use `api_key_wo` to avoid that. One of `api_key` or `api_key_wo` is required.
+        :param _builtins.str api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `api_key_wo_version`. Conflicts with `api_key`.
+        :param _builtins.int api_key_wo_version: An integer version of `api_key_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
         :param _builtins.str endpoint: Datadog HTTP log intake endpoint.
         """
-        pulumi.set(__self__, "api_key", api_key)
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
         if endpoint is not None:
             pulumi.set(__self__, "endpoint", endpoint)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> Optional[_builtins.str]:
         """
-        Datadog API key.
+        Datadog API key. Stored in the Terraform state; use `api_key_wo` to avoid that. One of `api_key` or `api_key_wo` is required.
         """
         return pulumi.get(self, "api_key")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `api_key_wo_version`. Conflicts with `api_key`.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> Optional[_builtins.int]:
+        """
+        An integer version of `api_key_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "api_key_wo_version")
 
     @_builtins.property
     @pulumi.getter
@@ -9660,20 +9813,66 @@ class AppSpecJobLogDestinationDatadog(dict):
 
 @pulumi.output_type
 class AppSpecJobLogDestinationLogtail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tokenWo":
+            suggest = "token_wo"
+        elif key == "tokenWoVersion":
+            suggest = "token_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppSpecJobLogDestinationLogtail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppSpecJobLogDestinationLogtail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppSpecJobLogDestinationLogtail.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
-                 token: _builtins.str):
+                 token: Optional[_builtins.str] = None,
+                 token_wo: Optional[_builtins.str] = None,
+                 token_wo_version: Optional[_builtins.int] = None):
         """
-        :param _builtins.str token: Logtail token.
+        :param _builtins.str token: Logtail token. Stored in the Terraform state; use `token_wo` to avoid that. One of `token` or `token_wo` is required.
+        :param _builtins.str token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `token_wo_version`. Conflicts with `token`.
+        :param _builtins.int token_wo_version: An integer version of `token_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
         """
-        pulumi.set(__self__, "token", token)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> _builtins.str:
+    def token(self) -> Optional[_builtins.str]:
         """
-        Logtail token.
+        Logtail token. Stored in the Terraform state; use `token_wo` to avoid that. One of `token` or `token_wo` is required.
         """
         return pulumi.get(self, "token")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `token_wo_version`. Conflicts with `token`.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> Optional[_builtins.int]:
+        """
+        An integer version of `token_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "token_wo_version")
 
 
 @pulumi.output_type
@@ -9753,15 +9952,43 @@ class AppSpecJobLogDestinationOpenSearch(dict):
 
 @pulumi.output_type
 class AppSpecJobLogDestinationOpenSearchBasicAuth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "passwordWo":
+            suggest = "password_wo"
+        elif key == "passwordWoVersion":
+            suggest = "password_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppSpecJobLogDestinationOpenSearchBasicAuth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppSpecJobLogDestinationOpenSearchBasicAuth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppSpecJobLogDestinationOpenSearchBasicAuth.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  password: Optional[_builtins.str] = None,
+                 password_wo: Optional[_builtins.str] = None,
+                 password_wo_version: Optional[_builtins.int] = None,
                  user: Optional[_builtins.str] = None):
         """
-        :param _builtins.str password: Password for basic authentication.
+        :param _builtins.str password: Password for basic authentication. This value is stored in state; use `password_wo` to avoid that.
+        :param _builtins.str password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        :param _builtins.int password_wo_version: Version of `password_wo`. Required with it; change this value to send a new value.
         :param _builtins.str user: user for basic authentication.
         """
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if user is not None:
             pulumi.set(__self__, "user", user)
 
@@ -9769,9 +9996,26 @@ class AppSpecJobLogDestinationOpenSearchBasicAuth(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        Password for basic authentication.
+        Password for basic authentication. This value is stored in state; use `password_wo` to avoid that.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> Optional[_builtins.int]:
+        """
+        Version of `password_wo`. Required with it; change this value to send a new value.
+        """
+        return pulumi.get(self, "password_wo_version")
 
     @_builtins.property
     @pulumi.getter
@@ -11421,6 +11665,10 @@ class AppSpecServiceLogDestinationDatadog(dict):
         suggest = None
         if key == "apiKey":
             suggest = "api_key"
+        elif key == "apiKeyWo":
+            suggest = "api_key_wo"
+        elif key == "apiKeyWoVersion":
+            suggest = "api_key_wo_version"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AppSpecServiceLogDestinationDatadog. Access the value via the '{suggest}' property getter instead.")
@@ -11434,23 +11682,50 @@ class AppSpecServiceLogDestinationDatadog(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 api_key: _builtins.str,
+                 api_key: Optional[_builtins.str] = None,
+                 api_key_wo: Optional[_builtins.str] = None,
+                 api_key_wo_version: Optional[_builtins.int] = None,
                  endpoint: Optional[_builtins.str] = None):
         """
-        :param _builtins.str api_key: Datadog API key.
+        :param _builtins.str api_key: Datadog API key. Stored in the Terraform state; use `api_key_wo` to avoid that. One of `api_key` or `api_key_wo` is required.
+        :param _builtins.str api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `api_key_wo_version`. Conflicts with `api_key`.
+        :param _builtins.int api_key_wo_version: An integer version of `api_key_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
         :param _builtins.str endpoint: Datadog HTTP log intake endpoint.
         """
-        pulumi.set(__self__, "api_key", api_key)
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
         if endpoint is not None:
             pulumi.set(__self__, "endpoint", endpoint)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> Optional[_builtins.str]:
         """
-        Datadog API key.
+        Datadog API key. Stored in the Terraform state; use `api_key_wo` to avoid that. One of `api_key` or `api_key_wo` is required.
         """
         return pulumi.get(self, "api_key")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `api_key_wo_version`. Conflicts with `api_key`.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> Optional[_builtins.int]:
+        """
+        An integer version of `api_key_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "api_key_wo_version")
 
     @_builtins.property
     @pulumi.getter
@@ -11463,20 +11738,66 @@ class AppSpecServiceLogDestinationDatadog(dict):
 
 @pulumi.output_type
 class AppSpecServiceLogDestinationLogtail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tokenWo":
+            suggest = "token_wo"
+        elif key == "tokenWoVersion":
+            suggest = "token_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppSpecServiceLogDestinationLogtail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppSpecServiceLogDestinationLogtail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppSpecServiceLogDestinationLogtail.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
-                 token: _builtins.str):
+                 token: Optional[_builtins.str] = None,
+                 token_wo: Optional[_builtins.str] = None,
+                 token_wo_version: Optional[_builtins.int] = None):
         """
-        :param _builtins.str token: Logtail token.
+        :param _builtins.str token: Logtail token. Stored in the Terraform state; use `token_wo` to avoid that. One of `token` or `token_wo` is required.
+        :param _builtins.str token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `token_wo_version`. Conflicts with `token`.
+        :param _builtins.int token_wo_version: An integer version of `token_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
         """
-        pulumi.set(__self__, "token", token)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> _builtins.str:
+    def token(self) -> Optional[_builtins.str]:
         """
-        Logtail token.
+        Logtail token. Stored in the Terraform state; use `token_wo` to avoid that. One of `token` or `token_wo` is required.
         """
         return pulumi.get(self, "token")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `token_wo_version`. Conflicts with `token`.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> Optional[_builtins.int]:
+        """
+        An integer version of `token_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "token_wo_version")
 
 
 @pulumi.output_type
@@ -11556,15 +11877,43 @@ class AppSpecServiceLogDestinationOpenSearch(dict):
 
 @pulumi.output_type
 class AppSpecServiceLogDestinationOpenSearchBasicAuth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "passwordWo":
+            suggest = "password_wo"
+        elif key == "passwordWoVersion":
+            suggest = "password_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppSpecServiceLogDestinationOpenSearchBasicAuth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppSpecServiceLogDestinationOpenSearchBasicAuth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppSpecServiceLogDestinationOpenSearchBasicAuth.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  password: Optional[_builtins.str] = None,
+                 password_wo: Optional[_builtins.str] = None,
+                 password_wo_version: Optional[_builtins.int] = None,
                  user: Optional[_builtins.str] = None):
         """
-        :param _builtins.str password: Password for basic authentication.
+        :param _builtins.str password: Password for basic authentication. This value is stored in state; use `password_wo` to avoid that.
+        :param _builtins.str password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        :param _builtins.int password_wo_version: Version of `password_wo`. Required with it; change this value to send a new value.
         :param _builtins.str user: user for basic authentication.
         """
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if user is not None:
             pulumi.set(__self__, "user", user)
 
@@ -11572,9 +11921,26 @@ class AppSpecServiceLogDestinationOpenSearchBasicAuth(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        Password for basic authentication.
+        Password for basic authentication. This value is stored in state; use `password_wo` to avoid that.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> Optional[_builtins.int]:
+        """
+        Version of `password_wo`. Required with it; change this value to send a new value.
+        """
+        return pulumi.get(self, "password_wo_version")
 
     @_builtins.property
     @pulumi.getter
@@ -13624,6 +13990,10 @@ class AppSpecWorkerLogDestinationDatadog(dict):
         suggest = None
         if key == "apiKey":
             suggest = "api_key"
+        elif key == "apiKeyWo":
+            suggest = "api_key_wo"
+        elif key == "apiKeyWoVersion":
+            suggest = "api_key_wo_version"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AppSpecWorkerLogDestinationDatadog. Access the value via the '{suggest}' property getter instead.")
@@ -13637,23 +14007,50 @@ class AppSpecWorkerLogDestinationDatadog(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 api_key: _builtins.str,
+                 api_key: Optional[_builtins.str] = None,
+                 api_key_wo: Optional[_builtins.str] = None,
+                 api_key_wo_version: Optional[_builtins.int] = None,
                  endpoint: Optional[_builtins.str] = None):
         """
-        :param _builtins.str api_key: Datadog API key.
+        :param _builtins.str api_key: Datadog API key. Stored in the Terraform state; use `api_key_wo` to avoid that. One of `api_key` or `api_key_wo` is required.
+        :param _builtins.str api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `api_key_wo_version`. Conflicts with `api_key`.
+        :param _builtins.int api_key_wo_version: An integer version of `api_key_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
         :param _builtins.str endpoint: Datadog HTTP log intake endpoint.
         """
-        pulumi.set(__self__, "api_key", api_key)
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if api_key_wo is not None:
+            pulumi.set(__self__, "api_key_wo", api_key_wo)
+        if api_key_wo_version is not None:
+            pulumi.set(__self__, "api_key_wo_version", api_key_wo_version)
         if endpoint is not None:
             pulumi.set(__self__, "endpoint", endpoint)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> Optional[_builtins.str]:
         """
-        Datadog API key.
+        Datadog API key. Stored in the Terraform state; use `api_key_wo` to avoid that. One of `api_key` or `api_key_wo` is required.
         """
         return pulumi.get(self, "api_key")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWo")
+    def api_key_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `api_key_wo_version`. Conflicts with `api_key`.
+        """
+        return pulumi.get(self, "api_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyWoVersion")
+    def api_key_wo_version(self) -> Optional[_builtins.int]:
+        """
+        An integer version of `api_key_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "api_key_wo_version")
 
     @_builtins.property
     @pulumi.getter
@@ -13666,20 +14063,66 @@ class AppSpecWorkerLogDestinationDatadog(dict):
 
 @pulumi.output_type
 class AppSpecWorkerLogDestinationLogtail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tokenWo":
+            suggest = "token_wo"
+        elif key == "tokenWoVersion":
+            suggest = "token_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppSpecWorkerLogDestinationLogtail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppSpecWorkerLogDestinationLogtail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppSpecWorkerLogDestinationLogtail.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
-                 token: _builtins.str):
+                 token: Optional[_builtins.str] = None,
+                 token_wo: Optional[_builtins.str] = None,
+                 token_wo_version: Optional[_builtins.int] = None):
         """
-        :param _builtins.str token: Logtail token.
+        :param _builtins.str token: Logtail token. Stored in the Terraform state; use `token_wo` to avoid that. One of `token` or `token_wo` is required.
+        :param _builtins.str token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `token_wo_version`. Conflicts with `token`.
+        :param _builtins.int token_wo_version: An integer version of `token_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
         """
-        pulumi.set(__self__, "token", token)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> _builtins.str:
+    def token(self) -> Optional[_builtins.str]:
         """
-        Logtail token.
+        Logtail token. Stored in the Terraform state; use `token_wo` to avoid that. One of `token` or `token_wo` is required.
         """
         return pulumi.get(self, "token")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `token_wo_version`. Conflicts with `token`.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> Optional[_builtins.int]:
+        """
+        An integer version of `token_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "token_wo_version")
 
 
 @pulumi.output_type
@@ -13759,15 +14202,43 @@ class AppSpecWorkerLogDestinationOpenSearch(dict):
 
 @pulumi.output_type
 class AppSpecWorkerLogDestinationOpenSearchBasicAuth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "passwordWo":
+            suggest = "password_wo"
+        elif key == "passwordWoVersion":
+            suggest = "password_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppSpecWorkerLogDestinationOpenSearchBasicAuth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppSpecWorkerLogDestinationOpenSearchBasicAuth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppSpecWorkerLogDestinationOpenSearchBasicAuth.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  password: Optional[_builtins.str] = None,
+                 password_wo: Optional[_builtins.str] = None,
+                 password_wo_version: Optional[_builtins.int] = None,
                  user: Optional[_builtins.str] = None):
         """
-        :param _builtins.str password: Password for basic authentication.
+        :param _builtins.str password: Password for basic authentication. This value is stored in state; use `password_wo` to avoid that.
+        :param _builtins.str password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        :param _builtins.int password_wo_version: Version of `password_wo`. Required with it; change this value to send a new value.
         :param _builtins.str user: user for basic authentication.
         """
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if user is not None:
             pulumi.set(__self__, "user", user)
 
@@ -13775,9 +14246,26 @@ class AppSpecWorkerLogDestinationOpenSearchBasicAuth(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        Password for basic authentication.
+        Password for basic authentication. This value is stored in state; use `password_wo` to avoid that.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "password_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> Optional[_builtins.int]:
+        """
+        Version of `password_wo`. Required with it; change this value to send a new value.
+        """
+        return pulumi.get(self, "password_wo_version")
 
     @_builtins.property
     @pulumi.getter
@@ -13873,8 +14361,6 @@ class DatabaseClusterBackupRestore(dict):
         """
         :param _builtins.str database_name: The name of an existing database cluster from which the backup will be restored.
         :param _builtins.str backup_created_at: The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-               
-               This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
         """
         pulumi.set(__self__, "database_name", database_name)
         if backup_created_at is not None:
@@ -13893,8 +14379,6 @@ class DatabaseClusterBackupRestore(dict):
     def backup_created_at(self) -> Optional[_builtins.str]:
         """
         The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-
-        This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
         """
         return pulumi.get(self, "backup_created_at")
 
@@ -15063,6 +15547,10 @@ class DropletAutoscaleDropletTemplate(dict):
             suggest = "public_networking"
         elif key == "userData":
             suggest = "user_data"
+        elif key == "userDataWo":
+            suggest = "user_data_wo"
+        elif key == "userDataWoVersion":
+            suggest = "user_data_wo_version"
         elif key == "vpcUuid":
             suggest = "vpc_uuid"
         elif key == "withDropletAgent":
@@ -15089,6 +15577,8 @@ class DropletAutoscaleDropletTemplate(dict):
                  public_networking: Optional[_builtins.bool] = None,
                  tags: Optional[Sequence[_builtins.str]] = None,
                  user_data: Optional[_builtins.str] = None,
+                 user_data_wo: Optional[_builtins.str] = None,
+                 user_data_wo_version: Optional[_builtins.int] = None,
                  vpc_uuid: Optional[_builtins.str] = None,
                  with_droplet_agent: Optional[_builtins.bool] = None):
         """
@@ -15101,7 +15591,10 @@ class DropletAutoscaleDropletTemplate(dict):
         :param _builtins.bool public_networking: A boolean indicating whether to enables public networking for the Droplet or not. By default, this is always enabled on new droplets. But, by explicitly setting it to false, you can create a droplet with public networking entirely disabled.
         :param Sequence[_builtins.str] tags: List of tags to add to the Droplet Autoscale pool underlying resource(s).
         :param _builtins.str user_data: Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-               cloud init script that user may configure to setup their application workload.
+               cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `user_data_wo` to avoid that.
+        :param _builtins.str user_data_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `user_data_wo_version`. Conflicts with `user_data`.
+        :param _builtins.int user_data_wo_version: An integer version of `user_data_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
         :param _builtins.str vpc_uuid: VPC UUID to create the Droplet Autoscale pool underlying resource(s). If not provided, this is inferred
                from the specified `region` (default VPC).
         :param _builtins.bool with_droplet_agent: Boolean flag to enable metric agent on the Droplet Autoscale pool underlying resource(s). The
@@ -15121,6 +15614,10 @@ class DropletAutoscaleDropletTemplate(dict):
             pulumi.set(__self__, "tags", tags)
         if user_data is not None:
             pulumi.set(__self__, "user_data", user_data)
+        if user_data_wo is not None:
+            pulumi.set(__self__, "user_data_wo", user_data_wo)
+        if user_data_wo_version is not None:
+            pulumi.set(__self__, "user_data_wo_version", user_data_wo_version)
         if vpc_uuid is not None:
             pulumi.set(__self__, "vpc_uuid", vpc_uuid)
         if with_droplet_agent is not None:
@@ -15195,9 +15692,26 @@ class DropletAutoscaleDropletTemplate(dict):
     def user_data(self) -> Optional[_builtins.str]:
         """
         Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-        cloud init script that user may configure to setup their application workload.
+        cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `user_data_wo` to avoid that.
         """
         return pulumi.get(self, "user_data")
+
+    @_builtins.property
+    @pulumi.getter(name="userDataWo")
+    def user_data_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `user_data_wo_version`. Conflicts with `user_data`.
+        """
+        return pulumi.get(self, "user_data_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="userDataWoVersion")
+    def user_data_wo_version(self) -> Optional[_builtins.int]:
+        """
+        An integer version of `user_data_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "user_data_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="vpcUuid")
@@ -22204,15 +22718,44 @@ class MonitorAlertAlerts(dict):
 
 @pulumi.output_type
 class MonitorAlertAlertsSlack(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "urlWo":
+            suggest = "url_wo"
+        elif key == "urlWoVersion":
+            suggest = "url_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MonitorAlertAlertsSlack. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MonitorAlertAlertsSlack.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MonitorAlertAlertsSlack.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  channel: _builtins.str,
-                 url: _builtins.str):
+                 url: Optional[_builtins.str] = None,
+                 url_wo: Optional[_builtins.str] = None,
+                 url_wo_version: Optional[_builtins.int] = None):
         """
         :param _builtins.str channel: The Slack channel to send alerts to
-        :param _builtins.str url: The webhook URL for Slack
+        :param _builtins.str url: The webhook URL for Slack This value is stored in state; use `url_wo` to avoid that.
+        :param _builtins.str url_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        :param _builtins.int url_wo_version: Version of `url_wo`. Required with it; change this value to send a new value.
         """
         pulumi.set(__self__, "channel", channel)
-        pulumi.set(__self__, "url", url)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+        if url_wo is not None:
+            pulumi.set(__self__, "url_wo", url_wo)
+        if url_wo_version is not None:
+            pulumi.set(__self__, "url_wo_version", url_wo_version)
 
     @_builtins.property
     @pulumi.getter
@@ -22224,11 +22767,28 @@ class MonitorAlertAlertsSlack(dict):
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> _builtins.str:
+    def url(self) -> Optional[_builtins.str]:
         """
-        The webhook URL for Slack
+        The webhook URL for Slack This value is stored in state; use `url_wo` to avoid that.
         """
         return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter(name="urlWo")
+    def url_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "url_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="urlWoVersion")
+    def url_wo_version(self) -> Optional[_builtins.int]:
+        """
+        Version of `url_wo`. Required with it; change this value to send a new value.
+        """
+        return pulumi.get(self, "url_wo_version")
 
 
 @pulumi.output_type
@@ -22826,15 +23386,44 @@ class UptimeAlertNotification(dict):
 
 @pulumi.output_type
 class UptimeAlertNotificationSlack(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "urlWo":
+            suggest = "url_wo"
+        elif key == "urlWoVersion":
+            suggest = "url_wo_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in UptimeAlertNotificationSlack. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        UptimeAlertNotificationSlack.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        UptimeAlertNotificationSlack.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  channel: _builtins.str,
-                 url: _builtins.str):
+                 url: Optional[_builtins.str] = None,
+                 url_wo: Optional[_builtins.str] = None,
+                 url_wo_version: Optional[_builtins.int] = None):
         """
         :param _builtins.str channel: The Slack channel to send alerts to.
-        :param _builtins.str url: The webhook URL for Slack.
+        :param _builtins.str url: The webhook URL for Slack. Stored in the Terraform state; use `url_wo` to avoid that. One of `url` or `url_wo` is required.
+        :param _builtins.str url_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `url_wo_version`. Conflicts with `url`.
+        :param _builtins.int url_wo_version: An integer version of `url_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
         """
         pulumi.set(__self__, "channel", channel)
-        pulumi.set(__self__, "url", url)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+        if url_wo is not None:
+            pulumi.set(__self__, "url_wo", url_wo)
+        if url_wo_version is not None:
+            pulumi.set(__self__, "url_wo_version", url_wo_version)
 
     @_builtins.property
     @pulumi.getter
@@ -22846,11 +23435,28 @@ class UptimeAlertNotificationSlack(dict):
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> _builtins.str:
+    def url(self) -> Optional[_builtins.str]:
         """
-        The webhook URL for Slack.
+        The webhook URL for Slack. Stored in the Terraform state; use `url_wo` to avoid that. One of `url` or `url_wo` is required.
         """
         return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter(name="urlWo")
+    def url_wo(self) -> Optional[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `url_wo_version`. Conflicts with `url`.
+        """
+        return pulumi.get(self, "url_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="urlWoVersion")
+    def url_wo_version(self) -> Optional[_builtins.int]:
+        """
+        An integer version of `url_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "url_wo_version")
 
 
 @pulumi.output_type
@@ -59054,6 +59660,7 @@ class GetMicrovmsMicroVmResult(dict):
                  name: _builtins.str,
                  networking: _builtins.str,
                  ports: Sequence[_builtins.int],
+                 privileged: _builtins.bool,
                  region: _builtins.str,
                  sizes: Sequence['outputs.GetMicrovmsMicroVmSizeResult'],
                  sources: Sequence['outputs.GetMicrovmsMicroVmSourceResult'],
@@ -59077,6 +59684,7 @@ class GetMicrovmsMicroVmResult(dict):
         :param _builtins.str name: Only return MicroVMs with this exact name.
         :param _builtins.str networking: Networking mode: 'public' or 'vpc'
         :param Sequence[_builtins.int] ports: Guest ports open for ingress. Defaults to just http_port when omitted.
+        :param _builtins.bool privileged: Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, the team's default applies: privileged when Docker workloads are enabled for the team. Set to false to create an unprivileged MicroVM on such a team. Only valid with source.oci_ref. This is a create-time option, so a change forces recreation.
         :param _builtins.str region: Only return MicroVMs in this region.
         :param Sequence['GetMicrovmsMicroVmSizeArgs'] sizes: Compute size. Required when creating from oci_ref; optional when restoring from a checkpoint (inherited).
         :param Sequence['GetMicrovmsMicroVmSourceArgs'] sources: Workload source. Exactly one of oci_ref or checkpoint_id must be set.
@@ -59099,6 +59707,7 @@ class GetMicrovmsMicroVmResult(dict):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "networking", networking)
         pulumi.set(__self__, "ports", ports)
+        pulumi.set(__self__, "privileged", privileged)
         pulumi.set(__self__, "region", region)
         pulumi.set(__self__, "sizes", sizes)
         pulumi.set(__self__, "sources", sources)
@@ -59219,6 +59828,14 @@ class GetMicrovmsMicroVmResult(dict):
         Guest ports open for ingress. Defaults to just http_port when omitted.
         """
         return pulumi.get(self, "ports")
+
+    @_builtins.property
+    @pulumi.getter
+    def privileged(self) -> _builtins.bool:
+        """
+        Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, the team's default applies: privileged when Docker workloads are enabled for the team. Set to false to create an unprivileged MicroVM on such a team. Only valid with source.oci_ref. This is a create-time option, so a change forces recreation.
+        """
+        return pulumi.get(self, "privileged")
 
     @_builtins.property
     @pulumi.getter

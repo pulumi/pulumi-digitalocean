@@ -443,6 +443,21 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    @Import(name="skipKubeConfig")
+    private @Nullable Output<Boolean> skipKubeConfig;
+
+    /**
+     * @return When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    public Optional<Output<Boolean>> skipKubeConfig() {
+        return Optional.ofNullable(this.skipKubeConfig);
+    }
+
+    /**
      * Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
      * 
      */
@@ -562,6 +577,7 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         this.registryIntegration = $.registryIntegration;
         this.routingAgent = $.routingAgent;
         this.serviceSubnet = $.serviceSubnet;
+        this.skipKubeConfig = $.skipKubeConfig;
         this.ssos = $.ssos;
         this.surgeUpgrade = $.surgeUpgrade;
         this.tags = $.tags;
@@ -1183,6 +1199,27 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
          */
         public Builder serviceSubnet(String serviceSubnet) {
             return serviceSubnet(Output.of(serviceSubnet));
+        }
+
+        /**
+         * @param skipKubeConfig When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipKubeConfig(@Nullable Output<Boolean> skipKubeConfig) {
+            $.skipKubeConfig = skipKubeConfig;
+            return this;
+        }
+
+        /**
+         * @param skipKubeConfig When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipKubeConfig(Boolean skipKubeConfig) {
+            return skipKubeConfig(Output.of(skipKubeConfig));
         }
 
         /**

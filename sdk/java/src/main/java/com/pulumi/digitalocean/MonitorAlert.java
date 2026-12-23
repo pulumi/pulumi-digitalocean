@@ -39,6 +39,7 @@ public class MonitorAlert extends com.pulumi.resources.CustomResource {
      * How to send notifications about the alerts. This is a list with one element, .
      * Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
      * read more in [Slack&#39;s documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+     * * `alerts.slack` - (Optional) Slack channels to notify. Each has:
      * 
      */
     @Export(name="alerts", refs={MonitorAlertAlerts.class}, tree="[0]")
@@ -48,6 +49,7 @@ public class MonitorAlert extends com.pulumi.resources.CustomResource {
      * @return How to send notifications about the alerts. This is a list with one element, .
      * Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
      * read more in [Slack&#39;s documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+     * * `alerts.slack` - (Optional) Slack channels to notify. Each has:
      * 
      */
     public Output<MonitorAlertAlerts> alerts() {

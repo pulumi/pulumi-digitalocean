@@ -4,6 +4,7 @@
 package com.pulumi.digitalocean.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -12,10 +13,21 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AppSpecJobLogDestinationOpenSearchBasicAuth {
     /**
-     * @return Password for basic authentication.
+     * @return Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
      * 
      */
     private @Nullable String password;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    private @Nullable String passwordWo;
+    /**
+     * @return Version of `passwordWo`. Required with it; change this value to send a new value.
+     * 
+     */
+    private @Nullable Integer passwordWoVersion;
     /**
      * @return user for basic authentication.
      * 
@@ -24,11 +36,26 @@ public final class AppSpecJobLogDestinationOpenSearchBasicAuth {
 
     private AppSpecJobLogDestinationOpenSearchBasicAuth() {}
     /**
-     * @return Password for basic authentication.
+     * @return Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
      * 
      */
     public Optional<String> password() {
         return Optional.ofNullable(this.password);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Optional<String> passwordWo() {
+        return Optional.ofNullable(this.passwordWo);
+    }
+    /**
+     * @return Version of `passwordWo`. Required with it; change this value to send a new value.
+     * 
+     */
+    public Optional<Integer> passwordWoVersion() {
+        return Optional.ofNullable(this.passwordWoVersion);
     }
     /**
      * @return user for basic authentication.
@@ -48,11 +75,15 @@ public final class AppSpecJobLogDestinationOpenSearchBasicAuth {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String password;
+        private @Nullable String passwordWo;
+        private @Nullable Integer passwordWoVersion;
         private @Nullable String user;
         public Builder() {}
         public Builder(AppSpecJobLogDestinationOpenSearchBasicAuth defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.password = defaults.password;
+    	      this.passwordWo = defaults.passwordWo;
+    	      this.passwordWoVersion = defaults.passwordWoVersion;
     	      this.user = defaults.user;
         }
 
@@ -60,6 +91,18 @@ public final class AppSpecJobLogDestinationOpenSearchBasicAuth {
         public Builder password(@Nullable String password) {
 
             this.password = password;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder passwordWo(@Nullable String passwordWo) {
+
+            this.passwordWo = passwordWo;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder passwordWoVersion(@Nullable Integer passwordWoVersion) {
+
+            this.passwordWoVersion = passwordWoVersion;
             return this;
         }
         @CustomType.Setter
@@ -71,6 +114,8 @@ public final class AppSpecJobLogDestinationOpenSearchBasicAuth {
         public AppSpecJobLogDestinationOpenSearchBasicAuth build() {
             final var _resultValue = new AppSpecJobLogDestinationOpenSearchBasicAuth();
             _resultValue.password = password;
+            _resultValue.passwordWo = passwordWo;
+            _resultValue.passwordWoVersion = passwordWoVersion;
             _resultValue.user = user;
             return _resultValue;
         }

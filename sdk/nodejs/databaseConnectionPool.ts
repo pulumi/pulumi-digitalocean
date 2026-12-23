@@ -121,6 +121,10 @@ export class DatabaseConnectionPool extends pulumi.CustomResource {
      */
     declare public readonly size: pulumi.Output<number>;
     /**
+     * When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     */
+    declare public readonly skipCredentials: pulumi.Output<boolean | undefined>;
+    /**
      * The full URI for connecting to the database connection pool.
      */
     declare public /*out*/ readonly uri: pulumi.Output<string>;
@@ -152,6 +156,7 @@ export class DatabaseConnectionPool extends pulumi.CustomResource {
             resourceInputs["privateHost"] = state?.privateHost;
             resourceInputs["privateUri"] = state?.privateUri;
             resourceInputs["size"] = state?.size;
+            resourceInputs["skipCredentials"] = state?.skipCredentials;
             resourceInputs["uri"] = state?.uri;
             resourceInputs["user"] = state?.user;
         } else {
@@ -173,6 +178,7 @@ export class DatabaseConnectionPool extends pulumi.CustomResource {
             resourceInputs["mode"] = args?.mode;
             resourceInputs["name"] = args?.name;
             resourceInputs["size"] = args?.size;
+            resourceInputs["skipCredentials"] = args?.skipCredentials;
             resourceInputs["user"] = args?.user;
             resourceInputs["host"] = undefined /*out*/;
             resourceInputs["password"] = undefined /*out*/;
@@ -233,6 +239,10 @@ export interface DatabaseConnectionPoolState {
      */
     size?: pulumi.Input<number | undefined>;
     /**
+     * When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     */
+    skipCredentials?: pulumi.Input<boolean | undefined>;
+    /**
      * The full URI for connecting to the database connection pool.
      */
     uri?: pulumi.Input<string | undefined>;
@@ -266,6 +276,10 @@ export interface DatabaseConnectionPoolArgs {
      * The desired size of the PGBouncer connection pool.
      */
     size: pulumi.Input<number>;
+    /**
+     * When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     */
+    skipCredentials?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
      */
