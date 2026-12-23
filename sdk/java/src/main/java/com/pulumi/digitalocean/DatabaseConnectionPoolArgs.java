@@ -6,6 +6,7 @@ package com.pulumi.digitalocean;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
@@ -93,6 +94,21 @@ public final class DatabaseConnectionPoolArgs extends com.pulumi.resources.Resou
     }
 
     /**
+     * When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    @Import(name="skipCredentials")
+    private @Nullable Output<Boolean> skipCredentials;
+
+    /**
+     * @return When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    public Optional<Output<Boolean>> skipCredentials() {
+        return Optional.ofNullable(this.skipCredentials);
+    }
+
+    /**
      * The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
      * 
      */
@@ -115,6 +131,7 @@ public final class DatabaseConnectionPoolArgs extends com.pulumi.resources.Resou
         this.mode = $.mode;
         this.name = $.name;
         this.size = $.size;
+        this.skipCredentials = $.skipCredentials;
         this.user = $.user;
     }
 
@@ -239,6 +256,27 @@ public final class DatabaseConnectionPoolArgs extends com.pulumi.resources.Resou
          */
         public Builder size(Integer size) {
             return size(Output.of(size));
+        }
+
+        /**
+         * @param skipCredentials When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipCredentials(@Nullable Output<Boolean> skipCredentials) {
+            $.skipCredentials = skipCredentials;
+            return this;
+        }
+
+        /**
+         * @param skipCredentials When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipCredentials(Boolean skipCredentials) {
+            return skipCredentials(Output.of(skipCredentials));
         }
 
         /**

@@ -9,6 +9,7 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.digitalocean.enums.DatabaseSlug;
 import com.pulumi.digitalocean.enums.Region;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -95,6 +96,21 @@ public final class DatabaseReplicaArgs extends com.pulumi.resources.ResourceArgs
         return Optional.ofNullable(this.size);
     }
 
+    /**
+     * When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    @Import(name="skipCredentials")
+    private @Nullable Output<Boolean> skipCredentials;
+
+    /**
+     * @return When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    public Optional<Output<Boolean>> skipCredentials() {
+        return Optional.ofNullable(this.skipCredentials);
+    }
+
     @Import(name="storageSizeMib")
     private @Nullable Output<String> storageSizeMib;
 
@@ -125,6 +141,7 @@ public final class DatabaseReplicaArgs extends com.pulumi.resources.ResourceArgs
         this.privateNetworkUuid = $.privateNetworkUuid;
         this.region = $.region;
         this.size = $.size;
+        this.skipCredentials = $.skipCredentials;
         this.storageSizeMib = $.storageSizeMib;
         this.tags = $.tags;
     }
@@ -290,6 +307,27 @@ public final class DatabaseReplicaArgs extends com.pulumi.resources.ResourceArgs
          */
         public Builder size(DatabaseSlug size) {
             return size(Either.ofRight(size));
+        }
+
+        /**
+         * @param skipCredentials When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipCredentials(@Nullable Output<Boolean> skipCredentials) {
+            $.skipCredentials = skipCredentials;
+            return this;
+        }
+
+        /**
+         * @param skipCredentials When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipCredentials(Boolean skipCredentials) {
+            return skipCredentials(Output.of(skipCredentials));
         }
 
         public Builder storageSizeMib(@Nullable Output<String> storageSizeMib) {

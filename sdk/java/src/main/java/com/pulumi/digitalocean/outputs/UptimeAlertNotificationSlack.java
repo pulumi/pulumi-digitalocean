@@ -5,8 +5,11 @@ package com.pulumi.digitalocean.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class UptimeAlertNotificationSlack {
@@ -16,10 +19,21 @@ public final class UptimeAlertNotificationSlack {
      */
     private String channel;
     /**
-     * @return The webhook URL for Slack.
+     * @return The webhook URL for Slack. Stored in the Terraform state; use `urlWo` to avoid that. One of `url` or `urlWo` is required.
      * 
      */
-    private String url;
+    private @Nullable String url;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `urlWoVersion`. Conflicts with `url`.
+     * 
+     */
+    private @Nullable String urlWo;
+    /**
+     * @return An integer version of `urlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    private @Nullable Integer urlWoVersion;
 
     private UptimeAlertNotificationSlack() {}
     /**
@@ -30,11 +44,26 @@ public final class UptimeAlertNotificationSlack {
         return this.channel;
     }
     /**
-     * @return The webhook URL for Slack.
+     * @return The webhook URL for Slack. Stored in the Terraform state; use `urlWo` to avoid that. One of `url` or `urlWo` is required.
      * 
      */
-    public String url() {
-        return this.url;
+    public Optional<String> url() {
+        return Optional.ofNullable(this.url);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `urlWoVersion`. Conflicts with `url`.
+     * 
+     */
+    public Optional<String> urlWo() {
+        return Optional.ofNullable(this.urlWo);
+    }
+    /**
+     * @return An integer version of `urlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    public Optional<Integer> urlWoVersion() {
+        return Optional.ofNullable(this.urlWoVersion);
     }
 
     public static Builder builder() {
@@ -47,12 +76,16 @@ public final class UptimeAlertNotificationSlack {
     @CustomType.Builder
     public static final class Builder {
         private String channel;
-        private String url;
+        private @Nullable String url;
+        private @Nullable String urlWo;
+        private @Nullable Integer urlWoVersion;
         public Builder() {}
         public Builder(UptimeAlertNotificationSlack defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.channel = defaults.channel;
     	      this.url = defaults.url;
+    	      this.urlWo = defaults.urlWo;
+    	      this.urlWoVersion = defaults.urlWoVersion;
         }
 
         @CustomType.Setter
@@ -64,17 +97,29 @@ public final class UptimeAlertNotificationSlack {
             return this;
         }
         @CustomType.Setter
-        public Builder url(String url) {
-            if (url == null) {
-              throw new MissingRequiredPropertyException("UptimeAlertNotificationSlack", "url");
-            }
+        public Builder url(@Nullable String url) {
+
             this.url = url;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder urlWo(@Nullable String urlWo) {
+
+            this.urlWo = urlWo;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder urlWoVersion(@Nullable Integer urlWoVersion) {
+
+            this.urlWoVersion = urlWoVersion;
             return this;
         }
         public UptimeAlertNotificationSlack build() {
             final var _resultValue = new UptimeAlertNotificationSlack();
             _resultValue.channel = channel;
             _resultValue.url = url;
+            _resultValue.urlWo = urlWo;
+            _resultValue.urlWoVersion = urlWoVersion;
             return _resultValue;
         }
     }

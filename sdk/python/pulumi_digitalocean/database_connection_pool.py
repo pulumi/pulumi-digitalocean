@@ -24,6 +24,7 @@ class DatabaseConnectionPoolArgs:
                  mode: pulumi.Input[_builtins.str],
                  size: pulumi.Input[_builtins.int],
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a DatabaseConnectionPool resource.
@@ -33,6 +34,7 @@ class DatabaseConnectionPoolArgs:
         :param pulumi.Input[_builtins.str] mode: The PGBouncer transaction mode for the connection pool. The allowed values are session, transaction, and statement.
         :param pulumi.Input[_builtins.int] size: The desired size of the PGBouncer connection pool.
         :param pulumi.Input[_builtins.str] name: The name for the database connection pool.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[_builtins.str] user: The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
@@ -41,6 +43,8 @@ class DatabaseConnectionPoolArgs:
         pulumi.set(__self__, "size", size)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if skip_credentials is not None:
+            pulumi.set(__self__, "skip_credentials", skip_credentials)
         if user is not None:
             pulumi.set(__self__, "user", user)
 
@@ -105,6 +109,18 @@ class DatabaseConnectionPoolArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_credentials")
+
+    @skip_credentials.setter
+    def skip_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_credentials", value)
+
+    @_builtins.property
     @pulumi.getter
     def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -130,6 +146,7 @@ class _DatabaseConnectionPoolState:
                  private_host: pulumi.Input[Optional[_builtins.str]] = None,
                  private_uri: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  uri: pulumi.Input[Optional[_builtins.str]] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -145,6 +162,7 @@ class _DatabaseConnectionPoolState:
         :param pulumi.Input[_builtins.str] private_host: Same as `host`, but only accessible from resources within the account and in the same region.
         :param pulumi.Input[_builtins.str] private_uri: Same as `uri`, but only accessible from resources within the account and in the same region.
         :param pulumi.Input[_builtins.int] size: The desired size of the PGBouncer connection pool.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[_builtins.str] uri: The full URI for connecting to the database connection pool.
         :param pulumi.Input[_builtins.str] user: The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
         """
@@ -168,6 +186,8 @@ class _DatabaseConnectionPoolState:
             pulumi.set(__self__, "private_uri", private_uri)
         if size is not None:
             pulumi.set(__self__, "size", size)
+        if skip_credentials is not None:
+            pulumi.set(__self__, "skip_credentials", skip_credentials)
         if uri is not None:
             pulumi.set(__self__, "uri", uri)
         if user is not None:
@@ -294,6 +314,18 @@ class _DatabaseConnectionPoolState:
         pulumi.set(self, "size", value)
 
     @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_credentials")
+
+    @skip_credentials.setter
+    def skip_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_credentials", value)
+
+    @_builtins.property
     @pulumi.getter
     def uri(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -329,6 +361,7 @@ class DatabaseConnectionPool(pulumi.CustomResource):
                  mode: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -374,6 +407,7 @@ class DatabaseConnectionPool(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] mode: The PGBouncer transaction mode for the connection pool. The allowed values are session, transaction, and statement.
         :param pulumi.Input[_builtins.str] name: The name for the database connection pool.
         :param pulumi.Input[_builtins.int] size: The desired size of the PGBouncer connection pool.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[_builtins.str] user: The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
         """
         ...
@@ -438,6 +472,7 @@ class DatabaseConnectionPool(pulumi.CustomResource):
                  mode: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -461,6 +496,7 @@ class DatabaseConnectionPool(pulumi.CustomResource):
             if size is None and not opts.urn:
                 raise TypeError("Missing required property 'size'")
             __props__.__dict__["size"] = size
+            __props__.__dict__["skip_credentials"] = skip_credentials
             __props__.__dict__["user"] = user
             __props__.__dict__["host"] = None
             __props__.__dict__["password"] = None
@@ -490,6 +526,7 @@ class DatabaseConnectionPool(pulumi.CustomResource):
             private_host: pulumi.Input[Optional[_builtins.str]] = None,
             private_uri: pulumi.Input[Optional[_builtins.str]] = None,
             size: pulumi.Input[Optional[_builtins.int]] = None,
+            skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
             uri: pulumi.Input[Optional[_builtins.str]] = None,
             user: pulumi.Input[Optional[_builtins.str]] = None) -> 'DatabaseConnectionPool':
         """
@@ -509,6 +546,7 @@ class DatabaseConnectionPool(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] private_host: Same as `host`, but only accessible from resources within the account and in the same region.
         :param pulumi.Input[_builtins.str] private_uri: Same as `uri`, but only accessible from resources within the account and in the same region.
         :param pulumi.Input[_builtins.int] size: The desired size of the PGBouncer connection pool.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[_builtins.str] uri: The full URI for connecting to the database connection pool.
         :param pulumi.Input[_builtins.str] user: The name of the database user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
         """
@@ -526,6 +564,7 @@ class DatabaseConnectionPool(pulumi.CustomResource):
         __props__.__dict__["private_host"] = private_host
         __props__.__dict__["private_uri"] = private_uri
         __props__.__dict__["size"] = size
+        __props__.__dict__["skip_credentials"] = skip_credentials
         __props__.__dict__["uri"] = uri
         __props__.__dict__["user"] = user
         return DatabaseConnectionPool(resource_name, opts=opts, __props__=__props__)
@@ -543,6 +582,7 @@ class DatabaseConnectionPool(pulumi.CustomResource):
             private_host: pulumi.Input[Optional[_builtins.str]] = None,
             private_uri: pulumi.Input[Optional[_builtins.str]] = None,
             size: pulumi.Input[Optional[_builtins.int]] = None,
+            skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
             uri: pulumi.Input[Optional[_builtins.str]] = None,
             user: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -556,6 +596,7 @@ class DatabaseConnectionPool(pulumi.CustomResource):
         __props__["privateHost"] = private_host
         __props__["privateUri"] = private_uri
         __props__["size"] = size
+        __props__["skipCredentials"] = skip_credentials
         __props__["uri"] = uri
         __props__["user"] = user
         return pulumi.runtime.exists_resource(None, 'digitalocean:index/databaseConnectionPool:DatabaseConnectionPool', id, __props__, opts or pulumi.ResourceOptions())
@@ -639,6 +680,14 @@ class DatabaseConnectionPool(pulumi.CustomResource):
         The desired size of the PGBouncer connection pool.
         """
         return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_credentials")
 
     @_builtins.property
     @pulumi.getter

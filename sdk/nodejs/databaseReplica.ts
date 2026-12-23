@@ -134,6 +134,10 @@ export class DatabaseReplica extends pulumi.CustomResource {
      * Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
      */
     declare public readonly size: pulumi.Output<string | undefined>;
+    /**
+     * When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     */
+    declare public readonly skipCredentials: pulumi.Output<boolean | undefined>;
     declare public readonly storageSizeMib: pulumi.Output<string>;
     /**
      * A list of tag names to be applied to the database replica.
@@ -176,6 +180,7 @@ export class DatabaseReplica extends pulumi.CustomResource {
             resourceInputs["privateUri"] = state?.privateUri;
             resourceInputs["region"] = state?.region;
             resourceInputs["size"] = state?.size;
+            resourceInputs["skipCredentials"] = state?.skipCredentials;
             resourceInputs["storageSizeMib"] = state?.storageSizeMib;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["uri"] = state?.uri;
@@ -191,6 +196,7 @@ export class DatabaseReplica extends pulumi.CustomResource {
             resourceInputs["privateNetworkUuid"] = args?.privateNetworkUuid;
             resourceInputs["region"] = args?.region;
             resourceInputs["size"] = args?.size;
+            resourceInputs["skipCredentials"] = args?.skipCredentials;
             resourceInputs["storageSizeMib"] = args?.storageSizeMib;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["database"] = undefined /*out*/;
@@ -258,6 +264,10 @@ export interface DatabaseReplicaState {
      * Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
      */
     size?: pulumi.Input<string | enums.DatabaseSlug | undefined>;
+    /**
+     * When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     */
+    skipCredentials?: pulumi.Input<boolean | undefined>;
     storageSizeMib?: pulumi.Input<string | undefined>;
     /**
      * A list of tag names to be applied to the database replica.
@@ -301,6 +311,10 @@ export interface DatabaseReplicaArgs {
      * Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
      */
     size?: pulumi.Input<string | enums.DatabaseSlug | undefined>;
+    /**
+     * When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     */
+    skipCredentials?: pulumi.Input<boolean | undefined>;
     storageSizeMib?: pulumi.Input<string | undefined>;
     /**
      * A list of tag names to be applied to the database replica.

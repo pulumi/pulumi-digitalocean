@@ -14,9 +14,18 @@ namespace Pulumi.DigitalOcean.Outputs
     public sealed class AppSpecServiceLogDestinationDatadog
     {
         /// <summary>
-        /// Datadog API key.
+        /// Datadog API key. Stored in the Terraform state; use `ApiKeyWo` to avoid that. One of `ApiKey` or `ApiKeyWo` is required.
         /// </summary>
-        public readonly string ApiKey;
+        public readonly string? ApiKey;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `ApiKeyWoVersion`. Conflicts with `ApiKey`.
+        /// </summary>
+        public readonly string? ApiKeyWo;
+        /// <summary>
+        /// An integer version of `ApiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        /// </summary>
+        public readonly int? ApiKeyWoVersion;
         /// <summary>
         /// Datadog HTTP log intake endpoint.
         /// </summary>
@@ -24,11 +33,17 @@ namespace Pulumi.DigitalOcean.Outputs
 
         [OutputConstructor]
         private AppSpecServiceLogDestinationDatadog(
-            string apiKey,
+            string? apiKey,
+
+            string? apiKeyWo,
+
+            int? apiKeyWoVersion,
 
             string? endpoint)
         {
             ApiKey = apiKey;
+            ApiKeyWo = apiKeyWo;
+            ApiKeyWoVersion = apiKeyWoVersion;
             Endpoint = endpoint;
         }
     }

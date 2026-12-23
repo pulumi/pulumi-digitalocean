@@ -19,10 +19,33 @@ namespace Pulumi.DigitalOcean.Inputs
         public Input<string> Channel { get; set; } = null!;
 
         /// <summary>
-        /// The webhook URL for Slack.
+        /// The webhook URL for Slack. Stored in the Terraform state; use `UrlWo` to avoid that. One of `Url` or `UrlWo` is required.
         /// </summary>
-        [Input("url", required: true)]
-        public Input<string> Url { get; set; } = null!;
+        [Input("url")]
+        public Input<string>? Url { get; set; }
+
+        [Input("urlWo")]
+        private Input<string>? _urlWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `UrlWoVersion`. Conflicts with `Url`.
+        /// </summary>
+        public Input<string>? UrlWo
+        {
+            get => _urlWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _urlWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// An integer version of `UrlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        /// </summary>
+        [Input("urlWoVersion")]
+        public Input<int>? UrlWoVersion { get; set; }
 
         public UptimeAlertNotificationSlackGetArgs()
         {

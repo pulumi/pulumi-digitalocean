@@ -16,7 +16,7 @@ namespace Pulumi.DigitalOcean.Inputs
         private Input<string>? _password;
 
         /// <summary>
-        /// Password for basic authentication.
+        /// Password for basic authentication. This value is stored in state; use `PasswordWo` to avoid that.
         /// </summary>
         public Input<string>? Password
         {
@@ -27,6 +27,29 @@ namespace Pulumi.DigitalOcean.Inputs
                 _password = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of `PasswordWo`. Required with it; change this value to send a new value.
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<int>? PasswordWoVersion { get; set; }
 
         /// <summary>
         /// user for basic authentication.

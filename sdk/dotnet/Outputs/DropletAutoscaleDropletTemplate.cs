@@ -47,9 +47,18 @@ namespace Pulumi.DigitalOcean.Outputs
         public readonly ImmutableArray<string> Tags;
         /// <summary>
         /// Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-        /// cloud init script that user may configure to setup their application workload.
+        /// cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `UserDataWo` to avoid that.
         /// </summary>
         public readonly string? UserData;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `UserDataWoVersion`. Conflicts with `UserData`.
+        /// </summary>
+        public readonly string? UserDataWo;
+        /// <summary>
+        /// An integer version of `UserDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        /// </summary>
+        public readonly int? UserDataWoVersion;
         /// <summary>
         /// VPC UUID to create the Droplet Autoscale pool underlying resource(s). If not provided, this is inferred
         /// from the specified `Region` (default VPC).
@@ -81,6 +90,10 @@ namespace Pulumi.DigitalOcean.Outputs
 
             string? userData,
 
+            string? userDataWo,
+
+            int? userDataWoVersion,
+
             string? vpcUuid,
 
             bool? withDropletAgent)
@@ -94,6 +107,8 @@ namespace Pulumi.DigitalOcean.Outputs
             SshKeys = sshKeys;
             Tags = tags;
             UserData = userData;
+            UserDataWo = userDataWo;
+            UserDataWoVersion = userDataWoVersion;
             VpcUuid = vpcUuid;
             WithDropletAgent = withDropletAgent;
         }

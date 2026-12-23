@@ -32,6 +32,7 @@ class MicrovmArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  networking: pulumi.Input[Optional[_builtins.str]] = None,
                  ports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 privileged: pulumi.Input[Optional[_builtins.bool]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional['MicrovmSizeArgs']] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -51,6 +52,7 @@ class MicrovmArgs:
         :param pulumi.Input[_builtins.str] name: The name of the MicroVM. A change renames the MicroVM in place.
         :param pulumi.Input[_builtins.str] networking: The networking mode: `public` or `vpc`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] ports: A list of guest ports to open for ingress. Defaults to `http_port` only.
+        :param pulumi.Input[_builtins.bool] privileged: Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
         :param pulumi.Input[_builtins.str] region: The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
         :param pulumi.Input['MicrovmSizeArgs'] size: The compute size of the MicroVM. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
         :param pulumi.Input[_builtins.str] state: The desired lifecycle state: `running` or `paused`. Defaults to `running`. When `auto_pause` is enabled, a MicroVM that the platform has paused is not resumed to match `running`.
@@ -78,6 +80,8 @@ class MicrovmArgs:
             pulumi.set(__self__, "networking", networking)
         if ports is not None:
             pulumi.set(__self__, "ports", ports)
+        if privileged is not None:
+            pulumi.set(__self__, "privileged", privileged)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if size is not None:
@@ -223,6 +227,18 @@ class MicrovmArgs:
 
     @_builtins.property
     @pulumi.getter
+    def privileged(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+        """
+        return pulumi.get(self, "privileged")
+
+    @privileged.setter
+    def privileged(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "privileged", value)
+
+    @_builtins.property
+    @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
@@ -299,6 +315,7 @@ class _MicrovmState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  networking: pulumi.Input[Optional[_builtins.str]] = None,
                  ports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 privileged: pulumi.Input[Optional[_builtins.bool]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional['MicrovmSizeArgs']] = None,
                  source: pulumi.Input[Optional['MicrovmSourceArgs']] = None,
@@ -323,6 +340,7 @@ class _MicrovmState:
         :param pulumi.Input[_builtins.str] name: The name of the MicroVM. A change renames the MicroVM in place.
         :param pulumi.Input[_builtins.str] networking: The networking mode: `public` or `vpc`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] ports: A list of guest ports to open for ingress. Defaults to `http_port` only.
+        :param pulumi.Input[_builtins.bool] privileged: Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
         :param pulumi.Input[_builtins.str] region: The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
         :param pulumi.Input['MicrovmSizeArgs'] size: The compute size of the MicroVM. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
         :param pulumi.Input['MicrovmSourceArgs'] source: What the MicroVM runs. Exactly one of the following must be set:
@@ -359,6 +377,8 @@ class _MicrovmState:
             pulumi.set(__self__, "networking", networking)
         if ports is not None:
             pulumi.set(__self__, "ports", ports)
+        if privileged is not None:
+            pulumi.set(__self__, "privileged", privileged)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if size is not None:
@@ -544,6 +564,18 @@ class _MicrovmState:
 
     @_builtins.property
     @pulumi.getter
+    def privileged(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+        """
+        return pulumi.get(self, "privileged")
+
+    @privileged.setter
+    def privileged(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "privileged", value)
+
+    @_builtins.property
+    @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
@@ -643,6 +675,7 @@ class Microvm(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  networking: pulumi.Input[Optional[_builtins.str]] = None,
                  ports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 privileged: pulumi.Input[Optional[_builtins.bool]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[Union['MicrovmSizeArgs', 'MicrovmSizeArgsDict', 'outputs.MicrovmSize']]] = None,
                  source: pulumi.Input[Optional[Union['MicrovmSourceArgs', 'MicrovmSourceArgsDict', 'outputs.MicrovmSource']]] = None,
@@ -790,6 +823,7 @@ class Microvm(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name of the MicroVM. A change renames the MicroVM in place.
         :param pulumi.Input[_builtins.str] networking: The networking mode: `public` or `vpc`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] ports: A list of guest ports to open for ingress. Defaults to `http_port` only.
+        :param pulumi.Input[_builtins.bool] privileged: Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
         :param pulumi.Input[_builtins.str] region: The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
         :param pulumi.Input[Union['MicrovmSizeArgs', 'MicrovmSizeArgsDict', 'outputs.MicrovmSize']] size: The compute size of the MicroVM. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
         :param pulumi.Input[Union['MicrovmSourceArgs', 'MicrovmSourceArgsDict', 'outputs.MicrovmSource']] source: What the MicroVM runs. Exactly one of the following must be set:
@@ -956,6 +990,7 @@ class Microvm(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  networking: pulumi.Input[Optional[_builtins.str]] = None,
                  ports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 privileged: pulumi.Input[Optional[_builtins.bool]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[Union['MicrovmSizeArgs', 'MicrovmSizeArgsDict', 'outputs.MicrovmSize']]] = None,
                  source: pulumi.Input[Optional[Union['MicrovmSourceArgs', 'MicrovmSourceArgsDict', 'outputs.MicrovmSource']]] = None,
@@ -981,6 +1016,7 @@ class Microvm(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["networking"] = networking
             __props__.__dict__["ports"] = ports
+            __props__.__dict__["privileged"] = privileged
             __props__.__dict__["region"] = region
             __props__.__dict__["size"] = size
             if source is None and not opts.urn:
@@ -1018,6 +1054,7 @@ class Microvm(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             networking: pulumi.Input[Optional[_builtins.str]] = None,
             ports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            privileged: pulumi.Input[Optional[_builtins.bool]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             size: pulumi.Input[Optional[Union['MicrovmSizeArgs', 'MicrovmSizeArgsDict', 'outputs.MicrovmSize']]] = None,
             source: pulumi.Input[Optional[Union['MicrovmSourceArgs', 'MicrovmSourceArgsDict', 'outputs.MicrovmSource']]] = None,
@@ -1046,6 +1083,7 @@ class Microvm(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name of the MicroVM. A change renames the MicroVM in place.
         :param pulumi.Input[_builtins.str] networking: The networking mode: `public` or `vpc`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] ports: A list of guest ports to open for ingress. Defaults to `http_port` only.
+        :param pulumi.Input[_builtins.bool] privileged: Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
         :param pulumi.Input[_builtins.str] region: The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
         :param pulumi.Input[Union['MicrovmSizeArgs', 'MicrovmSizeArgsDict', 'outputs.MicrovmSize']] size: The compute size of the MicroVM. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
         :param pulumi.Input[Union['MicrovmSourceArgs', 'MicrovmSourceArgsDict', 'outputs.MicrovmSource']] source: What the MicroVM runs. Exactly one of the following must be set:
@@ -1072,6 +1110,7 @@ class Microvm(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["networking"] = networking
         __props__.__dict__["ports"] = ports
+        __props__.__dict__["privileged"] = privileged
         __props__.__dict__["region"] = region
         __props__.__dict__["size"] = size
         __props__.__dict__["source"] = source
@@ -1098,6 +1137,7 @@ class Microvm(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             networking: pulumi.Input[Optional[_builtins.str]] = None,
             ports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            privileged: pulumi.Input[Optional[_builtins.bool]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             size: pulumi.Input[Optional[Union['MicrovmSizeArgs', 'MicrovmSizeArgsDict', 'outputs.MicrovmSize']]] = None,
             source: pulumi.Input[Optional[Union['MicrovmSourceArgs', 'MicrovmSourceArgsDict', 'outputs.MicrovmSource']]] = None,
@@ -1120,6 +1160,7 @@ class Microvm(pulumi.CustomResource):
         __props__["name"] = name
         __props__["networking"] = networking
         __props__["ports"] = ports
+        __props__["privileged"] = privileged
         __props__["region"] = region
         __props__["size"] = size
         __props__["source"] = source
@@ -1240,6 +1281,14 @@ class Microvm(pulumi.CustomResource):
         A list of guest ports to open for ingress. Defaults to `http_port` only.
         """
         return pulumi.get(self, "ports")
+
+    @_builtins.property
+    @pulumi.getter
+    def privileged(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+        """
+        return pulumi.get(self, "privileged")
 
     @_builtins.property
     @pulumi.getter

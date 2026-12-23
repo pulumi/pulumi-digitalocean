@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.digitalocean.inputs.DatabaseUserSettingArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -80,6 +81,21 @@ public final class DatabaseUserArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.settings);
     }
 
+    /**
+     * When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    @Import(name="skipCredentials")
+    private @Nullable Output<Boolean> skipCredentials;
+
+    /**
+     * @return When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    public Optional<Output<Boolean>> skipCredentials() {
+        return Optional.ofNullable(this.skipCredentials);
+    }
+
     private DatabaseUserArgs() {}
 
     private DatabaseUserArgs(DatabaseUserArgs $) {
@@ -87,6 +103,7 @@ public final class DatabaseUserArgs extends com.pulumi.resources.ResourceArgs {
         this.mysqlAuthPlugin = $.mysqlAuthPlugin;
         this.name = $.name;
         this.settings = $.settings;
+        this.skipCredentials = $.skipCredentials;
     }
 
     public static Builder builder() {
@@ -202,6 +219,27 @@ public final class DatabaseUserArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder settings(DatabaseUserSettingArgs... settings) {
             return settings(List.of(settings));
+        }
+
+        /**
+         * @param skipCredentials When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipCredentials(@Nullable Output<Boolean> skipCredentials) {
+            $.skipCredentials = skipCredentials;
+            return this;
+        }
+
+        /**
+         * @param skipCredentials When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipCredentials(Boolean skipCredentials) {
+            return skipCredentials(Output.of(skipCredentials));
         }
 
         public DatabaseUserArgs build() {

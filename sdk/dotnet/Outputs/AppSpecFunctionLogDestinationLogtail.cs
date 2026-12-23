@@ -14,14 +14,30 @@ namespace Pulumi.DigitalOcean.Outputs
     public sealed class AppSpecFunctionLogDestinationLogtail
     {
         /// <summary>
-        /// Logtail token.
+        /// Logtail token. Stored in the Terraform state; use `TokenWo` to avoid that. One of `Token` or `TokenWo` is required.
         /// </summary>
-        public readonly string Token;
+        public readonly string? Token;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `TokenWoVersion`. Conflicts with `Token`.
+        /// </summary>
+        public readonly string? TokenWo;
+        /// <summary>
+        /// An integer version of `TokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        /// </summary>
+        public readonly int? TokenWoVersion;
 
         [OutputConstructor]
-        private AppSpecFunctionLogDestinationLogtail(string token)
+        private AppSpecFunctionLogDestinationLogtail(
+            string? token,
+
+            string? tokenWo,
+
+            int? tokenWoVersion)
         {
             Token = token;
+            TokenWo = tokenWo;
+            TokenWoVersion = tokenWoVersion;
         }
     }
 }

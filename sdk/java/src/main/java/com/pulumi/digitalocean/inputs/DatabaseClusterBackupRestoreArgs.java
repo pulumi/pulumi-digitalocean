@@ -19,16 +19,12 @@ public final class DatabaseClusterBackupRestoreArgs extends com.pulumi.resources
     /**
      * The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
      * 
-     * This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
-     * 
      */
     @Import(name="backupCreatedAt")
     private @Nullable Output<String> backupCreatedAt;
 
     /**
      * @return The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-     * 
-     * This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
      * 
      */
     public Optional<Output<String>> backupCreatedAt() {
@@ -78,8 +74,6 @@ public final class DatabaseClusterBackupRestoreArgs extends com.pulumi.resources
         /**
          * @param backupCreatedAt The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
          * 
-         * This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
-         * 
          * @return builder
          * 
          */
@@ -90,8 +84,6 @@ public final class DatabaseClusterBackupRestoreArgs extends com.pulumi.resources
 
         /**
          * @param backupCreatedAt The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-         * 
-         * This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
          * 
          * @return builder
          * 

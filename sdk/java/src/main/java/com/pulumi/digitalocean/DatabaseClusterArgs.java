@@ -12,6 +12,7 @@ import com.pulumi.digitalocean.inputs.DatabaseClusterBackupRestoreArgs;
 import com.pulumi.digitalocean.inputs.DatabaseClusterMaintenanceWindowArgs;
 import com.pulumi.digitalocean.inputs.DatabaseClusterStorageAutoscaleArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -167,6 +168,21 @@ public final class DatabaseClusterArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
+     * When true, passwords and connection URIs are not stored in state.
+     * 
+     */
+    @Import(name="skipCredentials")
+    private @Nullable Output<Boolean> skipCredentials;
+
+    /**
+     * @return When true, passwords and connection URIs are not stored in state.
+     * 
+     */
+    public Optional<Output<Boolean>> skipCredentials() {
+        return Optional.ofNullable(this.skipCredentials);
+    }
+
+    /**
      * A comma separated string specifying the  SQL modes for a MySQL cluster.
      * 
      */
@@ -256,6 +272,7 @@ public final class DatabaseClusterArgs extends com.pulumi.resources.ResourceArgs
         this.projectId = $.projectId;
         this.region = $.region;
         this.size = $.size;
+        this.skipCredentials = $.skipCredentials;
         this.sqlMode = $.sqlMode;
         this.storageAutoscale = $.storageAutoscale;
         this.storageSizeMib = $.storageSizeMib;
@@ -527,6 +544,27 @@ public final class DatabaseClusterArgs extends com.pulumi.resources.ResourceArgs
          */
         public Builder size(DatabaseSlug size) {
             return size(Either.ofRight(size));
+        }
+
+        /**
+         * @param skipCredentials When true, passwords and connection URIs are not stored in state.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipCredentials(@Nullable Output<Boolean> skipCredentials) {
+            $.skipCredentials = skipCredentials;
+            return this;
+        }
+
+        /**
+         * @param skipCredentials When true, passwords and connection URIs are not stored in state.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipCredentials(Boolean skipCredentials) {
+            return skipCredentials(Output.of(skipCredentials));
         }
 
         /**

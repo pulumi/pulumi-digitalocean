@@ -12385,8 +12385,13 @@ func (o AppSpecFunctionLogDestinationArrayOutput) Index(i pulumi.IntInput) AppSp
 }
 
 type AppSpecFunctionLogDestinationDatadog struct {
-	// Datadog API key.
-	ApiKey string `pulumi:"apiKey"`
+	// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+	ApiKey *string `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+	ApiKeyWo *string `pulumi:"apiKeyWo"`
+	// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ApiKeyWoVersion *int `pulumi:"apiKeyWoVersion"`
 	// Datadog HTTP log intake endpoint.
 	Endpoint *string `pulumi:"endpoint"`
 }
@@ -12403,8 +12408,13 @@ type AppSpecFunctionLogDestinationDatadogInput interface {
 }
 
 type AppSpecFunctionLogDestinationDatadogArgs struct {
-	// Datadog API key.
-	ApiKey pulumi.StringInput `pulumi:"apiKey"`
+	// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+	ApiKey pulumi.StringPtrInput `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+	ApiKeyWo pulumi.StringPtrInput `pulumi:"apiKeyWo"`
+	// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ApiKeyWoVersion pulumi.IntPtrInput `pulumi:"apiKeyWoVersion"`
 	// Datadog HTTP log intake endpoint.
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
 }
@@ -12486,9 +12496,20 @@ func (o AppSpecFunctionLogDestinationDatadogOutput) ToAppSpecFunctionLogDestinat
 	}).(AppSpecFunctionLogDestinationDatadogPtrOutput)
 }
 
-// Datadog API key.
-func (o AppSpecFunctionLogDestinationDatadogOutput) ApiKey() pulumi.StringOutput {
-	return o.ApplyT(func(v AppSpecFunctionLogDestinationDatadog) string { return v.ApiKey }).(pulumi.StringOutput)
+// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+func (o AppSpecFunctionLogDestinationDatadogOutput) ApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecFunctionLogDestinationDatadog) *string { return v.ApiKey }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+func (o AppSpecFunctionLogDestinationDatadogOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecFunctionLogDestinationDatadog) *string { return v.ApiKeyWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecFunctionLogDestinationDatadogOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecFunctionLogDestinationDatadog) *int { return v.ApiKeyWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // Datadog HTTP log intake endpoint.
@@ -12520,14 +12541,35 @@ func (o AppSpecFunctionLogDestinationDatadogPtrOutput) Elem() AppSpecFunctionLog
 	}).(AppSpecFunctionLogDestinationDatadogOutput)
 }
 
-// Datadog API key.
+// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
 func (o AppSpecFunctionLogDestinationDatadogPtrOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecFunctionLogDestinationDatadog) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.ApiKey
+		return v.ApiKey
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+func (o AppSpecFunctionLogDestinationDatadogPtrOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecFunctionLogDestinationDatadog) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKeyWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecFunctionLogDestinationDatadogPtrOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecFunctionLogDestinationDatadog) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKeyWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 // Datadog HTTP log intake endpoint.
@@ -12541,8 +12583,13 @@ func (o AppSpecFunctionLogDestinationDatadogPtrOutput) Endpoint() pulumi.StringP
 }
 
 type AppSpecFunctionLogDestinationLogtail struct {
-	// Logtail token.
-	Token string `pulumi:"token"`
+	// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+	TokenWo *string `pulumi:"tokenWo"`
+	// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	TokenWoVersion *int `pulumi:"tokenWoVersion"`
 }
 
 // AppSpecFunctionLogDestinationLogtailInput is an input type that accepts AppSpecFunctionLogDestinationLogtailArgs and AppSpecFunctionLogDestinationLogtailOutput values.
@@ -12557,8 +12604,13 @@ type AppSpecFunctionLogDestinationLogtailInput interface {
 }
 
 type AppSpecFunctionLogDestinationLogtailArgs struct {
-	// Logtail token.
-	Token pulumi.StringInput `pulumi:"token"`
+	// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+	TokenWo pulumi.StringPtrInput `pulumi:"tokenWo"`
+	// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	TokenWoVersion pulumi.IntPtrInput `pulumi:"tokenWoVersion"`
 }
 
 func (AppSpecFunctionLogDestinationLogtailArgs) ElementType() reflect.Type {
@@ -12638,9 +12690,20 @@ func (o AppSpecFunctionLogDestinationLogtailOutput) ToAppSpecFunctionLogDestinat
 	}).(AppSpecFunctionLogDestinationLogtailPtrOutput)
 }
 
-// Logtail token.
-func (o AppSpecFunctionLogDestinationLogtailOutput) Token() pulumi.StringOutput {
-	return o.ApplyT(func(v AppSpecFunctionLogDestinationLogtail) string { return v.Token }).(pulumi.StringOutput)
+// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+func (o AppSpecFunctionLogDestinationLogtailOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecFunctionLogDestinationLogtail) *string { return v.Token }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+func (o AppSpecFunctionLogDestinationLogtailOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecFunctionLogDestinationLogtail) *string { return v.TokenWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecFunctionLogDestinationLogtailOutput) TokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecFunctionLogDestinationLogtail) *int { return v.TokenWoVersion }).(pulumi.IntPtrOutput)
 }
 
 type AppSpecFunctionLogDestinationLogtailPtrOutput struct{ *pulumi.OutputState }
@@ -12667,14 +12730,35 @@ func (o AppSpecFunctionLogDestinationLogtailPtrOutput) Elem() AppSpecFunctionLog
 	}).(AppSpecFunctionLogDestinationLogtailOutput)
 }
 
-// Logtail token.
+// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
 func (o AppSpecFunctionLogDestinationLogtailPtrOutput) Token() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecFunctionLogDestinationLogtail) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.Token
+		return v.Token
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+func (o AppSpecFunctionLogDestinationLogtailPtrOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecFunctionLogDestinationLogtail) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecFunctionLogDestinationLogtailPtrOutput) TokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecFunctionLogDestinationLogtail) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 type AppSpecFunctionLogDestinationOpenSearch struct {
@@ -12874,8 +12958,13 @@ func (o AppSpecFunctionLogDestinationOpenSearchPtrOutput) IndexName() pulumi.Str
 }
 
 type AppSpecFunctionLogDestinationOpenSearchBasicAuth struct {
-	// Password for basic authentication.
+	// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 	Password *string `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	PasswordWo *string `pulumi:"passwordWo"`
+	// Version of `passwordWo`. Required with it; change this value to send a new value.
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// user for basic authentication.
 	User *string `pulumi:"user"`
 }
@@ -12892,8 +12981,13 @@ type AppSpecFunctionLogDestinationOpenSearchBasicAuthInput interface {
 }
 
 type AppSpecFunctionLogDestinationOpenSearchBasicAuthArgs struct {
-	// Password for basic authentication.
+	// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 	Password pulumi.StringPtrInput `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	PasswordWo pulumi.StringPtrInput `pulumi:"passwordWo"`
+	// Version of `passwordWo`. Required with it; change this value to send a new value.
+	PasswordWoVersion pulumi.IntPtrInput `pulumi:"passwordWoVersion"`
 	// user for basic authentication.
 	User pulumi.StringPtrInput `pulumi:"user"`
 }
@@ -12975,9 +13069,20 @@ func (o AppSpecFunctionLogDestinationOpenSearchBasicAuthOutput) ToAppSpecFunctio
 	}).(AppSpecFunctionLogDestinationOpenSearchBasicAuthPtrOutput)
 }
 
-// Password for basic authentication.
+// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 func (o AppSpecFunctionLogDestinationOpenSearchBasicAuthOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecFunctionLogDestinationOpenSearchBasicAuth) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o AppSpecFunctionLogDestinationOpenSearchBasicAuthOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecFunctionLogDestinationOpenSearchBasicAuth) *string { return v.PasswordWo }).(pulumi.StringPtrOutput)
+}
+
+// Version of `passwordWo`. Required with it; change this value to send a new value.
+func (o AppSpecFunctionLogDestinationOpenSearchBasicAuthOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecFunctionLogDestinationOpenSearchBasicAuth) *int { return v.PasswordWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // user for basic authentication.
@@ -13009,7 +13114,7 @@ func (o AppSpecFunctionLogDestinationOpenSearchBasicAuthPtrOutput) Elem() AppSpe
 	}).(AppSpecFunctionLogDestinationOpenSearchBasicAuthOutput)
 }
 
-// Password for basic authentication.
+// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 func (o AppSpecFunctionLogDestinationOpenSearchBasicAuthPtrOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecFunctionLogDestinationOpenSearchBasicAuth) *string {
 		if v == nil {
@@ -13017,6 +13122,27 @@ func (o AppSpecFunctionLogDestinationOpenSearchBasicAuthPtrOutput) Password() pu
 		}
 		return v.Password
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o AppSpecFunctionLogDestinationOpenSearchBasicAuthPtrOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecFunctionLogDestinationOpenSearchBasicAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version of `passwordWo`. Required with it; change this value to send a new value.
+func (o AppSpecFunctionLogDestinationOpenSearchBasicAuthPtrOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecFunctionLogDestinationOpenSearchBasicAuth) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 // user for basic authentication.
@@ -17169,8 +17295,13 @@ func (o AppSpecJobLogDestinationArrayOutput) Index(i pulumi.IntInput) AppSpecJob
 }
 
 type AppSpecJobLogDestinationDatadog struct {
-	// Datadog API key.
-	ApiKey string `pulumi:"apiKey"`
+	// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+	ApiKey *string `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+	ApiKeyWo *string `pulumi:"apiKeyWo"`
+	// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ApiKeyWoVersion *int `pulumi:"apiKeyWoVersion"`
 	// Datadog HTTP log intake endpoint.
 	Endpoint *string `pulumi:"endpoint"`
 }
@@ -17187,8 +17318,13 @@ type AppSpecJobLogDestinationDatadogInput interface {
 }
 
 type AppSpecJobLogDestinationDatadogArgs struct {
-	// Datadog API key.
-	ApiKey pulumi.StringInput `pulumi:"apiKey"`
+	// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+	ApiKey pulumi.StringPtrInput `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+	ApiKeyWo pulumi.StringPtrInput `pulumi:"apiKeyWo"`
+	// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ApiKeyWoVersion pulumi.IntPtrInput `pulumi:"apiKeyWoVersion"`
 	// Datadog HTTP log intake endpoint.
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
 }
@@ -17270,9 +17406,20 @@ func (o AppSpecJobLogDestinationDatadogOutput) ToAppSpecJobLogDestinationDatadog
 	}).(AppSpecJobLogDestinationDatadogPtrOutput)
 }
 
-// Datadog API key.
-func (o AppSpecJobLogDestinationDatadogOutput) ApiKey() pulumi.StringOutput {
-	return o.ApplyT(func(v AppSpecJobLogDestinationDatadog) string { return v.ApiKey }).(pulumi.StringOutput)
+// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+func (o AppSpecJobLogDestinationDatadogOutput) ApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecJobLogDestinationDatadog) *string { return v.ApiKey }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+func (o AppSpecJobLogDestinationDatadogOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecJobLogDestinationDatadog) *string { return v.ApiKeyWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecJobLogDestinationDatadogOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecJobLogDestinationDatadog) *int { return v.ApiKeyWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // Datadog HTTP log intake endpoint.
@@ -17304,14 +17451,35 @@ func (o AppSpecJobLogDestinationDatadogPtrOutput) Elem() AppSpecJobLogDestinatio
 	}).(AppSpecJobLogDestinationDatadogOutput)
 }
 
-// Datadog API key.
+// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
 func (o AppSpecJobLogDestinationDatadogPtrOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecJobLogDestinationDatadog) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.ApiKey
+		return v.ApiKey
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+func (o AppSpecJobLogDestinationDatadogPtrOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecJobLogDestinationDatadog) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKeyWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecJobLogDestinationDatadogPtrOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecJobLogDestinationDatadog) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKeyWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 // Datadog HTTP log intake endpoint.
@@ -17325,8 +17493,13 @@ func (o AppSpecJobLogDestinationDatadogPtrOutput) Endpoint() pulumi.StringPtrOut
 }
 
 type AppSpecJobLogDestinationLogtail struct {
-	// Logtail token.
-	Token string `pulumi:"token"`
+	// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+	TokenWo *string `pulumi:"tokenWo"`
+	// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	TokenWoVersion *int `pulumi:"tokenWoVersion"`
 }
 
 // AppSpecJobLogDestinationLogtailInput is an input type that accepts AppSpecJobLogDestinationLogtailArgs and AppSpecJobLogDestinationLogtailOutput values.
@@ -17341,8 +17514,13 @@ type AppSpecJobLogDestinationLogtailInput interface {
 }
 
 type AppSpecJobLogDestinationLogtailArgs struct {
-	// Logtail token.
-	Token pulumi.StringInput `pulumi:"token"`
+	// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+	TokenWo pulumi.StringPtrInput `pulumi:"tokenWo"`
+	// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	TokenWoVersion pulumi.IntPtrInput `pulumi:"tokenWoVersion"`
 }
 
 func (AppSpecJobLogDestinationLogtailArgs) ElementType() reflect.Type {
@@ -17422,9 +17600,20 @@ func (o AppSpecJobLogDestinationLogtailOutput) ToAppSpecJobLogDestinationLogtail
 	}).(AppSpecJobLogDestinationLogtailPtrOutput)
 }
 
-// Logtail token.
-func (o AppSpecJobLogDestinationLogtailOutput) Token() pulumi.StringOutput {
-	return o.ApplyT(func(v AppSpecJobLogDestinationLogtail) string { return v.Token }).(pulumi.StringOutput)
+// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+func (o AppSpecJobLogDestinationLogtailOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecJobLogDestinationLogtail) *string { return v.Token }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+func (o AppSpecJobLogDestinationLogtailOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecJobLogDestinationLogtail) *string { return v.TokenWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecJobLogDestinationLogtailOutput) TokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecJobLogDestinationLogtail) *int { return v.TokenWoVersion }).(pulumi.IntPtrOutput)
 }
 
 type AppSpecJobLogDestinationLogtailPtrOutput struct{ *pulumi.OutputState }
@@ -17451,14 +17640,35 @@ func (o AppSpecJobLogDestinationLogtailPtrOutput) Elem() AppSpecJobLogDestinatio
 	}).(AppSpecJobLogDestinationLogtailOutput)
 }
 
-// Logtail token.
+// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
 func (o AppSpecJobLogDestinationLogtailPtrOutput) Token() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecJobLogDestinationLogtail) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.Token
+		return v.Token
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+func (o AppSpecJobLogDestinationLogtailPtrOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecJobLogDestinationLogtail) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecJobLogDestinationLogtailPtrOutput) TokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecJobLogDestinationLogtail) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 type AppSpecJobLogDestinationOpenSearch struct {
@@ -17658,8 +17868,13 @@ func (o AppSpecJobLogDestinationOpenSearchPtrOutput) IndexName() pulumi.StringPt
 }
 
 type AppSpecJobLogDestinationOpenSearchBasicAuth struct {
-	// Password for basic authentication.
+	// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 	Password *string `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	PasswordWo *string `pulumi:"passwordWo"`
+	// Version of `passwordWo`. Required with it; change this value to send a new value.
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// user for basic authentication.
 	User *string `pulumi:"user"`
 }
@@ -17676,8 +17891,13 @@ type AppSpecJobLogDestinationOpenSearchBasicAuthInput interface {
 }
 
 type AppSpecJobLogDestinationOpenSearchBasicAuthArgs struct {
-	// Password for basic authentication.
+	// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 	Password pulumi.StringPtrInput `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	PasswordWo pulumi.StringPtrInput `pulumi:"passwordWo"`
+	// Version of `passwordWo`. Required with it; change this value to send a new value.
+	PasswordWoVersion pulumi.IntPtrInput `pulumi:"passwordWoVersion"`
 	// user for basic authentication.
 	User pulumi.StringPtrInput `pulumi:"user"`
 }
@@ -17759,9 +17979,20 @@ func (o AppSpecJobLogDestinationOpenSearchBasicAuthOutput) ToAppSpecJobLogDestin
 	}).(AppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput)
 }
 
-// Password for basic authentication.
+// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 func (o AppSpecJobLogDestinationOpenSearchBasicAuthOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecJobLogDestinationOpenSearchBasicAuth) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o AppSpecJobLogDestinationOpenSearchBasicAuthOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecJobLogDestinationOpenSearchBasicAuth) *string { return v.PasswordWo }).(pulumi.StringPtrOutput)
+}
+
+// Version of `passwordWo`. Required with it; change this value to send a new value.
+func (o AppSpecJobLogDestinationOpenSearchBasicAuthOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecJobLogDestinationOpenSearchBasicAuth) *int { return v.PasswordWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // user for basic authentication.
@@ -17793,7 +18024,7 @@ func (o AppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) Elem() AppSpecJobL
 	}).(AppSpecJobLogDestinationOpenSearchBasicAuthOutput)
 }
 
-// Password for basic authentication.
+// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 func (o AppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecJobLogDestinationOpenSearchBasicAuth) *string {
 		if v == nil {
@@ -17801,6 +18032,27 @@ func (o AppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) Password() pulumi.
 		}
 		return v.Password
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o AppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecJobLogDestinationOpenSearchBasicAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version of `passwordWo`. Required with it; change this value to send a new value.
+func (o AppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecJobLogDestinationOpenSearchBasicAuth) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 // user for basic authentication.
@@ -21928,8 +22180,13 @@ func (o AppSpecServiceLogDestinationArrayOutput) Index(i pulumi.IntInput) AppSpe
 }
 
 type AppSpecServiceLogDestinationDatadog struct {
-	// Datadog API key.
-	ApiKey string `pulumi:"apiKey"`
+	// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+	ApiKey *string `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+	ApiKeyWo *string `pulumi:"apiKeyWo"`
+	// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ApiKeyWoVersion *int `pulumi:"apiKeyWoVersion"`
 	// Datadog HTTP log intake endpoint.
 	Endpoint *string `pulumi:"endpoint"`
 }
@@ -21946,8 +22203,13 @@ type AppSpecServiceLogDestinationDatadogInput interface {
 }
 
 type AppSpecServiceLogDestinationDatadogArgs struct {
-	// Datadog API key.
-	ApiKey pulumi.StringInput `pulumi:"apiKey"`
+	// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+	ApiKey pulumi.StringPtrInput `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+	ApiKeyWo pulumi.StringPtrInput `pulumi:"apiKeyWo"`
+	// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ApiKeyWoVersion pulumi.IntPtrInput `pulumi:"apiKeyWoVersion"`
 	// Datadog HTTP log intake endpoint.
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
 }
@@ -22029,9 +22291,20 @@ func (o AppSpecServiceLogDestinationDatadogOutput) ToAppSpecServiceLogDestinatio
 	}).(AppSpecServiceLogDestinationDatadogPtrOutput)
 }
 
-// Datadog API key.
-func (o AppSpecServiceLogDestinationDatadogOutput) ApiKey() pulumi.StringOutput {
-	return o.ApplyT(func(v AppSpecServiceLogDestinationDatadog) string { return v.ApiKey }).(pulumi.StringOutput)
+// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+func (o AppSpecServiceLogDestinationDatadogOutput) ApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecServiceLogDestinationDatadog) *string { return v.ApiKey }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+func (o AppSpecServiceLogDestinationDatadogOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecServiceLogDestinationDatadog) *string { return v.ApiKeyWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecServiceLogDestinationDatadogOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecServiceLogDestinationDatadog) *int { return v.ApiKeyWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // Datadog HTTP log intake endpoint.
@@ -22063,14 +22336,35 @@ func (o AppSpecServiceLogDestinationDatadogPtrOutput) Elem() AppSpecServiceLogDe
 	}).(AppSpecServiceLogDestinationDatadogOutput)
 }
 
-// Datadog API key.
+// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
 func (o AppSpecServiceLogDestinationDatadogPtrOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecServiceLogDestinationDatadog) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.ApiKey
+		return v.ApiKey
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+func (o AppSpecServiceLogDestinationDatadogPtrOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecServiceLogDestinationDatadog) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKeyWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecServiceLogDestinationDatadogPtrOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecServiceLogDestinationDatadog) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKeyWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 // Datadog HTTP log intake endpoint.
@@ -22084,8 +22378,13 @@ func (o AppSpecServiceLogDestinationDatadogPtrOutput) Endpoint() pulumi.StringPt
 }
 
 type AppSpecServiceLogDestinationLogtail struct {
-	// Logtail token.
-	Token string `pulumi:"token"`
+	// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+	TokenWo *string `pulumi:"tokenWo"`
+	// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	TokenWoVersion *int `pulumi:"tokenWoVersion"`
 }
 
 // AppSpecServiceLogDestinationLogtailInput is an input type that accepts AppSpecServiceLogDestinationLogtailArgs and AppSpecServiceLogDestinationLogtailOutput values.
@@ -22100,8 +22399,13 @@ type AppSpecServiceLogDestinationLogtailInput interface {
 }
 
 type AppSpecServiceLogDestinationLogtailArgs struct {
-	// Logtail token.
-	Token pulumi.StringInput `pulumi:"token"`
+	// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+	TokenWo pulumi.StringPtrInput `pulumi:"tokenWo"`
+	// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	TokenWoVersion pulumi.IntPtrInput `pulumi:"tokenWoVersion"`
 }
 
 func (AppSpecServiceLogDestinationLogtailArgs) ElementType() reflect.Type {
@@ -22181,9 +22485,20 @@ func (o AppSpecServiceLogDestinationLogtailOutput) ToAppSpecServiceLogDestinatio
 	}).(AppSpecServiceLogDestinationLogtailPtrOutput)
 }
 
-// Logtail token.
-func (o AppSpecServiceLogDestinationLogtailOutput) Token() pulumi.StringOutput {
-	return o.ApplyT(func(v AppSpecServiceLogDestinationLogtail) string { return v.Token }).(pulumi.StringOutput)
+// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+func (o AppSpecServiceLogDestinationLogtailOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecServiceLogDestinationLogtail) *string { return v.Token }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+func (o AppSpecServiceLogDestinationLogtailOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecServiceLogDestinationLogtail) *string { return v.TokenWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecServiceLogDestinationLogtailOutput) TokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecServiceLogDestinationLogtail) *int { return v.TokenWoVersion }).(pulumi.IntPtrOutput)
 }
 
 type AppSpecServiceLogDestinationLogtailPtrOutput struct{ *pulumi.OutputState }
@@ -22210,14 +22525,35 @@ func (o AppSpecServiceLogDestinationLogtailPtrOutput) Elem() AppSpecServiceLogDe
 	}).(AppSpecServiceLogDestinationLogtailOutput)
 }
 
-// Logtail token.
+// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
 func (o AppSpecServiceLogDestinationLogtailPtrOutput) Token() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecServiceLogDestinationLogtail) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.Token
+		return v.Token
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+func (o AppSpecServiceLogDestinationLogtailPtrOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecServiceLogDestinationLogtail) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecServiceLogDestinationLogtailPtrOutput) TokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecServiceLogDestinationLogtail) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 type AppSpecServiceLogDestinationOpenSearch struct {
@@ -22417,8 +22753,13 @@ func (o AppSpecServiceLogDestinationOpenSearchPtrOutput) IndexName() pulumi.Stri
 }
 
 type AppSpecServiceLogDestinationOpenSearchBasicAuth struct {
-	// Password for basic authentication.
+	// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 	Password *string `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	PasswordWo *string `pulumi:"passwordWo"`
+	// Version of `passwordWo`. Required with it; change this value to send a new value.
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// user for basic authentication.
 	User *string `pulumi:"user"`
 }
@@ -22435,8 +22776,13 @@ type AppSpecServiceLogDestinationOpenSearchBasicAuthInput interface {
 }
 
 type AppSpecServiceLogDestinationOpenSearchBasicAuthArgs struct {
-	// Password for basic authentication.
+	// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 	Password pulumi.StringPtrInput `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	PasswordWo pulumi.StringPtrInput `pulumi:"passwordWo"`
+	// Version of `passwordWo`. Required with it; change this value to send a new value.
+	PasswordWoVersion pulumi.IntPtrInput `pulumi:"passwordWoVersion"`
 	// user for basic authentication.
 	User pulumi.StringPtrInput `pulumi:"user"`
 }
@@ -22518,9 +22864,20 @@ func (o AppSpecServiceLogDestinationOpenSearchBasicAuthOutput) ToAppSpecServiceL
 	}).(AppSpecServiceLogDestinationOpenSearchBasicAuthPtrOutput)
 }
 
-// Password for basic authentication.
+// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 func (o AppSpecServiceLogDestinationOpenSearchBasicAuthOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecServiceLogDestinationOpenSearchBasicAuth) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o AppSpecServiceLogDestinationOpenSearchBasicAuthOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecServiceLogDestinationOpenSearchBasicAuth) *string { return v.PasswordWo }).(pulumi.StringPtrOutput)
+}
+
+// Version of `passwordWo`. Required with it; change this value to send a new value.
+func (o AppSpecServiceLogDestinationOpenSearchBasicAuthOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecServiceLogDestinationOpenSearchBasicAuth) *int { return v.PasswordWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // user for basic authentication.
@@ -22552,7 +22909,7 @@ func (o AppSpecServiceLogDestinationOpenSearchBasicAuthPtrOutput) Elem() AppSpec
 	}).(AppSpecServiceLogDestinationOpenSearchBasicAuthOutput)
 }
 
-// Password for basic authentication.
+// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 func (o AppSpecServiceLogDestinationOpenSearchBasicAuthPtrOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecServiceLogDestinationOpenSearchBasicAuth) *string {
 		if v == nil {
@@ -22560,6 +22917,27 @@ func (o AppSpecServiceLogDestinationOpenSearchBasicAuthPtrOutput) Password() pul
 		}
 		return v.Password
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o AppSpecServiceLogDestinationOpenSearchBasicAuthPtrOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecServiceLogDestinationOpenSearchBasicAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version of `passwordWo`. Required with it; change this value to send a new value.
+func (o AppSpecServiceLogDestinationOpenSearchBasicAuthPtrOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecServiceLogDestinationOpenSearchBasicAuth) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 // user for basic authentication.
@@ -27589,8 +27967,13 @@ func (o AppSpecWorkerLogDestinationArrayOutput) Index(i pulumi.IntInput) AppSpec
 }
 
 type AppSpecWorkerLogDestinationDatadog struct {
-	// Datadog API key.
-	ApiKey string `pulumi:"apiKey"`
+	// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+	ApiKey *string `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+	ApiKeyWo *string `pulumi:"apiKeyWo"`
+	// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ApiKeyWoVersion *int `pulumi:"apiKeyWoVersion"`
 	// Datadog HTTP log intake endpoint.
 	Endpoint *string `pulumi:"endpoint"`
 }
@@ -27607,8 +27990,13 @@ type AppSpecWorkerLogDestinationDatadogInput interface {
 }
 
 type AppSpecWorkerLogDestinationDatadogArgs struct {
-	// Datadog API key.
-	ApiKey pulumi.StringInput `pulumi:"apiKey"`
+	// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+	ApiKey pulumi.StringPtrInput `pulumi:"apiKey"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+	ApiKeyWo pulumi.StringPtrInput `pulumi:"apiKeyWo"`
+	// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ApiKeyWoVersion pulumi.IntPtrInput `pulumi:"apiKeyWoVersion"`
 	// Datadog HTTP log intake endpoint.
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
 }
@@ -27690,9 +28078,20 @@ func (o AppSpecWorkerLogDestinationDatadogOutput) ToAppSpecWorkerLogDestinationD
 	}).(AppSpecWorkerLogDestinationDatadogPtrOutput)
 }
 
-// Datadog API key.
-func (o AppSpecWorkerLogDestinationDatadogOutput) ApiKey() pulumi.StringOutput {
-	return o.ApplyT(func(v AppSpecWorkerLogDestinationDatadog) string { return v.ApiKey }).(pulumi.StringOutput)
+// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
+func (o AppSpecWorkerLogDestinationDatadogOutput) ApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecWorkerLogDestinationDatadog) *string { return v.ApiKey }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+func (o AppSpecWorkerLogDestinationDatadogOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecWorkerLogDestinationDatadog) *string { return v.ApiKeyWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecWorkerLogDestinationDatadogOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecWorkerLogDestinationDatadog) *int { return v.ApiKeyWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // Datadog HTTP log intake endpoint.
@@ -27724,14 +28123,35 @@ func (o AppSpecWorkerLogDestinationDatadogPtrOutput) Elem() AppSpecWorkerLogDest
 	}).(AppSpecWorkerLogDestinationDatadogOutput)
 }
 
-// Datadog API key.
+// Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
 func (o AppSpecWorkerLogDestinationDatadogPtrOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecWorkerLogDestinationDatadog) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.ApiKey
+		return v.ApiKey
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+func (o AppSpecWorkerLogDestinationDatadogPtrOutput) ApiKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecWorkerLogDestinationDatadog) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKeyWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecWorkerLogDestinationDatadogPtrOutput) ApiKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecWorkerLogDestinationDatadog) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKeyWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 // Datadog HTTP log intake endpoint.
@@ -27745,8 +28165,13 @@ func (o AppSpecWorkerLogDestinationDatadogPtrOutput) Endpoint() pulumi.StringPtr
 }
 
 type AppSpecWorkerLogDestinationLogtail struct {
-	// Logtail token.
-	Token string `pulumi:"token"`
+	// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+	Token *string `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+	TokenWo *string `pulumi:"tokenWo"`
+	// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	TokenWoVersion *int `pulumi:"tokenWoVersion"`
 }
 
 // AppSpecWorkerLogDestinationLogtailInput is an input type that accepts AppSpecWorkerLogDestinationLogtailArgs and AppSpecWorkerLogDestinationLogtailOutput values.
@@ -27761,8 +28186,13 @@ type AppSpecWorkerLogDestinationLogtailInput interface {
 }
 
 type AppSpecWorkerLogDestinationLogtailArgs struct {
-	// Logtail token.
-	Token pulumi.StringInput `pulumi:"token"`
+	// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+	TokenWo pulumi.StringPtrInput `pulumi:"tokenWo"`
+	// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	TokenWoVersion pulumi.IntPtrInput `pulumi:"tokenWoVersion"`
 }
 
 func (AppSpecWorkerLogDestinationLogtailArgs) ElementType() reflect.Type {
@@ -27842,9 +28272,20 @@ func (o AppSpecWorkerLogDestinationLogtailOutput) ToAppSpecWorkerLogDestinationL
 	}).(AppSpecWorkerLogDestinationLogtailPtrOutput)
 }
 
-// Logtail token.
-func (o AppSpecWorkerLogDestinationLogtailOutput) Token() pulumi.StringOutput {
-	return o.ApplyT(func(v AppSpecWorkerLogDestinationLogtail) string { return v.Token }).(pulumi.StringOutput)
+// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
+func (o AppSpecWorkerLogDestinationLogtailOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecWorkerLogDestinationLogtail) *string { return v.Token }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+func (o AppSpecWorkerLogDestinationLogtailOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecWorkerLogDestinationLogtail) *string { return v.TokenWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecWorkerLogDestinationLogtailOutput) TokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecWorkerLogDestinationLogtail) *int { return v.TokenWoVersion }).(pulumi.IntPtrOutput)
 }
 
 type AppSpecWorkerLogDestinationLogtailPtrOutput struct{ *pulumi.OutputState }
@@ -27871,14 +28312,35 @@ func (o AppSpecWorkerLogDestinationLogtailPtrOutput) Elem() AppSpecWorkerLogDest
 	}).(AppSpecWorkerLogDestinationLogtailOutput)
 }
 
-// Logtail token.
+// Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
 func (o AppSpecWorkerLogDestinationLogtailPtrOutput) Token() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecWorkerLogDestinationLogtail) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.Token
+		return v.Token
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+func (o AppSpecWorkerLogDestinationLogtailPtrOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecWorkerLogDestinationLogtail) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecWorkerLogDestinationLogtailPtrOutput) TokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecWorkerLogDestinationLogtail) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 type AppSpecWorkerLogDestinationOpenSearch struct {
@@ -28078,8 +28540,13 @@ func (o AppSpecWorkerLogDestinationOpenSearchPtrOutput) IndexName() pulumi.Strin
 }
 
 type AppSpecWorkerLogDestinationOpenSearchBasicAuth struct {
-	// Password for basic authentication.
+	// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 	Password *string `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	PasswordWo *string `pulumi:"passwordWo"`
+	// Version of `passwordWo`. Required with it; change this value to send a new value.
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// user for basic authentication.
 	User *string `pulumi:"user"`
 }
@@ -28096,8 +28563,13 @@ type AppSpecWorkerLogDestinationOpenSearchBasicAuthInput interface {
 }
 
 type AppSpecWorkerLogDestinationOpenSearchBasicAuthArgs struct {
-	// Password for basic authentication.
+	// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 	Password pulumi.StringPtrInput `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	PasswordWo pulumi.StringPtrInput `pulumi:"passwordWo"`
+	// Version of `passwordWo`. Required with it; change this value to send a new value.
+	PasswordWoVersion pulumi.IntPtrInput `pulumi:"passwordWoVersion"`
 	// user for basic authentication.
 	User pulumi.StringPtrInput `pulumi:"user"`
 }
@@ -28179,9 +28651,20 @@ func (o AppSpecWorkerLogDestinationOpenSearchBasicAuthOutput) ToAppSpecWorkerLog
 	}).(AppSpecWorkerLogDestinationOpenSearchBasicAuthPtrOutput)
 }
 
-// Password for basic authentication.
+// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 func (o AppSpecWorkerLogDestinationOpenSearchBasicAuthOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecWorkerLogDestinationOpenSearchBasicAuth) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o AppSpecWorkerLogDestinationOpenSearchBasicAuthOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecWorkerLogDestinationOpenSearchBasicAuth) *string { return v.PasswordWo }).(pulumi.StringPtrOutput)
+}
+
+// Version of `passwordWo`. Required with it; change this value to send a new value.
+func (o AppSpecWorkerLogDestinationOpenSearchBasicAuthOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppSpecWorkerLogDestinationOpenSearchBasicAuth) *int { return v.PasswordWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // user for basic authentication.
@@ -28213,7 +28696,7 @@ func (o AppSpecWorkerLogDestinationOpenSearchBasicAuthPtrOutput) Elem() AppSpecW
 	}).(AppSpecWorkerLogDestinationOpenSearchBasicAuthOutput)
 }
 
-// Password for basic authentication.
+// Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
 func (o AppSpecWorkerLogDestinationOpenSearchBasicAuthPtrOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecWorkerLogDestinationOpenSearchBasicAuth) *string {
 		if v == nil {
@@ -28221,6 +28704,27 @@ func (o AppSpecWorkerLogDestinationOpenSearchBasicAuthPtrOutput) Password() pulu
 		}
 		return v.Password
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o AppSpecWorkerLogDestinationOpenSearchBasicAuthPtrOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppSpecWorkerLogDestinationOpenSearchBasicAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version of `passwordWo`. Required with it; change this value to send a new value.
+func (o AppSpecWorkerLogDestinationOpenSearchBasicAuthPtrOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppSpecWorkerLogDestinationOpenSearchBasicAuth) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PasswordWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 // user for basic authentication.
@@ -28517,8 +29021,6 @@ func (o AppSpecWorkerTerminationPtrOutput) GracePeriodSeconds() pulumi.IntPtrOut
 
 type DatabaseClusterBackupRestore struct {
 	// The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-	//
-	// This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
 	BackupCreatedAt *string `pulumi:"backupCreatedAt"`
 	// The name of an existing database cluster from which the backup will be restored.
 	DatabaseName string `pulumi:"databaseName"`
@@ -28537,8 +29039,6 @@ type DatabaseClusterBackupRestoreInput interface {
 
 type DatabaseClusterBackupRestoreArgs struct {
 	// The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-	//
-	// This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
 	BackupCreatedAt pulumi.StringPtrInput `pulumi:"backupCreatedAt"`
 	// The name of an existing database cluster from which the backup will be restored.
 	DatabaseName pulumi.StringInput `pulumi:"databaseName"`
@@ -28622,8 +29122,6 @@ func (o DatabaseClusterBackupRestoreOutput) ToDatabaseClusterBackupRestorePtrOut
 }
 
 // The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-//
-// This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
 func (o DatabaseClusterBackupRestoreOutput) BackupCreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DatabaseClusterBackupRestore) *string { return v.BackupCreatedAt }).(pulumi.StringPtrOutput)
 }
@@ -28658,8 +29156,6 @@ func (o DatabaseClusterBackupRestorePtrOutput) Elem() DatabaseClusterBackupResto
 }
 
 // The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-//
-// This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
 func (o DatabaseClusterBackupRestorePtrOutput) BackupCreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabaseClusterBackupRestore) *string {
 		if v == nil {
@@ -30814,8 +31310,13 @@ type DropletAutoscaleDropletTemplate struct {
 	// List of tags to add to the Droplet Autoscale pool underlying resource(s).
 	Tags []string `pulumi:"tags"`
 	// Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-	// cloud init script that user may configure to setup their application workload.
+	// cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
 	UserData *string `pulumi:"userData"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+	UserDataWo *string `pulumi:"userDataWo"`
+	// An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	UserDataWoVersion *int `pulumi:"userDataWoVersion"`
 	// VPC UUID to create the Droplet Autoscale pool underlying resource(s). If not provided, this is inferred
 	// from the specified `region` (default VPC).
 	VpcUuid *string `pulumi:"vpcUuid"`
@@ -30853,8 +31354,13 @@ type DropletAutoscaleDropletTemplateArgs struct {
 	// List of tags to add to the Droplet Autoscale pool underlying resource(s).
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-	// cloud init script that user may configure to setup their application workload.
+	// cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
 	UserData pulumi.StringPtrInput `pulumi:"userData"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+	UserDataWo pulumi.StringPtrInput `pulumi:"userDataWo"`
+	// An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	UserDataWoVersion pulumi.IntPtrInput `pulumi:"userDataWoVersion"`
 	// VPC UUID to create the Droplet Autoscale pool underlying resource(s). If not provided, this is inferred
 	// from the specified `region` (default VPC).
 	VpcUuid pulumi.StringPtrInput `pulumi:"vpcUuid"`
@@ -30981,9 +31487,20 @@ func (o DropletAutoscaleDropletTemplateOutput) Tags() pulumi.StringArrayOutput {
 }
 
 // Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-// cloud init script that user may configure to setup their application workload.
+// cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
 func (o DropletAutoscaleDropletTemplateOutput) UserData() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DropletAutoscaleDropletTemplate) *string { return v.UserData }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+func (o DropletAutoscaleDropletTemplateOutput) UserDataWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletAutoscaleDropletTemplate) *string { return v.UserDataWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o DropletAutoscaleDropletTemplateOutput) UserDataWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DropletAutoscaleDropletTemplate) *int { return v.UserDataWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // VPC UUID to create the Droplet Autoscale pool underlying resource(s). If not provided, this is inferred
@@ -31103,7 +31620,7 @@ func (o DropletAutoscaleDropletTemplatePtrOutput) Tags() pulumi.StringArrayOutpu
 }
 
 // Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-// cloud init script that user may configure to setup their application workload.
+// cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
 func (o DropletAutoscaleDropletTemplatePtrOutput) UserData() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DropletAutoscaleDropletTemplate) *string {
 		if v == nil {
@@ -31111,6 +31628,27 @@ func (o DropletAutoscaleDropletTemplatePtrOutput) UserData() pulumi.StringPtrOut
 		}
 		return v.UserData
 	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+func (o DropletAutoscaleDropletTemplatePtrOutput) UserDataWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletAutoscaleDropletTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UserDataWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o DropletAutoscaleDropletTemplatePtrOutput) UserDataWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DropletAutoscaleDropletTemplate) *int {
+		if v == nil {
+			return nil
+		}
+		return v.UserDataWoVersion
+	}).(pulumi.IntPtrOutput)
 }
 
 // VPC UUID to create the Droplet Autoscale pool underlying resource(s). If not provided, this is inferred
@@ -44411,8 +44949,13 @@ func (o MonitorAlertAlertsPtrOutput) Slacks() MonitorAlertAlertsSlackArrayOutput
 type MonitorAlertAlertsSlack struct {
 	// The Slack channel to send alerts to
 	Channel string `pulumi:"channel"`
-	// The webhook URL for Slack
-	Url string `pulumi:"url"`
+	// The webhook URL for Slack This value is stored in state; use `urlWo` to avoid that.
+	Url *string `pulumi:"url"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	UrlWo *string `pulumi:"urlWo"`
+	// Version of `urlWo`. Required with it; change this value to send a new value.
+	UrlWoVersion *int `pulumi:"urlWoVersion"`
 }
 
 // MonitorAlertAlertsSlackInput is an input type that accepts MonitorAlertAlertsSlackArgs and MonitorAlertAlertsSlackOutput values.
@@ -44429,8 +44972,13 @@ type MonitorAlertAlertsSlackInput interface {
 type MonitorAlertAlertsSlackArgs struct {
 	// The Slack channel to send alerts to
 	Channel pulumi.StringInput `pulumi:"channel"`
-	// The webhook URL for Slack
-	Url pulumi.StringInput `pulumi:"url"`
+	// The webhook URL for Slack This value is stored in state; use `urlWo` to avoid that.
+	Url pulumi.StringPtrInput `pulumi:"url"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+	UrlWo pulumi.StringPtrInput `pulumi:"urlWo"`
+	// Version of `urlWo`. Required with it; change this value to send a new value.
+	UrlWoVersion pulumi.IntPtrInput `pulumi:"urlWoVersion"`
 }
 
 func (MonitorAlertAlertsSlackArgs) ElementType() reflect.Type {
@@ -44489,9 +45037,20 @@ func (o MonitorAlertAlertsSlackOutput) Channel() pulumi.StringOutput {
 	return o.ApplyT(func(v MonitorAlertAlertsSlack) string { return v.Channel }).(pulumi.StringOutput)
 }
 
-// The webhook URL for Slack
-func (o MonitorAlertAlertsSlackOutput) Url() pulumi.StringOutput {
-	return o.ApplyT(func(v MonitorAlertAlertsSlack) string { return v.Url }).(pulumi.StringOutput)
+// The webhook URL for Slack This value is stored in state; use `urlWo` to avoid that.
+func (o MonitorAlertAlertsSlackOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MonitorAlertAlertsSlack) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+func (o MonitorAlertAlertsSlackOutput) UrlWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MonitorAlertAlertsSlack) *string { return v.UrlWo }).(pulumi.StringPtrOutput)
+}
+
+// Version of `urlWo`. Required with it; change this value to send a new value.
+func (o MonitorAlertAlertsSlackOutput) UrlWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v MonitorAlertAlertsSlack) *int { return v.UrlWoVersion }).(pulumi.IntPtrOutput)
 }
 
 type MonitorAlertAlertsSlackArrayOutput struct{ *pulumi.OutputState }
@@ -46001,8 +46560,13 @@ func (o UptimeAlertNotificationArrayOutput) Index(i pulumi.IntInput) UptimeAlert
 type UptimeAlertNotificationSlack struct {
 	// The Slack channel to send alerts to.
 	Channel string `pulumi:"channel"`
-	// The webhook URL for Slack.
-	Url string `pulumi:"url"`
+	// The webhook URL for Slack. Stored in the Terraform state; use `urlWo` to avoid that. One of `url` or `urlWo` is required.
+	Url *string `pulumi:"url"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `urlWoVersion`. Conflicts with `url`.
+	UrlWo *string `pulumi:"urlWo"`
+	// An integer version of `urlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	UrlWoVersion *int `pulumi:"urlWoVersion"`
 }
 
 // UptimeAlertNotificationSlackInput is an input type that accepts UptimeAlertNotificationSlackArgs and UptimeAlertNotificationSlackOutput values.
@@ -46019,8 +46583,13 @@ type UptimeAlertNotificationSlackInput interface {
 type UptimeAlertNotificationSlackArgs struct {
 	// The Slack channel to send alerts to.
 	Channel pulumi.StringInput `pulumi:"channel"`
-	// The webhook URL for Slack.
-	Url pulumi.StringInput `pulumi:"url"`
+	// The webhook URL for Slack. Stored in the Terraform state; use `urlWo` to avoid that. One of `url` or `urlWo` is required.
+	Url pulumi.StringPtrInput `pulumi:"url"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `urlWoVersion`. Conflicts with `url`.
+	UrlWo pulumi.StringPtrInput `pulumi:"urlWo"`
+	// An integer version of `urlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	UrlWoVersion pulumi.IntPtrInput `pulumi:"urlWoVersion"`
 }
 
 func (UptimeAlertNotificationSlackArgs) ElementType() reflect.Type {
@@ -46079,9 +46648,20 @@ func (o UptimeAlertNotificationSlackOutput) Channel() pulumi.StringOutput {
 	return o.ApplyT(func(v UptimeAlertNotificationSlack) string { return v.Channel }).(pulumi.StringOutput)
 }
 
-// The webhook URL for Slack.
-func (o UptimeAlertNotificationSlackOutput) Url() pulumi.StringOutput {
-	return o.ApplyT(func(v UptimeAlertNotificationSlack) string { return v.Url }).(pulumi.StringOutput)
+// The webhook URL for Slack. Stored in the Terraform state; use `urlWo` to avoid that. One of `url` or `urlWo` is required.
+func (o UptimeAlertNotificationSlackOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UptimeAlertNotificationSlack) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `urlWoVersion`. Conflicts with `url`.
+func (o UptimeAlertNotificationSlackOutput) UrlWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UptimeAlertNotificationSlack) *string { return v.UrlWo }).(pulumi.StringPtrOutput)
+}
+
+// An integer version of `urlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o UptimeAlertNotificationSlackOutput) UrlWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v UptimeAlertNotificationSlack) *int { return v.UrlWoVersion }).(pulumi.IntPtrOutput)
 }
 
 type UptimeAlertNotificationSlackArrayOutput struct{ *pulumi.OutputState }

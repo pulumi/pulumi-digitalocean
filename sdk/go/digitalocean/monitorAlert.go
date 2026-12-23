@@ -30,6 +30,7 @@ type MonitorAlert struct {
 	// How to send notifications about the alerts. This is a list with one element, .
 	// Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
 	// read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+	// * `alerts.slack` - (Optional) Slack channels to notify. Each has:
 	Alerts MonitorAlertAlertsOutput `pulumi:"alerts"`
 	// The comparison for `value`.
 	// This may be either `GreaterThan` or `LessThan`.
@@ -117,6 +118,7 @@ type monitorAlertState struct {
 	// How to send notifications about the alerts. This is a list with one element, .
 	// Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
 	// read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+	// * `alerts.slack` - (Optional) Slack channels to notify. Each has:
 	Alerts *MonitorAlertAlerts `pulumi:"alerts"`
 	// The comparison for `value`.
 	// This may be either `GreaterThan` or `LessThan`.
@@ -157,6 +159,7 @@ type MonitorAlertState struct {
 	// How to send notifications about the alerts. This is a list with one element, .
 	// Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
 	// read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+	// * `alerts.slack` - (Optional) Slack channels to notify. Each has:
 	Alerts MonitorAlertAlertsPtrInput
 	// The comparison for `value`.
 	// This may be either `GreaterThan` or `LessThan`.
@@ -207,6 +210,7 @@ type monitorAlertArgs struct {
 	// How to send notifications about the alerts. This is a list with one element, .
 	// Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
 	// read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+	// * `alerts.slack` - (Optional) Slack channels to notify. Each has:
 	Alerts MonitorAlertAlerts `pulumi:"alerts"`
 	// The comparison for `value`.
 	// This may be either `GreaterThan` or `LessThan`.
@@ -246,6 +250,7 @@ type MonitorAlertArgs struct {
 	// How to send notifications about the alerts. This is a list with one element, .
 	// Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
 	// read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+	// * `alerts.slack` - (Optional) Slack channels to notify. Each has:
 	Alerts MonitorAlertAlertsInput
 	// The comparison for `value`.
 	// This may be either `GreaterThan` or `LessThan`.
@@ -370,6 +375,7 @@ func (o MonitorAlertOutput) ToMonitorAlertOutputWithContext(ctx context.Context)
 // How to send notifications about the alerts. This is a list with one element, .
 // Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
 // read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+// * `alerts.slack` - (Optional) Slack channels to notify. Each has:
 func (o MonitorAlertOutput) Alerts() MonitorAlertAlertsOutput {
 	return o.ApplyT(func(v *MonitorAlert) MonitorAlertAlertsOutput { return v.Alerts }).(MonitorAlertAlertsOutput)
 }

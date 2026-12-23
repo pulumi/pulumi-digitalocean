@@ -14,9 +14,18 @@ namespace Pulumi.DigitalOcean.Outputs
     public sealed class AppSpecJobLogDestinationOpenSearchBasicAuth
     {
         /// <summary>
-        /// Password for basic authentication.
+        /// Password for basic authentication. This value is stored in state; use `PasswordWo` to avoid that.
         /// </summary>
         public readonly string? Password;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public readonly string? PasswordWo;
+        /// <summary>
+        /// Version of `PasswordWo`. Required with it; change this value to send a new value.
+        /// </summary>
+        public readonly int? PasswordWoVersion;
         /// <summary>
         /// user for basic authentication.
         /// </summary>
@@ -26,9 +35,15 @@ namespace Pulumi.DigitalOcean.Outputs
         private AppSpecJobLogDestinationOpenSearchBasicAuth(
             string? password,
 
+            string? passwordWo,
+
+            int? passwordWoVersion,
+
             string? user)
         {
             Password = password;
+            PasswordWo = passwordWo;
+            PasswordWoVersion = passwordWoVersion;
             User = user;
         }
     }

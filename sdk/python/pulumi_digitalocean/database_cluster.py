@@ -32,6 +32,7 @@ class DatabaseClusterArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  sql_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_autoscale: pulumi.Input[Optional['DatabaseClusterStorageAutoscaleArgs']] = None,
                  storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
@@ -49,6 +50,7 @@ class DatabaseClusterArgs:
         :param pulumi.Input[_builtins.str] name: The name of the database cluster.
         :param pulumi.Input[_builtins.str] private_network_uuid: The ID of the VPC where the database cluster will be located.
         :param pulumi.Input[_builtins.str] project_id: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When true, passwords and connection URIs are not stored in state.
         :param pulumi.Input[_builtins.str] sql_mode: A comma separated string specifying the  SQL modes for a MySQL cluster.
         :param pulumi.Input['DatabaseClusterStorageAutoscaleArgs'] storage_autoscale: Storage autoscaling configuration for the database cluster.
         :param pulumi.Input[_builtins.str] storage_size_mib: Defines the disk size, in MiB, allocated to the cluster. This can be adjusted on MySQL and PostgreSQL clusters based on predefined ranges for each slug/droplet size.
@@ -72,6 +74,8 @@ class DatabaseClusterArgs:
             pulumi.set(__self__, "private_network_uuid", private_network_uuid)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
+        if skip_credentials is not None:
+            pulumi.set(__self__, "skip_credentials", skip_credentials)
         if sql_mode is not None:
             pulumi.set(__self__, "sql_mode", sql_mode)
         if storage_autoscale is not None:
@@ -201,6 +205,18 @@ class DatabaseClusterArgs:
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, passwords and connection URIs are not stored in state.
+        """
+        return pulumi.get(self, "skip_credentials")
+
+    @skip_credentials.setter
+    def skip_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_credentials", value)
+
+    @_builtins.property
     @pulumi.getter(name="sqlMode")
     def sql_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -283,6 +299,7 @@ class _DatabaseClusterState:
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
                  size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  sql_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_autoscale: pulumi.Input[Optional['DatabaseClusterStorageAutoscaleArgs']] = None,
                  storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
@@ -316,6 +333,7 @@ class _DatabaseClusterState:
         :param pulumi.Input[_builtins.str] project_id: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
         :param pulumi.Input[Union[_builtins.str, 'Region']] region: DigitalOcean region where the cluster will reside.
         :param pulumi.Input[Union[_builtins.str, 'DatabaseSlug']] size: Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
+        :param pulumi.Input[_builtins.bool] skip_credentials: When true, passwords and connection URIs are not stored in state.
         :param pulumi.Input[_builtins.str] sql_mode: A comma separated string specifying the  SQL modes for a MySQL cluster.
         :param pulumi.Input['DatabaseClusterStorageAutoscaleArgs'] storage_autoscale: Storage autoscaling configuration for the database cluster.
         :param pulumi.Input[_builtins.str] storage_size_mib: Defines the disk size, in MiB, allocated to the cluster. This can be adjusted on MySQL and PostgreSQL clusters based on predefined ranges for each slug/droplet size.
@@ -367,6 +385,8 @@ class _DatabaseClusterState:
             pulumi.set(__self__, "region", region)
         if size is not None:
             pulumi.set(__self__, "size", size)
+        if skip_credentials is not None:
+            pulumi.set(__self__, "skip_credentials", skip_credentials)
         if sql_mode is not None:
             pulumi.set(__self__, "sql_mode", sql_mode)
         if storage_autoscale is not None:
@@ -608,6 +628,18 @@ class _DatabaseClusterState:
         pulumi.set(self, "size", value)
 
     @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, passwords and connection URIs are not stored in state.
+        """
+        return pulumi.get(self, "skip_credentials")
+
+    @skip_credentials.setter
+    def skip_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_credentials", value)
+
+    @_builtins.property
     @pulumi.getter(name="sqlMode")
     def sql_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -781,6 +813,7 @@ class DatabaseCluster(pulumi.CustomResource):
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
                  size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  sql_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_autoscale: pulumi.Input[Optional[Union['DatabaseClusterStorageAutoscaleArgs', 'DatabaseClusterStorageAutoscaleArgsDict', 'outputs.DatabaseClusterStorageAutoscale']]] = None,
                  storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
@@ -924,6 +957,7 @@ class DatabaseCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] project_id: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
         :param pulumi.Input[Union[_builtins.str, 'Region']] region: DigitalOcean region where the cluster will reside.
         :param pulumi.Input[Union[_builtins.str, 'DatabaseSlug']] size: Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
+        :param pulumi.Input[_builtins.bool] skip_credentials: When true, passwords and connection URIs are not stored in state.
         :param pulumi.Input[_builtins.str] sql_mode: A comma separated string specifying the  SQL modes for a MySQL cluster.
         :param pulumi.Input[Union['DatabaseClusterStorageAutoscaleArgs', 'DatabaseClusterStorageAutoscaleArgsDict', 'outputs.DatabaseClusterStorageAutoscale']] storage_autoscale: Storage autoscaling configuration for the database cluster.
         :param pulumi.Input[_builtins.str] storage_size_mib: Defines the disk size, in MiB, allocated to the cluster. This can be adjusted on MySQL and PostgreSQL clusters based on predefined ranges for each slug/droplet size.
@@ -1088,6 +1122,7 @@ class DatabaseCluster(pulumi.CustomResource):
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
                  size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  sql_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_autoscale: pulumi.Input[Optional[Union['DatabaseClusterStorageAutoscaleArgs', 'DatabaseClusterStorageAutoscaleArgsDict', 'outputs.DatabaseClusterStorageAutoscale']]] = None,
                  storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1120,6 +1155,7 @@ class DatabaseCluster(pulumi.CustomResource):
             if size is None and not opts.urn:
                 raise TypeError("Missing required property 'size'")
             __props__.__dict__["size"] = size
+            __props__.__dict__["skip_credentials"] = skip_credentials
             __props__.__dict__["sql_mode"] = sql_mode
             __props__.__dict__["storage_autoscale"] = storage_autoscale
             __props__.__dict__["storage_size_mib"] = storage_size_mib
@@ -1171,6 +1207,7 @@ class DatabaseCluster(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
             size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+            skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
             sql_mode: pulumi.Input[Optional[_builtins.str]] = None,
             storage_autoscale: pulumi.Input[Optional[Union['DatabaseClusterStorageAutoscaleArgs', 'DatabaseClusterStorageAutoscaleArgsDict', 'outputs.DatabaseClusterStorageAutoscale']]] = None,
             storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1208,6 +1245,7 @@ class DatabaseCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] project_id: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
         :param pulumi.Input[Union[_builtins.str, 'Region']] region: DigitalOcean region where the cluster will reside.
         :param pulumi.Input[Union[_builtins.str, 'DatabaseSlug']] size: Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
+        :param pulumi.Input[_builtins.bool] skip_credentials: When true, passwords and connection URIs are not stored in state.
         :param pulumi.Input[_builtins.str] sql_mode: A comma separated string specifying the  SQL modes for a MySQL cluster.
         :param pulumi.Input[Union['DatabaseClusterStorageAutoscaleArgs', 'DatabaseClusterStorageAutoscaleArgsDict', 'outputs.DatabaseClusterStorageAutoscale']] storage_autoscale: Storage autoscaling configuration for the database cluster.
         :param pulumi.Input[_builtins.str] storage_size_mib: Defines the disk size, in MiB, allocated to the cluster. This can be adjusted on MySQL and PostgreSQL clusters based on predefined ranges for each slug/droplet size.
@@ -1245,6 +1283,7 @@ class DatabaseCluster(pulumi.CustomResource):
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["region"] = region
         __props__.__dict__["size"] = size
+        __props__.__dict__["skip_credentials"] = skip_credentials
         __props__.__dict__["sql_mode"] = sql_mode
         __props__.__dict__["storage_autoscale"] = storage_autoscale
         __props__.__dict__["storage_size_mib"] = storage_size_mib
@@ -1281,6 +1320,7 @@ class DatabaseCluster(pulumi.CustomResource):
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
             size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+            skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
             sql_mode: pulumi.Input[Optional[_builtins.str]] = None,
             storage_autoscale: pulumi.Input[Optional[Union['DatabaseClusterStorageAutoscaleArgs', 'DatabaseClusterStorageAutoscaleArgsDict', 'outputs.DatabaseClusterStorageAutoscale']]] = None,
             storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1313,6 +1353,7 @@ class DatabaseCluster(pulumi.CustomResource):
         __props__["projectId"] = project_id
         __props__["region"] = region
         __props__["size"] = size
+        __props__["skipCredentials"] = skip_credentials
         __props__["sqlMode"] = sql_mode
         __props__["storageAutoscale"] = storage_autoscale
         __props__["storageSizeMib"] = storage_size_mib
@@ -1468,6 +1509,14 @@ class DatabaseCluster(pulumi.CustomResource):
         Database Droplet size associated with the cluster (ex. `db-s-1vcpu-1gb`). See the DigitalOcean API for a [list of valid size slugs](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Databases/operation/databases_list_options).
         """
         return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When true, passwords and connection URIs are not stored in state.
+        """
+        return pulumi.get(self, "skip_credentials")
 
     @_builtins.property
     @pulumi.getter(name="sqlMode")

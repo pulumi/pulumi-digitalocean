@@ -293,14 +293,14 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
+     * A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Stored in the Terraform state unless `skipKubeConfig` is `true`, and empty when `sso.required` is `true`:
      * 
      */
     @Import(name="kubeConfigs")
     private @Nullable Output<List<KubernetesClusterKubeConfigArgs>> kubeConfigs;
 
     /**
-     * @return A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
+     * @return A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Stored in the Terraform state unless `skipKubeConfig` is `true`, and empty when `sso.required` is `true`:
      * 
      */
     public Optional<Output<List<KubernetesClusterKubeConfigArgs>>> kubeConfigs() {
@@ -518,6 +518,21 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
     }
 
     /**
+     * When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    @Import(name="skipKubeConfig")
+    private @Nullable Output<Boolean> skipKubeConfig;
+
+    /**
+     * @return When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    public Optional<Output<Boolean>> skipKubeConfig() {
+        return Optional.ofNullable(this.skipKubeConfig);
+    }
+
+    /**
      * Block containing Single Sign-On (SSO) configuration for the cluster using OpenID Connect (OIDC).
      * 
      */
@@ -672,6 +687,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         this.registryIntegration = $.registryIntegration;
         this.routingAgent = $.routingAgent;
         this.serviceSubnet = $.serviceSubnet;
+        this.skipKubeConfig = $.skipKubeConfig;
         this.ssos = $.ssos;
         this.status = $.status;
         this.surgeUpgrade = $.surgeUpgrade;
@@ -1068,7 +1084,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
+         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Stored in the Terraform state unless `skipKubeConfig` is `true`, and empty when `sso.required` is `true`:
          * 
          * @return builder
          * 
@@ -1079,7 +1095,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
+         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Stored in the Terraform state unless `skipKubeConfig` is `true`, and empty when `sso.required` is `true`:
          * 
          * @return builder
          * 
@@ -1089,7 +1105,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Empty when `sso.required` is `true`. These values are stored in the Terraform state. The [`digitaloceanKubernetesClusterCredentials`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/kubernetes_cluster_credentials) ephemeral resource can be used to consume credentials without storing them, but this resource still stores `kubeConfig` in state:
+         * @param kubeConfigs A representation of the Kubernetes cluster&#39;s kubeconfig with the following attributes. Stored in the Terraform state unless `skipKubeConfig` is `true`, and empty when `sso.required` is `true`:
          * 
          * @return builder
          * 
@@ -1410,6 +1426,27 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
          */
         public Builder serviceSubnet(String serviceSubnet) {
             return serviceSubnet(Output.of(serviceSubnet));
+        }
+
+        /**
+         * @param skipKubeConfig When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipKubeConfig(@Nullable Output<Boolean> skipKubeConfig) {
+            $.skipKubeConfig = skipKubeConfig;
+            return this;
+        }
+
+        /**
+         * @param skipKubeConfig When `true`, `kubeConfig` is not fetched or stored in state. Turning it on does not remove credentials from earlier state snapshots. Default: `false`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipKubeConfig(Boolean skipKubeConfig) {
+            return skipKubeConfig(Output.of(skipKubeConfig));
         }
 
         /**

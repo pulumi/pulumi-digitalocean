@@ -44769,6 +44769,8 @@ type GetMicrovmsMicroVm struct {
 	Networking string `pulumi:"networking"`
 	// Guest ports open for ingress. Defaults to just httpPort when omitted.
 	Ports []int `pulumi:"ports"`
+	// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, the team's default applies: privileged when Docker workloads are enabled for the team. Set to false to create an unprivileged MicroVM on such a team. Only valid with source.oci_ref. This is a create-time option, so a change forces recreation.
+	Privileged bool `pulumi:"privileged"`
 	// Only return MicroVMs in this region.
 	Region string `pulumi:"region"`
 	// Compute size. Required when creating from oci_ref; optional when restoring from a checkpoint (inherited).
@@ -44826,6 +44828,8 @@ type GetMicrovmsMicroVmArgs struct {
 	Networking pulumi.StringInput `pulumi:"networking"`
 	// Guest ports open for ingress. Defaults to just httpPort when omitted.
 	Ports pulumi.IntArrayInput `pulumi:"ports"`
+	// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, the team's default applies: privileged when Docker workloads are enabled for the team. Set to false to create an unprivileged MicroVM on such a team. Only valid with source.oci_ref. This is a create-time option, so a change forces recreation.
+	Privileged pulumi.BoolInput `pulumi:"privileged"`
 	// Only return MicroVMs in this region.
 	Region pulumi.StringInput `pulumi:"region"`
 	// Compute size. Required when creating from oci_ref; optional when restoring from a checkpoint (inherited).
@@ -44962,6 +44966,11 @@ func (o GetMicrovmsMicroVmOutput) Networking() pulumi.StringOutput {
 // Guest ports open for ingress. Defaults to just httpPort when omitted.
 func (o GetMicrovmsMicroVmOutput) Ports() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetMicrovmsMicroVm) []int { return v.Ports }).(pulumi.IntArrayOutput)
+}
+
+// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, the team's default applies: privileged when Docker workloads are enabled for the team. Set to false to create an unprivileged MicroVM on such a team. Only valid with source.oci_ref. This is a create-time option, so a change forces recreation.
+func (o GetMicrovmsMicroVmOutput) Privileged() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetMicrovmsMicroVm) bool { return v.Privileged }).(pulumi.BoolOutput)
 }
 
 // Only return MicroVMs in this region.

@@ -6,8 +6,11 @@ package com.pulumi.digitalocean.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class MonitorAlertAlertsSlackArgs extends com.pulumi.resources.ResourceArgs {
@@ -30,18 +33,50 @@ public final class MonitorAlertAlertsSlackArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The webhook URL for Slack
+     * The webhook URL for Slack This value is stored in state; use `urlWo` to avoid that.
      * 
      */
-    @Import(name="url", required=true)
-    private Output<String> url;
+    @Import(name="url")
+    private @Nullable Output<String> url;
 
     /**
-     * @return The webhook URL for Slack
+     * @return The webhook URL for Slack This value is stored in state; use `urlWo` to avoid that.
      * 
      */
-    public Output<String> url() {
-        return this.url;
+    public Optional<Output<String>> url() {
+        return Optional.ofNullable(this.url);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    @Import(name="urlWo")
+    private @Nullable Output<String> urlWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Optional<Output<String>> urlWo() {
+        return Optional.ofNullable(this.urlWo);
+    }
+
+    /**
+     * Version of `urlWo`. Required with it; change this value to send a new value.
+     * 
+     */
+    @Import(name="urlWoVersion")
+    private @Nullable Output<Integer> urlWoVersion;
+
+    /**
+     * @return Version of `urlWo`. Required with it; change this value to send a new value.
+     * 
+     */
+    public Optional<Output<Integer>> urlWoVersion() {
+        return Optional.ofNullable(this.urlWoVersion);
     }
 
     private MonitorAlertAlertsSlackArgs() {}
@@ -49,6 +84,8 @@ public final class MonitorAlertAlertsSlackArgs extends com.pulumi.resources.Reso
     private MonitorAlertAlertsSlackArgs(MonitorAlertAlertsSlackArgs $) {
         this.channel = $.channel;
         this.url = $.url;
+        this.urlWo = $.urlWo;
+        this.urlWoVersion = $.urlWoVersion;
     }
 
     public static Builder builder() {
@@ -91,18 +128,18 @@ public final class MonitorAlertAlertsSlackArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param url The webhook URL for Slack
+         * @param url The webhook URL for Slack This value is stored in state; use `urlWo` to avoid that.
          * 
          * @return builder
          * 
          */
-        public Builder url(Output<String> url) {
+        public Builder url(@Nullable Output<String> url) {
             $.url = url;
             return this;
         }
 
         /**
-         * @param url The webhook URL for Slack
+         * @param url The webhook URL for Slack This value is stored in state; use `urlWo` to avoid that.
          * 
          * @return builder
          * 
@@ -111,12 +148,53 @@ public final class MonitorAlertAlertsSlackArgs extends com.pulumi.resources.Reso
             return url(Output.of(url));
         }
 
+        /**
+         * @param urlWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWo(@Nullable Output<String> urlWo) {
+            $.urlWo = urlWo;
+            return this;
+        }
+
+        /**
+         * @param urlWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWo(String urlWo) {
+            return urlWo(Output.of(urlWo));
+        }
+
+        /**
+         * @param urlWoVersion Version of `urlWo`. Required with it; change this value to send a new value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWoVersion(@Nullable Output<Integer> urlWoVersion) {
+            $.urlWoVersion = urlWoVersion;
+            return this;
+        }
+
+        /**
+         * @param urlWoVersion Version of `urlWo`. Required with it; change this value to send a new value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWoVersion(Integer urlWoVersion) {
+            return urlWoVersion(Output.of(urlWoVersion));
+        }
+
         public MonitorAlertAlertsSlackArgs build() {
             if ($.channel == null) {
                 throw new MissingRequiredPropertyException("MonitorAlertAlertsSlackArgs", "channel");
-            }
-            if ($.url == null) {
-                throw new MissingRequiredPropertyException("MonitorAlertAlertsSlackArgs", "url");
             }
             return $;
         }

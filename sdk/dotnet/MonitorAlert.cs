@@ -30,6 +30,7 @@ namespace Pulumi.DigitalOcean
         /// How to send notifications about the alerts. This is a list with one element, .
         /// Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
         /// read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+        /// * `alerts.slack` - (Optional) Slack channels to notify. Each has:
         /// </summary>
         [Output("alerts")]
         public Output<Outputs.MonitorAlertAlerts> Alerts { get; private set; } = null!;
@@ -153,6 +154,7 @@ namespace Pulumi.DigitalOcean
         /// How to send notifications about the alerts. This is a list with one element, .
         /// Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
         /// read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+        /// * `alerts.slack` - (Optional) Slack channels to notify. Each has:
         /// </summary>
         [Input("alerts", required: true)]
         public Input<Inputs.MonitorAlertAlertsArgs> Alerts { get; set; } = null!;
@@ -244,6 +246,7 @@ namespace Pulumi.DigitalOcean
         /// How to send notifications about the alerts. This is a list with one element, .
         /// Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
         /// read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+        /// * `alerts.slack` - (Optional) Slack channels to notify. Each has:
         /// </summary>
         [Input("alerts")]
         public Input<Inputs.MonitorAlertAlertsGetArgs>? Alerts { get; set; }

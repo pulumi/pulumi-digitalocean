@@ -78,6 +78,11 @@ public final class GetMicrovmResult {
      */
     private List<Integer> ports;
     /**
+     * @return Whether the workload runs under the privileged profile.
+     * 
+     */
+    private Boolean privileged;
+    /**
      * @return The slug of the region the MicroVM is in.
      * 
      */
@@ -198,6 +203,13 @@ public final class GetMicrovmResult {
         return this.ports;
     }
     /**
+     * @return Whether the workload runs under the privileged profile.
+     * 
+     */
+    public Boolean privileged() {
+        return this.privileged;
+    }
+    /**
      * @return The slug of the region the MicroVM is in.
      * 
      */
@@ -269,6 +281,7 @@ public final class GetMicrovmResult {
         private String name;
         private String networking;
         private List<Integer> ports;
+        private Boolean privileged;
         private String region;
         private List<GetMicrovmSize> sizes;
         private List<GetMicrovmSource> sources;
@@ -294,6 +307,7 @@ public final class GetMicrovmResult {
     	      this.name = defaults.name;
     	      this.networking = defaults.networking;
     	      this.ports = defaults.ports;
+    	      this.privileged = defaults.privileged;
     	      this.region = defaults.region;
     	      this.sizes = defaults.sizes;
     	      this.sources = defaults.sources;
@@ -426,6 +440,14 @@ public final class GetMicrovmResult {
             return ports(List.of(ports));
         }
         @CustomType.Setter
+        public Builder privileged(Boolean privileged) {
+            if (privileged == null) {
+              throw new MissingRequiredPropertyException("GetMicrovmResult", "privileged");
+            }
+            this.privileged = privileged;
+            return this;
+        }
+        @CustomType.Setter
         public Builder region(String region) {
             if (region == null) {
               throw new MissingRequiredPropertyException("GetMicrovmResult", "region");
@@ -517,6 +539,7 @@ public final class GetMicrovmResult {
             _resultValue.name = name;
             _resultValue.networking = networking;
             _resultValue.ports = ports;
+            _resultValue.privileged = privileged;
             _resultValue.region = region;
             _resultValue.sizes = sizes;
             _resultValue.sources = sources;

@@ -90,6 +90,11 @@ public final class GetMicrovmsMicroVm {
      */
     private List<Integer> ports;
     /**
+     * @return Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, the team&#39;s default applies: privileged when Docker workloads are enabled for the team. Set to false to create an unprivileged MicroVM on such a team. Only valid with source.oci_ref. This is a create-time option, so a change forces recreation.
+     * 
+     */
+    private Boolean privileged;
+    /**
      * @return Only return MicroVMs in this region.
      * 
      */
@@ -226,6 +231,13 @@ public final class GetMicrovmsMicroVm {
         return this.ports;
     }
     /**
+     * @return Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, the team&#39;s default applies: privileged when Docker workloads are enabled for the team. Set to false to create an unprivileged MicroVM on such a team. Only valid with source.oci_ref. This is a create-time option, so a change forces recreation.
+     * 
+     */
+    public Boolean privileged() {
+        return this.privileged;
+    }
+    /**
      * @return Only return MicroVMs in this region.
      * 
      */
@@ -301,6 +313,7 @@ public final class GetMicrovmsMicroVm {
         private String name;
         private String networking;
         private List<Integer> ports;
+        private Boolean privileged;
         private String region;
         private List<GetMicrovmsMicroVmSize> sizes;
         private List<GetMicrovmsMicroVmSource> sources;
@@ -326,6 +339,7 @@ public final class GetMicrovmsMicroVm {
     	      this.name = defaults.name;
     	      this.networking = defaults.networking;
     	      this.ports = defaults.ports;
+    	      this.privileged = defaults.privileged;
     	      this.region = defaults.region;
     	      this.sizes = defaults.sizes;
     	      this.sources = defaults.sources;
@@ -458,6 +472,14 @@ public final class GetMicrovmsMicroVm {
             return ports(List.of(ports));
         }
         @CustomType.Setter
+        public Builder privileged(Boolean privileged) {
+            if (privileged == null) {
+              throw new MissingRequiredPropertyException("GetMicrovmsMicroVm", "privileged");
+            }
+            this.privileged = privileged;
+            return this;
+        }
+        @CustomType.Setter
         public Builder region(String region) {
             if (region == null) {
               throw new MissingRequiredPropertyException("GetMicrovmsMicroVm", "region");
@@ -549,6 +571,7 @@ public final class GetMicrovmsMicroVm {
             _resultValue.name = name;
             _resultValue.networking = networking;
             _resultValue.ports = ports;
+            _resultValue.privileged = privileged;
             _resultValue.region = region;
             _resultValue.sizes = sizes;
             _resultValue.sources = sources;

@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -140,7 +141,7 @@ public final class DropletAutoscaleDropletTemplateArgs extends com.pulumi.resour
 
     /**
      * Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-     * cloud init script that user may configure to setup their application workload.
+     * cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
      * 
      */
     @Import(name="userData")
@@ -148,11 +149,43 @@ public final class DropletAutoscaleDropletTemplateArgs extends com.pulumi.resour
 
     /**
      * @return Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-     * cloud init script that user may configure to setup their application workload.
+     * cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
      * 
      */
     public Optional<Output<String>> userData() {
         return Optional.ofNullable(this.userData);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+     * 
+     */
+    @Import(name="userDataWo")
+    private @Nullable Output<String> userDataWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+     * 
+     */
+    public Optional<Output<String>> userDataWo() {
+        return Optional.ofNullable(this.userDataWo);
+    }
+
+    /**
+     * An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    @Import(name="userDataWoVersion")
+    private @Nullable Output<Integer> userDataWoVersion;
+
+    /**
+     * @return An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    public Optional<Output<Integer>> userDataWoVersion() {
+        return Optional.ofNullable(this.userDataWoVersion);
     }
 
     /**
@@ -201,6 +234,8 @@ public final class DropletAutoscaleDropletTemplateArgs extends com.pulumi.resour
         this.sshKeys = $.sshKeys;
         this.tags = $.tags;
         this.userData = $.userData;
+        this.userDataWo = $.userDataWo;
+        this.userDataWoVersion = $.userDataWoVersion;
         this.vpcUuid = $.vpcUuid;
         this.withDropletAgent = $.withDropletAgent;
     }
@@ -413,7 +448,7 @@ public final class DropletAutoscaleDropletTemplateArgs extends com.pulumi.resour
 
         /**
          * @param userData Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-         * cloud init script that user may configure to setup their application workload.
+         * cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
          * 
          * @return builder
          * 
@@ -425,13 +460,57 @@ public final class DropletAutoscaleDropletTemplateArgs extends com.pulumi.resour
 
         /**
          * @param userData Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-         * cloud init script that user may configure to setup their application workload.
+         * cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
          * 
          * @return builder
          * 
          */
         public Builder userData(String userData) {
             return userData(Output.of(userData));
+        }
+
+        /**
+         * @param userDataWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userDataWo(@Nullable Output<String> userDataWo) {
+            $.userDataWo = userDataWo;
+            return this;
+        }
+
+        /**
+         * @param userDataWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userDataWo(String userDataWo) {
+            return userDataWo(Output.of(userDataWo));
+        }
+
+        /**
+         * @param userDataWoVersion An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userDataWoVersion(@Nullable Output<Integer> userDataWoVersion) {
+            $.userDataWoVersion = userDataWoVersion;
+            return this;
+        }
+
+        /**
+         * @param userDataWoVersion An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userDataWoVersion(Integer userDataWoVersion) {
+            return userDataWoVersion(Output.of(userDataWoVersion));
         }
 
         /**

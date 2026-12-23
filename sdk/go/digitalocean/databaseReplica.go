@@ -101,8 +101,10 @@ type DatabaseReplica struct {
 	// DigitalOcean region where the replica will reside.
 	Region pulumi.StringPtrOutput `pulumi:"region"`
 	// Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
-	Size           pulumi.StringPtrOutput `pulumi:"size"`
-	StorageSizeMib pulumi.StringOutput    `pulumi:"storageSizeMib"`
+	Size pulumi.StringPtrOutput `pulumi:"size"`
+	// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials pulumi.BoolPtrOutput `pulumi:"skipCredentials"`
+	StorageSizeMib  pulumi.StringOutput  `pulumi:"storageSizeMib"`
 	// A list of tag names to be applied to the database replica.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// The full URI for connecting to the database replica.
@@ -173,8 +175,10 @@ type databaseReplicaState struct {
 	// DigitalOcean region where the replica will reside.
 	Region *string `pulumi:"region"`
 	// Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
-	Size           *string `pulumi:"size"`
-	StorageSizeMib *string `pulumi:"storageSizeMib"`
+	Size *string `pulumi:"size"`
+	// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials *bool   `pulumi:"skipCredentials"`
+	StorageSizeMib  *string `pulumi:"storageSizeMib"`
 	// A list of tag names to be applied to the database replica.
 	Tags []string `pulumi:"tags"`
 	// The full URI for connecting to the database replica.
@@ -207,8 +211,10 @@ type DatabaseReplicaState struct {
 	// DigitalOcean region where the replica will reside.
 	Region pulumi.StringPtrInput
 	// Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
-	Size           pulumi.StringPtrInput
-	StorageSizeMib pulumi.StringPtrInput
+	Size pulumi.StringPtrInput
+	// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials pulumi.BoolPtrInput
+	StorageSizeMib  pulumi.StringPtrInput
 	// A list of tag names to be applied to the database replica.
 	Tags pulumi.StringArrayInput
 	// The full URI for connecting to the database replica.
@@ -239,8 +245,10 @@ type databaseReplicaArgs struct {
 	// DigitalOcean region where the replica will reside.
 	Region *string `pulumi:"region"`
 	// Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
-	Size           *string `pulumi:"size"`
-	StorageSizeMib *string `pulumi:"storageSizeMib"`
+	Size *string `pulumi:"size"`
+	// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials *bool   `pulumi:"skipCredentials"`
+	StorageSizeMib  *string `pulumi:"storageSizeMib"`
 	// A list of tag names to be applied to the database replica.
 	Tags []string `pulumi:"tags"`
 }
@@ -256,8 +264,10 @@ type DatabaseReplicaArgs struct {
 	// DigitalOcean region where the replica will reside.
 	Region pulumi.StringPtrInput
 	// Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
-	Size           pulumi.StringPtrInput
-	StorageSizeMib pulumi.StringPtrInput
+	Size pulumi.StringPtrInput
+	// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials pulumi.BoolPtrInput
+	StorageSizeMib  pulumi.StringPtrInput
 	// A list of tag names to be applied to the database replica.
 	Tags pulumi.StringArrayInput
 }
@@ -402,6 +412,11 @@ func (o DatabaseReplicaOutput) Region() pulumi.StringPtrOutput {
 // Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
 func (o DatabaseReplicaOutput) Size() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabaseReplica) pulumi.StringPtrOutput { return v.Size }).(pulumi.StringPtrOutput)
+}
+
+// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+func (o DatabaseReplicaOutput) SkipCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DatabaseReplica) pulumi.BoolPtrOutput { return v.SkipCredentials }).(pulumi.BoolPtrOutput)
 }
 
 func (o DatabaseReplicaOutput) StorageSizeMib() pulumi.StringOutput {

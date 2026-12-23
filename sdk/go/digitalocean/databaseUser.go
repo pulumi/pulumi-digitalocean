@@ -16,7 +16,7 @@ import (
 //
 // > **NOTE:** Any new users created will always have `normal` role, only the default user that comes with database cluster creation has `primary` role. Additional permissions must be managed manually.
 //
-// > **NOTE:** This resource stores the generated database user `password` in the Terraform state. The [`DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource can read credentials without storing them, but creating a user with this resource still stores the generated password.
+// > **NOTE:** This resource stores the generated database user `password` in the Terraform state unless `skipCredentials` is `true`. Use the [`DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource to read credentials without storing them.
 //
 // ## Example Usage
 //
@@ -195,6 +195,8 @@ type DatabaseUser struct {
 	// Contains optional settings for the user.
 	// The `settings` block is documented below.
 	Settings DatabaseUserSettingArrayOutput `pulumi:"settings"`
+	// When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials pulumi.BoolPtrOutput `pulumi:"skipCredentials"`
 }
 
 // NewDatabaseUser registers a new resource with the given unique name, arguments, and options.
@@ -253,6 +255,8 @@ type databaseUserState struct {
 	// Contains optional settings for the user.
 	// The `settings` block is documented below.
 	Settings []DatabaseUserSetting `pulumi:"settings"`
+	// When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials *bool `pulumi:"skipCredentials"`
 }
 
 type DatabaseUserState struct {
@@ -273,6 +277,8 @@ type DatabaseUserState struct {
 	// Contains optional settings for the user.
 	// The `settings` block is documented below.
 	Settings DatabaseUserSettingArrayInput
+	// When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials pulumi.BoolPtrInput
 }
 
 func (DatabaseUserState) ElementType() reflect.Type {
@@ -295,6 +301,8 @@ type databaseUserArgs struct {
 	// Contains optional settings for the user.
 	// The `settings` block is documented below.
 	Settings []DatabaseUserSetting `pulumi:"settings"`
+	// When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials *bool `pulumi:"skipCredentials"`
 }
 
 // The set of arguments for constructing a DatabaseUser resource.
@@ -308,6 +316,8 @@ type DatabaseUserArgs struct {
 	// Contains optional settings for the user.
 	// The `settings` block is documented below.
 	Settings DatabaseUserSettingArrayInput
+	// When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+	SkipCredentials pulumi.BoolPtrInput
 }
 
 func (DatabaseUserArgs) ElementType() reflect.Type {
@@ -436,6 +446,11 @@ func (o DatabaseUserOutput) Role() pulumi.StringOutput {
 // The `settings` block is documented below.
 func (o DatabaseUserOutput) Settings() DatabaseUserSettingArrayOutput {
 	return o.ApplyT(func(v *DatabaseUser) DatabaseUserSettingArrayOutput { return v.Settings }).(DatabaseUserSettingArrayOutput)
+}
+
+// When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+func (o DatabaseUserOutput) SkipCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DatabaseUser) pulumi.BoolPtrOutput { return v.SkipCredentials }).(pulumi.BoolPtrOutput)
 }
 
 type DatabaseUserArrayOutput struct{ *pulumi.OutputState }

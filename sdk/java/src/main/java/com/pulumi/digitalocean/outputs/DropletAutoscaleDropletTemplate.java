@@ -6,6 +6,7 @@ package com.pulumi.digitalocean.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -56,10 +57,21 @@ public final class DropletAutoscaleDropletTemplate {
     private @Nullable List<String> tags;
     /**
      * @return Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-     * cloud init script that user may configure to setup their application workload.
+     * cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
      * 
      */
     private @Nullable String userData;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+     * 
+     */
+    private @Nullable String userDataWo;
+    /**
+     * @return An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    private @Nullable Integer userDataWoVersion;
     /**
      * @return VPC UUID to create the Droplet Autoscale pool underlying resource(s). If not provided, this is inferred
      * from the specified `region` (default VPC).
@@ -132,11 +144,26 @@ public final class DropletAutoscaleDropletTemplate {
     }
     /**
      * @return Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-     * cloud init script that user may configure to setup their application workload.
+     * cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
      * 
      */
     public Optional<String> userData() {
         return Optional.ofNullable(this.userData);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+     * 
+     */
+    public Optional<String> userDataWo() {
+        return Optional.ofNullable(this.userDataWo);
+    }
+    /**
+     * @return An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     * 
+     */
+    public Optional<Integer> userDataWoVersion() {
+        return Optional.ofNullable(this.userDataWoVersion);
     }
     /**
      * @return VPC UUID to create the Droplet Autoscale pool underlying resource(s). If not provided, this is inferred
@@ -173,6 +200,8 @@ public final class DropletAutoscaleDropletTemplate {
         private List<String> sshKeys;
         private @Nullable List<String> tags;
         private @Nullable String userData;
+        private @Nullable String userDataWo;
+        private @Nullable Integer userDataWoVersion;
         private @Nullable String vpcUuid;
         private @Nullable Boolean withDropletAgent;
         public Builder() {}
@@ -187,6 +216,8 @@ public final class DropletAutoscaleDropletTemplate {
     	      this.sshKeys = defaults.sshKeys;
     	      this.tags = defaults.tags;
     	      this.userData = defaults.userData;
+    	      this.userDataWo = defaults.userDataWo;
+    	      this.userDataWoVersion = defaults.userDataWoVersion;
     	      this.vpcUuid = defaults.vpcUuid;
     	      this.withDropletAgent = defaults.withDropletAgent;
         }
@@ -260,6 +291,18 @@ public final class DropletAutoscaleDropletTemplate {
             return this;
         }
         @CustomType.Setter
+        public Builder userDataWo(@Nullable String userDataWo) {
+
+            this.userDataWo = userDataWo;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder userDataWoVersion(@Nullable Integer userDataWoVersion) {
+
+            this.userDataWoVersion = userDataWoVersion;
+            return this;
+        }
+        @CustomType.Setter
         public Builder vpcUuid(@Nullable String vpcUuid) {
 
             this.vpcUuid = vpcUuid;
@@ -282,6 +325,8 @@ public final class DropletAutoscaleDropletTemplate {
             _resultValue.sshKeys = sshKeys;
             _resultValue.tags = tags;
             _resultValue.userData = userData;
+            _resultValue.userDataWo = userDataWo;
+            _resultValue.userDataWoVersion = userDataWoVersion;
             _resultValue.vpcUuid = vpcUuid;
             _resultValue.withDropletAgent = withDropletAgent;
             return _resultValue;

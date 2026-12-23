@@ -1993,9 +1993,18 @@ export interface AppSpecFunctionLogDestination {
 
 export interface AppSpecFunctionLogDestinationDatadog {
     /**
-     * Datadog API key.
+     * Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
      */
-    apiKey: string;
+    apiKey?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+     */
+    apiKeyWo?: string;
+    /**
+     * An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    apiKeyWoVersion?: number;
     /**
      * Datadog HTTP log intake endpoint.
      */
@@ -2004,9 +2013,18 @@ export interface AppSpecFunctionLogDestinationDatadog {
 
 export interface AppSpecFunctionLogDestinationLogtail {
     /**
-     * Logtail token.
+     * Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
      */
-    token: string;
+    token?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+     */
+    tokenWo?: string;
+    /**
+     * An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    tokenWoVersion?: number;
 }
 
 export interface AppSpecFunctionLogDestinationOpenSearch {
@@ -2030,9 +2048,18 @@ export interface AppSpecFunctionLogDestinationOpenSearch {
 
 export interface AppSpecFunctionLogDestinationOpenSearchBasicAuth {
     /**
-     * Password for basic authentication.
+     * Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
      */
     password?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    passwordWo?: string;
+    /**
+     * Version of `passwordWo`. Required with it; change this value to send a new value.
+     */
+    passwordWoVersion?: number;
     /**
      * user for basic authentication.
      */
@@ -2483,9 +2510,18 @@ export interface AppSpecJobLogDestination {
 
 export interface AppSpecJobLogDestinationDatadog {
     /**
-     * Datadog API key.
+     * Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
      */
-    apiKey: string;
+    apiKey?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+     */
+    apiKeyWo?: string;
+    /**
+     * An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    apiKeyWoVersion?: number;
     /**
      * Datadog HTTP log intake endpoint.
      */
@@ -2494,9 +2530,18 @@ export interface AppSpecJobLogDestinationDatadog {
 
 export interface AppSpecJobLogDestinationLogtail {
     /**
-     * Logtail token.
+     * Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
      */
-    token: string;
+    token?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+     */
+    tokenWo?: string;
+    /**
+     * An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    tokenWoVersion?: number;
 }
 
 export interface AppSpecJobLogDestinationOpenSearch {
@@ -2520,9 +2565,18 @@ export interface AppSpecJobLogDestinationOpenSearch {
 
 export interface AppSpecJobLogDestinationOpenSearchBasicAuth {
     /**
-     * Password for basic authentication.
+     * Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
      */
     password?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    passwordWo?: string;
+    /**
+     * Version of `passwordWo`. Required with it; change this value to send a new value.
+     */
+    passwordWoVersion?: number;
     /**
      * user for basic authentication.
      */
@@ -3003,9 +3057,18 @@ export interface AppSpecServiceLogDestination {
 
 export interface AppSpecServiceLogDestinationDatadog {
     /**
-     * Datadog API key.
+     * Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
      */
-    apiKey: string;
+    apiKey?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+     */
+    apiKeyWo?: string;
+    /**
+     * An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    apiKeyWoVersion?: number;
     /**
      * Datadog HTTP log intake endpoint.
      */
@@ -3014,9 +3077,18 @@ export interface AppSpecServiceLogDestinationDatadog {
 
 export interface AppSpecServiceLogDestinationLogtail {
     /**
-     * Logtail token.
+     * Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
      */
-    token: string;
+    token?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+     */
+    tokenWo?: string;
+    /**
+     * An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    tokenWoVersion?: number;
 }
 
 export interface AppSpecServiceLogDestinationOpenSearch {
@@ -3040,9 +3112,18 @@ export interface AppSpecServiceLogDestinationOpenSearch {
 
 export interface AppSpecServiceLogDestinationOpenSearchBasicAuth {
     /**
-     * Password for basic authentication.
+     * Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
      */
     password?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    passwordWo?: string;
+    /**
+     * Version of `passwordWo`. Required with it; change this value to send a new value.
+     */
+    passwordWoVersion?: number;
     /**
      * user for basic authentication.
      */
@@ -3634,9 +3715,18 @@ export interface AppSpecWorkerLogDestination {
 
 export interface AppSpecWorkerLogDestinationDatadog {
     /**
-     * Datadog API key.
+     * Datadog API key. Stored in the Terraform state; use `apiKeyWo` to avoid that. One of `apiKey` or `apiKeyWo` is required.
      */
-    apiKey: string;
+    apiKey?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Datadog API key, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `apiKeyWoVersion`. Conflicts with `apiKey`.
+     */
+    apiKeyWo?: string;
+    /**
+     * An integer version of `apiKeyWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    apiKeyWoVersion?: number;
     /**
      * Datadog HTTP log intake endpoint.
      */
@@ -3645,9 +3735,18 @@ export interface AppSpecWorkerLogDestinationDatadog {
 
 export interface AppSpecWorkerLogDestinationLogtail {
     /**
-     * Logtail token.
+     * Logtail token. Stored in the Terraform state; use `tokenWo` to avoid that. One of `token` or `tokenWo` is required.
      */
-    token: string;
+    token?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Logtail token, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `tokenWoVersion`. Conflicts with `token`.
+     */
+    tokenWo?: string;
+    /**
+     * An integer version of `tokenWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    tokenWoVersion?: number;
 }
 
 export interface AppSpecWorkerLogDestinationOpenSearch {
@@ -3671,9 +3770,18 @@ export interface AppSpecWorkerLogDestinationOpenSearch {
 
 export interface AppSpecWorkerLogDestinationOpenSearchBasicAuth {
     /**
-     * Password for basic authentication.
+     * Password for basic authentication. This value is stored in state; use `passwordWo` to avoid that.
      */
     password?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Password for basic authentication as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    passwordWo?: string;
+    /**
+     * Version of `passwordWo`. Required with it; change this value to send a new value.
+     */
+    passwordWoVersion?: number;
     /**
      * user for basic authentication.
      */
@@ -3699,8 +3807,6 @@ export interface AppSpecWorkerTermination {
 export interface DatabaseClusterBackupRestore {
     /**
      * The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-     *
-     * This resource supports customized create and delete timeouts. The default timeout is 30 minutes.
      */
     backupCreatedAt?: string;
     /**
@@ -4042,9 +4148,18 @@ export interface DropletAutoscaleDropletTemplate {
     tags?: string[];
     /**
      * Custom user data that can be added to the Droplet Autoscale pool underlying resource(s). This can be a
-     * cloud init script that user may configure to setup their application workload.
+     * cloud init script that user may configure to setup their application workload. Stored in the Terraform state; use `userDataWo` to avoid that.
      */
     userData?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The user data, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `userDataWoVersion`. Conflicts with `userData`.
+     */
+    userDataWo?: string;
+    /**
+     * An integer version of `userDataWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    userDataWoVersion?: number;
     /**
      * VPC UUID to create the Droplet Autoscale pool underlying resource(s). If not provided, this is inferred
      * from the specified `region` (default VPC).
@@ -16781,6 +16896,10 @@ export interface GetMicrovmsMicroVm {
      */
     ports: number[];
     /**
+     * Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, the team's default applies: privileged when Docker workloads are enabled for the team. Set to false to create an unprivileged MicroVM on such a team. Only valid with source.oci_ref. This is a create-time option, so a change forces recreation.
+     */
+    privileged: boolean;
+    /**
      * Only return MicroVMs in this region.
      */
     region: string;
@@ -19342,9 +19461,18 @@ export interface MonitorAlertAlertsSlack {
      */
     channel: string;
     /**
-     * The webhook URL for Slack
+     * The webhook URL for Slack This value is stored in state; use `urlWo` to avoid that.
      */
-    url: string;
+    url?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     */
+    urlWo?: string;
+    /**
+     * Version of `urlWo`. Required with it; change this value to send a new value.
+     */
+    urlWoVersion?: number;
 }
 
 export interface NfsAccessPointAccessPolicy {
@@ -19513,9 +19641,18 @@ export interface UptimeAlertNotificationSlack {
      */
     channel: string;
     /**
-     * The webhook URL for Slack.
+     * The webhook URL for Slack. Stored in the Terraform state; use `urlWo` to avoid that. One of `url` or `urlWo` is required.
      */
-    url: string;
+    url?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The webhook URL for Slack, as a write-only argument that is never stored in the Terraform state. Requires Terraform 1.11 or later and `urlWoVersion`. Conflicts with `url`.
+     */
+    urlWo?: string;
+    /**
+     * An integer version of `urlWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    urlWoVersion?: number;
 }
 
 export interface VectorDatabaseConfig {

@@ -5,8 +5,11 @@ package com.pulumi.digitalocean.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class MonitorAlertAlertsSlack {
@@ -16,10 +19,21 @@ public final class MonitorAlertAlertsSlack {
      */
     private String channel;
     /**
-     * @return The webhook URL for Slack
+     * @return The webhook URL for Slack This value is stored in state; use `urlWo` to avoid that.
      * 
      */
-    private String url;
+    private @Nullable String url;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    private @Nullable String urlWo;
+    /**
+     * @return Version of `urlWo`. Required with it; change this value to send a new value.
+     * 
+     */
+    private @Nullable Integer urlWoVersion;
 
     private MonitorAlertAlertsSlack() {}
     /**
@@ -30,11 +44,26 @@ public final class MonitorAlertAlertsSlack {
         return this.channel;
     }
     /**
-     * @return The webhook URL for Slack
+     * @return The webhook URL for Slack This value is stored in state; use `urlWo` to avoid that.
      * 
      */
-    public String url() {
-        return this.url;
+    public Optional<String> url() {
+        return Optional.ofNullable(this.url);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The webhook URL for Slack as a write-only argument that is never stored in state. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Optional<String> urlWo() {
+        return Optional.ofNullable(this.urlWo);
+    }
+    /**
+     * @return Version of `urlWo`. Required with it; change this value to send a new value.
+     * 
+     */
+    public Optional<Integer> urlWoVersion() {
+        return Optional.ofNullable(this.urlWoVersion);
     }
 
     public static Builder builder() {
@@ -47,12 +76,16 @@ public final class MonitorAlertAlertsSlack {
     @CustomType.Builder
     public static final class Builder {
         private String channel;
-        private String url;
+        private @Nullable String url;
+        private @Nullable String urlWo;
+        private @Nullable Integer urlWoVersion;
         public Builder() {}
         public Builder(MonitorAlertAlertsSlack defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.channel = defaults.channel;
     	      this.url = defaults.url;
+    	      this.urlWo = defaults.urlWo;
+    	      this.urlWoVersion = defaults.urlWoVersion;
         }
 
         @CustomType.Setter
@@ -64,17 +97,29 @@ public final class MonitorAlertAlertsSlack {
             return this;
         }
         @CustomType.Setter
-        public Builder url(String url) {
-            if (url == null) {
-              throw new MissingRequiredPropertyException("MonitorAlertAlertsSlack", "url");
-            }
+        public Builder url(@Nullable String url) {
+
             this.url = url;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder urlWo(@Nullable String urlWo) {
+
+            this.urlWo = urlWo;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder urlWoVersion(@Nullable Integer urlWoVersion) {
+
+            this.urlWoVersion = urlWoVersion;
             return this;
         }
         public MonitorAlertAlertsSlack build() {
             final var _resultValue = new MonitorAlertAlertsSlack();
             _resultValue.channel = channel;
             _resultValue.url = url;
+            _resultValue.urlWo = urlWo;
+            _resultValue.urlWoVersion = urlWoVersion;
             return _resultValue;
         }
     }

@@ -267,6 +267,10 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         public readonly ImmutableArray<int> Ports;
         /// <summary>
+        /// Whether the workload runs under the privileged profile.
+        /// </summary>
+        public readonly bool Privileged;
+        /// <summary>
         /// The slug of the region the MicroVM is in.
         /// </summary>
         public readonly string Region;
@@ -323,6 +327,8 @@ namespace Pulumi.DigitalOcean
 
             ImmutableArray<int> ports,
 
+            bool privileged,
+
             string region,
 
             ImmutableArray<Outputs.GetMicrovmSizeResult> sizes,
@@ -353,6 +359,7 @@ namespace Pulumi.DigitalOcean
             Name = name;
             Networking = networking;
             Ports = ports;
+            Privileged = privileged;
             Region = region;
             Sizes = sizes;
             Sources = sources;

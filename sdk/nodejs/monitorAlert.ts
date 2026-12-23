@@ -64,6 +64,7 @@ export class MonitorAlert extends pulumi.CustomResource {
      * How to send notifications about the alerts. This is a list with one element, .
      * Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
      * read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+     * * `alerts.slack` - (Optional) Slack channels to notify. Each has:
      */
     declare public readonly alerts: pulumi.Output<outputs.MonitorAlertAlerts>;
     /**
@@ -185,6 +186,7 @@ export interface MonitorAlertState {
      * How to send notifications about the alerts. This is a list with one element, .
      * Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
      * read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+     * * `alerts.slack` - (Optional) Slack channels to notify. Each has:
      */
     alerts?: pulumi.Input<inputs.MonitorAlertAlerts | undefined>;
     /**
@@ -248,6 +250,7 @@ export interface MonitorAlertArgs {
      * How to send notifications about the alerts. This is a list with one element, .
      * Note that for Slack, the DigitalOcean app needs to have permissions for your workspace. You can
      * read more in [Slack's documentation](https://slack.com/intl/en-dk/help/articles/222386767-Manage-app-installation-settings-for-your-workspace)
+     * * `alerts.slack` - (Optional) Slack channels to notify. Each has:
      */
     alerts: pulumi.Input<inputs.MonitorAlertAlerts>;
     /**

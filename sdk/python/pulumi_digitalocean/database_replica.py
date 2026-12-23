@@ -25,6 +25,7 @@ class DatabaseReplicaArgs:
                  private_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
                  size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
@@ -35,6 +36,7 @@ class DatabaseReplicaArgs:
         :param pulumi.Input[_builtins.str] private_network_uuid: The ID of the VPC where the database replica will be located.
         :param pulumi.Input[Union[_builtins.str, 'Region']] region: DigitalOcean region where the replica will reside.
         :param pulumi.Input[Union[_builtins.str, 'DatabaseSlug']] size: Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tag names to be applied to the database replica.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
@@ -46,6 +48,8 @@ class DatabaseReplicaArgs:
             pulumi.set(__self__, "region", region)
         if size is not None:
             pulumi.set(__self__, "size", size)
+        if skip_credentials is not None:
+            pulumi.set(__self__, "skip_credentials", skip_credentials)
         if storage_size_mib is not None:
             pulumi.set(__self__, "storage_size_mib", storage_size_mib)
         if tags is not None:
@@ -112,6 +116,18 @@ class DatabaseReplicaArgs:
         pulumi.set(self, "size", value)
 
     @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_credentials")
+
+    @skip_credentials.setter
+    def skip_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_credentials", value)
+
+    @_builtins.property
     @pulumi.getter(name="storageSizeMib")
     def storage_size_mib(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "storage_size_mib")
@@ -147,6 +163,7 @@ class _DatabaseReplicaState:
                  private_uri: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
                  size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -166,6 +183,7 @@ class _DatabaseReplicaState:
         :param pulumi.Input[_builtins.str] private_uri: Same as `uri`, but only accessible from resources within the account and in the same region.
         :param pulumi.Input[Union[_builtins.str, 'Region']] region: DigitalOcean region where the replica will reside.
         :param pulumi.Input[Union[_builtins.str, 'DatabaseSlug']] size: Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tag names to be applied to the database replica.
         :param pulumi.Input[_builtins.str] uri: The full URI for connecting to the database replica.
         :param pulumi.Input[_builtins.str] user: Username for the replica's default user.
@@ -193,6 +211,8 @@ class _DatabaseReplicaState:
             pulumi.set(__self__, "region", region)
         if size is not None:
             pulumi.set(__self__, "size", size)
+        if skip_credentials is not None:
+            pulumi.set(__self__, "skip_credentials", skip_credentials)
         if storage_size_mib is not None:
             pulumi.set(__self__, "storage_size_mib", storage_size_mib)
         if tags is not None:
@@ -337,6 +357,18 @@ class _DatabaseReplicaState:
         pulumi.set(self, "size", value)
 
     @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_credentials")
+
+    @skip_credentials.setter
+    def skip_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_credentials", value)
+
+    @_builtins.property
     @pulumi.getter(name="storageSizeMib")
     def storage_size_mib(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "storage_size_mib")
@@ -405,6 +437,7 @@ class DatabaseReplica(pulumi.CustomResource):
                  private_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
                  size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -457,6 +490,7 @@ class DatabaseReplica(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] private_network_uuid: The ID of the VPC where the database replica will be located.
         :param pulumi.Input[Union[_builtins.str, 'Region']] region: DigitalOcean region where the replica will reside.
         :param pulumi.Input[Union[_builtins.str, 'DatabaseSlug']] size: Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tag names to be applied to the database replica.
         """
         ...
@@ -527,6 +561,7 @@ class DatabaseReplica(pulumi.CustomResource):
                  private_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
                  size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+                 skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
                  storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -545,6 +580,7 @@ class DatabaseReplica(pulumi.CustomResource):
             __props__.__dict__["private_network_uuid"] = private_network_uuid
             __props__.__dict__["region"] = region
             __props__.__dict__["size"] = size
+            __props__.__dict__["skip_credentials"] = skip_credentials
             __props__.__dict__["storage_size_mib"] = storage_size_mib
             __props__.__dict__["tags"] = tags
             __props__.__dict__["database"] = None
@@ -579,6 +615,7 @@ class DatabaseReplica(pulumi.CustomResource):
             private_uri: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
             size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+            skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
             storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -602,6 +639,7 @@ class DatabaseReplica(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] private_uri: Same as `uri`, but only accessible from resources within the account and in the same region.
         :param pulumi.Input[Union[_builtins.str, 'Region']] region: DigitalOcean region where the replica will reside.
         :param pulumi.Input[Union[_builtins.str, 'DatabaseSlug']] size: Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
+        :param pulumi.Input[_builtins.bool] skip_credentials: When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of tag names to be applied to the database replica.
         :param pulumi.Input[_builtins.str] uri: The full URI for connecting to the database replica.
         :param pulumi.Input[_builtins.str] user: Username for the replica's default user.
@@ -622,6 +660,7 @@ class DatabaseReplica(pulumi.CustomResource):
         __props__.__dict__["private_uri"] = private_uri
         __props__.__dict__["region"] = region
         __props__.__dict__["size"] = size
+        __props__.__dict__["skip_credentials"] = skip_credentials
         __props__.__dict__["storage_size_mib"] = storage_size_mib
         __props__.__dict__["tags"] = tags
         __props__.__dict__["uri"] = uri
@@ -643,6 +682,7 @@ class DatabaseReplica(pulumi.CustomResource):
             private_uri: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[Union[_builtins.str, 'Region']]] = None,
             size: pulumi.Input[Optional[Union[_builtins.str, 'DatabaseSlug']]] = None,
+            skip_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
             storage_size_mib: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             uri: pulumi.Input[Optional[_builtins.str]] = None,
@@ -660,6 +700,7 @@ class DatabaseReplica(pulumi.CustomResource):
         __props__["privateUri"] = private_uri
         __props__["region"] = region
         __props__["size"] = size
+        __props__["skipCredentials"] = skip_credentials
         __props__["storageSizeMib"] = storage_size_mib
         __props__["tags"] = tags
         __props__["uri"] = uri
@@ -754,6 +795,14 @@ class DatabaseReplica(pulumi.CustomResource):
         Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
         """
         return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter(name="skipCredentials")
+    def skip_credentials(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When `true`, `password`, `uri`, and `private_uri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+        """
+        return pulumi.get(self, "skip_credentials")
 
     @_builtins.property
     @pulumi.getter(name="storageSizeMib")

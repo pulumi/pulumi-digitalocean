@@ -240,6 +240,8 @@ type Microvm struct {
 	Networking pulumi.StringOutput `pulumi:"networking"`
 	// A list of guest ports to open for ingress. Defaults to `httpPort` only.
 	Ports pulumi.IntArrayOutput `pulumi:"ports"`
+	// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+	Privileged pulumi.BoolOutput `pulumi:"privileged"`
 	// The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// The compute size of the MicroVM. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
@@ -317,6 +319,8 @@ type microvmState struct {
 	Networking *string `pulumi:"networking"`
 	// A list of guest ports to open for ingress. Defaults to `httpPort` only.
 	Ports []int `pulumi:"ports"`
+	// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+	Privileged *bool `pulumi:"privileged"`
 	// The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
 	Region *string `pulumi:"region"`
 	// The compute size of the MicroVM. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
@@ -362,6 +366,8 @@ type MicrovmState struct {
 	Networking pulumi.StringPtrInput
 	// A list of guest ports to open for ingress. Defaults to `httpPort` only.
 	Ports pulumi.IntArrayInput
+	// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+	Privileged pulumi.BoolPtrInput
 	// The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
 	Region pulumi.StringPtrInput
 	// The compute size of the MicroVM. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
@@ -409,6 +415,8 @@ type microvmArgs struct {
 	Networking *string `pulumi:"networking"`
 	// A list of guest ports to open for ingress. Defaults to `httpPort` only.
 	Ports []int `pulumi:"ports"`
+	// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+	Privileged *bool `pulumi:"privileged"`
 	// The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
 	Region *string `pulumi:"region"`
 	// The compute size of the MicroVM. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
@@ -445,6 +453,8 @@ type MicrovmArgs struct {
 	Networking pulumi.StringPtrInput
 	// A list of guest ports to open for ingress. Defaults to `httpPort` only.
 	Ports pulumi.IntArrayInput
+	// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+	Privileged pulumi.BoolPtrInput
 	// The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
 	Region pulumi.StringPtrInput
 	// The compute size of the MicroVM. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.
@@ -614,6 +624,11 @@ func (o MicrovmOutput) Networking() pulumi.StringOutput {
 // A list of guest ports to open for ingress. Defaults to `httpPort` only.
 func (o MicrovmOutput) Ports() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *Microvm) pulumi.IntArrayOutput { return v.Ports }).(pulumi.IntArrayOutput)
+}
+
+// Whether the workload runs under the privileged profile, which an image that runs its own container engine (Docker) needs. When omitted, your team's default applies: privileged when Docker workloads are enabled for the team. Set to `false` to create an unprivileged MicroVM on such a team. Only valid with `source.oci_ref`. This is a create-time option, so a change forces a new MicroVM.
+func (o MicrovmOutput) Privileged() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Microvm) pulumi.BoolOutput { return v.Privileged }).(pulumi.BoolOutput)
 }
 
 // The slug of the region to create the MicroVM in. Required when creating from `source.oci_ref`; inherited from the checkpoint when omitted on a restore.

@@ -118,6 +118,8 @@ type LookupMicrovmResult struct {
 	Networking string `pulumi:"networking"`
 	// The guest ports open for ingress.
 	Ports []int `pulumi:"ports"`
+	// Whether the workload runs under the privileged profile.
+	Privileged bool `pulumi:"privileged"`
 	// The slug of the region the MicroVM is in.
 	Region string `pulumi:"region"`
 	// The compute size of the MicroVM:
@@ -231,6 +233,11 @@ func (o LookupMicrovmResultOutput) Networking() pulumi.StringOutput {
 // The guest ports open for ingress.
 func (o LookupMicrovmResultOutput) Ports() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v LookupMicrovmResult) []int { return v.Ports }).(pulumi.IntArrayOutput)
+}
+
+// Whether the workload runs under the privileged profile.
+func (o LookupMicrovmResultOutput) Privileged() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupMicrovmResult) bool { return v.Privileged }).(pulumi.BoolOutput)
 }
 
 // The slug of the region the MicroVM is in.

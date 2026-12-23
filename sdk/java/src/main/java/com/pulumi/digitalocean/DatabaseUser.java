@@ -11,6 +11,7 @@ import com.pulumi.digitalocean.DatabaseUserArgs;
 import com.pulumi.digitalocean.Utilities;
 import com.pulumi.digitalocean.inputs.DatabaseUserState;
 import com.pulumi.digitalocean.outputs.DatabaseUserSetting;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
@@ -21,7 +22,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Any new users created will always have `normal` role, only the default user that comes with database cluster creation has `primary` role. Additional permissions must be managed manually.
  * 
- * &gt; **NOTE:** This resource stores the generated database user `password` in the Terraform state. The [`digitalocean.DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource can read credentials without storing them, but creating a user with this resource still stores the generated password.
+ * &gt; **NOTE:** This resource stores the generated database user `password` in the Terraform state unless `skipCredentials` is `true`. Use the [`digitalocean.DatabaseUser`](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/ephemeral-resources/database_user) ephemeral resource to read credentials without storing them.
  * 
  * ## Example Usage
  * 
@@ -317,6 +318,20 @@ public class DatabaseUser extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<List<DatabaseUserSetting>>> settings() {
         return Codegen.optional(this.settings);
+    }
+    /**
+     * When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    @Export(name="skipCredentials", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> skipCredentials;
+
+    /**
+     * @return When `true`, `password`, `accessCert`, and `accessKey` are not stored in state. MongoDB only returns the password at creation, so it cannot be read back later. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+     * 
+     */
+    public Output<Optional<Boolean>> skipCredentials() {
+        return Codegen.optional(this.skipCredentials);
     }
 
     /**
