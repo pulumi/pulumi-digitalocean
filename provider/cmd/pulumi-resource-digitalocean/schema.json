@@ -2375,6 +2375,13 @@
                     "type": "string",
                     "description": "The slug for the DigitalOcean data center region hosting the app.\n"
                 },
+                "secretEnvs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/digitalocean:index/AppSpecSecretEnv:AppSpecSecretEnv"
+                    },
+                    "description": "Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.\n"
+                },
                 "services": {
                     "type": "array",
                     "items": {
@@ -2564,7 +2571,7 @@
                 },
                 "value": {
                     "type": "string",
-                    "description": "The value of the environment variable.\n",
+                    "description": "The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use \u003cspan pulumi-lang-nodejs=\"`secretEnv`\" pulumi-lang-dotnet=\"`SecretEnv`\" pulumi-lang-go=\"`secretEnv`\" pulumi-lang-python=\"`secret_env`\" pulumi-lang-yaml=\"`secretEnv`\" pulumi-lang-java=\"`secretEnv`\" pulumi-lang-hcl=\"`secret_env`\"\u003e`secretEnv`\u003c/span\u003e to avoid that.\n",
                     "secret": true
                 }
             },
@@ -2632,6 +2639,13 @@
                     },
                     "description": "An HTTP paths that should be routed to this component.\n",
                     "deprecationMessage": "Service level routes are deprecated in favor of ingresses"
+                },
+                "secretEnvs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/digitalocean:index/AppSpecFunctionSecretEnv:AppSpecFunctionSecretEnv"
+                    },
+                    "description": "Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.\n"
                 },
                 "sourceDir": {
                     "type": "string",
@@ -2811,7 +2825,7 @@
                 },
                 "value": {
                     "type": "string",
-                    "description": "The value of the environment variable.\n",
+                    "description": "The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use \u003cspan pulumi-lang-nodejs=\"`secretEnv`\" pulumi-lang-dotnet=\"`SecretEnv`\" pulumi-lang-go=\"`secretEnv`\" pulumi-lang-python=\"`secret_env`\" pulumi-lang-yaml=\"`secretEnv`\" pulumi-lang-java=\"`secretEnv`\" pulumi-lang-hcl=\"`secret_env`\"\u003e`secretEnv`\u003c/span\u003e to avoid that.\n",
                     "secret": true
                 }
             },
@@ -3011,6 +3025,33 @@
             },
             "type": "object"
         },
+        "digitalocean:index/AppSpecFunctionSecretEnv:AppSpecFunctionSecretEnv": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The name of the environment variable. It can't also be set in \u003cspan pulumi-lang-nodejs=\"`env`\" pulumi-lang-dotnet=\"`Env`\" pulumi-lang-go=\"`env`\" pulumi-lang-python=\"`env`\" pulumi-lang-yaml=\"`env`\" pulumi-lang-java=\"`env`\" pulumi-lang-hcl=\"`env`\"\u003e`env`\u003c/span\u003e.\n"
+                },
+                "scope": {
+                    "type": "string",
+                    "description": "The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).\n"
+                },
+                "valueWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe value of the environment variable, as a write-only argument that is never stored in the Terraform state.\n",
+                    "secret": true
+                },
+                "valueWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "valueWo",
+                "valueWoVersion"
+            ]
+        },
         "digitalocean:index/AppSpecIngress:AppSpecIngress": {
             "properties": {
                 "rules": {
@@ -3179,8 +3220,7 @@
         "digitalocean:index/AppSpecIngressSecureHeader:AppSpecIngressSecureHeader": {
             "properties": {
                 "key": {
-                    "type": "string",
-                    "description": "The name of the environment variable.\n"
+                    "type": "string"
                 },
                 "value": {
                     "type": "string"
@@ -3266,6 +3306,13 @@
                 "runCommand": {
                     "type": "string",
                     "description": "An optional run command to override the component's default.\n"
+                },
+                "secretEnvs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/digitalocean:index/AppSpecJobSecretEnv:AppSpecJobSecretEnv"
+                    },
+                    "description": "Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.\n"
                 },
                 "sourceDir": {
                     "type": "string",
@@ -3385,7 +3432,7 @@
                 },
                 "value": {
                     "type": "string",
-                    "description": "The value of the environment variable.\n",
+                    "description": "The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use \u003cspan pulumi-lang-nodejs=\"`secretEnv`\" pulumi-lang-dotnet=\"`SecretEnv`\" pulumi-lang-go=\"`secretEnv`\" pulumi-lang-python=\"`secret_env`\" pulumi-lang-yaml=\"`secretEnv`\" pulumi-lang-java=\"`secretEnv`\" pulumi-lang-hcl=\"`secret_env`\"\u003e`secretEnv`\u003c/span\u003e to avoid that.\n",
                     "secret": true
                 }
             },
@@ -3649,6 +3696,33 @@
                 "endpoint"
             ]
         },
+        "digitalocean:index/AppSpecJobSecretEnv:AppSpecJobSecretEnv": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The name of the environment variable. It can't also be set in \u003cspan pulumi-lang-nodejs=\"`env`\" pulumi-lang-dotnet=\"`Env`\" pulumi-lang-go=\"`env`\" pulumi-lang-python=\"`env`\" pulumi-lang-yaml=\"`env`\" pulumi-lang-java=\"`env`\" pulumi-lang-hcl=\"`env`\"\u003e`env`\u003c/span\u003e.\n"
+                },
+                "scope": {
+                    "type": "string",
+                    "description": "The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).\n"
+                },
+                "valueWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe value of the environment variable, as a write-only argument that is never stored in the Terraform state.\n",
+                    "secret": true
+                },
+                "valueWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "valueWo",
+                "valueWoVersion"
+            ]
+        },
         "digitalocean:index/AppSpecJobTermination:AppSpecJobTermination": {
             "properties": {
                 "gracePeriodSeconds": {
@@ -3674,6 +3748,33 @@
                 }
             },
             "type": "object"
+        },
+        "digitalocean:index/AppSpecSecretEnv:AppSpecSecretEnv": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The name of the environment variable. It can't also be set in \u003cspan pulumi-lang-nodejs=\"`env`\" pulumi-lang-dotnet=\"`Env`\" pulumi-lang-go=\"`env`\" pulumi-lang-python=\"`env`\" pulumi-lang-yaml=\"`env`\" pulumi-lang-java=\"`env`\" pulumi-lang-hcl=\"`env`\"\u003e`env`\u003c/span\u003e.\n"
+                },
+                "scope": {
+                    "type": "string",
+                    "description": "The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).\n"
+                },
+                "valueWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe value of the environment variable, as a write-only argument that is never stored in the Terraform state.\n",
+                    "secret": true
+                },
+                "valueWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "valueWo",
+                "valueWoVersion"
+            ]
         },
         "digitalocean:index/AppSpecService:AppSpecService": {
             "properties": {
@@ -3785,6 +3886,13 @@
                 "runCommand": {
                     "type": "string",
                     "description": "An optional run command to override the component's default.\n"
+                },
+                "secretEnvs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/digitalocean:index/AppSpecServiceSecretEnv:AppSpecServiceSecretEnv"
+                    },
+                    "description": "Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.\n"
                 },
                 "sourceDir": {
                     "type": "string",
@@ -4013,7 +4121,7 @@
                 },
                 "value": {
                     "type": "string",
-                    "description": "The value of the environment variable.\n",
+                    "description": "The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use \u003cspan pulumi-lang-nodejs=\"`secretEnv`\" pulumi-lang-dotnet=\"`SecretEnv`\" pulumi-lang-go=\"`secretEnv`\" pulumi-lang-python=\"`secret_env`\" pulumi-lang-yaml=\"`secretEnv`\" pulumi-lang-java=\"`secretEnv`\" pulumi-lang-hcl=\"`secret_env`\"\u003e`secretEnv`\u003c/span\u003e to avoid that.\n",
                     "secret": true
                 }
             },
@@ -4356,6 +4464,33 @@
             },
             "type": "object"
         },
+        "digitalocean:index/AppSpecServiceSecretEnv:AppSpecServiceSecretEnv": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The name of the environment variable. It can't also be set in \u003cspan pulumi-lang-nodejs=\"`env`\" pulumi-lang-dotnet=\"`Env`\" pulumi-lang-go=\"`env`\" pulumi-lang-python=\"`env`\" pulumi-lang-yaml=\"`env`\" pulumi-lang-java=\"`env`\" pulumi-lang-hcl=\"`env`\"\u003e`env`\u003c/span\u003e.\n"
+                },
+                "scope": {
+                    "type": "string",
+                    "description": "The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).\n"
+                },
+                "valueWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe value of the environment variable, as a write-only argument that is never stored in the Terraform state.\n",
+                    "secret": true
+                },
+                "valueWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "valueWo",
+                "valueWoVersion"
+            ]
+        },
         "digitalocean:index/AppSpecServiceTermination:AppSpecServiceTermination": {
             "properties": {
                 "drainSeconds": {
@@ -4438,6 +4573,13 @@
                     },
                     "description": "An HTTP paths that should be routed to this component.\n",
                     "deprecationMessage": "Service level routes are deprecated in favor of ingresses"
+                },
+                "secretEnvs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/digitalocean:index/AppSpecStaticSiteSecretEnv:AppSpecStaticSiteSecretEnv"
+                    },
+                    "description": "Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.\n"
                 },
                 "sourceDir": {
                     "type": "string",
@@ -4546,7 +4688,7 @@
                 },
                 "value": {
                     "type": "string",
-                    "description": "The value of the environment variable.\n",
+                    "description": "The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use \u003cspan pulumi-lang-nodejs=\"`secretEnv`\" pulumi-lang-dotnet=\"`SecretEnv`\" pulumi-lang-go=\"`secretEnv`\" pulumi-lang-python=\"`secret_env`\" pulumi-lang-yaml=\"`secretEnv`\" pulumi-lang-java=\"`secretEnv`\" pulumi-lang-hcl=\"`secret_env`\"\u003e`secretEnv`\u003c/span\u003e to avoid that.\n",
                     "secret": true
                 }
             },
@@ -4618,6 +4760,33 @@
                 }
             },
             "type": "object"
+        },
+        "digitalocean:index/AppSpecStaticSiteSecretEnv:AppSpecStaticSiteSecretEnv": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The name of the environment variable. It can't also be set in \u003cspan pulumi-lang-nodejs=\"`env`\" pulumi-lang-dotnet=\"`Env`\" pulumi-lang-go=\"`env`\" pulumi-lang-python=\"`env`\" pulumi-lang-yaml=\"`env`\" pulumi-lang-java=\"`env`\" pulumi-lang-hcl=\"`env`\"\u003e`env`\u003c/span\u003e.\n"
+                },
+                "scope": {
+                    "type": "string",
+                    "description": "The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).\n"
+                },
+                "valueWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe value of the environment variable, as a write-only argument that is never stored in the Terraform state.\n",
+                    "secret": true
+                },
+                "valueWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "valueWo",
+                "valueWoVersion"
+            ]
         },
         "digitalocean:index/AppSpecVpc:AppSpecVpc": {
             "properties": {
@@ -4713,6 +4882,13 @@
                 "runCommand": {
                     "type": "string",
                     "description": "An optional run command to override the component's default.\n"
+                },
+                "secretEnvs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/digitalocean:index/AppSpecWorkerSecretEnv:AppSpecWorkerSecretEnv"
+                    },
+                    "description": "Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.\n"
                 },
                 "sourceDir": {
                     "type": "string",
@@ -4875,7 +5051,7 @@
                 },
                 "value": {
                     "type": "string",
-                    "description": "The value of the environment variable.\n",
+                    "description": "The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use \u003cspan pulumi-lang-nodejs=\"`secretEnv`\" pulumi-lang-dotnet=\"`SecretEnv`\" pulumi-lang-go=\"`secretEnv`\" pulumi-lang-python=\"`secret_env`\" pulumi-lang-yaml=\"`secretEnv`\" pulumi-lang-java=\"`secretEnv`\" pulumi-lang-hcl=\"`secret_env`\"\u003e`secretEnv`\u003c/span\u003e to avoid that.\n",
                     "secret": true
                 }
             },
@@ -5170,6 +5346,33 @@
             "type": "object",
             "required": [
                 "endpoint"
+            ]
+        },
+        "digitalocean:index/AppSpecWorkerSecretEnv:AppSpecWorkerSecretEnv": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The name of the environment variable. It can't also be set in \u003cspan pulumi-lang-nodejs=\"`env`\" pulumi-lang-dotnet=\"`Env`\" pulumi-lang-go=\"`env`\" pulumi-lang-python=\"`env`\" pulumi-lang-yaml=\"`env`\" pulumi-lang-java=\"`env`\" pulumi-lang-hcl=\"`env`\"\u003e`env`\u003c/span\u003e.\n"
+                },
+                "scope": {
+                    "type": "string",
+                    "description": "The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).\n"
+                },
+                "valueWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe value of the environment variable, as a write-only argument that is never stored in the Terraform state.\n",
+                    "secret": true
+                },
+                "valueWoVersion": {
+                    "type": "integer",
+                    "description": "An integer version of \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e. Terraform cannot detect changes to write-only values, so change this value to send a new one.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "valueWo",
+                "valueWoVersion"
             ]
         },
         "digitalocean:index/AppSpecWorkerTermination:AppSpecWorkerTermination": {

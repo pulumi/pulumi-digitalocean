@@ -527,6 +527,9 @@
                                             },
                                             "routes": {
                                                 "maxItemsOne": false
+                                            },
+                                            "secret_env": {
+                                                "maxItemsOne": false
                                             }
                                         }
                                     }
@@ -671,6 +674,9 @@
                                                     }
                                                 }
                                             },
+                                            "secret_env": {
+                                                "maxItemsOne": false
+                                            },
                                             "termination": {
                                                 "maxItemsOne": true
                                             }
@@ -679,6 +685,9 @@
                                 },
                                 "maintenance": {
                                     "maxItemsOne": true
+                                },
+                                "secret_env": {
+                                    "maxItemsOne": false
                                 },
                                 "service": {
                                     "maxItemsOne": false,
@@ -813,6 +822,9 @@
                                             "routes": {
                                                 "maxItemsOne": false
                                             },
+                                            "secret_env": {
+                                                "maxItemsOne": false
+                                            },
                                             "termination": {
                                                 "maxItemsOne": true
                                             }
@@ -858,6 +870,9 @@
                                                 "maxItemsOne": true
                                             },
                                             "routes": {
+                                                "maxItemsOne": false
+                                            },
+                                            "secret_env": {
                                                 "maxItemsOne": false
                                             }
                                         }
@@ -970,6 +985,9 @@
                                                         }
                                                     }
                                                 }
+                                            },
+                                            "secret_env": {
+                                                "maxItemsOne": false
                                             },
                                             "termination": {
                                                 "maxItemsOne": true
