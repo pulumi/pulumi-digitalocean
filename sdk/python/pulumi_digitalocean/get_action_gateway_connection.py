@@ -269,9 +269,9 @@ def get_action_gateway_connection(id: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         user_id=pulumi.get(__ret__, 'user_id'),
         vpcs=pulumi.get(__ret__, 'vpcs'))
-def get_action_gateway_connection_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         tool_provider: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         user_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_action_gateway_connection_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                         tool_provider: pulumi.Input[Optional[_builtins.str]] = None,
+                                         user_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetActionGatewayConnectionResult]:
     """
     Get information about an [Action Gateway](https://docs.digitalocean.com/products/managed-agents/action-gateway/)

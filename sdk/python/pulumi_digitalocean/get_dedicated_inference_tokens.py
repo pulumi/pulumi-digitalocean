@@ -143,8 +143,8 @@ def get_dedicated_inference_tokens(dedicated_inference_id: Optional[_builtins.st
         sorts=pulumi.get(__ret__, 'sorts'),
         tokens=pulumi.get(__ret__, 'tokens'))
 def get_dedicated_inference_tokens_output(dedicated_inference_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDedicatedInferenceTokensFilterArgs', 'GetDedicatedInferenceTokensFilterArgsDict', 'outputs.GetDedicatedInferenceTokensFilterResult']]]]] = None,
-                                          sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetDedicatedInferenceTokensSortArgs', 'GetDedicatedInferenceTokensSortArgsDict', 'outputs.GetDedicatedInferenceTokensSortResult']]]]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDedicatedInferenceTokensFilterArgs', 'GetDedicatedInferenceTokensFilterArgsDict', 'outputs.GetDedicatedInferenceTokensFilterResult']]]]] = None,
+                                          sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDedicatedInferenceTokensSortArgs', 'GetDedicatedInferenceTokensSortArgsDict', 'outputs.GetDedicatedInferenceTokensSortResult']]]]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedInferenceTokensResult]:
     """
     Returns a list of API tokens for a dedicated inference endpoint, with the ability

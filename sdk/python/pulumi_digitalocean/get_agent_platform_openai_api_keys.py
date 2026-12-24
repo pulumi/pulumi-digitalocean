@@ -95,8 +95,8 @@ def get_agent_platform_openai_api_keys(filters: Optional[Sequence[Union['GetAgen
         id=pulumi.get(__ret__, 'id'),
         openai_api_keys=pulumi.get(__ret__, 'openai_api_keys'),
         sorts=pulumi.get(__ret__, 'sorts'))
-def get_agent_platform_openai_api_keys_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentPlatformOpenaiApiKeysFilterArgs', 'GetAgentPlatformOpenaiApiKeysFilterArgsDict', 'outputs.GetAgentPlatformOpenaiApiKeysFilterResult']]]]] = None,
-                                              sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentPlatformOpenaiApiKeysSortArgs', 'GetAgentPlatformOpenaiApiKeysSortArgsDict', 'outputs.GetAgentPlatformOpenaiApiKeysSortResult']]]]] = None,
+def get_agent_platform_openai_api_keys_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentPlatformOpenaiApiKeysFilterArgs', 'GetAgentPlatformOpenaiApiKeysFilterArgsDict', 'outputs.GetAgentPlatformOpenaiApiKeysFilterResult']]]]] = None,
+                                              sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentPlatformOpenaiApiKeysSortArgs', 'GetAgentPlatformOpenaiApiKeysSortArgsDict', 'outputs.GetAgentPlatformOpenaiApiKeysSortResult']]]]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentPlatformOpenaiApiKeysResult]:
     """
     Use this data source to access information about an existing resource.

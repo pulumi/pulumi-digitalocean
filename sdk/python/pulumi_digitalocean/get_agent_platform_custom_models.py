@@ -107,9 +107,9 @@ def get_agent_platform_custom_models(filters: Optional[Sequence[Union['GetAgentP
         id=pulumi.get(__ret__, 'id'),
         sorts=pulumi.get(__ret__, 'sorts'),
         status=pulumi.get(__ret__, 'status'))
-def get_agent_platform_custom_models_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentPlatformCustomModelsFilterArgs', 'GetAgentPlatformCustomModelsFilterArgsDict', 'outputs.GetAgentPlatformCustomModelsFilterResult']]]]] = None,
-                                            sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentPlatformCustomModelsSortArgs', 'GetAgentPlatformCustomModelsSortArgsDict', 'outputs.GetAgentPlatformCustomModelsSortResult']]]]] = None,
-                                            status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_agent_platform_custom_models_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentPlatformCustomModelsFilterArgs', 'GetAgentPlatformCustomModelsFilterArgsDict', 'outputs.GetAgentPlatformCustomModelsFilterResult']]]]] = None,
+                                            sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentPlatformCustomModelsSortArgs', 'GetAgentPlatformCustomModelsSortArgsDict', 'outputs.GetAgentPlatformCustomModelsSortResult']]]]] = None,
+                                            status: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentPlatformCustomModelsResult]:
     """
     Use this data source to access information about an existing resource.

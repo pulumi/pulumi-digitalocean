@@ -99,12 +99,13 @@ def get_action_gateway_providers(filters: Optional[Sequence[Union['GetActionGate
     ```python
     import pulumi
     import pulumi_digitalocean as digitalocean
+    import typing
 
     jira = digitalocean.get_action_gateway_providers(filters=[{
         "key": "name",
         "values": ["jira"],
     }])
-    pulumi.export("jiraParameters", [__item.key for __item in jira.providers[0].connection_parameters])
+    pulumi.export("jiraParameters", [__item.key for __item in typing.cast(typing.Iterable, jira.providers[0].connection_parameters)])
     ```
 
 
@@ -124,8 +125,8 @@ def get_action_gateway_providers(filters: Optional[Sequence[Union['GetActionGate
         id=pulumi.get(__ret__, 'id'),
         providers=pulumi.get(__ret__, 'providers'),
         sorts=pulumi.get(__ret__, 'sorts'))
-def get_action_gateway_providers_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetActionGatewayProvidersFilterArgs', 'GetActionGatewayProvidersFilterArgsDict', 'outputs.GetActionGatewayProvidersFilterResult']]]]] = None,
-                                        sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetActionGatewayProvidersSortArgs', 'GetActionGatewayProvidersSortArgsDict', 'outputs.GetActionGatewayProvidersSortResult']]]]] = None,
+def get_action_gateway_providers_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetActionGatewayProvidersFilterArgs', 'GetActionGatewayProvidersFilterArgsDict', 'outputs.GetActionGatewayProvidersFilterResult']]]]] = None,
+                                        sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetActionGatewayProvidersSortArgs', 'GetActionGatewayProvidersSortArgsDict', 'outputs.GetActionGatewayProvidersSortResult']]]]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetActionGatewayProvidersResult]:
     """
     Get information on the [Action Gateway](https://docs.digitalocean.com/products/managed-agents/action-gateway/)
@@ -142,12 +143,13 @@ def get_action_gateway_providers_output(filters: pulumi.Input[Optional[Optional[
     ```python
     import pulumi
     import pulumi_digitalocean as digitalocean
+    import typing
 
     jira = digitalocean.get_action_gateway_providers(filters=[{
         "key": "name",
         "values": ["jira"],
     }])
-    pulumi.export("jiraParameters", [__item.key for __item in jira.providers[0].connection_parameters])
+    pulumi.export("jiraParameters", [__item.key for __item in typing.cast(typing.Iterable, jira.providers[0].connection_parameters)])
     ```
 
 

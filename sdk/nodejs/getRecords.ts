@@ -29,7 +29,7 @@ import * as utilities from "./utilities";
  * });
  * export const mailServers = example.then(example => std.join({
  *     separator: ",",
- *     input: example.records.map(__item => __item.value),
+ *     input: example.records!.map(__item => __item.value),
  * })).then(invoke => invoke.result);
  * ```
  */
@@ -100,7 +100,7 @@ export interface GetRecordsResult {
  * });
  * export const mailServers = example.then(example => std.join({
  *     separator: ",",
- *     input: example.records.map(__item => __item.value),
+ *     input: example.records!.map(__item => __item.value),
  * })).then(invoke => invoke.result);
  * ```
  */

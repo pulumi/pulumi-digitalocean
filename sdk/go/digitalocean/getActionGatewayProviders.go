@@ -46,7 +46,7 @@ import (
 // if err != nil {
 // return err
 // }
-// ctx.Export("jiraParameters", pulumi.StringArray(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:8,11-56)))
+// ctx.Export("jiraParameters", pulumi.Array(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:8,11-56)))
 // return nil
 // })
 // }

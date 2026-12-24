@@ -183,10 +183,10 @@ def get_nfs_access_point(id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
-def get_nfs_access_point_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                share_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                vpc_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_nfs_access_point_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                name: pulumi.Input[Optional[_builtins.str]] = None,
+                                share_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNfsAccessPointResult]:
     """
     Get information about a DigitalOcean NFS access point.

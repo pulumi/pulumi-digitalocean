@@ -305,10 +305,10 @@ def get_image(id: Optional[_builtins.int] = None,
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
         type=pulumi.get(__ret__, 'type'))
-def get_image_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     source: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_image_output(id: pulumi.Input[Optional[_builtins.int]] = None,
+                     name: pulumi.Input[Optional[_builtins.str]] = None,
+                     slug: pulumi.Input[Optional[_builtins.str]] = None,
+                     source: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImageResult]:
     """
     Get information on an image for use in other resources (e.g. creating a Droplet

@@ -146,8 +146,8 @@ def get_regions(filters: Optional[Sequence[Union['GetRegionsFilterArgs', 'GetReg
         id=pulumi.get(__ret__, 'id'),
         regions=pulumi.get(__ret__, 'regions'),
         sorts=pulumi.get(__ret__, 'sorts'))
-def get_regions_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRegionsFilterArgs', 'GetRegionsFilterArgsDict', 'outputs.GetRegionsFilterResult']]]]] = None,
-                       sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetRegionsSortArgs', 'GetRegionsSortArgsDict', 'outputs.GetRegionsSortResult']]]]] = None,
+def get_regions_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRegionsFilterArgs', 'GetRegionsFilterArgsDict', 'outputs.GetRegionsFilterResult']]]]] = None,
+                       sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRegionsSortArgs', 'GetRegionsSortArgsDict', 'outputs.GetRegionsSortResult']]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegionsResult]:
     """
     Retrieve information about all supported DigitalOcean regions, with the ability to

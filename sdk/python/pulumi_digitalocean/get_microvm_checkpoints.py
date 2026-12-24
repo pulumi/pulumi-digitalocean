@@ -148,9 +148,9 @@ def get_microvm_checkpoints(filters: Optional[Sequence[Union['GetMicrovmCheckpoi
         id=pulumi.get(__ret__, 'id'),
         microvm_id=pulumi.get(__ret__, 'microvm_id'),
         sorts=pulumi.get(__ret__, 'sorts'))
-def get_microvm_checkpoints_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMicrovmCheckpointsFilterArgs', 'GetMicrovmCheckpointsFilterArgsDict', 'outputs.GetMicrovmCheckpointsFilterResult']]]]] = None,
-                                   microvm_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetMicrovmCheckpointsSortArgs', 'GetMicrovmCheckpointsSortArgsDict', 'outputs.GetMicrovmCheckpointsSortResult']]]]] = None,
+def get_microvm_checkpoints_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMicrovmCheckpointsFilterArgs', 'GetMicrovmCheckpointsFilterArgsDict', 'outputs.GetMicrovmCheckpointsFilterResult']]]]] = None,
+                                   microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMicrovmCheckpointsSortArgs', 'GetMicrovmCheckpointsSortArgsDict', 'outputs.GetMicrovmCheckpointsSortResult']]]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMicrovmCheckpointsResult]:
     """
     Get information on MicroVM checkpoints for use in other resources, with the

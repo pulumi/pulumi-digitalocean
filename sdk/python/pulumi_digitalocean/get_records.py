@@ -106,6 +106,7 @@ def get_records(domain: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_digitalocean as digitalocean
     import pulumi_std as std
+    import typing
 
     example = digitalocean.get_records(domain="example.com",
         filters=[{
@@ -113,7 +114,7 @@ def get_records(domain: Optional[_builtins.str] = None,
             "values": ["MX"],
         }])
     pulumi.export("mailServers", std.join(separator=",",
-        input=[__item.value for __item in example.records]).result)
+        input=[__item.value for __item in typing.cast(typing.Iterable, example.records)]).result)
     ```
 
 
@@ -137,8 +138,8 @@ def get_records(domain: Optional[_builtins.str] = None,
         records=pulumi.get(__ret__, 'records'),
         sorts=pulumi.get(__ret__, 'sorts'))
 def get_records_output(domain: pulumi.Input[Optional[_builtins.str]] = None,
-                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRecordsFilterArgs', 'GetRecordsFilterArgsDict', 'outputs.GetRecordsFilterResult']]]]] = None,
-                       sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetRecordsSortArgs', 'GetRecordsSortArgsDict', 'outputs.GetRecordsSortResult']]]]] = None,
+                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRecordsFilterArgs', 'GetRecordsFilterArgsDict', 'outputs.GetRecordsFilterResult']]]]] = None,
+                       sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRecordsSortArgs', 'GetRecordsSortArgsDict', 'outputs.GetRecordsSortResult']]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRecordsResult]:
     """
     Retrieve information about all DNS records within a domain, with the ability to filter and sort the results.
@@ -152,6 +153,7 @@ def get_records_output(domain: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_digitalocean as digitalocean
     import pulumi_std as std
+    import typing
 
     example = digitalocean.get_records(domain="example.com",
         filters=[{
@@ -159,7 +161,7 @@ def get_records_output(domain: pulumi.Input[Optional[_builtins.str]] = None,
             "values": ["MX"],
         }])
     pulumi.export("mailServers", std.join(separator=",",
-        input=[__item.value for __item in example.records]).result)
+        input=[__item.value for __item in typing.cast(typing.Iterable, example.records)]).result)
     ```
 
 

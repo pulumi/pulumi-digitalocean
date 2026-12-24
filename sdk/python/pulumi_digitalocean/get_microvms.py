@@ -137,10 +137,11 @@ def get_microvms(filters: Optional[Sequence[Union['GetMicrovmsFilterArgs', 'GetM
     ```python
     import pulumi
     import pulumi_digitalocean as digitalocean
+    import typing
 
     web = digitalocean.get_microvms(region="nyc3",
         tag_name="web")
-    pulumi.export("names", [__item.name for __item in web.micro_vms])
+    pulumi.export("names", [__item.name for __item in typing.cast(typing.Iterable, web.micro_vms)])
     ```
 
     Get all running MicroVMs, sorted by creation time:
@@ -185,11 +186,11 @@ def get_microvms(filters: Optional[Sequence[Union['GetMicrovmsFilterArgs', 'GetM
         region=pulumi.get(__ret__, 'region'),
         sorts=pulumi.get(__ret__, 'sorts'),
         tag_name=pulumi.get(__ret__, 'tag_name'))
-def get_microvms_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMicrovmsFilterArgs', 'GetMicrovmsFilterArgsDict', 'outputs.GetMicrovmsFilterResult']]]]] = None,
-                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetMicrovmsSortArgs', 'GetMicrovmsSortArgsDict', 'outputs.GetMicrovmsSortResult']]]]] = None,
-                        tag_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_microvms_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMicrovmsFilterArgs', 'GetMicrovmsFilterArgsDict', 'outputs.GetMicrovmsFilterResult']]]]] = None,
+                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                        region: pulumi.Input[Optional[_builtins.str]] = None,
+                        sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMicrovmsSortArgs', 'GetMicrovmsSortArgsDict', 'outputs.GetMicrovmsSortResult']]]]] = None,
+                        tag_name: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMicrovmsResult]:
     """
     Get information on MicroVMs for use in other resources, with the ability to
@@ -212,10 +213,11 @@ def get_microvms_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['
     ```python
     import pulumi
     import pulumi_digitalocean as digitalocean
+    import typing
 
     web = digitalocean.get_microvms(region="nyc3",
         tag_name="web")
-    pulumi.export("names", [__item.name for __item in web.micro_vms])
+    pulumi.export("names", [__item.name for __item in typing.cast(typing.Iterable, web.micro_vms)])
     ```
 
     Get all running MicroVMs, sorted by creation time:

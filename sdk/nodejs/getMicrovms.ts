@@ -33,7 +33,7 @@ import * as utilities from "./utilities";
  *     region: "nyc3",
  *     tagName: "web",
  * });
- * export const names = web.then(web => web.microVms.map(__item => __item.name));
+ * export const names = web.then(web => web.microVms!.map(__item => __item.name));
  * ```
  *
  * Get all running MicroVMs, sorted by creation time:
@@ -140,7 +140,7 @@ export interface GetMicrovmsResult {
  *     region: "nyc3",
  *     tagName: "web",
  * });
- * export const names = web.then(web => web.microVms.map(__item => __item.name));
+ * export const names = web.then(web => web.microVms!.map(__item => __item.name));
  * ```
  *
  * Get all running MicroVMs, sorted by creation time:

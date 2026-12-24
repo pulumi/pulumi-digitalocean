@@ -235,9 +235,9 @@ def get_action_gateway_provider_credential(display_name: Optional[_builtins.str]
         status=pulumi.get(__ret__, 'status'),
         tool_provider=pulumi.get(__ret__, 'tool_provider'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_action_gateway_provider_credential_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  tool_provider: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_action_gateway_provider_credential_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  tool_provider: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetActionGatewayProviderCredentialResult]:
     """
     Get information about an [Action Gateway](https://docs.digitalocean.com/products/managed-agents/action-gateway/)

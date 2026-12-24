@@ -108,8 +108,8 @@ def get_agent_platform_agent_versions(agent_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         sorts=pulumi.get(__ret__, 'sorts'))
 def get_agent_platform_agent_versions_output(agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentPlatformAgentVersionsFilterArgs', 'GetAgentPlatformAgentVersionsFilterArgsDict', 'outputs.GetAgentPlatformAgentVersionsFilterResult']]]]] = None,
-                                             sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentPlatformAgentVersionsSortArgs', 'GetAgentPlatformAgentVersionsSortArgsDict', 'outputs.GetAgentPlatformAgentVersionsSortResult']]]]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentPlatformAgentVersionsFilterArgs', 'GetAgentPlatformAgentVersionsFilterArgsDict', 'outputs.GetAgentPlatformAgentVersionsFilterResult']]]]] = None,
+                                             sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentPlatformAgentVersionsSortArgs', 'GetAgentPlatformAgentVersionsSortArgsDict', 'outputs.GetAgentPlatformAgentVersionsSortResult']]]]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentPlatformAgentVersionsResult]:
     """
     Use this data source to access information about an existing resource.
