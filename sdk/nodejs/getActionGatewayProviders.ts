@@ -29,7 +29,7 @@ import * as utilities from "./utilities";
  *         values: ["jira"],
  *     }],
  * });
- * export const jiraParameters = jira.then(jira => jira.providers?.[0]?.connectionParameters.map(__item => __item.key));
+ * export const jiraParameters = jira.then(jira => jira.providers?.[0]?.connectionParameters!.map(__item => __item.key));
  * ```
  */
 export function getActionGatewayProviders(args?: GetActionGatewayProvidersArgs, opts?: pulumi.InvokeOptions): Promise<GetActionGatewayProvidersResult> {
@@ -94,7 +94,7 @@ export interface GetActionGatewayProvidersResult {
  *         values: ["jira"],
  *     }],
  * });
- * export const jiraParameters = jira.then(jira => jira.providers?.[0]?.connectionParameters.map(__item => __item.key));
+ * export const jiraParameters = jira.then(jira => jira.providers?.[0]?.connectionParameters!.map(__item => __item.key));
  * ```
  */
 export function getActionGatewayProvidersOutput(args?: GetActionGatewayProvidersOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetActionGatewayProvidersResult> {

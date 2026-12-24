@@ -217,8 +217,8 @@ def get_vector_database(id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_vector_database_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_vector_database_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                               name: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVectorDatabaseResult]:
     """
     Provides information on a DigitalOcean vector database resource.

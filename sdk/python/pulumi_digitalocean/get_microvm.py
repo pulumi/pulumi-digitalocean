@@ -366,8 +366,8 @@ def get_microvm(id: Optional[_builtins.str] = None,
         urls=pulumi.get(__ret__, 'urls'),
         urn=pulumi.get(__ret__, 'urn'),
         vpc_uuid=pulumi.get(__ret__, 'vpc_uuid'))
-def get_microvm_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_microvm_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                       name: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMicrovmResult]:
     """
     Get information on a MicroVM for use in other resources. This is useful if the

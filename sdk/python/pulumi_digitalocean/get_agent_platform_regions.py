@@ -95,8 +95,8 @@ def get_agent_platform_regions(filters: Optional[Sequence[Union['GetAgentPlatfor
         id=pulumi.get(__ret__, 'id'),
         regions=pulumi.get(__ret__, 'regions'),
         sorts=pulumi.get(__ret__, 'sorts'))
-def get_agent_platform_regions_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentPlatformRegionsFilterArgs', 'GetAgentPlatformRegionsFilterArgsDict', 'outputs.GetAgentPlatformRegionsFilterResult']]]]] = None,
-                                      sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentPlatformRegionsSortArgs', 'GetAgentPlatformRegionsSortArgsDict', 'outputs.GetAgentPlatformRegionsSortResult']]]]] = None,
+def get_agent_platform_regions_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentPlatformRegionsFilterArgs', 'GetAgentPlatformRegionsFilterArgsDict', 'outputs.GetAgentPlatformRegionsFilterResult']]]]] = None,
+                                      sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentPlatformRegionsSortArgs', 'GetAgentPlatformRegionsSortArgsDict', 'outputs.GetAgentPlatformRegionsSortResult']]]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentPlatformRegionsResult]:
     """
     Use this data source to access information about an existing resource.

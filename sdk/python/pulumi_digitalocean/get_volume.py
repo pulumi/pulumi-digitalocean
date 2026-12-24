@@ -216,9 +216,9 @@ def get_volume(description: Optional[_builtins.str] = None,
         size=pulumi.get(__ret__, 'size'),
         tags=pulumi.get(__ret__, 'tags'),
         urn=pulumi.get(__ret__, 'urn'))
-def get_volume_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_volume_output(description: pulumi.Input[Optional[_builtins.str]] = None,
                       name: pulumi.Input[Optional[_builtins.str]] = None,
-                      region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      region: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeResult]:
     """
     Get information on a volume for use in other resources. This data source provides

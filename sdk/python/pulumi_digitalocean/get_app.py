@@ -222,7 +222,7 @@ def get_app(app_id: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         urn=pulumi.get(__ret__, 'urn'))
 def get_app_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                   dedicated_ips: pulumi.Input[Optional[Optional[Sequence[Union['GetAppDedicatedIpArgs', 'GetAppDedicatedIpArgsDict', 'outputs.GetAppDedicatedIpResult']]]]] = None,
+                   dedicated_ips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAppDedicatedIpArgs', 'GetAppDedicatedIpArgsDict', 'outputs.GetAppDedicatedIpResult']]]]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppResult]:
     """
     Get information on a DigitalOcean App.

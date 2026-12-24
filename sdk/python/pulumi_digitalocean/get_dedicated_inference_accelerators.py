@@ -140,8 +140,8 @@ def get_dedicated_inference_accelerators(dedicated_inference_id: Optional[_built
         id=pulumi.get(__ret__, 'id'),
         sorts=pulumi.get(__ret__, 'sorts'))
 def get_dedicated_inference_accelerators_output(dedicated_inference_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDedicatedInferenceAcceleratorsFilterArgs', 'GetDedicatedInferenceAcceleratorsFilterArgsDict', 'outputs.GetDedicatedInferenceAcceleratorsFilterResult']]]]] = None,
-                                                sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetDedicatedInferenceAcceleratorsSortArgs', 'GetDedicatedInferenceAcceleratorsSortArgsDict', 'outputs.GetDedicatedInferenceAcceleratorsSortResult']]]]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDedicatedInferenceAcceleratorsFilterArgs', 'GetDedicatedInferenceAcceleratorsFilterArgsDict', 'outputs.GetDedicatedInferenceAcceleratorsFilterResult']]]]] = None,
+                                                sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDedicatedInferenceAcceleratorsSortArgs', 'GetDedicatedInferenceAcceleratorsSortArgsDict', 'outputs.GetDedicatedInferenceAcceleratorsSortResult']]]]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedInferenceAcceleratorsResult]:
     """
     Returns a list of accelerators (GPUs) attached to a dedicated inference endpoint,

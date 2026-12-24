@@ -107,9 +107,9 @@ def get_agent_platform_agents(filters: Optional[Sequence[Union['GetAgentPlatform
         id=pulumi.get(__ret__, 'id'),
         only_deployed=pulumi.get(__ret__, 'only_deployed'),
         sorts=pulumi.get(__ret__, 'sorts'))
-def get_agent_platform_agents_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentPlatformAgentsFilterArgs', 'GetAgentPlatformAgentsFilterArgsDict', 'outputs.GetAgentPlatformAgentsFilterResult']]]]] = None,
-                                     only_deployed: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                     sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentPlatformAgentsSortArgs', 'GetAgentPlatformAgentsSortArgsDict', 'outputs.GetAgentPlatformAgentsSortResult']]]]] = None,
+def get_agent_platform_agents_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentPlatformAgentsFilterArgs', 'GetAgentPlatformAgentsFilterArgsDict', 'outputs.GetAgentPlatformAgentsFilterResult']]]]] = None,
+                                     only_deployed: pulumi.Input[Optional[_builtins.bool]] = None,
+                                     sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentPlatformAgentsSortArgs', 'GetAgentPlatformAgentsSortArgsDict', 'outputs.GetAgentPlatformAgentsSortResult']]]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentPlatformAgentsResult]:
     """
     Use this data source to access information about an existing resource.

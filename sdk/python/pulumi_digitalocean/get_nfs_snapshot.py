@@ -161,9 +161,9 @@ def get_nfs_snapshot(name: Optional[_builtins.str] = None,
         size=pulumi.get(__ret__, 'size'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_nfs_snapshot_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_nfs_snapshot_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                            name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                            region: pulumi.Input[Optional[_builtins.str]] = None,
                             share_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNfsSnapshotResult]:
     """

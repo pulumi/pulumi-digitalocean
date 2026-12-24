@@ -217,7 +217,7 @@ def get_action_gateway_toolbelt(name: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         version=pulumi.get(__ret__, 'version'))
 def get_action_gateway_toolbelt_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                       version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       version: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetActionGatewayToolbeltResult]:
     """
     Get information about the latest or a specific version of an

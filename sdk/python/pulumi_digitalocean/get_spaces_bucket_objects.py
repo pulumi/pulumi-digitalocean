@@ -181,10 +181,10 @@ def get_spaces_bucket_objects(bucket: Optional[_builtins.str] = None,
         prefix=pulumi.get(__ret__, 'prefix'),
         region=pulumi.get(__ret__, 'region'))
 def get_spaces_bucket_objects_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
-                                     delimiter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     encoding_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     max_keys: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                     prefix: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     delimiter: pulumi.Input[Optional[_builtins.str]] = None,
+                                     encoding_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                     max_keys: pulumi.Input[Optional[_builtins.int]] = None,
+                                     prefix: pulumi.Input[Optional[_builtins.str]] = None,
                                      region: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSpacesBucketObjectsResult]:
     """

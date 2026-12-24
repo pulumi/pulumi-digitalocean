@@ -31517,22 +31517,22 @@ class VpcNatGatewayVpcArgs:
 
 
 class GetActionGatewayProvidersFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the providers by this key. This may be one of `name`, `display_name`, `description`, `auth_types`, and `scopes`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field. Only retrieves providers
     where the `key` field takes on one or more of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one or more of
     them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
     match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -31542,18 +31542,18 @@ class GetActionGatewayProvidersFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionGatewayProvidersFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the providers by this key. This may be one of `name`, `display_name`, `description`, `auth_types`, and `scopes`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field. Only retrieves providers
+        :param pulumi.Input[_builtins.str] key: Filter the providers by this key. This may be one of `name`, `display_name`, `description`, `auth_types`, and `scopes`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field. Only retrieves providers
                where the `key` field takes on one or more of the values provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one or more of
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one or more of
                them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
                match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
         """
@@ -31566,19 +31566,19 @@ class GetActionGatewayProvidersFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the providers by this key. This may be one of `name`, `display_name`, `description`, `auth_types`, and `scopes`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field. Only retrieves providers
         where the `key` field takes on one or more of the values provided here.
@@ -31586,12 +31586,12 @@ class GetActionGatewayProvidersFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one or more of
         them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
@@ -31600,12 +31600,12 @@ class GetActionGatewayProvidersFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
         match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -31614,16 +31614,16 @@ class GetActionGatewayProvidersFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetActionGatewayProvidersSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the providers by this key. This may be one of `name`, `display_name`, and `description`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -31631,11 +31631,11 @@ class GetActionGatewayProvidersSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionGatewayProvidersSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the providers by this key. This may be one of `name`, `display_name`, and `description`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] key: Sort the providers by this key. This may be one of `name`, `display_name`, and `description`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -31643,75 +31643,75 @@ class GetActionGatewayProvidersSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the providers by this key. This may be one of `name`, `display_name`, and `description`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetAgentPlatformAgentAgentGuardrailArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Guardrail
     """
-    is_attached: _builtins.bool
+    is_attached: pulumi.Input[_builtins.bool]
     """
     Indicates if the Guardrail is attached
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Updated At timestamp for the Guardrail
     """
-    agent_uuid: NotRequired[_builtins.str]
+    agent_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Agent UUID for the Guardrail
     """
-    default_response: NotRequired[_builtins.str]
+    default_response: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Default response for the Guardrail
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the Guardrail
     """
-    guardrail_uuid: NotRequired[_builtins.str]
+    guardrail_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Guardrail UUID
     """
-    is_default: NotRequired[_builtins.bool]
+    is_default: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Guardrail is default
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of Guardrail
     """
-    priority: NotRequired[_builtins.int]
+    priority: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Priority of the Guardrail
     """
-    type: NotRequired[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of the Guardrail
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Guardrail UUID
     """
@@ -31719,31 +31719,31 @@ class GetAgentPlatformAgentAgentGuardrailArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentAgentGuardrailArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 is_attached: _builtins.bool,
-                 updated_at: _builtins.str,
-                 agent_uuid: Optional[_builtins.str] = None,
-                 default_response: Optional[_builtins.str] = None,
-                 description: Optional[_builtins.str] = None,
-                 guardrail_uuid: Optional[_builtins.str] = None,
-                 is_default: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None,
-                 priority: Optional[_builtins.int] = None,
-                 type: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 is_attached: pulumi.Input[_builtins.bool],
+                 updated_at: pulumi.Input[_builtins.str],
+                 agent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_response: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 guardrail_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the Guardrail
-        :param _builtins.bool is_attached: Indicates if the Guardrail is attached
-        :param _builtins.str updated_at: Updated At timestamp for the Guardrail
-        :param _builtins.str agent_uuid: Agent UUID for the Guardrail
-        :param _builtins.str default_response: Default response for the Guardrail
-        :param _builtins.str description: Description of the Guardrail
-        :param _builtins.str guardrail_uuid: Guardrail UUID
-        :param _builtins.bool is_default: Indicates if the Guardrail is default
-        :param _builtins.str name: Name of Guardrail
-        :param _builtins.int priority: Priority of the Guardrail
-        :param _builtins.str type: Type of the Guardrail
-        :param _builtins.str uuid: Guardrail UUID
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Guardrail
+        :param pulumi.Input[_builtins.bool] is_attached: Indicates if the Guardrail is attached
+        :param pulumi.Input[_builtins.str] updated_at: Updated At timestamp for the Guardrail
+        :param pulumi.Input[_builtins.str] agent_uuid: Agent UUID for the Guardrail
+        :param pulumi.Input[_builtins.str] default_response: Default response for the Guardrail
+        :param pulumi.Input[_builtins.str] description: Description of the Guardrail
+        :param pulumi.Input[_builtins.str] guardrail_uuid: Guardrail UUID
+        :param pulumi.Input[_builtins.bool] is_default: Indicates if the Guardrail is default
+        :param pulumi.Input[_builtins.str] name: Name of Guardrail
+        :param pulumi.Input[_builtins.int] priority: Priority of the Guardrail
+        :param pulumi.Input[_builtins.str] type: Type of the Guardrail
+        :param pulumi.Input[_builtins.str] uuid: Guardrail UUID
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "is_attached", is_attached)
@@ -31769,171 +31769,171 @@ class GetAgentPlatformAgentAgentGuardrailArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Guardrail
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="isAttached")
-    def is_attached(self) -> _builtins.bool:
+    def is_attached(self) -> pulumi.Input[_builtins.bool]:
         """
         Indicates if the Guardrail is attached
         """
         return pulumi.get(self, "is_attached")
 
     @is_attached.setter
-    def is_attached(self, value: _builtins.bool):
+    def is_attached(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_attached", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Updated At timestamp for the Guardrail
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="agentUuid")
-    def agent_uuid(self) -> Optional[_builtins.str]:
+    def agent_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Agent UUID for the Guardrail
         """
         return pulumi.get(self, "agent_uuid")
 
     @agent_uuid.setter
-    def agent_uuid(self, value: Optional[_builtins.str]):
+    def agent_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "agent_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="defaultResponse")
-    def default_response(self) -> Optional[_builtins.str]:
+    def default_response(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Default response for the Guardrail
         """
         return pulumi.get(self, "default_response")
 
     @default_response.setter
-    def default_response(self, value: Optional[_builtins.str]):
+    def default_response(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "default_response", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the Guardrail
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="guardrailUuid")
-    def guardrail_uuid(self) -> Optional[_builtins.str]:
+    def guardrail_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Guardrail UUID
         """
         return pulumi.get(self, "guardrail_uuid")
 
     @guardrail_uuid.setter
-    def guardrail_uuid(self, value: Optional[_builtins.str]):
+    def guardrail_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "guardrail_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="isDefault")
-    def is_default(self) -> Optional[_builtins.bool]:
+    def is_default(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Guardrail is default
         """
         return pulumi.get(self, "is_default")
 
     @is_default.setter
-    def is_default(self, value: Optional[_builtins.bool]):
+    def is_default(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_default", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of Guardrail
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> Optional[_builtins.int]:
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Priority of the Guardrail
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: Optional[_builtins.int]):
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of the Guardrail
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Guardrail UUID
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetAgentPlatformAgentAnthropicApiKeyArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the API Key was created
     """
-    deleted_at: _builtins.str
+    deleted_at: pulumi.Input[_builtins.str]
     """
     Deleted At timestamp for the API Key
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Updated At timestamp for the API Key
     """
-    created_by: NotRequired[_builtins.str]
+    created_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Created By user ID for the API Key
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the API Key
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
@@ -31941,19 +31941,19 @@ class GetAgentPlatformAgentAnthropicApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentAnthropicApiKeyArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 deleted_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 created_by: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 deleted_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 created_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Timestamp when the API Key was created
-        :param _builtins.str deleted_at: Deleted At timestamp for the API Key
-        :param _builtins.str updated_at: Updated At timestamp for the API Key
-        :param _builtins.str created_by: Created By user ID for the API Key
-        :param _builtins.str name: Name of the API Key
-        :param _builtins.str uuid: API Key value
+        :param pulumi.Input[_builtins.str] created_at: Timestamp when the API Key was created
+        :param pulumi.Input[_builtins.str] deleted_at: Deleted At timestamp for the API Key
+        :param pulumi.Input[_builtins.str] updated_at: Updated At timestamp for the API Key
+        :param pulumi.Input[_builtins.str] created_by: Created By user ID for the API Key
+        :param pulumi.Input[_builtins.str] name: Name of the API Key
+        :param pulumi.Input[_builtins.str] uuid: API Key value
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "deleted_at", deleted_at)
@@ -31967,79 +31967,79 @@ class GetAgentPlatformAgentAnthropicApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the API Key was created
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="deletedAt")
-    def deleted_at(self) -> _builtins.str:
+    def deleted_at(self) -> pulumi.Input[_builtins.str]:
         """
         Deleted At timestamp for the API Key
         """
         return pulumi.get(self, "deleted_at")
 
     @deleted_at.setter
-    def deleted_at(self, value: _builtins.str):
+    def deleted_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "deleted_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Updated At timestamp for the API Key
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
-    def created_by(self) -> Optional[_builtins.str]:
+    def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Created By user ID for the API Key
         """
         return pulumi.get(self, "created_by")
 
     @created_by.setter
-    def created_by(self, value: Optional[_builtins.str]):
+    def created_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_by", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the API Key
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetAgentPlatformAgentApiKeyArgsDict(TypedDict):
-    api_key: NotRequired[_builtins.str]
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
@@ -32047,48 +32047,48 @@ class GetAgentPlatformAgentApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: Optional[_builtins.str] = None):
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str api_key: API Key value
+        :param pulumi.Input[_builtins.str] api_key: API Key value
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional[_builtins.str]:
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional[_builtins.str]):
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
 
 
 class GetAgentPlatformAgentApiKeyInfoArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     API Key value
     """
-    deleted_at: _builtins.str
+    deleted_at: pulumi.Input[_builtins.str]
     """
     Deleted At timestamp for the API Key
     """
-    created_by: NotRequired[_builtins.str]
+    created_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Created By user ID for the API Key
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the API Key
     """
-    secret_key: NotRequired[_builtins.str]
+    secret_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Updated At timestamp for the API Key
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
@@ -32096,19 +32096,19 @@ class GetAgentPlatformAgentApiKeyInfoArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentApiKeyInfoArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 deleted_at: _builtins.str,
-                 created_by: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 secret_key: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 deleted_at: pulumi.Input[_builtins.str],
+                 created_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: API Key value
-        :param _builtins.str deleted_at: Deleted At timestamp for the API Key
-        :param _builtins.str created_by: Created By user ID for the API Key
-        :param _builtins.str name: Name of the API Key
-        :param _builtins.str secret_key: Updated At timestamp for the API Key
-        :param _builtins.str uuid: API Key value
+        :param pulumi.Input[_builtins.str] created_at: API Key value
+        :param pulumi.Input[_builtins.str] deleted_at: Deleted At timestamp for the API Key
+        :param pulumi.Input[_builtins.str] created_by: Created By user ID for the API Key
+        :param pulumi.Input[_builtins.str] name: Name of the API Key
+        :param pulumi.Input[_builtins.str] secret_key: Updated At timestamp for the API Key
+        :param pulumi.Input[_builtins.str] uuid: API Key value
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "deleted_at", deleted_at)
@@ -32123,99 +32123,99 @@ class GetAgentPlatformAgentApiKeyInfoArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         API Key value
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="deletedAt")
-    def deleted_at(self) -> _builtins.str:
+    def deleted_at(self) -> pulumi.Input[_builtins.str]:
         """
         Deleted At timestamp for the API Key
         """
         return pulumi.get(self, "deleted_at")
 
     @deleted_at.setter
-    def deleted_at(self, value: _builtins.str):
+    def deleted_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "deleted_at", value)
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
-    def created_by(self) -> Optional[_builtins.str]:
+    def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Created By user ID for the API Key
         """
         return pulumi.get(self, "created_by")
 
     @created_by.setter
-    def created_by(self, value: Optional[_builtins.str]):
+    def created_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_by", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the API Key
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="secretKey")
-    def secret_key(self) -> Optional[_builtins.str]:
+    def secret_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Updated At timestamp for the API Key
         """
         return pulumi.get(self, "secret_key")
 
     @secret_key.setter
-    def secret_key(self, value: Optional[_builtins.str]):
+    def secret_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetAgentPlatformAgentChatbotArgsDict(TypedDict):
-    button_background_color: NotRequired[_builtins.str]
+    button_background_color: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Background color for the chatbot button
     """
-    logo: NotRequired[_builtins.str]
+    logo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Logo for the chatbot
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the chatbot
     """
-    primary_color: NotRequired[_builtins.str]
+    primary_color: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Primary color for the chatbot
     """
-    secondary_color: NotRequired[_builtins.str]
+    secondary_color: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Secondary color for the chatbot
     """
-    starting_message: NotRequired[_builtins.str]
+    starting_message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Starting message for the chatbot
     """
@@ -32223,19 +32223,19 @@ class GetAgentPlatformAgentChatbotArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentChatbotArgs:
     def __init__(__self__, *,
-                 button_background_color: Optional[_builtins.str] = None,
-                 logo: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 primary_color: Optional[_builtins.str] = None,
-                 secondary_color: Optional[_builtins.str] = None,
-                 starting_message: Optional[_builtins.str] = None):
+                 button_background_color: pulumi.Input[Optional[_builtins.str]] = None,
+                 logo: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 primary_color: pulumi.Input[Optional[_builtins.str]] = None,
+                 secondary_color: pulumi.Input[Optional[_builtins.str]] = None,
+                 starting_message: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str button_background_color: Background color for the chatbot button
-        :param _builtins.str logo: Logo for the chatbot
-        :param _builtins.str name: Name of the chatbot
-        :param _builtins.str primary_color: Primary color for the chatbot
-        :param _builtins.str secondary_color: Secondary color for the chatbot
-        :param _builtins.str starting_message: Starting message for the chatbot
+        :param pulumi.Input[_builtins.str] button_background_color: Background color for the chatbot button
+        :param pulumi.Input[_builtins.str] logo: Logo for the chatbot
+        :param pulumi.Input[_builtins.str] name: Name of the chatbot
+        :param pulumi.Input[_builtins.str] primary_color: Primary color for the chatbot
+        :param pulumi.Input[_builtins.str] secondary_color: Secondary color for the chatbot
+        :param pulumi.Input[_builtins.str] starting_message: Starting message for the chatbot
         """
         if button_background_color is not None:
             pulumi.set(__self__, "button_background_color", button_background_color)
@@ -32252,79 +32252,79 @@ class GetAgentPlatformAgentChatbotArgs:
 
     @_builtins.property
     @pulumi.getter(name="buttonBackgroundColor")
-    def button_background_color(self) -> Optional[_builtins.str]:
+    def button_background_color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Background color for the chatbot button
         """
         return pulumi.get(self, "button_background_color")
 
     @button_background_color.setter
-    def button_background_color(self, value: Optional[_builtins.str]):
+    def button_background_color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "button_background_color", value)
 
     @_builtins.property
     @pulumi.getter
-    def logo(self) -> Optional[_builtins.str]:
+    def logo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Logo for the chatbot
         """
         return pulumi.get(self, "logo")
 
     @logo.setter
-    def logo(self, value: Optional[_builtins.str]):
+    def logo(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "logo", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the chatbot
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="primaryColor")
-    def primary_color(self) -> Optional[_builtins.str]:
+    def primary_color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Primary color for the chatbot
         """
         return pulumi.get(self, "primary_color")
 
     @primary_color.setter
-    def primary_color(self, value: Optional[_builtins.str]):
+    def primary_color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "primary_color", value)
 
     @_builtins.property
     @pulumi.getter(name="secondaryColor")
-    def secondary_color(self) -> Optional[_builtins.str]:
+    def secondary_color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Secondary color for the chatbot
         """
         return pulumi.get(self, "secondary_color")
 
     @secondary_color.setter
-    def secondary_color(self, value: Optional[_builtins.str]):
+    def secondary_color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secondary_color", value)
 
     @_builtins.property
     @pulumi.getter(name="startingMessage")
-    def starting_message(self) -> Optional[_builtins.str]:
+    def starting_message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Starting message for the chatbot
         """
         return pulumi.get(self, "starting_message")
 
     @starting_message.setter
-    def starting_message(self, value: Optional[_builtins.str]):
+    def starting_message(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "starting_message", value)
 
 
 class GetAgentPlatformAgentChatbotIdentifierArgsDict(TypedDict):
-    chatbot_id: NotRequired[_builtins.str]
+    chatbot_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Chatbot ID
     """
@@ -32332,52 +32332,52 @@ class GetAgentPlatformAgentChatbotIdentifierArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentChatbotIdentifierArgs:
     def __init__(__self__, *,
-                 chatbot_id: Optional[_builtins.str] = None):
+                 chatbot_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str chatbot_id: Chatbot ID
+        :param pulumi.Input[_builtins.str] chatbot_id: Chatbot ID
         """
         if chatbot_id is not None:
             pulumi.set(__self__, "chatbot_id", chatbot_id)
 
     @_builtins.property
     @pulumi.getter(name="chatbotId")
-    def chatbot_id(self) -> Optional[_builtins.str]:
+    def chatbot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Chatbot ID
         """
         return pulumi.get(self, "chatbot_id")
 
     @chatbot_id.setter
-    def chatbot_id(self, value: Optional[_builtins.str]):
+    def chatbot_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "chatbot_id", value)
 
 
 class GetAgentPlatformAgentDeploymentArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     API Key value
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Updated At timestamp for the Agent
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the API Key
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Status of the Deployment
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Url of the Deployment
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
-    visibility: NotRequired[_builtins.str]
+    visibility: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Visibility of the Deployment
     """
@@ -32385,21 +32385,21 @@ class GetAgentPlatformAgentDeploymentArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentDeploymentArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 name: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None,
-                 url: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None,
-                 visibility: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 visibility: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: API Key value
-        :param _builtins.str updated_at: Updated At timestamp for the Agent
-        :param _builtins.str name: Name of the API Key
-        :param _builtins.str status: Status of the Deployment
-        :param _builtins.str url: Url of the Deployment
-        :param _builtins.str uuid: API Key value
-        :param _builtins.str visibility: Visibility of the Deployment
+        :param pulumi.Input[_builtins.str] created_at: API Key value
+        :param pulumi.Input[_builtins.str] updated_at: Updated At timestamp for the Agent
+        :param pulumi.Input[_builtins.str] name: Name of the API Key
+        :param pulumi.Input[_builtins.str] status: Status of the Deployment
+        :param pulumi.Input[_builtins.str] url: Url of the Deployment
+        :param pulumi.Input[_builtins.str] uuid: API Key value
+        :param pulumi.Input[_builtins.str] visibility: Visibility of the Deployment
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -32416,127 +32416,127 @@ class GetAgentPlatformAgentDeploymentArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         API Key value
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Updated At timestamp for the Agent
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the API Key
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Status of the Deployment
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Url of the Deployment
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def visibility(self) -> Optional[_builtins.str]:
+    def visibility(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Visibility of the Deployment
         """
         return pulumi.get(self, "visibility")
 
     @visibility.setter
-    def visibility(self, value: Optional[_builtins.str]):
+    def visibility(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "visibility", value)
 
 
 class GetAgentPlatformAgentFunctionArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Function
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Updated At timestamp for the Agent
     """
-    api_key: NotRequired[_builtins.str]
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the Function
     """
-    faasname: NotRequired[_builtins.str]
+    faasname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of function
     """
-    faasnamespace: NotRequired[_builtins.str]
+    faasnamespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Namespace of function
     """
-    guardrail_uuid: NotRequired[_builtins.str]
+    guardrail_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Guardrail UUID for the Function
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of function
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Url of the Deployment
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
@@ -32544,27 +32544,27 @@ class GetAgentPlatformAgentFunctionArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentFunctionArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 api_key: Optional[_builtins.str] = None,
-                 description: Optional[_builtins.str] = None,
-                 faasname: Optional[_builtins.str] = None,
-                 faasnamespace: Optional[_builtins.str] = None,
-                 guardrail_uuid: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 url: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 faasname: pulumi.Input[Optional[_builtins.str]] = None,
+                 faasnamespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 guardrail_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the Function
-        :param _builtins.str updated_at: Updated At timestamp for the Agent
-        :param _builtins.str api_key: API Key value
-        :param _builtins.str description: Description of the Function
-        :param _builtins.str faasname: Name of function
-        :param _builtins.str faasnamespace: Namespace of function
-        :param _builtins.str guardrail_uuid: Guardrail UUID for the Function
-        :param _builtins.str name: Name of function
-        :param _builtins.str url: Url of the Deployment
-        :param _builtins.str uuid: API Key value
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Function
+        :param pulumi.Input[_builtins.str] updated_at: Updated At timestamp for the Agent
+        :param pulumi.Input[_builtins.str] api_key: API Key value
+        :param pulumi.Input[_builtins.str] description: Description of the Function
+        :param pulumi.Input[_builtins.str] faasname: Name of function
+        :param pulumi.Input[_builtins.str] faasnamespace: Namespace of function
+        :param pulumi.Input[_builtins.str] guardrail_uuid: Guardrail UUID for the Function
+        :param pulumi.Input[_builtins.str] name: Name of function
+        :param pulumi.Input[_builtins.str] url: Url of the Deployment
+        :param pulumi.Input[_builtins.str] uuid: API Key value
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -32587,175 +32587,175 @@ class GetAgentPlatformAgentFunctionArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Function
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Updated At timestamp for the Agent
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional[_builtins.str]:
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional[_builtins.str]):
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the Function
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def faasname(self) -> Optional[_builtins.str]:
+    def faasname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of function
         """
         return pulumi.get(self, "faasname")
 
     @faasname.setter
-    def faasname(self, value: Optional[_builtins.str]):
+    def faasname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "faasname", value)
 
     @_builtins.property
     @pulumi.getter
-    def faasnamespace(self) -> Optional[_builtins.str]:
+    def faasnamespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Namespace of function
         """
         return pulumi.get(self, "faasnamespace")
 
     @faasnamespace.setter
-    def faasnamespace(self, value: Optional[_builtins.str]):
+    def faasnamespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "faasnamespace", value)
 
     @_builtins.property
     @pulumi.getter(name="guardrailUuid")
-    def guardrail_uuid(self) -> Optional[_builtins.str]:
+    def guardrail_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Guardrail UUID for the Function
         """
         return pulumi.get(self, "guardrail_uuid")
 
     @guardrail_uuid.setter
-    def guardrail_uuid(self, value: Optional[_builtins.str]):
+    def guardrail_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "guardrail_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of function
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Url of the Deployment
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetAgentPlatformAgentKnowledgeBaseArgsDict(TypedDict):
-    added_to_agent_at: _builtins.str
+    added_to_agent_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was added to the Agent
     """
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Knowledge Base
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was updated
     """
-    uuid: _builtins.str
+    uuid: pulumi.Input[_builtins.str]
     """
     UUID of the Knowledge Base
     """
-    database_id: NotRequired[_builtins.str]
+    database_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Database ID of the Knowledge Base
     """
-    embedding_model_uuid: NotRequired[_builtins.str]
+    embedding_model_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Embedding model UUID for the Knowledge Base
     """
-    is_public: NotRequired[_builtins.bool]
+    is_public: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Knowledge Base is public
     """
-    last_indexing_job: NotRequired['GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgsDict']
+    last_indexing_job: NotRequired[pulumi.Input[Optional['GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgsDict']]]
     """
     Last indexing job for the Knowledge Base
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Knowledge Base
     """
-    project_id: NotRequired[_builtins.str]
+    project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Project ID of the Knowledge Base
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Region of the Knowledge Base
     """
-    tags: NotRequired[Sequence[_builtins.str]]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of tags
     """
-    user_id: NotRequired[_builtins.str]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     User ID of the Knowledge Base
     """
@@ -32763,33 +32763,33 @@ class GetAgentPlatformAgentKnowledgeBaseArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentKnowledgeBaseArgs:
     def __init__(__self__, *,
-                 added_to_agent_at: _builtins.str,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 uuid: _builtins.str,
-                 database_id: Optional[_builtins.str] = None,
-                 embedding_model_uuid: Optional[_builtins.str] = None,
-                 is_public: Optional[_builtins.bool] = None,
-                 last_indexing_job: Optional['GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgs'] = None,
-                 name: Optional[_builtins.str] = None,
-                 project_id: Optional[_builtins.str] = None,
-                 region: Optional[_builtins.str] = None,
-                 tags: Optional[Sequence[_builtins.str]] = None,
-                 user_id: Optional[_builtins.str] = None):
+                 added_to_agent_at: pulumi.Input[_builtins.str],
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 uuid: pulumi.Input[_builtins.str],
+                 database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 embedding_model_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_public: pulumi.Input[Optional[_builtins.bool]] = None,
+                 last_indexing_job: pulumi.Input[Optional['GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgs']] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str added_to_agent_at: Timestamp when the Knowledge Base was added to the Agent
-        :param _builtins.str created_at: Created At timestamp for the Knowledge Base
-        :param _builtins.str updated_at: Timestamp when the Knowledge Base was updated
-        :param _builtins.str uuid: UUID of the Knowledge Base
-        :param _builtins.str database_id: Database ID of the Knowledge Base
-        :param _builtins.str embedding_model_uuid: Embedding model UUID for the Knowledge Base
-        :param _builtins.bool is_public: Indicates if the Knowledge Base is public
-        :param 'GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgs' last_indexing_job: Last indexing job for the Knowledge Base
-        :param _builtins.str name: Name of the Knowledge Base
-        :param _builtins.str project_id: Project ID of the Knowledge Base
-        :param _builtins.str region: Region of the Knowledge Base
-        :param Sequence[_builtins.str] tags: List of tags
-        :param _builtins.str user_id: User ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] added_to_agent_at: Timestamp when the Knowledge Base was added to the Agent
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Knowledge Base
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the Knowledge Base was updated
+        :param pulumi.Input[_builtins.str] uuid: UUID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] database_id: Database ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] embedding_model_uuid: Embedding model UUID for the Knowledge Base
+        :param pulumi.Input[_builtins.bool] is_public: Indicates if the Knowledge Base is public
+        :param pulumi.Input['GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgs'] last_indexing_job: Last indexing job for the Knowledge Base
+        :param pulumi.Input[_builtins.str] name: Name of the Knowledge Base
+        :param pulumi.Input[_builtins.str] project_id: Project ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] region: Region of the Knowledge Base
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags
+        :param pulumi.Input[_builtins.str] user_id: User ID of the Knowledge Base
         """
         pulumi.set(__self__, "added_to_agent_at", added_to_agent_at)
         pulumi.set(__self__, "created_at", created_at)
@@ -32816,203 +32816,203 @@ class GetAgentPlatformAgentKnowledgeBaseArgs:
 
     @_builtins.property
     @pulumi.getter(name="addedToAgentAt")
-    def added_to_agent_at(self) -> _builtins.str:
+    def added_to_agent_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was added to the Agent
         """
         return pulumi.get(self, "added_to_agent_at")
 
     @added_to_agent_at.setter
-    def added_to_agent_at(self, value: _builtins.str):
+    def added_to_agent_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "added_to_agent_at", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Knowledge Base
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> _builtins.str:
+    def uuid(self) -> pulumi.Input[_builtins.str]:
         """
         UUID of the Knowledge Base
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: _builtins.str):
+    def uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseId")
-    def database_id(self) -> Optional[_builtins.str]:
+    def database_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Database ID of the Knowledge Base
         """
         return pulumi.get(self, "database_id")
 
     @database_id.setter
-    def database_id(self, value: Optional[_builtins.str]):
+    def database_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_id", value)
 
     @_builtins.property
     @pulumi.getter(name="embeddingModelUuid")
-    def embedding_model_uuid(self) -> Optional[_builtins.str]:
+    def embedding_model_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Embedding model UUID for the Knowledge Base
         """
         return pulumi.get(self, "embedding_model_uuid")
 
     @embedding_model_uuid.setter
-    def embedding_model_uuid(self, value: Optional[_builtins.str]):
+    def embedding_model_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "embedding_model_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="isPublic")
-    def is_public(self) -> Optional[_builtins.bool]:
+    def is_public(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Knowledge Base is public
         """
         return pulumi.get(self, "is_public")
 
     @is_public.setter
-    def is_public(self, value: Optional[_builtins.bool]):
+    def is_public(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_public", value)
 
     @_builtins.property
     @pulumi.getter(name="lastIndexingJob")
-    def last_indexing_job(self) -> Optional['GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgs']:
+    def last_indexing_job(self) -> pulumi.Input[Optional['GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgs']]:
         """
         Last indexing job for the Knowledge Base
         """
         return pulumi.get(self, "last_indexing_job")
 
     @last_indexing_job.setter
-    def last_indexing_job(self, value: Optional['GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgs']):
+    def last_indexing_job(self, value: pulumi.Input[Optional['GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgs']]):
         pulumi.set(self, "last_indexing_job", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Knowledge Base
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[_builtins.str]:
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Project ID of the Knowledge Base
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: Optional[_builtins.str]):
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Region of the Knowledge Base
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence[_builtins.str]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of tags
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence[_builtins.str]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[_builtins.str]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         User ID of the Knowledge Base
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[_builtins.str]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 
 class GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the last indexing job
     """
-    finished_at: _builtins.str
+    finished_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job finished
     """
-    knowledge_base_uuid: _builtins.str
+    knowledge_base_uuid: pulumi.Input[_builtins.str]
     """
     UUID  of the Knowledge Base for the last indexing job
     """
-    started_at: _builtins.str
+    started_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job started
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job updated
     """
-    completed_datasources: NotRequired[_builtins.int]
+    completed_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of completed datasources in the last indexing job
     """
-    data_source_uuids: NotRequired[Sequence[_builtins.str]]
+    data_source_uuids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Datasource UUIDs for the last indexing job
     """
-    phase: NotRequired[_builtins.str]
+    phase: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Phase of the last indexing job
     """
-    tokens: NotRequired[_builtins.int]
+    tokens: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of tokens processed in the last indexing job
     """
-    total_datasources: NotRequired[_builtins.int]
+    total_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Total number of datasources in the last indexing job
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID  of the last indexing job
     """
@@ -33020,29 +33020,29 @@ class GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 finished_at: _builtins.str,
-                 knowledge_base_uuid: _builtins.str,
-                 started_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 completed_datasources: Optional[_builtins.int] = None,
-                 data_source_uuids: Optional[Sequence[_builtins.str]] = None,
-                 phase: Optional[_builtins.str] = None,
-                 tokens: Optional[_builtins.int] = None,
-                 total_datasources: Optional[_builtins.int] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 finished_at: pulumi.Input[_builtins.str],
+                 knowledge_base_uuid: pulumi.Input[_builtins.str],
+                 started_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 completed_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 data_source_uuids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 phase: pulumi.Input[Optional[_builtins.str]] = None,
+                 tokens: pulumi.Input[Optional[_builtins.int]] = None,
+                 total_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the last indexing job
-        :param _builtins.str finished_at: Timestamp when the last indexing job finished
-        :param _builtins.str knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
-        :param _builtins.str started_at: Timestamp when the last indexing job started
-        :param _builtins.str updated_at: Timestamp when the last indexing job updated
-        :param _builtins.int completed_datasources: Number of completed datasources in the last indexing job
-        :param Sequence[_builtins.str] data_source_uuids: Datasource UUIDs for the last indexing job
-        :param _builtins.str phase: Phase of the last indexing job
-        :param _builtins.int tokens: Number of tokens processed in the last indexing job
-        :param _builtins.int total_datasources: Total number of datasources in the last indexing job
-        :param _builtins.str uuid: UUID  of the last indexing job
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the last indexing job
+        :param pulumi.Input[_builtins.str] finished_at: Timestamp when the last indexing job finished
+        :param pulumi.Input[_builtins.str] knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
+        :param pulumi.Input[_builtins.str] started_at: Timestamp when the last indexing job started
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the last indexing job updated
+        :param pulumi.Input[_builtins.int] completed_datasources: Number of completed datasources in the last indexing job
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] data_source_uuids: Datasource UUIDs for the last indexing job
+        :param pulumi.Input[_builtins.str] phase: Phase of the last indexing job
+        :param pulumi.Input[_builtins.int] tokens: Number of tokens processed in the last indexing job
+        :param pulumi.Input[_builtins.int] total_datasources: Total number of datasources in the last indexing job
+        :param pulumi.Input[_builtins.str] uuid: UUID  of the last indexing job
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "finished_at", finished_at)
@@ -33064,187 +33064,187 @@ class GetAgentPlatformAgentKnowledgeBaseLastIndexingJobArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the last indexing job
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="finishedAt")
-    def finished_at(self) -> _builtins.str:
+    def finished_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job finished
         """
         return pulumi.get(self, "finished_at")
 
     @finished_at.setter
-    def finished_at(self, value: _builtins.str):
+    def finished_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "finished_at", value)
 
     @_builtins.property
     @pulumi.getter(name="knowledgeBaseUuid")
-    def knowledge_base_uuid(self) -> _builtins.str:
+    def knowledge_base_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         UUID  of the Knowledge Base for the last indexing job
         """
         return pulumi.get(self, "knowledge_base_uuid")
 
     @knowledge_base_uuid.setter
-    def knowledge_base_uuid(self, value: _builtins.str):
+    def knowledge_base_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "knowledge_base_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="startedAt")
-    def started_at(self) -> _builtins.str:
+    def started_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job started
         """
         return pulumi.get(self, "started_at")
 
     @started_at.setter
-    def started_at(self, value: _builtins.str):
+    def started_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "started_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="completedDatasources")
-    def completed_datasources(self) -> Optional[_builtins.int]:
+    def completed_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of completed datasources in the last indexing job
         """
         return pulumi.get(self, "completed_datasources")
 
     @completed_datasources.setter
-    def completed_datasources(self, value: Optional[_builtins.int]):
+    def completed_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "completed_datasources", value)
 
     @_builtins.property
     @pulumi.getter(name="dataSourceUuids")
-    def data_source_uuids(self) -> Optional[Sequence[_builtins.str]]:
+    def data_source_uuids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Datasource UUIDs for the last indexing job
         """
         return pulumi.get(self, "data_source_uuids")
 
     @data_source_uuids.setter
-    def data_source_uuids(self, value: Optional[Sequence[_builtins.str]]):
+    def data_source_uuids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "data_source_uuids", value)
 
     @_builtins.property
     @pulumi.getter
-    def phase(self) -> Optional[_builtins.str]:
+    def phase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Phase of the last indexing job
         """
         return pulumi.get(self, "phase")
 
     @phase.setter
-    def phase(self, value: Optional[_builtins.str]):
+    def phase(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "phase", value)
 
     @_builtins.property
     @pulumi.getter
-    def tokens(self) -> Optional[_builtins.int]:
+    def tokens(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of tokens processed in the last indexing job
         """
         return pulumi.get(self, "tokens")
 
     @tokens.setter
-    def tokens(self, value: Optional[_builtins.int]):
+    def tokens(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "tokens", value)
 
     @_builtins.property
     @pulumi.getter(name="totalDatasources")
-    def total_datasources(self) -> Optional[_builtins.int]:
+    def total_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Total number of datasources in the last indexing job
         """
         return pulumi.get(self, "total_datasources")
 
     @total_datasources.setter
-    def total_datasources(self, value: Optional[_builtins.int]):
+    def total_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "total_datasources", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID  of the last indexing job
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetAgentPlatformAgentModelArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Knowledge Base
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was updated
     """
-    agreements: NotRequired[Sequence['GetAgentPlatformAgentModelAgreementArgsDict']]
+    agreements: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentModelAgreementArgsDict']]]]]
     """
     Agreement information for the model
     """
-    inference_name: NotRequired[_builtins.str]
+    inference_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Inference name of the model
     """
-    inference_version: NotRequired[_builtins.str]
+    inference_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Infernce version of the model
     """
-    is_foundational: NotRequired[_builtins.bool]
+    is_foundational: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Model Base is foundational
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Knowledge Base
     """
-    parent_uuid: NotRequired[_builtins.str]
+    parent_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Parent UUID of the Model
     """
-    provider: NotRequired[_builtins.str]
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Provider of the Model
     """
-    upload_complete: NotRequired[_builtins.bool]
+    upload_complete: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Model upload is complete
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     URL of the Model
     """
-    usecases: NotRequired[Sequence[_builtins.str]]
+    usecases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of Usecases for the Model
     """
-    versions: NotRequired[Sequence['GetAgentPlatformAgentModelVersionArgsDict']]
+    versions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentModelVersionArgsDict']]]]]
     """
     URL of the Model
     """
@@ -33252,33 +33252,33 @@ class GetAgentPlatformAgentModelArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentModelArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 agreements: Optional[Sequence['GetAgentPlatformAgentModelAgreementArgs']] = None,
-                 inference_name: Optional[_builtins.str] = None,
-                 inference_version: Optional[_builtins.str] = None,
-                 is_foundational: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None,
-                 parent_uuid: Optional[_builtins.str] = None,
-                 provider: Optional[_builtins.str] = None,
-                 upload_complete: Optional[_builtins.bool] = None,
-                 url: Optional[_builtins.str] = None,
-                 usecases: Optional[Sequence[_builtins.str]] = None,
-                 versions: Optional[Sequence['GetAgentPlatformAgentModelVersionArgs']] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 agreements: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentModelAgreementArgs']]]] = None,
+                 inference_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 inference_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_foundational: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 parent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 upload_complete: pulumi.Input[Optional[_builtins.bool]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 usecases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 versions: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentModelVersionArgs']]]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the Knowledge Base
-        :param _builtins.str updated_at: Timestamp when the Knowledge Base was updated
-        :param Sequence['GetAgentPlatformAgentModelAgreementArgs'] agreements: Agreement information for the model
-        :param _builtins.str inference_name: Inference name of the model
-        :param _builtins.str inference_version: Infernce version of the model
-        :param _builtins.bool is_foundational: Indicates if the Model Base is foundational
-        :param _builtins.str name: Name of the Knowledge Base
-        :param _builtins.str parent_uuid: Parent UUID of the Model
-        :param _builtins.str provider: Provider of the Model
-        :param _builtins.bool upload_complete: Indicates if the Model upload is complete
-        :param _builtins.str url: URL of the Model
-        :param Sequence[_builtins.str] usecases: List of Usecases for the Model
-        :param Sequence['GetAgentPlatformAgentModelVersionArgs'] versions: URL of the Model
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Knowledge Base
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the Knowledge Base was updated
+        :param pulumi.Input[Sequence[pulumi.Input['GetAgentPlatformAgentModelAgreementArgs']]] agreements: Agreement information for the model
+        :param pulumi.Input[_builtins.str] inference_name: Inference name of the model
+        :param pulumi.Input[_builtins.str] inference_version: Infernce version of the model
+        :param pulumi.Input[_builtins.bool] is_foundational: Indicates if the Model Base is foundational
+        :param pulumi.Input[_builtins.str] name: Name of the Knowledge Base
+        :param pulumi.Input[_builtins.str] parent_uuid: Parent UUID of the Model
+        :param pulumi.Input[_builtins.str] provider: Provider of the Model
+        :param pulumi.Input[_builtins.bool] upload_complete: Indicates if the Model upload is complete
+        :param pulumi.Input[_builtins.str] url: URL of the Model
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] usecases: List of Usecases for the Model
+        :param pulumi.Input[Sequence[pulumi.Input['GetAgentPlatformAgentModelVersionArgs']]] versions: URL of the Model
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -33307,175 +33307,175 @@ class GetAgentPlatformAgentModelArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Knowledge Base
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def agreements(self) -> Optional[Sequence['GetAgentPlatformAgentModelAgreementArgs']]:
+    def agreements(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentModelAgreementArgs']]]]:
         """
         Agreement information for the model
         """
         return pulumi.get(self, "agreements")
 
     @agreements.setter
-    def agreements(self, value: Optional[Sequence['GetAgentPlatformAgentModelAgreementArgs']]):
+    def agreements(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentModelAgreementArgs']]]]):
         pulumi.set(self, "agreements", value)
 
     @_builtins.property
     @pulumi.getter(name="inferenceName")
-    def inference_name(self) -> Optional[_builtins.str]:
+    def inference_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Inference name of the model
         """
         return pulumi.get(self, "inference_name")
 
     @inference_name.setter
-    def inference_name(self, value: Optional[_builtins.str]):
+    def inference_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "inference_name", value)
 
     @_builtins.property
     @pulumi.getter(name="inferenceVersion")
-    def inference_version(self) -> Optional[_builtins.str]:
+    def inference_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Infernce version of the model
         """
         return pulumi.get(self, "inference_version")
 
     @inference_version.setter
-    def inference_version(self, value: Optional[_builtins.str]):
+    def inference_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "inference_version", value)
 
     @_builtins.property
     @pulumi.getter(name="isFoundational")
-    def is_foundational(self) -> Optional[_builtins.bool]:
+    def is_foundational(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Model Base is foundational
         """
         return pulumi.get(self, "is_foundational")
 
     @is_foundational.setter
-    def is_foundational(self, value: Optional[_builtins.bool]):
+    def is_foundational(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_foundational", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Knowledge Base
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="parentUuid")
-    def parent_uuid(self) -> Optional[_builtins.str]:
+    def parent_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Parent UUID of the Model
         """
         return pulumi.get(self, "parent_uuid")
 
     @parent_uuid.setter
-    def parent_uuid(self, value: Optional[_builtins.str]):
+    def parent_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def provider(self) -> Optional[_builtins.str]:
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Provider of the Model
         """
         return pulumi.get(self, "provider")
 
     @provider.setter
-    def provider(self, value: Optional[_builtins.str]):
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provider", value)
 
     @_builtins.property
     @pulumi.getter(name="uploadComplete")
-    def upload_complete(self) -> Optional[_builtins.bool]:
+    def upload_complete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Model upload is complete
         """
         return pulumi.get(self, "upload_complete")
 
     @upload_complete.setter
-    def upload_complete(self, value: Optional[_builtins.bool]):
+    def upload_complete(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "upload_complete", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         URL of the Model
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def usecases(self) -> Optional[Sequence[_builtins.str]]:
+    def usecases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of Usecases for the Model
         """
         return pulumi.get(self, "usecases")
 
     @usecases.setter
-    def usecases(self, value: Optional[Sequence[_builtins.str]]):
+    def usecases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "usecases", value)
 
     @_builtins.property
     @pulumi.getter
-    def versions(self) -> Optional[Sequence['GetAgentPlatformAgentModelVersionArgs']]:
+    def versions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentModelVersionArgs']]]]:
         """
         URL of the Model
         """
         return pulumi.get(self, "versions")
 
     @versions.setter
-    def versions(self, value: Optional[Sequence['GetAgentPlatformAgentModelVersionArgs']]):
+    def versions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentModelVersionArgs']]]]):
         pulumi.set(self, "versions", value)
 
 
 class GetAgentPlatformAgentModelAgreementArgsDict(TypedDict):
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the agreement
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the agreement
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     URL of the agreement
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID of the agreement
     """
@@ -33483,15 +33483,15 @@ class GetAgentPlatformAgentModelAgreementArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentModelAgreementArgs:
     def __init__(__self__, *,
-                 description: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 url: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str description: Description of the agreement
-        :param _builtins.str name: Name of the agreement
-        :param _builtins.str url: URL of the agreement
-        :param _builtins.str uuid: UUID of the agreement
+        :param pulumi.Input[_builtins.str] description: Description of the agreement
+        :param pulumi.Input[_builtins.str] name: Name of the agreement
+        :param pulumi.Input[_builtins.str] url: URL of the agreement
+        :param pulumi.Input[_builtins.str] uuid: UUID of the agreement
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -33504,63 +33504,63 @@ class GetAgentPlatformAgentModelAgreementArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the agreement
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the agreement
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         URL of the agreement
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the agreement
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetAgentPlatformAgentModelVersionArgsDict(TypedDict):
-    major: NotRequired[_builtins.int]
+    major: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Major version of the model
     """
-    minor: NotRequired[_builtins.int]
+    minor: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Minor version of the model
     """
-    patch: NotRequired[_builtins.int]
+    patch: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Patch version of the model
     """
@@ -33568,13 +33568,13 @@ class GetAgentPlatformAgentModelVersionArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentModelVersionArgs:
     def __init__(__self__, *,
-                 major: Optional[_builtins.int] = None,
-                 minor: Optional[_builtins.int] = None,
-                 patch: Optional[_builtins.int] = None):
+                 major: pulumi.Input[Optional[_builtins.int]] = None,
+                 minor: pulumi.Input[Optional[_builtins.int]] = None,
+                 patch: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int major: Major version of the model
-        :param _builtins.int minor: Minor version of the model
-        :param _builtins.int patch: Patch version of the model
+        :param pulumi.Input[_builtins.int] major: Major version of the model
+        :param pulumi.Input[_builtins.int] minor: Minor version of the model
+        :param pulumi.Input[_builtins.int] patch: Patch version of the model
         """
         if major is not None:
             pulumi.set(__self__, "major", major)
@@ -33585,43 +33585,43 @@ class GetAgentPlatformAgentModelVersionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def major(self) -> Optional[_builtins.int]:
+    def major(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Major version of the model
         """
         return pulumi.get(self, "major")
 
     @major.setter
-    def major(self, value: Optional[_builtins.int]):
+    def major(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "major", value)
 
     @_builtins.property
     @pulumi.getter
-    def minor(self) -> Optional[_builtins.int]:
+    def minor(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Minor version of the model
         """
         return pulumi.get(self, "minor")
 
     @minor.setter
-    def minor(self, value: Optional[_builtins.int]):
+    def minor(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "minor", value)
 
     @_builtins.property
     @pulumi.getter
-    def patch(self) -> Optional[_builtins.int]:
+    def patch(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Patch version of the model
         """
         return pulumi.get(self, "patch")
 
     @patch.setter
-    def patch(self, value: Optional[_builtins.int]):
+    def patch(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "patch", value)
 
 
 class GetAgentPlatformAgentOpenAiApiKeyArgsDict(TypedDict):
-    api_key: NotRequired[_builtins.str]
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     OpenAI API Key
     """
@@ -33629,72 +33629,72 @@ class GetAgentPlatformAgentOpenAiApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentOpenAiApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: Optional[_builtins.str] = None):
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str api_key: OpenAI API Key
+        :param pulumi.Input[_builtins.str] api_key: OpenAI API Key
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional[_builtins.str]:
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         OpenAI API Key
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional[_builtins.str]):
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
 
 
 class GetAgentPlatformAgentTemplateArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Knowledge Base
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Updated At timestamp for the Agent Template
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the Agent Template
     """
-    instruction: NotRequired[_builtins.str]
+    instruction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Instruction for the Agent
     """
-    k: NotRequired[_builtins.int]
+    k: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     K value for the Agent Template
     """
-    knowledge_bases: NotRequired[Sequence['GetAgentPlatformAgentTemplateKnowledgeBaseArgsDict']]
+    knowledge_bases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateKnowledgeBaseArgsDict']]]]]
     """
     List of Knowledge Bases
     """
-    max_tokens: NotRequired[_builtins.int]
+    max_tokens: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Maximum tokens allowed
     """
-    models: NotRequired[Sequence['GetAgentPlatformAgentTemplateModelArgsDict']]
+    models: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelArgsDict']]]]]
     """
     Model of the Agent Template
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Agent Template
     """
-    temperature: NotRequired[_builtins.float]
+    temperature: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
     Agent temperature setting
     """
-    top_p: NotRequired[_builtins.float]
+    top_p: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
     Top P sampling parameter
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     uuid of the Agent Template
     """
@@ -33702,31 +33702,31 @@ class GetAgentPlatformAgentTemplateArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentTemplateArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 description: Optional[_builtins.str] = None,
-                 instruction: Optional[_builtins.str] = None,
-                 k: Optional[_builtins.int] = None,
-                 knowledge_bases: Optional[Sequence['GetAgentPlatformAgentTemplateKnowledgeBaseArgs']] = None,
-                 max_tokens: Optional[_builtins.int] = None,
-                 models: Optional[Sequence['GetAgentPlatformAgentTemplateModelArgs']] = None,
-                 name: Optional[_builtins.str] = None,
-                 temperature: Optional[_builtins.float] = None,
-                 top_p: Optional[_builtins.float] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 instruction: pulumi.Input[Optional[_builtins.str]] = None,
+                 k: pulumi.Input[Optional[_builtins.int]] = None,
+                 knowledge_bases: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateKnowledgeBaseArgs']]]] = None,
+                 max_tokens: pulumi.Input[Optional[_builtins.int]] = None,
+                 models: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 temperature: pulumi.Input[Optional[_builtins.float]] = None,
+                 top_p: pulumi.Input[Optional[_builtins.float]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the Knowledge Base
-        :param _builtins.str updated_at: Updated At timestamp for the Agent Template
-        :param _builtins.str description: Description of the Agent Template
-        :param _builtins.str instruction: Instruction for the Agent
-        :param _builtins.int k: K value for the Agent Template
-        :param Sequence['GetAgentPlatformAgentTemplateKnowledgeBaseArgs'] knowledge_bases: List of Knowledge Bases
-        :param _builtins.int max_tokens: Maximum tokens allowed
-        :param Sequence['GetAgentPlatformAgentTemplateModelArgs'] models: Model of the Agent Template
-        :param _builtins.str name: Name of the Agent Template
-        :param _builtins.float temperature: Agent temperature setting
-        :param _builtins.float top_p: Top P sampling parameter
-        :param _builtins.str uuid: uuid of the Agent Template
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Knowledge Base
+        :param pulumi.Input[_builtins.str] updated_at: Updated At timestamp for the Agent Template
+        :param pulumi.Input[_builtins.str] description: Description of the Agent Template
+        :param pulumi.Input[_builtins.str] instruction: Instruction for the Agent
+        :param pulumi.Input[_builtins.int] k: K value for the Agent Template
+        :param pulumi.Input[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateKnowledgeBaseArgs']]] knowledge_bases: List of Knowledge Bases
+        :param pulumi.Input[_builtins.int] max_tokens: Maximum tokens allowed
+        :param pulumi.Input[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelArgs']]] models: Model of the Agent Template
+        :param pulumi.Input[_builtins.str] name: Name of the Agent Template
+        :param pulumi.Input[_builtins.float] temperature: Agent temperature setting
+        :param pulumi.Input[_builtins.float] top_p: Top P sampling parameter
+        :param pulumi.Input[_builtins.str] uuid: uuid of the Agent Template
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -33753,199 +33753,199 @@ class GetAgentPlatformAgentTemplateArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Knowledge Base
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Updated At timestamp for the Agent Template
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the Agent Template
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def instruction(self) -> Optional[_builtins.str]:
+    def instruction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Instruction for the Agent
         """
         return pulumi.get(self, "instruction")
 
     @instruction.setter
-    def instruction(self, value: Optional[_builtins.str]):
+    def instruction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "instruction", value)
 
     @_builtins.property
     @pulumi.getter
-    def k(self) -> Optional[_builtins.int]:
+    def k(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         K value for the Agent Template
         """
         return pulumi.get(self, "k")
 
     @k.setter
-    def k(self, value: Optional[_builtins.int]):
+    def k(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "k", value)
 
     @_builtins.property
     @pulumi.getter(name="knowledgeBases")
-    def knowledge_bases(self) -> Optional[Sequence['GetAgentPlatformAgentTemplateKnowledgeBaseArgs']]:
+    def knowledge_bases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateKnowledgeBaseArgs']]]]:
         """
         List of Knowledge Bases
         """
         return pulumi.get(self, "knowledge_bases")
 
     @knowledge_bases.setter
-    def knowledge_bases(self, value: Optional[Sequence['GetAgentPlatformAgentTemplateKnowledgeBaseArgs']]):
+    def knowledge_bases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateKnowledgeBaseArgs']]]]):
         pulumi.set(self, "knowledge_bases", value)
 
     @_builtins.property
     @pulumi.getter(name="maxTokens")
-    def max_tokens(self) -> Optional[_builtins.int]:
+    def max_tokens(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum tokens allowed
         """
         return pulumi.get(self, "max_tokens")
 
     @max_tokens.setter
-    def max_tokens(self, value: Optional[_builtins.int]):
+    def max_tokens(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_tokens", value)
 
     @_builtins.property
     @pulumi.getter
-    def models(self) -> Optional[Sequence['GetAgentPlatformAgentTemplateModelArgs']]:
+    def models(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelArgs']]]]:
         """
         Model of the Agent Template
         """
         return pulumi.get(self, "models")
 
     @models.setter
-    def models(self, value: Optional[Sequence['GetAgentPlatformAgentTemplateModelArgs']]):
+    def models(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelArgs']]]]):
         pulumi.set(self, "models", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Agent Template
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def temperature(self) -> Optional[_builtins.float]:
+    def temperature(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Agent temperature setting
         """
         return pulumi.get(self, "temperature")
 
     @temperature.setter
-    def temperature(self, value: Optional[_builtins.float]):
+    def temperature(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "temperature", value)
 
     @_builtins.property
     @pulumi.getter(name="topP")
-    def top_p(self) -> Optional[_builtins.float]:
+    def top_p(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Top P sampling parameter
         """
         return pulumi.get(self, "top_p")
 
     @top_p.setter
-    def top_p(self, value: Optional[_builtins.float]):
+    def top_p(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "top_p", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         uuid of the Agent Template
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetAgentPlatformAgentTemplateKnowledgeBaseArgsDict(TypedDict):
-    added_to_agent_at: _builtins.str
+    added_to_agent_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was added to the Agent
     """
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Knowledge Base
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was updated
     """
-    uuid: _builtins.str
+    uuid: pulumi.Input[_builtins.str]
     """
     UUID of the Knowledge Base
     """
-    database_id: NotRequired[_builtins.str]
+    database_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Database ID of the Knowledge Base
     """
-    embedding_model_uuid: NotRequired[_builtins.str]
+    embedding_model_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Embedding model UUID for the Knowledge Base
     """
-    is_public: NotRequired[_builtins.bool]
+    is_public: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Knowledge Base is public
     """
-    last_indexing_job: NotRequired['GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgsDict']
+    last_indexing_job: NotRequired[pulumi.Input[Optional['GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgsDict']]]
     """
     Last indexing job for the Knowledge Base
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Knowledge Base
     """
-    project_id: NotRequired[_builtins.str]
+    project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Project ID of the Knowledge Base
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Region of the Knowledge Base
     """
-    tags: NotRequired[Sequence[_builtins.str]]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of tags
     """
-    user_id: NotRequired[_builtins.str]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     User ID of the Knowledge Base
     """
@@ -33953,33 +33953,33 @@ class GetAgentPlatformAgentTemplateKnowledgeBaseArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentTemplateKnowledgeBaseArgs:
     def __init__(__self__, *,
-                 added_to_agent_at: _builtins.str,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 uuid: _builtins.str,
-                 database_id: Optional[_builtins.str] = None,
-                 embedding_model_uuid: Optional[_builtins.str] = None,
-                 is_public: Optional[_builtins.bool] = None,
-                 last_indexing_job: Optional['GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgs'] = None,
-                 name: Optional[_builtins.str] = None,
-                 project_id: Optional[_builtins.str] = None,
-                 region: Optional[_builtins.str] = None,
-                 tags: Optional[Sequence[_builtins.str]] = None,
-                 user_id: Optional[_builtins.str] = None):
+                 added_to_agent_at: pulumi.Input[_builtins.str],
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 uuid: pulumi.Input[_builtins.str],
+                 database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 embedding_model_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_public: pulumi.Input[Optional[_builtins.bool]] = None,
+                 last_indexing_job: pulumi.Input[Optional['GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgs']] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str added_to_agent_at: Timestamp when the Knowledge Base was added to the Agent
-        :param _builtins.str created_at: Created At timestamp for the Knowledge Base
-        :param _builtins.str updated_at: Timestamp when the Knowledge Base was updated
-        :param _builtins.str uuid: UUID of the Knowledge Base
-        :param _builtins.str database_id: Database ID of the Knowledge Base
-        :param _builtins.str embedding_model_uuid: Embedding model UUID for the Knowledge Base
-        :param _builtins.bool is_public: Indicates if the Knowledge Base is public
-        :param 'GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgs' last_indexing_job: Last indexing job for the Knowledge Base
-        :param _builtins.str name: Name of the Knowledge Base
-        :param _builtins.str project_id: Project ID of the Knowledge Base
-        :param _builtins.str region: Region of the Knowledge Base
-        :param Sequence[_builtins.str] tags: List of tags
-        :param _builtins.str user_id: User ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] added_to_agent_at: Timestamp when the Knowledge Base was added to the Agent
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Knowledge Base
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the Knowledge Base was updated
+        :param pulumi.Input[_builtins.str] uuid: UUID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] database_id: Database ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] embedding_model_uuid: Embedding model UUID for the Knowledge Base
+        :param pulumi.Input[_builtins.bool] is_public: Indicates if the Knowledge Base is public
+        :param pulumi.Input['GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgs'] last_indexing_job: Last indexing job for the Knowledge Base
+        :param pulumi.Input[_builtins.str] name: Name of the Knowledge Base
+        :param pulumi.Input[_builtins.str] project_id: Project ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] region: Region of the Knowledge Base
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags
+        :param pulumi.Input[_builtins.str] user_id: User ID of the Knowledge Base
         """
         pulumi.set(__self__, "added_to_agent_at", added_to_agent_at)
         pulumi.set(__self__, "created_at", created_at)
@@ -34006,203 +34006,203 @@ class GetAgentPlatformAgentTemplateKnowledgeBaseArgs:
 
     @_builtins.property
     @pulumi.getter(name="addedToAgentAt")
-    def added_to_agent_at(self) -> _builtins.str:
+    def added_to_agent_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was added to the Agent
         """
         return pulumi.get(self, "added_to_agent_at")
 
     @added_to_agent_at.setter
-    def added_to_agent_at(self, value: _builtins.str):
+    def added_to_agent_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "added_to_agent_at", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Knowledge Base
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> _builtins.str:
+    def uuid(self) -> pulumi.Input[_builtins.str]:
         """
         UUID of the Knowledge Base
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: _builtins.str):
+    def uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseId")
-    def database_id(self) -> Optional[_builtins.str]:
+    def database_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Database ID of the Knowledge Base
         """
         return pulumi.get(self, "database_id")
 
     @database_id.setter
-    def database_id(self, value: Optional[_builtins.str]):
+    def database_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_id", value)
 
     @_builtins.property
     @pulumi.getter(name="embeddingModelUuid")
-    def embedding_model_uuid(self) -> Optional[_builtins.str]:
+    def embedding_model_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Embedding model UUID for the Knowledge Base
         """
         return pulumi.get(self, "embedding_model_uuid")
 
     @embedding_model_uuid.setter
-    def embedding_model_uuid(self, value: Optional[_builtins.str]):
+    def embedding_model_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "embedding_model_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="isPublic")
-    def is_public(self) -> Optional[_builtins.bool]:
+    def is_public(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Knowledge Base is public
         """
         return pulumi.get(self, "is_public")
 
     @is_public.setter
-    def is_public(self, value: Optional[_builtins.bool]):
+    def is_public(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_public", value)
 
     @_builtins.property
     @pulumi.getter(name="lastIndexingJob")
-    def last_indexing_job(self) -> Optional['GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgs']:
+    def last_indexing_job(self) -> pulumi.Input[Optional['GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgs']]:
         """
         Last indexing job for the Knowledge Base
         """
         return pulumi.get(self, "last_indexing_job")
 
     @last_indexing_job.setter
-    def last_indexing_job(self, value: Optional['GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgs']):
+    def last_indexing_job(self, value: pulumi.Input[Optional['GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgs']]):
         pulumi.set(self, "last_indexing_job", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Knowledge Base
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[_builtins.str]:
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Project ID of the Knowledge Base
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: Optional[_builtins.str]):
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Region of the Knowledge Base
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence[_builtins.str]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of tags
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence[_builtins.str]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[_builtins.str]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         User ID of the Knowledge Base
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[_builtins.str]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 
 class GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the last indexing job
     """
-    finished_at: _builtins.str
+    finished_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job finished
     """
-    knowledge_base_uuid: _builtins.str
+    knowledge_base_uuid: pulumi.Input[_builtins.str]
     """
     UUID  of the Knowledge Base for the last indexing job
     """
-    started_at: _builtins.str
+    started_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job started
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job updated
     """
-    completed_datasources: NotRequired[_builtins.int]
+    completed_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of completed datasources in the last indexing job
     """
-    data_source_uuids: NotRequired[Sequence[_builtins.str]]
+    data_source_uuids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Datasource UUIDs for the last indexing job
     """
-    phase: NotRequired[_builtins.str]
+    phase: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Phase of the last indexing job
     """
-    tokens: NotRequired[_builtins.int]
+    tokens: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of tokens processed in the last indexing job
     """
-    total_datasources: NotRequired[_builtins.int]
+    total_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Total number of datasources in the last indexing job
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID  of the last indexing job
     """
@@ -34210,29 +34210,29 @@ class GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgsDict(TypedDic
 @pulumi.input_type
 class GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 finished_at: _builtins.str,
-                 knowledge_base_uuid: _builtins.str,
-                 started_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 completed_datasources: Optional[_builtins.int] = None,
-                 data_source_uuids: Optional[Sequence[_builtins.str]] = None,
-                 phase: Optional[_builtins.str] = None,
-                 tokens: Optional[_builtins.int] = None,
-                 total_datasources: Optional[_builtins.int] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 finished_at: pulumi.Input[_builtins.str],
+                 knowledge_base_uuid: pulumi.Input[_builtins.str],
+                 started_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 completed_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 data_source_uuids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 phase: pulumi.Input[Optional[_builtins.str]] = None,
+                 tokens: pulumi.Input[Optional[_builtins.int]] = None,
+                 total_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the last indexing job
-        :param _builtins.str finished_at: Timestamp when the last indexing job finished
-        :param _builtins.str knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
-        :param _builtins.str started_at: Timestamp when the last indexing job started
-        :param _builtins.str updated_at: Timestamp when the last indexing job updated
-        :param _builtins.int completed_datasources: Number of completed datasources in the last indexing job
-        :param Sequence[_builtins.str] data_source_uuids: Datasource UUIDs for the last indexing job
-        :param _builtins.str phase: Phase of the last indexing job
-        :param _builtins.int tokens: Number of tokens processed in the last indexing job
-        :param _builtins.int total_datasources: Total number of datasources in the last indexing job
-        :param _builtins.str uuid: UUID  of the last indexing job
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the last indexing job
+        :param pulumi.Input[_builtins.str] finished_at: Timestamp when the last indexing job finished
+        :param pulumi.Input[_builtins.str] knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
+        :param pulumi.Input[_builtins.str] started_at: Timestamp when the last indexing job started
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the last indexing job updated
+        :param pulumi.Input[_builtins.int] completed_datasources: Number of completed datasources in the last indexing job
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] data_source_uuids: Datasource UUIDs for the last indexing job
+        :param pulumi.Input[_builtins.str] phase: Phase of the last indexing job
+        :param pulumi.Input[_builtins.int] tokens: Number of tokens processed in the last indexing job
+        :param pulumi.Input[_builtins.int] total_datasources: Total number of datasources in the last indexing job
+        :param pulumi.Input[_builtins.str] uuid: UUID  of the last indexing job
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "finished_at", finished_at)
@@ -34254,187 +34254,187 @@ class GetAgentPlatformAgentTemplateKnowledgeBaseLastIndexingJobArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the last indexing job
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="finishedAt")
-    def finished_at(self) -> _builtins.str:
+    def finished_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job finished
         """
         return pulumi.get(self, "finished_at")
 
     @finished_at.setter
-    def finished_at(self, value: _builtins.str):
+    def finished_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "finished_at", value)
 
     @_builtins.property
     @pulumi.getter(name="knowledgeBaseUuid")
-    def knowledge_base_uuid(self) -> _builtins.str:
+    def knowledge_base_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         UUID  of the Knowledge Base for the last indexing job
         """
         return pulumi.get(self, "knowledge_base_uuid")
 
     @knowledge_base_uuid.setter
-    def knowledge_base_uuid(self, value: _builtins.str):
+    def knowledge_base_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "knowledge_base_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="startedAt")
-    def started_at(self) -> _builtins.str:
+    def started_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job started
         """
         return pulumi.get(self, "started_at")
 
     @started_at.setter
-    def started_at(self, value: _builtins.str):
+    def started_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "started_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="completedDatasources")
-    def completed_datasources(self) -> Optional[_builtins.int]:
+    def completed_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of completed datasources in the last indexing job
         """
         return pulumi.get(self, "completed_datasources")
 
     @completed_datasources.setter
-    def completed_datasources(self, value: Optional[_builtins.int]):
+    def completed_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "completed_datasources", value)
 
     @_builtins.property
     @pulumi.getter(name="dataSourceUuids")
-    def data_source_uuids(self) -> Optional[Sequence[_builtins.str]]:
+    def data_source_uuids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Datasource UUIDs for the last indexing job
         """
         return pulumi.get(self, "data_source_uuids")
 
     @data_source_uuids.setter
-    def data_source_uuids(self, value: Optional[Sequence[_builtins.str]]):
+    def data_source_uuids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "data_source_uuids", value)
 
     @_builtins.property
     @pulumi.getter
-    def phase(self) -> Optional[_builtins.str]:
+    def phase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Phase of the last indexing job
         """
         return pulumi.get(self, "phase")
 
     @phase.setter
-    def phase(self, value: Optional[_builtins.str]):
+    def phase(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "phase", value)
 
     @_builtins.property
     @pulumi.getter
-    def tokens(self) -> Optional[_builtins.int]:
+    def tokens(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of tokens processed in the last indexing job
         """
         return pulumi.get(self, "tokens")
 
     @tokens.setter
-    def tokens(self, value: Optional[_builtins.int]):
+    def tokens(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "tokens", value)
 
     @_builtins.property
     @pulumi.getter(name="totalDatasources")
-    def total_datasources(self) -> Optional[_builtins.int]:
+    def total_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Total number of datasources in the last indexing job
         """
         return pulumi.get(self, "total_datasources")
 
     @total_datasources.setter
-    def total_datasources(self, value: Optional[_builtins.int]):
+    def total_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "total_datasources", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID  of the last indexing job
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetAgentPlatformAgentTemplateModelArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Knowledge Base
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was updated
     """
-    agreements: NotRequired[Sequence['GetAgentPlatformAgentTemplateModelAgreementArgsDict']]
+    agreements: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelAgreementArgsDict']]]]]
     """
     Agreement information for the model
     """
-    inference_name: NotRequired[_builtins.str]
+    inference_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Inference name of the model
     """
-    inference_version: NotRequired[_builtins.str]
+    inference_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Infernce version of the model
     """
-    is_foundational: NotRequired[_builtins.bool]
+    is_foundational: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Model Base is foundational
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Knowledge Base
     """
-    parent_uuid: NotRequired[_builtins.str]
+    parent_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Parent UUID of the Model
     """
-    provider: NotRequired[_builtins.str]
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Provider of the Model
     """
-    upload_complete: NotRequired[_builtins.bool]
+    upload_complete: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Model upload is complete
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     URL of the Model
     """
-    usecases: NotRequired[Sequence[_builtins.str]]
+    usecases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of Usecases for the Model
     """
-    versions: NotRequired[Sequence['GetAgentPlatformAgentTemplateModelVersionArgsDict']]
+    versions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelVersionArgsDict']]]]]
     """
     URL of the Model
     """
@@ -34442,33 +34442,33 @@ class GetAgentPlatformAgentTemplateModelArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentTemplateModelArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 agreements: Optional[Sequence['GetAgentPlatformAgentTemplateModelAgreementArgs']] = None,
-                 inference_name: Optional[_builtins.str] = None,
-                 inference_version: Optional[_builtins.str] = None,
-                 is_foundational: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None,
-                 parent_uuid: Optional[_builtins.str] = None,
-                 provider: Optional[_builtins.str] = None,
-                 upload_complete: Optional[_builtins.bool] = None,
-                 url: Optional[_builtins.str] = None,
-                 usecases: Optional[Sequence[_builtins.str]] = None,
-                 versions: Optional[Sequence['GetAgentPlatformAgentTemplateModelVersionArgs']] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 agreements: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelAgreementArgs']]]] = None,
+                 inference_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 inference_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_foundational: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 parent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 upload_complete: pulumi.Input[Optional[_builtins.bool]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 usecases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 versions: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelVersionArgs']]]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the Knowledge Base
-        :param _builtins.str updated_at: Timestamp when the Knowledge Base was updated
-        :param Sequence['GetAgentPlatformAgentTemplateModelAgreementArgs'] agreements: Agreement information for the model
-        :param _builtins.str inference_name: Inference name of the model
-        :param _builtins.str inference_version: Infernce version of the model
-        :param _builtins.bool is_foundational: Indicates if the Model Base is foundational
-        :param _builtins.str name: Name of the Knowledge Base
-        :param _builtins.str parent_uuid: Parent UUID of the Model
-        :param _builtins.str provider: Provider of the Model
-        :param _builtins.bool upload_complete: Indicates if the Model upload is complete
-        :param _builtins.str url: URL of the Model
-        :param Sequence[_builtins.str] usecases: List of Usecases for the Model
-        :param Sequence['GetAgentPlatformAgentTemplateModelVersionArgs'] versions: URL of the Model
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Knowledge Base
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the Knowledge Base was updated
+        :param pulumi.Input[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelAgreementArgs']]] agreements: Agreement information for the model
+        :param pulumi.Input[_builtins.str] inference_name: Inference name of the model
+        :param pulumi.Input[_builtins.str] inference_version: Infernce version of the model
+        :param pulumi.Input[_builtins.bool] is_foundational: Indicates if the Model Base is foundational
+        :param pulumi.Input[_builtins.str] name: Name of the Knowledge Base
+        :param pulumi.Input[_builtins.str] parent_uuid: Parent UUID of the Model
+        :param pulumi.Input[_builtins.str] provider: Provider of the Model
+        :param pulumi.Input[_builtins.bool] upload_complete: Indicates if the Model upload is complete
+        :param pulumi.Input[_builtins.str] url: URL of the Model
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] usecases: List of Usecases for the Model
+        :param pulumi.Input[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelVersionArgs']]] versions: URL of the Model
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -34497,175 +34497,175 @@ class GetAgentPlatformAgentTemplateModelArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Knowledge Base
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def agreements(self) -> Optional[Sequence['GetAgentPlatformAgentTemplateModelAgreementArgs']]:
+    def agreements(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelAgreementArgs']]]]:
         """
         Agreement information for the model
         """
         return pulumi.get(self, "agreements")
 
     @agreements.setter
-    def agreements(self, value: Optional[Sequence['GetAgentPlatformAgentTemplateModelAgreementArgs']]):
+    def agreements(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelAgreementArgs']]]]):
         pulumi.set(self, "agreements", value)
 
     @_builtins.property
     @pulumi.getter(name="inferenceName")
-    def inference_name(self) -> Optional[_builtins.str]:
+    def inference_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Inference name of the model
         """
         return pulumi.get(self, "inference_name")
 
     @inference_name.setter
-    def inference_name(self, value: Optional[_builtins.str]):
+    def inference_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "inference_name", value)
 
     @_builtins.property
     @pulumi.getter(name="inferenceVersion")
-    def inference_version(self) -> Optional[_builtins.str]:
+    def inference_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Infernce version of the model
         """
         return pulumi.get(self, "inference_version")
 
     @inference_version.setter
-    def inference_version(self, value: Optional[_builtins.str]):
+    def inference_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "inference_version", value)
 
     @_builtins.property
     @pulumi.getter(name="isFoundational")
-    def is_foundational(self) -> Optional[_builtins.bool]:
+    def is_foundational(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Model Base is foundational
         """
         return pulumi.get(self, "is_foundational")
 
     @is_foundational.setter
-    def is_foundational(self, value: Optional[_builtins.bool]):
+    def is_foundational(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_foundational", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Knowledge Base
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="parentUuid")
-    def parent_uuid(self) -> Optional[_builtins.str]:
+    def parent_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Parent UUID of the Model
         """
         return pulumi.get(self, "parent_uuid")
 
     @parent_uuid.setter
-    def parent_uuid(self, value: Optional[_builtins.str]):
+    def parent_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def provider(self) -> Optional[_builtins.str]:
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Provider of the Model
         """
         return pulumi.get(self, "provider")
 
     @provider.setter
-    def provider(self, value: Optional[_builtins.str]):
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provider", value)
 
     @_builtins.property
     @pulumi.getter(name="uploadComplete")
-    def upload_complete(self) -> Optional[_builtins.bool]:
+    def upload_complete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Model upload is complete
         """
         return pulumi.get(self, "upload_complete")
 
     @upload_complete.setter
-    def upload_complete(self, value: Optional[_builtins.bool]):
+    def upload_complete(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "upload_complete", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         URL of the Model
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def usecases(self) -> Optional[Sequence[_builtins.str]]:
+    def usecases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of Usecases for the Model
         """
         return pulumi.get(self, "usecases")
 
     @usecases.setter
-    def usecases(self, value: Optional[Sequence[_builtins.str]]):
+    def usecases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "usecases", value)
 
     @_builtins.property
     @pulumi.getter
-    def versions(self) -> Optional[Sequence['GetAgentPlatformAgentTemplateModelVersionArgs']]:
+    def versions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelVersionArgs']]]]:
         """
         URL of the Model
         """
         return pulumi.get(self, "versions")
 
     @versions.setter
-    def versions(self, value: Optional[Sequence['GetAgentPlatformAgentTemplateModelVersionArgs']]):
+    def versions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentPlatformAgentTemplateModelVersionArgs']]]]):
         pulumi.set(self, "versions", value)
 
 
 class GetAgentPlatformAgentTemplateModelAgreementArgsDict(TypedDict):
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the agreement
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the agreement
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     URL of the agreement
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID of the agreement
     """
@@ -34673,15 +34673,15 @@ class GetAgentPlatformAgentTemplateModelAgreementArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentTemplateModelAgreementArgs:
     def __init__(__self__, *,
-                 description: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 url: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str description: Description of the agreement
-        :param _builtins.str name: Name of the agreement
-        :param _builtins.str url: URL of the agreement
-        :param _builtins.str uuid: UUID of the agreement
+        :param pulumi.Input[_builtins.str] description: Description of the agreement
+        :param pulumi.Input[_builtins.str] name: Name of the agreement
+        :param pulumi.Input[_builtins.str] url: URL of the agreement
+        :param pulumi.Input[_builtins.str] uuid: UUID of the agreement
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -34694,63 +34694,63 @@ class GetAgentPlatformAgentTemplateModelAgreementArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the agreement
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the agreement
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         URL of the agreement
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the agreement
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetAgentPlatformAgentTemplateModelVersionArgsDict(TypedDict):
-    major: NotRequired[_builtins.int]
+    major: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Major version of the model
     """
-    minor: NotRequired[_builtins.int]
+    minor: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Minor version of the model
     """
-    patch: NotRequired[_builtins.int]
+    patch: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Patch version of the model
     """
@@ -34758,13 +34758,13 @@ class GetAgentPlatformAgentTemplateModelVersionArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformAgentTemplateModelVersionArgs:
     def __init__(__self__, *,
-                 major: Optional[_builtins.int] = None,
-                 minor: Optional[_builtins.int] = None,
-                 patch: Optional[_builtins.int] = None):
+                 major: pulumi.Input[Optional[_builtins.int]] = None,
+                 minor: pulumi.Input[Optional[_builtins.int]] = None,
+                 patch: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int major: Major version of the model
-        :param _builtins.int minor: Minor version of the model
-        :param _builtins.int patch: Patch version of the model
+        :param pulumi.Input[_builtins.int] major: Major version of the model
+        :param pulumi.Input[_builtins.int] minor: Minor version of the model
+        :param pulumi.Input[_builtins.int] patch: Patch version of the model
         """
         if major is not None:
             pulumi.set(__self__, "major", major)
@@ -34775,54 +34775,54 @@ class GetAgentPlatformAgentTemplateModelVersionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def major(self) -> Optional[_builtins.int]:
+    def major(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Major version of the model
         """
         return pulumi.get(self, "major")
 
     @major.setter
-    def major(self, value: Optional[_builtins.int]):
+    def major(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "major", value)
 
     @_builtins.property
     @pulumi.getter
-    def minor(self) -> Optional[_builtins.int]:
+    def minor(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Minor version of the model
         """
         return pulumi.get(self, "minor")
 
     @minor.setter
-    def minor(self, value: Optional[_builtins.int]):
+    def minor(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "minor", value)
 
     @_builtins.property
     @pulumi.getter
-    def patch(self) -> Optional[_builtins.int]:
+    def patch(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Patch version of the model
         """
         return pulumi.get(self, "patch")
 
     @patch.setter
-    def patch(self, value: Optional[_builtins.int]):
+    def patch(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "patch", value)
 
 
 class GetAgentPlatformAgentVersionsFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformAgentVersionsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -34832,86 +34832,86 @@ class GetAgentPlatformAgentVersionsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetAgentPlatformAgentVersionsSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformAgentVersionsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetAgentPlatformAgentsFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformAgentsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -34921,86 +34921,86 @@ class GetAgentPlatformAgentsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetAgentPlatformAgentsSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformAgentsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetAgentPlatformCustomModelsFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformCustomModelsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -35010,115 +35010,115 @@ class GetAgentPlatformCustomModelsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetAgentPlatformCustomModelsSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformCustomModelsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetAgentPlatformKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the last indexing job
     """
-    finished_at: _builtins.str
+    finished_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job finished
     """
-    knowledge_base_uuid: _builtins.str
+    knowledge_base_uuid: pulumi.Input[_builtins.str]
     """
     UUID  of the Knowledge Base for the last indexing job
     """
-    started_at: _builtins.str
+    started_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job started
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job updated
     """
-    completed_datasources: NotRequired[_builtins.int]
+    completed_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of completed datasources in the last indexing job
     """
-    data_source_uuids: NotRequired[Sequence[_builtins.str]]
+    data_source_uuids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Datasource UUIDs for the last indexing job
     """
-    phase: NotRequired[_builtins.str]
+    phase: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Phase of the last indexing job
     """
-    tokens: NotRequired[_builtins.int]
+    tokens: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of tokens processed in the last indexing job
     """
-    total_datasources: NotRequired[_builtins.int]
+    total_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Total number of datasources in the last indexing job
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID  of the last indexing job
     """
@@ -35126,29 +35126,29 @@ class GetAgentPlatformKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentPlatformKnowledgeBaseLastIndexingJobArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 finished_at: _builtins.str,
-                 knowledge_base_uuid: _builtins.str,
-                 started_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 completed_datasources: Optional[_builtins.int] = None,
-                 data_source_uuids: Optional[Sequence[_builtins.str]] = None,
-                 phase: Optional[_builtins.str] = None,
-                 tokens: Optional[_builtins.int] = None,
-                 total_datasources: Optional[_builtins.int] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 finished_at: pulumi.Input[_builtins.str],
+                 knowledge_base_uuid: pulumi.Input[_builtins.str],
+                 started_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 completed_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 data_source_uuids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 phase: pulumi.Input[Optional[_builtins.str]] = None,
+                 tokens: pulumi.Input[Optional[_builtins.int]] = None,
+                 total_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the last indexing job
-        :param _builtins.str finished_at: Timestamp when the last indexing job finished
-        :param _builtins.str knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
-        :param _builtins.str started_at: Timestamp when the last indexing job started
-        :param _builtins.str updated_at: Timestamp when the last indexing job updated
-        :param _builtins.int completed_datasources: Number of completed datasources in the last indexing job
-        :param Sequence[_builtins.str] data_source_uuids: Datasource UUIDs for the last indexing job
-        :param _builtins.str phase: Phase of the last indexing job
-        :param _builtins.int tokens: Number of tokens processed in the last indexing job
-        :param _builtins.int total_datasources: Total number of datasources in the last indexing job
-        :param _builtins.str uuid: UUID  of the last indexing job
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the last indexing job
+        :param pulumi.Input[_builtins.str] finished_at: Timestamp when the last indexing job finished
+        :param pulumi.Input[_builtins.str] knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
+        :param pulumi.Input[_builtins.str] started_at: Timestamp when the last indexing job started
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the last indexing job updated
+        :param pulumi.Input[_builtins.int] completed_datasources: Number of completed datasources in the last indexing job
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] data_source_uuids: Datasource UUIDs for the last indexing job
+        :param pulumi.Input[_builtins.str] phase: Phase of the last indexing job
+        :param pulumi.Input[_builtins.int] tokens: Number of tokens processed in the last indexing job
+        :param pulumi.Input[_builtins.int] total_datasources: Total number of datasources in the last indexing job
+        :param pulumi.Input[_builtins.str] uuid: UUID  of the last indexing job
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "finished_at", finished_at)
@@ -35170,150 +35170,150 @@ class GetAgentPlatformKnowledgeBaseLastIndexingJobArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the last indexing job
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="finishedAt")
-    def finished_at(self) -> _builtins.str:
+    def finished_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job finished
         """
         return pulumi.get(self, "finished_at")
 
     @finished_at.setter
-    def finished_at(self, value: _builtins.str):
+    def finished_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "finished_at", value)
 
     @_builtins.property
     @pulumi.getter(name="knowledgeBaseUuid")
-    def knowledge_base_uuid(self) -> _builtins.str:
+    def knowledge_base_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         UUID  of the Knowledge Base for the last indexing job
         """
         return pulumi.get(self, "knowledge_base_uuid")
 
     @knowledge_base_uuid.setter
-    def knowledge_base_uuid(self, value: _builtins.str):
+    def knowledge_base_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "knowledge_base_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="startedAt")
-    def started_at(self) -> _builtins.str:
+    def started_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job started
         """
         return pulumi.get(self, "started_at")
 
     @started_at.setter
-    def started_at(self, value: _builtins.str):
+    def started_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "started_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="completedDatasources")
-    def completed_datasources(self) -> Optional[_builtins.int]:
+    def completed_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of completed datasources in the last indexing job
         """
         return pulumi.get(self, "completed_datasources")
 
     @completed_datasources.setter
-    def completed_datasources(self, value: Optional[_builtins.int]):
+    def completed_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "completed_datasources", value)
 
     @_builtins.property
     @pulumi.getter(name="dataSourceUuids")
-    def data_source_uuids(self) -> Optional[Sequence[_builtins.str]]:
+    def data_source_uuids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Datasource UUIDs for the last indexing job
         """
         return pulumi.get(self, "data_source_uuids")
 
     @data_source_uuids.setter
-    def data_source_uuids(self, value: Optional[Sequence[_builtins.str]]):
+    def data_source_uuids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "data_source_uuids", value)
 
     @_builtins.property
     @pulumi.getter
-    def phase(self) -> Optional[_builtins.str]:
+    def phase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Phase of the last indexing job
         """
         return pulumi.get(self, "phase")
 
     @phase.setter
-    def phase(self, value: Optional[_builtins.str]):
+    def phase(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "phase", value)
 
     @_builtins.property
     @pulumi.getter
-    def tokens(self) -> Optional[_builtins.int]:
+    def tokens(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of tokens processed in the last indexing job
         """
         return pulumi.get(self, "tokens")
 
     @tokens.setter
-    def tokens(self, value: Optional[_builtins.int]):
+    def tokens(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "tokens", value)
 
     @_builtins.property
     @pulumi.getter(name="totalDatasources")
-    def total_datasources(self) -> Optional[_builtins.int]:
+    def total_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Total number of datasources in the last indexing job
         """
         return pulumi.get(self, "total_datasources")
 
     @total_datasources.setter
-    def total_datasources(self, value: Optional[_builtins.int]):
+    def total_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "total_datasources", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID  of the last indexing job
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetAgentPlatformKnowledgeBasesFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformKnowledgeBasesFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -35323,86 +35323,86 @@ class GetAgentPlatformKnowledgeBasesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetAgentPlatformKnowledgeBasesSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformKnowledgeBasesSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetAgentPlatformModelsFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformModelsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -35412,86 +35412,86 @@ class GetAgentPlatformModelsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetAgentPlatformModelsSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformModelsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetAgentPlatformOpenaiApiKeysFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformOpenaiApiKeysFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -35501,86 +35501,86 @@ class GetAgentPlatformOpenaiApiKeysFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetAgentPlatformOpenaiApiKeysSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformOpenaiApiKeysSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetAgentPlatformRegionsFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformRegionsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -35590,83 +35590,83 @@ class GetAgentPlatformRegionsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetAgentPlatformRegionsSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetAgentPlatformRegionsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetAppDedicatedIpArgsDict(TypedDict):
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The ID of the dedicated egress IP.
     """
-    ip: _builtins.str
+    ip: pulumi.Input[_builtins.str]
     """
     The IP address of the dedicated egress IP.
     """
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     The status of the dedicated egress IP.
     """
@@ -35674,13 +35674,13 @@ class GetAppDedicatedIpArgsDict(TypedDict):
 @pulumi.input_type
 class GetAppDedicatedIpArgs:
     def __init__(__self__, *,
-                 id: _builtins.str,
-                 ip: _builtins.str,
-                 status: _builtins.str):
+                 id: pulumi.Input[_builtins.str],
+                 ip: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str id: The ID of the dedicated egress IP.
-        :param _builtins.str ip: The IP address of the dedicated egress IP.
-        :param _builtins.str status: The status of the dedicated egress IP.
+        :param pulumi.Input[_builtins.str] id: The ID of the dedicated egress IP.
+        :param pulumi.Input[_builtins.str] ip: The IP address of the dedicated egress IP.
+        :param pulumi.Input[_builtins.str] status: The status of the dedicated egress IP.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "ip", ip)
@@ -35688,55 +35688,55 @@ class GetAppDedicatedIpArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the dedicated egress IP.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def ip(self) -> _builtins.str:
+    def ip(self) -> pulumi.Input[_builtins.str]:
         """
         The IP address of the dedicated egress IP.
         """
         return pulumi.get(self, "ip")
 
     @ip.setter
-    def ip(self, value: _builtins.str):
+    def ip(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "ip", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         The status of the dedicated egress IP.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
 
 class GetDedicatedInferenceAcceleratorsFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the accelerators by this key. This may be one of `id`, `name`, `slug`, `status`, `created_at`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`.
     """
@@ -35744,15 +35744,15 @@ class GetDedicatedInferenceAcceleratorsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetDedicatedInferenceAcceleratorsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the accelerators by this key. This may be one of `id`, `name`, `slug`, `status`, `created_at`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`.
+        :param pulumi.Input[_builtins.str] key: Filter the accelerators by this key. This may be one of `id`, `name`, `slug`, `status`, `created_at`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field.
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one.
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
@@ -35763,59 +35763,59 @@ class GetDedicatedInferenceAcceleratorsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the accelerators by this key. This may be one of `id`, `name`, `slug`, `status`, `created_at`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one.
         """
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`.
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetDedicatedInferenceAcceleratorsSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the accelerators by this key. This may be one of the keys listed in `filter`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -35823,11 +35823,11 @@ class GetDedicatedInferenceAcceleratorsSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetDedicatedInferenceAcceleratorsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the accelerators by this key. This may be one of the keys listed in `filter`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] key: Sort the accelerators by this key. This may be one of the keys listed in `filter`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -35835,43 +35835,43 @@ class GetDedicatedInferenceAcceleratorsSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the accelerators by this key. This may be one of the keys listed in `filter`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetDedicatedInferenceTokensFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the tokens by this key. This may be one of `id`, `name`, `created_at`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`.
     """
@@ -35879,15 +35879,15 @@ class GetDedicatedInferenceTokensFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetDedicatedInferenceTokensFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the tokens by this key. This may be one of `id`, `name`, `created_at`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`.
+        :param pulumi.Input[_builtins.str] key: Filter the tokens by this key. This may be one of `id`, `name`, `created_at`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field.
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one.
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
@@ -35898,59 +35898,59 @@ class GetDedicatedInferenceTokensFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the tokens by this key. This may be one of `id`, `name`, `created_at`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one.
         """
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`.
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetDedicatedInferenceTokensSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the tokens by this key. This may be one of the keys listed in `filter`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -35958,11 +35958,11 @@ class GetDedicatedInferenceTokensSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetDedicatedInferenceTokensSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the tokens by this key. This may be one of the keys listed in `filter`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] key: Sort the tokens by this key. This may be one of the keys listed in `filter`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -35970,43 +35970,43 @@ class GetDedicatedInferenceTokensSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the tokens by this key. This may be one of the keys listed in `filter`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetDedicatedInferencesFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the dedicated inference endpoints by this key. This may be one of `id`, `name`, `region`, `status`, `vpc_uuid`, `public_endpoint_fqdn`, `private_endpoint_fqdn`, `created_at`, `updated_at`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, the match mode controls how the filter is applied.
     """
@@ -36014,15 +36014,15 @@ class GetDedicatedInferencesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetDedicatedInferencesFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the dedicated inference endpoints by this key. This may be one of `id`, `name`, `region`, `status`, `vpc_uuid`, `public_endpoint_fqdn`, `private_endpoint_fqdn`, `created_at`, `updated_at`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, the match mode controls how the filter is applied.
+        :param pulumi.Input[_builtins.str] key: Filter the dedicated inference endpoints by this key. This may be one of `id`, `name`, `region`, `status`, `vpc_uuid`, `public_endpoint_fqdn`, `private_endpoint_fqdn`, `created_at`, `updated_at`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field.
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one.
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, the match mode controls how the filter is applied.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
@@ -36033,59 +36033,59 @@ class GetDedicatedInferencesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the dedicated inference endpoints by this key. This may be one of `id`, `name`, `region`, `status`, `vpc_uuid`, `public_endpoint_fqdn`, `private_endpoint_fqdn`, `created_at`, `updated_at`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one.
         """
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, the match mode controls how the filter is applied.
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetDedicatedInferencesSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the dedicated inference endpoints by this key. This may be one of the keys listed in `filter`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -36093,11 +36093,11 @@ class GetDedicatedInferencesSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetDedicatedInferencesSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the dedicated inference endpoints by this key. This may be one of the keys listed in `filter`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] key: Sort the dedicated inference endpoints by this key. This may be one of the keys listed in `filter`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -36105,46 +36105,46 @@ class GetDedicatedInferencesSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the dedicated inference endpoints by this key. This may be one of the keys listed in `filter`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetDomainsFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the domains by this key. This may be one of `name`, `urn`, and `ttl`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field. Only retrieves domains
     where the `key` field takes on one or more of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one or more of
     them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
     match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -36154,18 +36154,18 @@ class GetDomainsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetDomainsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the domains by this key. This may be one of `name`, `urn`, and `ttl`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field. Only retrieves domains
+        :param pulumi.Input[_builtins.str] key: Filter the domains by this key. This may be one of `name`, `urn`, and `ttl`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field. Only retrieves domains
                where the `key` field takes on one or more of the values provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one or more of
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one or more of
                them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
                match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
         """
@@ -36178,19 +36178,19 @@ class GetDomainsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the domains by this key. This may be one of `name`, `urn`, and `ttl`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field. Only retrieves domains
         where the `key` field takes on one or more of the values provided here.
@@ -36198,12 +36198,12 @@ class GetDomainsFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one or more of
         them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
@@ -36212,12 +36212,12 @@ class GetDomainsFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
         match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -36226,16 +36226,16 @@ class GetDomainsFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetDomainsSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the domains by this key. This may be one of `name`, `urn`, and `ttl`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -36243,11 +36243,11 @@ class GetDomainsSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetDomainsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the domains by this key. This may be one of `name`, `urn`, and `ttl`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] key: Sort the domains by this key. This may be one of `name`, `urn`, and `ttl`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -36255,49 +36255,49 @@ class GetDomainsSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the domains by this key. This may be one of `name`, `urn`, and `ttl`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetDropletsFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the Droplets by this key. This may be one of `backups`, `created_at`, `disk`, `id`,
     `image`, `ipv4_address`, `ipv4_address_private`, `ipv6`, `ipv6_address`, `ipv6_address_private`, `locked`,
     `memory`, `monitoring`, `name`, `price_hourly`, `price_monthly`, `private_networking`, `region`, `size`,
     `status`, `tags`, `urn`, `vcpus`, `volume_ids`, or `vpc_uuid`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field. Only retrieves Droplets
     where the `key` field takes on one or more of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one or more of
     them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
     match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -36307,21 +36307,21 @@ class GetDropletsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetDropletsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the Droplets by this key. This may be one of `backups`, `created_at`, `disk`, `id`,
+        :param pulumi.Input[_builtins.str] key: Filter the Droplets by this key. This may be one of `backups`, `created_at`, `disk`, `id`,
                `image`, `ipv4_address`, `ipv4_address_private`, `ipv6`, `ipv6_address`, `ipv6_address_private`, `locked`,
                `memory`, `monitoring`, `name`, `price_hourly`, `price_monthly`, `private_networking`, `region`, `size`,
                `status`, `tags`, `urn`, `vcpus`, `volume_ids`, or `vpc_uuid`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field. Only retrieves Droplets
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field. Only retrieves Droplets
                where the `key` field takes on one or more of the values provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one or more of
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one or more of
                them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
                match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
         """
@@ -36334,7 +36334,7 @@ class GetDropletsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the Droplets by this key. This may be one of `backups`, `created_at`, `disk`, `id`,
         `image`, `ipv4_address`, `ipv4_address_private`, `ipv6`, `ipv6_address`, `ipv6_address_private`, `locked`,
@@ -36344,12 +36344,12 @@ class GetDropletsFilterArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field. Only retrieves Droplets
         where the `key` field takes on one or more of the values provided here.
@@ -36357,12 +36357,12 @@ class GetDropletsFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one or more of
         them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
@@ -36371,12 +36371,12 @@ class GetDropletsFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
         match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -36385,19 +36385,19 @@ class GetDropletsFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetDropletsSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the Droplets by this key. This may be one of `backups`, `created_at`, `disk`, `id`,
     `image`, `ipv4_address`, `ipv4_address_private`, `ipv6`, `ipv6_address`, `ipv6_address_private`, `locked`,
     `memory`, `monitoring`, `name`, `price_hourly`, `price_monthly`, `private_networking`, `region`, `size`,
     `status`, `urn`, `vcpus`, or `vpc_uuid`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -36405,14 +36405,14 @@ class GetDropletsSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetDropletsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the Droplets by this key. This may be one of `backups`, `created_at`, `disk`, `id`,
+        :param pulumi.Input[_builtins.str] key: Sort the Droplets by this key. This may be one of `backups`, `created_at`, `disk`, `id`,
                `image`, `ipv4_address`, `ipv4_address_private`, `ipv6`, `ipv6_address`, `ipv6_address_private`, `locked`,
                `memory`, `monitoring`, `name`, `price_hourly`, `price_monthly`, `private_networking`, `region`, `size`,
                `status`, `urn`, `vcpus`, or `vpc_uuid`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -36420,7 +36420,7 @@ class GetDropletsSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the Droplets by this key. This may be one of `backups`, `created_at`, `disk`, `id`,
         `image`, `ipv4_address`, `ipv4_address_private`, `ipv6`, `ipv6_address`, `ipv6_address_private`, `locked`,
@@ -36430,58 +36430,58 @@ class GetDropletsSortArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetFirewallInboundRuleArgsDict(TypedDict):
-    protocol: _builtins.str
+    protocol: pulumi.Input[_builtins.str]
     """
     The type of traffic to be allowed.
     This may be one of "tcp", "udp", or "icmp".
     """
-    action: NotRequired[_builtins.str]
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The action to take for traffic matching this rule.
     This may be one of "allow" or "deny". Defaults to "allow" when not set.
     """
-    port_range: NotRequired[_builtins.str]
+    port_range: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The ports on which traffic will be allowed
     specified as a string containing a single port, a range (e.g. "8000-9000"),
     or "1-65535" to open all ports for a protocol. Required for when protocol is
     `tcp` or `udp`.
     """
-    source_addresses: NotRequired[Sequence[_builtins.str]]
+    source_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     An array of strings containing the IPv4
     addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs from which the
     inbound traffic will be accepted.
     """
-    source_droplet_ids: NotRequired[Sequence[_builtins.int]]
+    source_droplet_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
     An array containing the IDs of
     the Droplets from which the inbound traffic will be accepted.
     """
-    source_kubernetes_ids: NotRequired[Sequence[_builtins.str]]
-    source_load_balancer_uids: NotRequired[Sequence[_builtins.str]]
+    source_kubernetes_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    source_load_balancer_uids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     An array containing the IDs
     of the Load Balancers from which the inbound traffic will be accepted.
     """
-    source_tags: NotRequired[Sequence[_builtins.str]]
+    source_tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     A set of names of Tags corresponding to group of
     Droplets from which the inbound traffic will be accepted.
@@ -36490,31 +36490,31 @@ class GetFirewallInboundRuleArgsDict(TypedDict):
 @pulumi.input_type
 class GetFirewallInboundRuleArgs:
     def __init__(__self__, *,
-                 protocol: _builtins.str,
-                 action: Optional[_builtins.str] = None,
-                 port_range: Optional[_builtins.str] = None,
-                 source_addresses: Optional[Sequence[_builtins.str]] = None,
-                 source_droplet_ids: Optional[Sequence[_builtins.int]] = None,
-                 source_kubernetes_ids: Optional[Sequence[_builtins.str]] = None,
-                 source_load_balancer_uids: Optional[Sequence[_builtins.str]] = None,
-                 source_tags: Optional[Sequence[_builtins.str]] = None):
+                 protocol: pulumi.Input[_builtins.str],
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 port_range: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 source_droplet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 source_kubernetes_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 source_load_balancer_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 source_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str protocol: The type of traffic to be allowed.
+        :param pulumi.Input[_builtins.str] protocol: The type of traffic to be allowed.
                This may be one of "tcp", "udp", or "icmp".
-        :param _builtins.str action: The action to take for traffic matching this rule.
+        :param pulumi.Input[_builtins.str] action: The action to take for traffic matching this rule.
                This may be one of "allow" or "deny". Defaults to "allow" when not set.
-        :param _builtins.str port_range: The ports on which traffic will be allowed
+        :param pulumi.Input[_builtins.str] port_range: The ports on which traffic will be allowed
                specified as a string containing a single port, a range (e.g. "8000-9000"),
                or "1-65535" to open all ports for a protocol. Required for when protocol is
                `tcp` or `udp`.
-        :param Sequence[_builtins.str] source_addresses: An array of strings containing the IPv4
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_addresses: An array of strings containing the IPv4
                addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs from which the
                inbound traffic will be accepted.
-        :param Sequence[_builtins.int] source_droplet_ids: An array containing the IDs of
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] source_droplet_ids: An array containing the IDs of
                the Droplets from which the inbound traffic will be accepted.
-        :param Sequence[_builtins.str] source_load_balancer_uids: An array containing the IDs
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_load_balancer_uids: An array containing the IDs
                of the Load Balancers from which the inbound traffic will be accepted.
-        :param Sequence[_builtins.str] source_tags: A set of names of Tags corresponding to group of
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_tags: A set of names of Tags corresponding to group of
                Droplets from which the inbound traffic will be accepted.
         """
         pulumi.set(__self__, "protocol", protocol)
@@ -36535,7 +36535,7 @@ class GetFirewallInboundRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def protocol(self) -> _builtins.str:
+    def protocol(self) -> pulumi.Input[_builtins.str]:
         """
         The type of traffic to be allowed.
         This may be one of "tcp", "udp", or "icmp".
@@ -36543,12 +36543,12 @@ class GetFirewallInboundRuleArgs:
         return pulumi.get(self, "protocol")
 
     @protocol.setter
-    def protocol(self, value: _builtins.str):
+    def protocol(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "protocol", value)
 
     @_builtins.property
     @pulumi.getter
-    def action(self) -> Optional[_builtins.str]:
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The action to take for traffic matching this rule.
         This may be one of "allow" or "deny". Defaults to "allow" when not set.
@@ -36556,12 +36556,12 @@ class GetFirewallInboundRuleArgs:
         return pulumi.get(self, "action")
 
     @action.setter
-    def action(self, value: Optional[_builtins.str]):
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "action", value)
 
     @_builtins.property
     @pulumi.getter(name="portRange")
-    def port_range(self) -> Optional[_builtins.str]:
+    def port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ports on which traffic will be allowed
         specified as a string containing a single port, a range (e.g. "8000-9000"),
@@ -36571,12 +36571,12 @@ class GetFirewallInboundRuleArgs:
         return pulumi.get(self, "port_range")
 
     @port_range.setter
-    def port_range(self, value: Optional[_builtins.str]):
+    def port_range(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "port_range", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceAddresses")
-    def source_addresses(self) -> Optional[Sequence[_builtins.str]]:
+    def source_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         An array of strings containing the IPv4
         addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs from which the
@@ -36585,12 +36585,12 @@ class GetFirewallInboundRuleArgs:
         return pulumi.get(self, "source_addresses")
 
     @source_addresses.setter
-    def source_addresses(self, value: Optional[Sequence[_builtins.str]]):
+    def source_addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "source_addresses", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDropletIds")
-    def source_droplet_ids(self) -> Optional[Sequence[_builtins.int]]:
+    def source_droplet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         An array containing the IDs of
         the Droplets from which the inbound traffic will be accepted.
@@ -36598,21 +36598,21 @@ class GetFirewallInboundRuleArgs:
         return pulumi.get(self, "source_droplet_ids")
 
     @source_droplet_ids.setter
-    def source_droplet_ids(self, value: Optional[Sequence[_builtins.int]]):
+    def source_droplet_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "source_droplet_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceKubernetesIds")
-    def source_kubernetes_ids(self) -> Optional[Sequence[_builtins.str]]:
+    def source_kubernetes_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "source_kubernetes_ids")
 
     @source_kubernetes_ids.setter
-    def source_kubernetes_ids(self, value: Optional[Sequence[_builtins.str]]):
+    def source_kubernetes_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "source_kubernetes_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceLoadBalancerUids")
-    def source_load_balancer_uids(self) -> Optional[Sequence[_builtins.str]]:
+    def source_load_balancer_uids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         An array containing the IDs
         of the Load Balancers from which the inbound traffic will be accepted.
@@ -36620,12 +36620,12 @@ class GetFirewallInboundRuleArgs:
         return pulumi.get(self, "source_load_balancer_uids")
 
     @source_load_balancer_uids.setter
-    def source_load_balancer_uids(self, value: Optional[Sequence[_builtins.str]]):
+    def source_load_balancer_uids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "source_load_balancer_uids", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceTags")
-    def source_tags(self) -> Optional[Sequence[_builtins.str]]:
+    def source_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A set of names of Tags corresponding to group of
         Droplets from which the inbound traffic will be accepted.
@@ -36633,46 +36633,46 @@ class GetFirewallInboundRuleArgs:
         return pulumi.get(self, "source_tags")
 
     @source_tags.setter
-    def source_tags(self, value: Optional[Sequence[_builtins.str]]):
+    def source_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "source_tags", value)
 
 
 class GetFirewallOutboundRuleArgsDict(TypedDict):
-    protocol: _builtins.str
+    protocol: pulumi.Input[_builtins.str]
     """
     The type of traffic to be allowed.
     This may be one of "tcp", "udp", or "icmp".
     """
-    action: NotRequired[_builtins.str]
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The action to take for traffic matching this rule.
     This may be one of "allow" or "deny". Defaults to "allow" when not set.
     """
-    destination_addresses: NotRequired[Sequence[_builtins.str]]
+    destination_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     An array of strings containing the IPv4
     addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which the
     outbound traffic will be allowed.
     """
-    destination_droplet_ids: NotRequired[Sequence[_builtins.int]]
+    destination_droplet_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
     An array containing the IDs of
     the Droplets to which the outbound traffic will be allowed.
     """
-    destination_kubernetes_ids: NotRequired[Sequence[_builtins.str]]
-    destination_load_balancer_uids: NotRequired[Sequence[_builtins.str]]
+    destination_kubernetes_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    destination_load_balancer_uids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     An array containing the IDs
     of the Load Balancers to which the outbound traffic will be allowed.
     """
-    destination_tags: NotRequired[Sequence[_builtins.str]]
+    destination_tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     An array containing the names of Tags
     corresponding to groups of Droplets to which the outbound traffic will
     be allowed.
     traffic.
     """
-    port_range: NotRequired[_builtins.str]
+    port_range: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The ports on which traffic will be allowed
     specified as a string containing a single port, a range (e.g. "8000-9000"),
@@ -36683,31 +36683,31 @@ class GetFirewallOutboundRuleArgsDict(TypedDict):
 @pulumi.input_type
 class GetFirewallOutboundRuleArgs:
     def __init__(__self__, *,
-                 protocol: _builtins.str,
-                 action: Optional[_builtins.str] = None,
-                 destination_addresses: Optional[Sequence[_builtins.str]] = None,
-                 destination_droplet_ids: Optional[Sequence[_builtins.int]] = None,
-                 destination_kubernetes_ids: Optional[Sequence[_builtins.str]] = None,
-                 destination_load_balancer_uids: Optional[Sequence[_builtins.str]] = None,
-                 destination_tags: Optional[Sequence[_builtins.str]] = None,
-                 port_range: Optional[_builtins.str] = None):
+                 protocol: pulumi.Input[_builtins.str],
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 destination_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 destination_droplet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 destination_kubernetes_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 destination_load_balancer_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 destination_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 port_range: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str protocol: The type of traffic to be allowed.
+        :param pulumi.Input[_builtins.str] protocol: The type of traffic to be allowed.
                This may be one of "tcp", "udp", or "icmp".
-        :param _builtins.str action: The action to take for traffic matching this rule.
+        :param pulumi.Input[_builtins.str] action: The action to take for traffic matching this rule.
                This may be one of "allow" or "deny". Defaults to "allow" when not set.
-        :param Sequence[_builtins.str] destination_addresses: An array of strings containing the IPv4
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_addresses: An array of strings containing the IPv4
                addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which the
                outbound traffic will be allowed.
-        :param Sequence[_builtins.int] destination_droplet_ids: An array containing the IDs of
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] destination_droplet_ids: An array containing the IDs of
                the Droplets to which the outbound traffic will be allowed.
-        :param Sequence[_builtins.str] destination_load_balancer_uids: An array containing the IDs
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_load_balancer_uids: An array containing the IDs
                of the Load Balancers to which the outbound traffic will be allowed.
-        :param Sequence[_builtins.str] destination_tags: An array containing the names of Tags
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_tags: An array containing the names of Tags
                corresponding to groups of Droplets to which the outbound traffic will
                be allowed.
                traffic.
-        :param _builtins.str port_range: The ports on which traffic will be allowed
+        :param pulumi.Input[_builtins.str] port_range: The ports on which traffic will be allowed
                specified as a string containing a single port, a range (e.g. "8000-9000"),
                or "1-65535" to open all ports for a protocol. Required for when protocol is
                `tcp` or `udp`.
@@ -36730,7 +36730,7 @@ class GetFirewallOutboundRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def protocol(self) -> _builtins.str:
+    def protocol(self) -> pulumi.Input[_builtins.str]:
         """
         The type of traffic to be allowed.
         This may be one of "tcp", "udp", or "icmp".
@@ -36738,12 +36738,12 @@ class GetFirewallOutboundRuleArgs:
         return pulumi.get(self, "protocol")
 
     @protocol.setter
-    def protocol(self, value: _builtins.str):
+    def protocol(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "protocol", value)
 
     @_builtins.property
     @pulumi.getter
-    def action(self) -> Optional[_builtins.str]:
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The action to take for traffic matching this rule.
         This may be one of "allow" or "deny". Defaults to "allow" when not set.
@@ -36751,12 +36751,12 @@ class GetFirewallOutboundRuleArgs:
         return pulumi.get(self, "action")
 
     @action.setter
-    def action(self, value: Optional[_builtins.str]):
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "action", value)
 
     @_builtins.property
     @pulumi.getter(name="destinationAddresses")
-    def destination_addresses(self) -> Optional[Sequence[_builtins.str]]:
+    def destination_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         An array of strings containing the IPv4
         addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which the
@@ -36765,12 +36765,12 @@ class GetFirewallOutboundRuleArgs:
         return pulumi.get(self, "destination_addresses")
 
     @destination_addresses.setter
-    def destination_addresses(self, value: Optional[Sequence[_builtins.str]]):
+    def destination_addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "destination_addresses", value)
 
     @_builtins.property
     @pulumi.getter(name="destinationDropletIds")
-    def destination_droplet_ids(self) -> Optional[Sequence[_builtins.int]]:
+    def destination_droplet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         An array containing the IDs of
         the Droplets to which the outbound traffic will be allowed.
@@ -36778,21 +36778,21 @@ class GetFirewallOutboundRuleArgs:
         return pulumi.get(self, "destination_droplet_ids")
 
     @destination_droplet_ids.setter
-    def destination_droplet_ids(self, value: Optional[Sequence[_builtins.int]]):
+    def destination_droplet_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "destination_droplet_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="destinationKubernetesIds")
-    def destination_kubernetes_ids(self) -> Optional[Sequence[_builtins.str]]:
+    def destination_kubernetes_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "destination_kubernetes_ids")
 
     @destination_kubernetes_ids.setter
-    def destination_kubernetes_ids(self, value: Optional[Sequence[_builtins.str]]):
+    def destination_kubernetes_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "destination_kubernetes_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="destinationLoadBalancerUids")
-    def destination_load_balancer_uids(self) -> Optional[Sequence[_builtins.str]]:
+    def destination_load_balancer_uids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         An array containing the IDs
         of the Load Balancers to which the outbound traffic will be allowed.
@@ -36800,12 +36800,12 @@ class GetFirewallOutboundRuleArgs:
         return pulumi.get(self, "destination_load_balancer_uids")
 
     @destination_load_balancer_uids.setter
-    def destination_load_balancer_uids(self, value: Optional[Sequence[_builtins.str]]):
+    def destination_load_balancer_uids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "destination_load_balancer_uids", value)
 
     @_builtins.property
     @pulumi.getter(name="destinationTags")
-    def destination_tags(self) -> Optional[Sequence[_builtins.str]]:
+    def destination_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         An array containing the names of Tags
         corresponding to groups of Droplets to which the outbound traffic will
@@ -36815,12 +36815,12 @@ class GetFirewallOutboundRuleArgs:
         return pulumi.get(self, "destination_tags")
 
     @destination_tags.setter
-    def destination_tags(self, value: Optional[Sequence[_builtins.str]]):
+    def destination_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "destination_tags", value)
 
     @_builtins.property
     @pulumi.getter(name="portRange")
-    def port_range(self) -> Optional[_builtins.str]:
+    def port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ports on which traffic will be allowed
         specified as a string containing a single port, a range (e.g. "8000-9000"),
@@ -36830,56 +36830,56 @@ class GetFirewallOutboundRuleArgs:
         return pulumi.get(self, "port_range")
 
     @port_range.setter
-    def port_range(self, value: Optional[_builtins.str]):
+    def port_range(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "port_range", value)
 
 
 class GetGradientaiAgentAgentGuardrailArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Guardrail
     """
-    is_attached: _builtins.bool
+    is_attached: pulumi.Input[_builtins.bool]
     """
     Indicates if the Guardrail is attached
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Updated At timestamp for the Guardrail
     """
-    agent_uuid: NotRequired[_builtins.str]
+    agent_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Agent UUID for the Guardrail
     """
-    default_response: NotRequired[_builtins.str]
+    default_response: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Default response for the Guardrail
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the Guardrail
     """
-    guardrail_uuid: NotRequired[_builtins.str]
+    guardrail_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Guardrail UUID
     """
-    is_default: NotRequired[_builtins.bool]
+    is_default: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Guardrail is default
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of Guardrail
     """
-    priority: NotRequired[_builtins.int]
+    priority: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Priority of the Guardrail
     """
-    type: NotRequired[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of the Guardrail
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Guardrail UUID
     """
@@ -36887,31 +36887,31 @@ class GetGradientaiAgentAgentGuardrailArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentAgentGuardrailArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 is_attached: _builtins.bool,
-                 updated_at: _builtins.str,
-                 agent_uuid: Optional[_builtins.str] = None,
-                 default_response: Optional[_builtins.str] = None,
-                 description: Optional[_builtins.str] = None,
-                 guardrail_uuid: Optional[_builtins.str] = None,
-                 is_default: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None,
-                 priority: Optional[_builtins.int] = None,
-                 type: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 is_attached: pulumi.Input[_builtins.bool],
+                 updated_at: pulumi.Input[_builtins.str],
+                 agent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_response: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 guardrail_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the Guardrail
-        :param _builtins.bool is_attached: Indicates if the Guardrail is attached
-        :param _builtins.str updated_at: Updated At timestamp for the Guardrail
-        :param _builtins.str agent_uuid: Agent UUID for the Guardrail
-        :param _builtins.str default_response: Default response for the Guardrail
-        :param _builtins.str description: Description of the Guardrail
-        :param _builtins.str guardrail_uuid: Guardrail UUID
-        :param _builtins.bool is_default: Indicates if the Guardrail is default
-        :param _builtins.str name: Name of Guardrail
-        :param _builtins.int priority: Priority of the Guardrail
-        :param _builtins.str type: Type of the Guardrail
-        :param _builtins.str uuid: Guardrail UUID
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Guardrail
+        :param pulumi.Input[_builtins.bool] is_attached: Indicates if the Guardrail is attached
+        :param pulumi.Input[_builtins.str] updated_at: Updated At timestamp for the Guardrail
+        :param pulumi.Input[_builtins.str] agent_uuid: Agent UUID for the Guardrail
+        :param pulumi.Input[_builtins.str] default_response: Default response for the Guardrail
+        :param pulumi.Input[_builtins.str] description: Description of the Guardrail
+        :param pulumi.Input[_builtins.str] guardrail_uuid: Guardrail UUID
+        :param pulumi.Input[_builtins.bool] is_default: Indicates if the Guardrail is default
+        :param pulumi.Input[_builtins.str] name: Name of Guardrail
+        :param pulumi.Input[_builtins.int] priority: Priority of the Guardrail
+        :param pulumi.Input[_builtins.str] type: Type of the Guardrail
+        :param pulumi.Input[_builtins.str] uuid: Guardrail UUID
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "is_attached", is_attached)
@@ -36937,171 +36937,171 @@ class GetGradientaiAgentAgentGuardrailArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Guardrail
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="isAttached")
-    def is_attached(self) -> _builtins.bool:
+    def is_attached(self) -> pulumi.Input[_builtins.bool]:
         """
         Indicates if the Guardrail is attached
         """
         return pulumi.get(self, "is_attached")
 
     @is_attached.setter
-    def is_attached(self, value: _builtins.bool):
+    def is_attached(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_attached", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Updated At timestamp for the Guardrail
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="agentUuid")
-    def agent_uuid(self) -> Optional[_builtins.str]:
+    def agent_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Agent UUID for the Guardrail
         """
         return pulumi.get(self, "agent_uuid")
 
     @agent_uuid.setter
-    def agent_uuid(self, value: Optional[_builtins.str]):
+    def agent_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "agent_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="defaultResponse")
-    def default_response(self) -> Optional[_builtins.str]:
+    def default_response(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Default response for the Guardrail
         """
         return pulumi.get(self, "default_response")
 
     @default_response.setter
-    def default_response(self, value: Optional[_builtins.str]):
+    def default_response(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "default_response", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the Guardrail
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="guardrailUuid")
-    def guardrail_uuid(self) -> Optional[_builtins.str]:
+    def guardrail_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Guardrail UUID
         """
         return pulumi.get(self, "guardrail_uuid")
 
     @guardrail_uuid.setter
-    def guardrail_uuid(self, value: Optional[_builtins.str]):
+    def guardrail_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "guardrail_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="isDefault")
-    def is_default(self) -> Optional[_builtins.bool]:
+    def is_default(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Guardrail is default
         """
         return pulumi.get(self, "is_default")
 
     @is_default.setter
-    def is_default(self, value: Optional[_builtins.bool]):
+    def is_default(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_default", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of Guardrail
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> Optional[_builtins.int]:
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Priority of the Guardrail
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: Optional[_builtins.int]):
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of the Guardrail
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Guardrail UUID
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetGradientaiAgentAnthropicApiKeyArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the API Key was created
     """
-    deleted_at: _builtins.str
+    deleted_at: pulumi.Input[_builtins.str]
     """
     Deleted At timestamp for the API Key
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Updated At timestamp for the API Key
     """
-    created_by: NotRequired[_builtins.str]
+    created_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Created By user ID for the API Key
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the API Key
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
@@ -37109,19 +37109,19 @@ class GetGradientaiAgentAnthropicApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentAnthropicApiKeyArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 deleted_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 created_by: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 deleted_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 created_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Timestamp when the API Key was created
-        :param _builtins.str deleted_at: Deleted At timestamp for the API Key
-        :param _builtins.str updated_at: Updated At timestamp for the API Key
-        :param _builtins.str created_by: Created By user ID for the API Key
-        :param _builtins.str name: Name of the API Key
-        :param _builtins.str uuid: API Key value
+        :param pulumi.Input[_builtins.str] created_at: Timestamp when the API Key was created
+        :param pulumi.Input[_builtins.str] deleted_at: Deleted At timestamp for the API Key
+        :param pulumi.Input[_builtins.str] updated_at: Updated At timestamp for the API Key
+        :param pulumi.Input[_builtins.str] created_by: Created By user ID for the API Key
+        :param pulumi.Input[_builtins.str] name: Name of the API Key
+        :param pulumi.Input[_builtins.str] uuid: API Key value
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "deleted_at", deleted_at)
@@ -37135,79 +37135,79 @@ class GetGradientaiAgentAnthropicApiKeyArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the API Key was created
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="deletedAt")
-    def deleted_at(self) -> _builtins.str:
+    def deleted_at(self) -> pulumi.Input[_builtins.str]:
         """
         Deleted At timestamp for the API Key
         """
         return pulumi.get(self, "deleted_at")
 
     @deleted_at.setter
-    def deleted_at(self, value: _builtins.str):
+    def deleted_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "deleted_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Updated At timestamp for the API Key
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
-    def created_by(self) -> Optional[_builtins.str]:
+    def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Created By user ID for the API Key
         """
         return pulumi.get(self, "created_by")
 
     @created_by.setter
-    def created_by(self, value: Optional[_builtins.str]):
+    def created_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_by", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the API Key
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetGradientaiAgentApiKeyArgsDict(TypedDict):
-    api_key: NotRequired[_builtins.str]
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
@@ -37215,48 +37215,48 @@ class GetGradientaiAgentApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: Optional[_builtins.str] = None):
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str api_key: API Key value
+        :param pulumi.Input[_builtins.str] api_key: API Key value
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional[_builtins.str]:
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional[_builtins.str]):
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
 
 
 class GetGradientaiAgentApiKeyInfoArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     API Key value
     """
-    deleted_at: _builtins.str
+    deleted_at: pulumi.Input[_builtins.str]
     """
     Deleted At timestamp for the API Key
     """
-    created_by: NotRequired[_builtins.str]
+    created_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Created By user ID for the API Key
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the API Key
     """
-    secret_key: NotRequired[_builtins.str]
+    secret_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Updated At timestamp for the API Key
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
@@ -37264,19 +37264,19 @@ class GetGradientaiAgentApiKeyInfoArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentApiKeyInfoArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 deleted_at: _builtins.str,
-                 created_by: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 secret_key: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 deleted_at: pulumi.Input[_builtins.str],
+                 created_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: API Key value
-        :param _builtins.str deleted_at: Deleted At timestamp for the API Key
-        :param _builtins.str created_by: Created By user ID for the API Key
-        :param _builtins.str name: Name of the API Key
-        :param _builtins.str secret_key: Updated At timestamp for the API Key
-        :param _builtins.str uuid: API Key value
+        :param pulumi.Input[_builtins.str] created_at: API Key value
+        :param pulumi.Input[_builtins.str] deleted_at: Deleted At timestamp for the API Key
+        :param pulumi.Input[_builtins.str] created_by: Created By user ID for the API Key
+        :param pulumi.Input[_builtins.str] name: Name of the API Key
+        :param pulumi.Input[_builtins.str] secret_key: Updated At timestamp for the API Key
+        :param pulumi.Input[_builtins.str] uuid: API Key value
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "deleted_at", deleted_at)
@@ -37291,99 +37291,99 @@ class GetGradientaiAgentApiKeyInfoArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         API Key value
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="deletedAt")
-    def deleted_at(self) -> _builtins.str:
+    def deleted_at(self) -> pulumi.Input[_builtins.str]:
         """
         Deleted At timestamp for the API Key
         """
         return pulumi.get(self, "deleted_at")
 
     @deleted_at.setter
-    def deleted_at(self, value: _builtins.str):
+    def deleted_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "deleted_at", value)
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
-    def created_by(self) -> Optional[_builtins.str]:
+    def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Created By user ID for the API Key
         """
         return pulumi.get(self, "created_by")
 
     @created_by.setter
-    def created_by(self, value: Optional[_builtins.str]):
+    def created_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_by", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the API Key
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="secretKey")
-    def secret_key(self) -> Optional[_builtins.str]:
+    def secret_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Updated At timestamp for the API Key
         """
         return pulumi.get(self, "secret_key")
 
     @secret_key.setter
-    def secret_key(self, value: Optional[_builtins.str]):
+    def secret_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetGradientaiAgentChatbotArgsDict(TypedDict):
-    button_background_color: NotRequired[_builtins.str]
+    button_background_color: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Background color for the chatbot button
     """
-    logo: NotRequired[_builtins.str]
+    logo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Logo for the chatbot
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the chatbot
     """
-    primary_color: NotRequired[_builtins.str]
+    primary_color: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Primary color for the chatbot
     """
-    secondary_color: NotRequired[_builtins.str]
+    secondary_color: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Secondary color for the chatbot
     """
-    starting_message: NotRequired[_builtins.str]
+    starting_message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Starting message for the chatbot
     """
@@ -37391,19 +37391,19 @@ class GetGradientaiAgentChatbotArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentChatbotArgs:
     def __init__(__self__, *,
-                 button_background_color: Optional[_builtins.str] = None,
-                 logo: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 primary_color: Optional[_builtins.str] = None,
-                 secondary_color: Optional[_builtins.str] = None,
-                 starting_message: Optional[_builtins.str] = None):
+                 button_background_color: pulumi.Input[Optional[_builtins.str]] = None,
+                 logo: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 primary_color: pulumi.Input[Optional[_builtins.str]] = None,
+                 secondary_color: pulumi.Input[Optional[_builtins.str]] = None,
+                 starting_message: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str button_background_color: Background color for the chatbot button
-        :param _builtins.str logo: Logo for the chatbot
-        :param _builtins.str name: Name of the chatbot
-        :param _builtins.str primary_color: Primary color for the chatbot
-        :param _builtins.str secondary_color: Secondary color for the chatbot
-        :param _builtins.str starting_message: Starting message for the chatbot
+        :param pulumi.Input[_builtins.str] button_background_color: Background color for the chatbot button
+        :param pulumi.Input[_builtins.str] logo: Logo for the chatbot
+        :param pulumi.Input[_builtins.str] name: Name of the chatbot
+        :param pulumi.Input[_builtins.str] primary_color: Primary color for the chatbot
+        :param pulumi.Input[_builtins.str] secondary_color: Secondary color for the chatbot
+        :param pulumi.Input[_builtins.str] starting_message: Starting message for the chatbot
         """
         if button_background_color is not None:
             pulumi.set(__self__, "button_background_color", button_background_color)
@@ -37420,79 +37420,79 @@ class GetGradientaiAgentChatbotArgs:
 
     @_builtins.property
     @pulumi.getter(name="buttonBackgroundColor")
-    def button_background_color(self) -> Optional[_builtins.str]:
+    def button_background_color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Background color for the chatbot button
         """
         return pulumi.get(self, "button_background_color")
 
     @button_background_color.setter
-    def button_background_color(self, value: Optional[_builtins.str]):
+    def button_background_color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "button_background_color", value)
 
     @_builtins.property
     @pulumi.getter
-    def logo(self) -> Optional[_builtins.str]:
+    def logo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Logo for the chatbot
         """
         return pulumi.get(self, "logo")
 
     @logo.setter
-    def logo(self, value: Optional[_builtins.str]):
+    def logo(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "logo", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the chatbot
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="primaryColor")
-    def primary_color(self) -> Optional[_builtins.str]:
+    def primary_color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Primary color for the chatbot
         """
         return pulumi.get(self, "primary_color")
 
     @primary_color.setter
-    def primary_color(self, value: Optional[_builtins.str]):
+    def primary_color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "primary_color", value)
 
     @_builtins.property
     @pulumi.getter(name="secondaryColor")
-    def secondary_color(self) -> Optional[_builtins.str]:
+    def secondary_color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Secondary color for the chatbot
         """
         return pulumi.get(self, "secondary_color")
 
     @secondary_color.setter
-    def secondary_color(self, value: Optional[_builtins.str]):
+    def secondary_color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secondary_color", value)
 
     @_builtins.property
     @pulumi.getter(name="startingMessage")
-    def starting_message(self) -> Optional[_builtins.str]:
+    def starting_message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Starting message for the chatbot
         """
         return pulumi.get(self, "starting_message")
 
     @starting_message.setter
-    def starting_message(self, value: Optional[_builtins.str]):
+    def starting_message(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "starting_message", value)
 
 
 class GetGradientaiAgentChatbotIdentifierArgsDict(TypedDict):
-    chatbot_id: NotRequired[_builtins.str]
+    chatbot_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Chatbot ID
     """
@@ -37500,52 +37500,52 @@ class GetGradientaiAgentChatbotIdentifierArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentChatbotIdentifierArgs:
     def __init__(__self__, *,
-                 chatbot_id: Optional[_builtins.str] = None):
+                 chatbot_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str chatbot_id: Chatbot ID
+        :param pulumi.Input[_builtins.str] chatbot_id: Chatbot ID
         """
         if chatbot_id is not None:
             pulumi.set(__self__, "chatbot_id", chatbot_id)
 
     @_builtins.property
     @pulumi.getter(name="chatbotId")
-    def chatbot_id(self) -> Optional[_builtins.str]:
+    def chatbot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Chatbot ID
         """
         return pulumi.get(self, "chatbot_id")
 
     @chatbot_id.setter
-    def chatbot_id(self, value: Optional[_builtins.str]):
+    def chatbot_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "chatbot_id", value)
 
 
 class GetGradientaiAgentDeploymentArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     API Key value
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Updated At timestamp for the Agent
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the API Key
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Status of the Deployment
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Url of the Deployment
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
-    visibility: NotRequired[_builtins.str]
+    visibility: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Visibility of the Deployment
     """
@@ -37553,21 +37553,21 @@ class GetGradientaiAgentDeploymentArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentDeploymentArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 name: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None,
-                 url: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None,
-                 visibility: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 visibility: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: API Key value
-        :param _builtins.str updated_at: Updated At timestamp for the Agent
-        :param _builtins.str name: Name of the API Key
-        :param _builtins.str status: Status of the Deployment
-        :param _builtins.str url: Url of the Deployment
-        :param _builtins.str uuid: API Key value
-        :param _builtins.str visibility: Visibility of the Deployment
+        :param pulumi.Input[_builtins.str] created_at: API Key value
+        :param pulumi.Input[_builtins.str] updated_at: Updated At timestamp for the Agent
+        :param pulumi.Input[_builtins.str] name: Name of the API Key
+        :param pulumi.Input[_builtins.str] status: Status of the Deployment
+        :param pulumi.Input[_builtins.str] url: Url of the Deployment
+        :param pulumi.Input[_builtins.str] uuid: API Key value
+        :param pulumi.Input[_builtins.str] visibility: Visibility of the Deployment
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -37584,127 +37584,127 @@ class GetGradientaiAgentDeploymentArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         API Key value
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Updated At timestamp for the Agent
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the API Key
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Status of the Deployment
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Url of the Deployment
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def visibility(self) -> Optional[_builtins.str]:
+    def visibility(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Visibility of the Deployment
         """
         return pulumi.get(self, "visibility")
 
     @visibility.setter
-    def visibility(self, value: Optional[_builtins.str]):
+    def visibility(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "visibility", value)
 
 
 class GetGradientaiAgentFunctionArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Function
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Updated At timestamp for the Agent
     """
-    api_key: NotRequired[_builtins.str]
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the Function
     """
-    faasname: NotRequired[_builtins.str]
+    faasname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of function
     """
-    faasnamespace: NotRequired[_builtins.str]
+    faasnamespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Namespace of function
     """
-    guardrail_uuid: NotRequired[_builtins.str]
+    guardrail_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Guardrail UUID for the Function
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of function
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Url of the Deployment
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API Key value
     """
@@ -37712,27 +37712,27 @@ class GetGradientaiAgentFunctionArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentFunctionArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 api_key: Optional[_builtins.str] = None,
-                 description: Optional[_builtins.str] = None,
-                 faasname: Optional[_builtins.str] = None,
-                 faasnamespace: Optional[_builtins.str] = None,
-                 guardrail_uuid: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 url: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 faasname: pulumi.Input[Optional[_builtins.str]] = None,
+                 faasnamespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 guardrail_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the Function
-        :param _builtins.str updated_at: Updated At timestamp for the Agent
-        :param _builtins.str api_key: API Key value
-        :param _builtins.str description: Description of the Function
-        :param _builtins.str faasname: Name of function
-        :param _builtins.str faasnamespace: Namespace of function
-        :param _builtins.str guardrail_uuid: Guardrail UUID for the Function
-        :param _builtins.str name: Name of function
-        :param _builtins.str url: Url of the Deployment
-        :param _builtins.str uuid: API Key value
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Function
+        :param pulumi.Input[_builtins.str] updated_at: Updated At timestamp for the Agent
+        :param pulumi.Input[_builtins.str] api_key: API Key value
+        :param pulumi.Input[_builtins.str] description: Description of the Function
+        :param pulumi.Input[_builtins.str] faasname: Name of function
+        :param pulumi.Input[_builtins.str] faasnamespace: Namespace of function
+        :param pulumi.Input[_builtins.str] guardrail_uuid: Guardrail UUID for the Function
+        :param pulumi.Input[_builtins.str] name: Name of function
+        :param pulumi.Input[_builtins.str] url: Url of the Deployment
+        :param pulumi.Input[_builtins.str] uuid: API Key value
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -37755,175 +37755,175 @@ class GetGradientaiAgentFunctionArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Function
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Updated At timestamp for the Agent
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional[_builtins.str]:
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional[_builtins.str]):
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the Function
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def faasname(self) -> Optional[_builtins.str]:
+    def faasname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of function
         """
         return pulumi.get(self, "faasname")
 
     @faasname.setter
-    def faasname(self, value: Optional[_builtins.str]):
+    def faasname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "faasname", value)
 
     @_builtins.property
     @pulumi.getter
-    def faasnamespace(self) -> Optional[_builtins.str]:
+    def faasnamespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Namespace of function
         """
         return pulumi.get(self, "faasnamespace")
 
     @faasnamespace.setter
-    def faasnamespace(self, value: Optional[_builtins.str]):
+    def faasnamespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "faasnamespace", value)
 
     @_builtins.property
     @pulumi.getter(name="guardrailUuid")
-    def guardrail_uuid(self) -> Optional[_builtins.str]:
+    def guardrail_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Guardrail UUID for the Function
         """
         return pulumi.get(self, "guardrail_uuid")
 
     @guardrail_uuid.setter
-    def guardrail_uuid(self, value: Optional[_builtins.str]):
+    def guardrail_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "guardrail_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of function
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Url of the Deployment
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API Key value
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetGradientaiAgentKnowledgeBaseArgsDict(TypedDict):
-    added_to_agent_at: _builtins.str
+    added_to_agent_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was added to the Agent
     """
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Knowledge Base
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was updated
     """
-    uuid: _builtins.str
+    uuid: pulumi.Input[_builtins.str]
     """
     UUID of the Knowledge Base
     """
-    database_id: NotRequired[_builtins.str]
+    database_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Database ID of the Knowledge Base
     """
-    embedding_model_uuid: NotRequired[_builtins.str]
+    embedding_model_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Embedding model UUID for the Knowledge Base
     """
-    is_public: NotRequired[_builtins.bool]
+    is_public: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Knowledge Base is public
     """
-    last_indexing_job: NotRequired['GetGradientaiAgentKnowledgeBaseLastIndexingJobArgsDict']
+    last_indexing_job: NotRequired[pulumi.Input[Optional['GetGradientaiAgentKnowledgeBaseLastIndexingJobArgsDict']]]
     """
     Last indexing job for the Knowledge Base
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Knowledge Base
     """
-    project_id: NotRequired[_builtins.str]
+    project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Project ID of the Knowledge Base
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Region of the Knowledge Base
     """
-    tags: NotRequired[Sequence[_builtins.str]]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of tags
     """
-    user_id: NotRequired[_builtins.str]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     User ID of the Knowledge Base
     """
@@ -37931,33 +37931,33 @@ class GetGradientaiAgentKnowledgeBaseArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentKnowledgeBaseArgs:
     def __init__(__self__, *,
-                 added_to_agent_at: _builtins.str,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 uuid: _builtins.str,
-                 database_id: Optional[_builtins.str] = None,
-                 embedding_model_uuid: Optional[_builtins.str] = None,
-                 is_public: Optional[_builtins.bool] = None,
-                 last_indexing_job: Optional['GetGradientaiAgentKnowledgeBaseLastIndexingJobArgs'] = None,
-                 name: Optional[_builtins.str] = None,
-                 project_id: Optional[_builtins.str] = None,
-                 region: Optional[_builtins.str] = None,
-                 tags: Optional[Sequence[_builtins.str]] = None,
-                 user_id: Optional[_builtins.str] = None):
+                 added_to_agent_at: pulumi.Input[_builtins.str],
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 uuid: pulumi.Input[_builtins.str],
+                 database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 embedding_model_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_public: pulumi.Input[Optional[_builtins.bool]] = None,
+                 last_indexing_job: pulumi.Input[Optional['GetGradientaiAgentKnowledgeBaseLastIndexingJobArgs']] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str added_to_agent_at: Timestamp when the Knowledge Base was added to the Agent
-        :param _builtins.str created_at: Created At timestamp for the Knowledge Base
-        :param _builtins.str updated_at: Timestamp when the Knowledge Base was updated
-        :param _builtins.str uuid: UUID of the Knowledge Base
-        :param _builtins.str database_id: Database ID of the Knowledge Base
-        :param _builtins.str embedding_model_uuid: Embedding model UUID for the Knowledge Base
-        :param _builtins.bool is_public: Indicates if the Knowledge Base is public
-        :param 'GetGradientaiAgentKnowledgeBaseLastIndexingJobArgs' last_indexing_job: Last indexing job for the Knowledge Base
-        :param _builtins.str name: Name of the Knowledge Base
-        :param _builtins.str project_id: Project ID of the Knowledge Base
-        :param _builtins.str region: Region of the Knowledge Base
-        :param Sequence[_builtins.str] tags: List of tags
-        :param _builtins.str user_id: User ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] added_to_agent_at: Timestamp when the Knowledge Base was added to the Agent
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Knowledge Base
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the Knowledge Base was updated
+        :param pulumi.Input[_builtins.str] uuid: UUID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] database_id: Database ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] embedding_model_uuid: Embedding model UUID for the Knowledge Base
+        :param pulumi.Input[_builtins.bool] is_public: Indicates if the Knowledge Base is public
+        :param pulumi.Input['GetGradientaiAgentKnowledgeBaseLastIndexingJobArgs'] last_indexing_job: Last indexing job for the Knowledge Base
+        :param pulumi.Input[_builtins.str] name: Name of the Knowledge Base
+        :param pulumi.Input[_builtins.str] project_id: Project ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] region: Region of the Knowledge Base
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags
+        :param pulumi.Input[_builtins.str] user_id: User ID of the Knowledge Base
         """
         pulumi.set(__self__, "added_to_agent_at", added_to_agent_at)
         pulumi.set(__self__, "created_at", created_at)
@@ -37984,203 +37984,203 @@ class GetGradientaiAgentKnowledgeBaseArgs:
 
     @_builtins.property
     @pulumi.getter(name="addedToAgentAt")
-    def added_to_agent_at(self) -> _builtins.str:
+    def added_to_agent_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was added to the Agent
         """
         return pulumi.get(self, "added_to_agent_at")
 
     @added_to_agent_at.setter
-    def added_to_agent_at(self, value: _builtins.str):
+    def added_to_agent_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "added_to_agent_at", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Knowledge Base
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> _builtins.str:
+    def uuid(self) -> pulumi.Input[_builtins.str]:
         """
         UUID of the Knowledge Base
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: _builtins.str):
+    def uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseId")
-    def database_id(self) -> Optional[_builtins.str]:
+    def database_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Database ID of the Knowledge Base
         """
         return pulumi.get(self, "database_id")
 
     @database_id.setter
-    def database_id(self, value: Optional[_builtins.str]):
+    def database_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_id", value)
 
     @_builtins.property
     @pulumi.getter(name="embeddingModelUuid")
-    def embedding_model_uuid(self) -> Optional[_builtins.str]:
+    def embedding_model_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Embedding model UUID for the Knowledge Base
         """
         return pulumi.get(self, "embedding_model_uuid")
 
     @embedding_model_uuid.setter
-    def embedding_model_uuid(self, value: Optional[_builtins.str]):
+    def embedding_model_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "embedding_model_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="isPublic")
-    def is_public(self) -> Optional[_builtins.bool]:
+    def is_public(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Knowledge Base is public
         """
         return pulumi.get(self, "is_public")
 
     @is_public.setter
-    def is_public(self, value: Optional[_builtins.bool]):
+    def is_public(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_public", value)
 
     @_builtins.property
     @pulumi.getter(name="lastIndexingJob")
-    def last_indexing_job(self) -> Optional['GetGradientaiAgentKnowledgeBaseLastIndexingJobArgs']:
+    def last_indexing_job(self) -> pulumi.Input[Optional['GetGradientaiAgentKnowledgeBaseLastIndexingJobArgs']]:
         """
         Last indexing job for the Knowledge Base
         """
         return pulumi.get(self, "last_indexing_job")
 
     @last_indexing_job.setter
-    def last_indexing_job(self, value: Optional['GetGradientaiAgentKnowledgeBaseLastIndexingJobArgs']):
+    def last_indexing_job(self, value: pulumi.Input[Optional['GetGradientaiAgentKnowledgeBaseLastIndexingJobArgs']]):
         pulumi.set(self, "last_indexing_job", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Knowledge Base
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[_builtins.str]:
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Project ID of the Knowledge Base
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: Optional[_builtins.str]):
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Region of the Knowledge Base
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence[_builtins.str]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of tags
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence[_builtins.str]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[_builtins.str]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         User ID of the Knowledge Base
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[_builtins.str]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 
 class GetGradientaiAgentKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the last indexing job
     """
-    finished_at: _builtins.str
+    finished_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job finished
     """
-    knowledge_base_uuid: _builtins.str
+    knowledge_base_uuid: pulumi.Input[_builtins.str]
     """
     UUID  of the Knowledge Base for the last indexing job
     """
-    started_at: _builtins.str
+    started_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job started
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job updated
     """
-    completed_datasources: NotRequired[_builtins.int]
+    completed_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of completed datasources in the last indexing job
     """
-    data_source_uuids: NotRequired[Sequence[_builtins.str]]
+    data_source_uuids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Datasource UUIDs for the last indexing job
     """
-    phase: NotRequired[_builtins.str]
+    phase: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Phase of the last indexing job
     """
-    tokens: NotRequired[_builtins.int]
+    tokens: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of tokens processed in the last indexing job
     """
-    total_datasources: NotRequired[_builtins.int]
+    total_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Total number of datasources in the last indexing job
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID  of the last indexing job
     """
@@ -38188,29 +38188,29 @@ class GetGradientaiAgentKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentKnowledgeBaseLastIndexingJobArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 finished_at: _builtins.str,
-                 knowledge_base_uuid: _builtins.str,
-                 started_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 completed_datasources: Optional[_builtins.int] = None,
-                 data_source_uuids: Optional[Sequence[_builtins.str]] = None,
-                 phase: Optional[_builtins.str] = None,
-                 tokens: Optional[_builtins.int] = None,
-                 total_datasources: Optional[_builtins.int] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 finished_at: pulumi.Input[_builtins.str],
+                 knowledge_base_uuid: pulumi.Input[_builtins.str],
+                 started_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 completed_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 data_source_uuids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 phase: pulumi.Input[Optional[_builtins.str]] = None,
+                 tokens: pulumi.Input[Optional[_builtins.int]] = None,
+                 total_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the last indexing job
-        :param _builtins.str finished_at: Timestamp when the last indexing job finished
-        :param _builtins.str knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
-        :param _builtins.str started_at: Timestamp when the last indexing job started
-        :param _builtins.str updated_at: Timestamp when the last indexing job updated
-        :param _builtins.int completed_datasources: Number of completed datasources in the last indexing job
-        :param Sequence[_builtins.str] data_source_uuids: Datasource UUIDs for the last indexing job
-        :param _builtins.str phase: Phase of the last indexing job
-        :param _builtins.int tokens: Number of tokens processed in the last indexing job
-        :param _builtins.int total_datasources: Total number of datasources in the last indexing job
-        :param _builtins.str uuid: UUID  of the last indexing job
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the last indexing job
+        :param pulumi.Input[_builtins.str] finished_at: Timestamp when the last indexing job finished
+        :param pulumi.Input[_builtins.str] knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
+        :param pulumi.Input[_builtins.str] started_at: Timestamp when the last indexing job started
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the last indexing job updated
+        :param pulumi.Input[_builtins.int] completed_datasources: Number of completed datasources in the last indexing job
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] data_source_uuids: Datasource UUIDs for the last indexing job
+        :param pulumi.Input[_builtins.str] phase: Phase of the last indexing job
+        :param pulumi.Input[_builtins.int] tokens: Number of tokens processed in the last indexing job
+        :param pulumi.Input[_builtins.int] total_datasources: Total number of datasources in the last indexing job
+        :param pulumi.Input[_builtins.str] uuid: UUID  of the last indexing job
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "finished_at", finished_at)
@@ -38232,187 +38232,187 @@ class GetGradientaiAgentKnowledgeBaseLastIndexingJobArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the last indexing job
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="finishedAt")
-    def finished_at(self) -> _builtins.str:
+    def finished_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job finished
         """
         return pulumi.get(self, "finished_at")
 
     @finished_at.setter
-    def finished_at(self, value: _builtins.str):
+    def finished_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "finished_at", value)
 
     @_builtins.property
     @pulumi.getter(name="knowledgeBaseUuid")
-    def knowledge_base_uuid(self) -> _builtins.str:
+    def knowledge_base_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         UUID  of the Knowledge Base for the last indexing job
         """
         return pulumi.get(self, "knowledge_base_uuid")
 
     @knowledge_base_uuid.setter
-    def knowledge_base_uuid(self, value: _builtins.str):
+    def knowledge_base_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "knowledge_base_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="startedAt")
-    def started_at(self) -> _builtins.str:
+    def started_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job started
         """
         return pulumi.get(self, "started_at")
 
     @started_at.setter
-    def started_at(self, value: _builtins.str):
+    def started_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "started_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="completedDatasources")
-    def completed_datasources(self) -> Optional[_builtins.int]:
+    def completed_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of completed datasources in the last indexing job
         """
         return pulumi.get(self, "completed_datasources")
 
     @completed_datasources.setter
-    def completed_datasources(self, value: Optional[_builtins.int]):
+    def completed_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "completed_datasources", value)
 
     @_builtins.property
     @pulumi.getter(name="dataSourceUuids")
-    def data_source_uuids(self) -> Optional[Sequence[_builtins.str]]:
+    def data_source_uuids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Datasource UUIDs for the last indexing job
         """
         return pulumi.get(self, "data_source_uuids")
 
     @data_source_uuids.setter
-    def data_source_uuids(self, value: Optional[Sequence[_builtins.str]]):
+    def data_source_uuids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "data_source_uuids", value)
 
     @_builtins.property
     @pulumi.getter
-    def phase(self) -> Optional[_builtins.str]:
+    def phase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Phase of the last indexing job
         """
         return pulumi.get(self, "phase")
 
     @phase.setter
-    def phase(self, value: Optional[_builtins.str]):
+    def phase(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "phase", value)
 
     @_builtins.property
     @pulumi.getter
-    def tokens(self) -> Optional[_builtins.int]:
+    def tokens(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of tokens processed in the last indexing job
         """
         return pulumi.get(self, "tokens")
 
     @tokens.setter
-    def tokens(self, value: Optional[_builtins.int]):
+    def tokens(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "tokens", value)
 
     @_builtins.property
     @pulumi.getter(name="totalDatasources")
-    def total_datasources(self) -> Optional[_builtins.int]:
+    def total_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Total number of datasources in the last indexing job
         """
         return pulumi.get(self, "total_datasources")
 
     @total_datasources.setter
-    def total_datasources(self, value: Optional[_builtins.int]):
+    def total_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "total_datasources", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID  of the last indexing job
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetGradientaiAgentModelArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Knowledge Base
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was updated
     """
-    agreements: NotRequired[Sequence['GetGradientaiAgentModelAgreementArgsDict']]
+    agreements: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentModelAgreementArgsDict']]]]]
     """
     Agreement information for the model
     """
-    inference_name: NotRequired[_builtins.str]
+    inference_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Inference name of the model
     """
-    inference_version: NotRequired[_builtins.str]
+    inference_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Infernce version of the model
     """
-    is_foundational: NotRequired[_builtins.bool]
+    is_foundational: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Model Base is foundational
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Knowledge Base
     """
-    parent_uuid: NotRequired[_builtins.str]
+    parent_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Parent UUID of the Model
     """
-    provider: NotRequired[_builtins.str]
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Provider of the Model
     """
-    upload_complete: NotRequired[_builtins.bool]
+    upload_complete: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Model upload is complete
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     URL of the Model
     """
-    usecases: NotRequired[Sequence[_builtins.str]]
+    usecases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of Usecases for the Model
     """
-    versions: NotRequired[Sequence['GetGradientaiAgentModelVersionArgsDict']]
+    versions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentModelVersionArgsDict']]]]]
     """
     URL of the Model
     """
@@ -38420,33 +38420,33 @@ class GetGradientaiAgentModelArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentModelArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 agreements: Optional[Sequence['GetGradientaiAgentModelAgreementArgs']] = None,
-                 inference_name: Optional[_builtins.str] = None,
-                 inference_version: Optional[_builtins.str] = None,
-                 is_foundational: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None,
-                 parent_uuid: Optional[_builtins.str] = None,
-                 provider: Optional[_builtins.str] = None,
-                 upload_complete: Optional[_builtins.bool] = None,
-                 url: Optional[_builtins.str] = None,
-                 usecases: Optional[Sequence[_builtins.str]] = None,
-                 versions: Optional[Sequence['GetGradientaiAgentModelVersionArgs']] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 agreements: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentModelAgreementArgs']]]] = None,
+                 inference_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 inference_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_foundational: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 parent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 upload_complete: pulumi.Input[Optional[_builtins.bool]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 usecases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 versions: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentModelVersionArgs']]]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the Knowledge Base
-        :param _builtins.str updated_at: Timestamp when the Knowledge Base was updated
-        :param Sequence['GetGradientaiAgentModelAgreementArgs'] agreements: Agreement information for the model
-        :param _builtins.str inference_name: Inference name of the model
-        :param _builtins.str inference_version: Infernce version of the model
-        :param _builtins.bool is_foundational: Indicates if the Model Base is foundational
-        :param _builtins.str name: Name of the Knowledge Base
-        :param _builtins.str parent_uuid: Parent UUID of the Model
-        :param _builtins.str provider: Provider of the Model
-        :param _builtins.bool upload_complete: Indicates if the Model upload is complete
-        :param _builtins.str url: URL of the Model
-        :param Sequence[_builtins.str] usecases: List of Usecases for the Model
-        :param Sequence['GetGradientaiAgentModelVersionArgs'] versions: URL of the Model
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Knowledge Base
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the Knowledge Base was updated
+        :param pulumi.Input[Sequence[pulumi.Input['GetGradientaiAgentModelAgreementArgs']]] agreements: Agreement information for the model
+        :param pulumi.Input[_builtins.str] inference_name: Inference name of the model
+        :param pulumi.Input[_builtins.str] inference_version: Infernce version of the model
+        :param pulumi.Input[_builtins.bool] is_foundational: Indicates if the Model Base is foundational
+        :param pulumi.Input[_builtins.str] name: Name of the Knowledge Base
+        :param pulumi.Input[_builtins.str] parent_uuid: Parent UUID of the Model
+        :param pulumi.Input[_builtins.str] provider: Provider of the Model
+        :param pulumi.Input[_builtins.bool] upload_complete: Indicates if the Model upload is complete
+        :param pulumi.Input[_builtins.str] url: URL of the Model
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] usecases: List of Usecases for the Model
+        :param pulumi.Input[Sequence[pulumi.Input['GetGradientaiAgentModelVersionArgs']]] versions: URL of the Model
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -38475,175 +38475,175 @@ class GetGradientaiAgentModelArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Knowledge Base
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def agreements(self) -> Optional[Sequence['GetGradientaiAgentModelAgreementArgs']]:
+    def agreements(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentModelAgreementArgs']]]]:
         """
         Agreement information for the model
         """
         return pulumi.get(self, "agreements")
 
     @agreements.setter
-    def agreements(self, value: Optional[Sequence['GetGradientaiAgentModelAgreementArgs']]):
+    def agreements(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentModelAgreementArgs']]]]):
         pulumi.set(self, "agreements", value)
 
     @_builtins.property
     @pulumi.getter(name="inferenceName")
-    def inference_name(self) -> Optional[_builtins.str]:
+    def inference_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Inference name of the model
         """
         return pulumi.get(self, "inference_name")
 
     @inference_name.setter
-    def inference_name(self, value: Optional[_builtins.str]):
+    def inference_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "inference_name", value)
 
     @_builtins.property
     @pulumi.getter(name="inferenceVersion")
-    def inference_version(self) -> Optional[_builtins.str]:
+    def inference_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Infernce version of the model
         """
         return pulumi.get(self, "inference_version")
 
     @inference_version.setter
-    def inference_version(self, value: Optional[_builtins.str]):
+    def inference_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "inference_version", value)
 
     @_builtins.property
     @pulumi.getter(name="isFoundational")
-    def is_foundational(self) -> Optional[_builtins.bool]:
+    def is_foundational(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Model Base is foundational
         """
         return pulumi.get(self, "is_foundational")
 
     @is_foundational.setter
-    def is_foundational(self, value: Optional[_builtins.bool]):
+    def is_foundational(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_foundational", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Knowledge Base
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="parentUuid")
-    def parent_uuid(self) -> Optional[_builtins.str]:
+    def parent_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Parent UUID of the Model
         """
         return pulumi.get(self, "parent_uuid")
 
     @parent_uuid.setter
-    def parent_uuid(self, value: Optional[_builtins.str]):
+    def parent_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def provider(self) -> Optional[_builtins.str]:
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Provider of the Model
         """
         return pulumi.get(self, "provider")
 
     @provider.setter
-    def provider(self, value: Optional[_builtins.str]):
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provider", value)
 
     @_builtins.property
     @pulumi.getter(name="uploadComplete")
-    def upload_complete(self) -> Optional[_builtins.bool]:
+    def upload_complete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Model upload is complete
         """
         return pulumi.get(self, "upload_complete")
 
     @upload_complete.setter
-    def upload_complete(self, value: Optional[_builtins.bool]):
+    def upload_complete(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "upload_complete", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         URL of the Model
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def usecases(self) -> Optional[Sequence[_builtins.str]]:
+    def usecases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of Usecases for the Model
         """
         return pulumi.get(self, "usecases")
 
     @usecases.setter
-    def usecases(self, value: Optional[Sequence[_builtins.str]]):
+    def usecases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "usecases", value)
 
     @_builtins.property
     @pulumi.getter
-    def versions(self) -> Optional[Sequence['GetGradientaiAgentModelVersionArgs']]:
+    def versions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentModelVersionArgs']]]]:
         """
         URL of the Model
         """
         return pulumi.get(self, "versions")
 
     @versions.setter
-    def versions(self, value: Optional[Sequence['GetGradientaiAgentModelVersionArgs']]):
+    def versions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentModelVersionArgs']]]]):
         pulumi.set(self, "versions", value)
 
 
 class GetGradientaiAgentModelAgreementArgsDict(TypedDict):
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the agreement
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the agreement
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     URL of the agreement
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID of the agreement
     """
@@ -38651,15 +38651,15 @@ class GetGradientaiAgentModelAgreementArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentModelAgreementArgs:
     def __init__(__self__, *,
-                 description: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 url: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str description: Description of the agreement
-        :param _builtins.str name: Name of the agreement
-        :param _builtins.str url: URL of the agreement
-        :param _builtins.str uuid: UUID of the agreement
+        :param pulumi.Input[_builtins.str] description: Description of the agreement
+        :param pulumi.Input[_builtins.str] name: Name of the agreement
+        :param pulumi.Input[_builtins.str] url: URL of the agreement
+        :param pulumi.Input[_builtins.str] uuid: UUID of the agreement
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -38672,63 +38672,63 @@ class GetGradientaiAgentModelAgreementArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the agreement
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the agreement
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         URL of the agreement
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the agreement
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetGradientaiAgentModelVersionArgsDict(TypedDict):
-    major: NotRequired[_builtins.int]
+    major: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Major version of the model
     """
-    minor: NotRequired[_builtins.int]
+    minor: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Minor version of the model
     """
-    patch: NotRequired[_builtins.int]
+    patch: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Patch version of the model
     """
@@ -38736,13 +38736,13 @@ class GetGradientaiAgentModelVersionArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentModelVersionArgs:
     def __init__(__self__, *,
-                 major: Optional[_builtins.int] = None,
-                 minor: Optional[_builtins.int] = None,
-                 patch: Optional[_builtins.int] = None):
+                 major: pulumi.Input[Optional[_builtins.int]] = None,
+                 minor: pulumi.Input[Optional[_builtins.int]] = None,
+                 patch: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int major: Major version of the model
-        :param _builtins.int minor: Minor version of the model
-        :param _builtins.int patch: Patch version of the model
+        :param pulumi.Input[_builtins.int] major: Major version of the model
+        :param pulumi.Input[_builtins.int] minor: Minor version of the model
+        :param pulumi.Input[_builtins.int] patch: Patch version of the model
         """
         if major is not None:
             pulumi.set(__self__, "major", major)
@@ -38753,43 +38753,43 @@ class GetGradientaiAgentModelVersionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def major(self) -> Optional[_builtins.int]:
+    def major(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Major version of the model
         """
         return pulumi.get(self, "major")
 
     @major.setter
-    def major(self, value: Optional[_builtins.int]):
+    def major(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "major", value)
 
     @_builtins.property
     @pulumi.getter
-    def minor(self) -> Optional[_builtins.int]:
+    def minor(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Minor version of the model
         """
         return pulumi.get(self, "minor")
 
     @minor.setter
-    def minor(self, value: Optional[_builtins.int]):
+    def minor(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "minor", value)
 
     @_builtins.property
     @pulumi.getter
-    def patch(self) -> Optional[_builtins.int]:
+    def patch(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Patch version of the model
         """
         return pulumi.get(self, "patch")
 
     @patch.setter
-    def patch(self, value: Optional[_builtins.int]):
+    def patch(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "patch", value)
 
 
 class GetGradientaiAgentOpenAiApiKeyArgsDict(TypedDict):
-    api_key: NotRequired[_builtins.str]
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     OpenAI API Key
     """
@@ -38797,72 +38797,72 @@ class GetGradientaiAgentOpenAiApiKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentOpenAiApiKeyArgs:
     def __init__(__self__, *,
-                 api_key: Optional[_builtins.str] = None):
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str api_key: OpenAI API Key
+        :param pulumi.Input[_builtins.str] api_key: OpenAI API Key
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional[_builtins.str]:
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         OpenAI API Key
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional[_builtins.str]):
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
 
 
 class GetGradientaiAgentTemplateArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Knowledge Base
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Updated At timestamp for the Agent Template
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the Agent Template
     """
-    instruction: NotRequired[_builtins.str]
+    instruction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Instruction for the Agent
     """
-    k: NotRequired[_builtins.int]
+    k: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     K value for the Agent Template
     """
-    knowledge_bases: NotRequired[Sequence['GetGradientaiAgentTemplateKnowledgeBaseArgsDict']]
+    knowledge_bases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateKnowledgeBaseArgsDict']]]]]
     """
     List of Knowledge Bases
     """
-    max_tokens: NotRequired[_builtins.int]
+    max_tokens: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Maximum tokens allowed
     """
-    models: NotRequired[Sequence['GetGradientaiAgentTemplateModelArgsDict']]
+    models: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelArgsDict']]]]]
     """
     Model of the Agent Template
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Agent Template
     """
-    temperature: NotRequired[_builtins.float]
+    temperature: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
     Agent temperature setting
     """
-    top_p: NotRequired[_builtins.float]
+    top_p: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
     Top P sampling parameter
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     uuid of the Agent Template
     """
@@ -38870,31 +38870,31 @@ class GetGradientaiAgentTemplateArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentTemplateArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 description: Optional[_builtins.str] = None,
-                 instruction: Optional[_builtins.str] = None,
-                 k: Optional[_builtins.int] = None,
-                 knowledge_bases: Optional[Sequence['GetGradientaiAgentTemplateKnowledgeBaseArgs']] = None,
-                 max_tokens: Optional[_builtins.int] = None,
-                 models: Optional[Sequence['GetGradientaiAgentTemplateModelArgs']] = None,
-                 name: Optional[_builtins.str] = None,
-                 temperature: Optional[_builtins.float] = None,
-                 top_p: Optional[_builtins.float] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 instruction: pulumi.Input[Optional[_builtins.str]] = None,
+                 k: pulumi.Input[Optional[_builtins.int]] = None,
+                 knowledge_bases: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateKnowledgeBaseArgs']]]] = None,
+                 max_tokens: pulumi.Input[Optional[_builtins.int]] = None,
+                 models: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 temperature: pulumi.Input[Optional[_builtins.float]] = None,
+                 top_p: pulumi.Input[Optional[_builtins.float]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the Knowledge Base
-        :param _builtins.str updated_at: Updated At timestamp for the Agent Template
-        :param _builtins.str description: Description of the Agent Template
-        :param _builtins.str instruction: Instruction for the Agent
-        :param _builtins.int k: K value for the Agent Template
-        :param Sequence['GetGradientaiAgentTemplateKnowledgeBaseArgs'] knowledge_bases: List of Knowledge Bases
-        :param _builtins.int max_tokens: Maximum tokens allowed
-        :param Sequence['GetGradientaiAgentTemplateModelArgs'] models: Model of the Agent Template
-        :param _builtins.str name: Name of the Agent Template
-        :param _builtins.float temperature: Agent temperature setting
-        :param _builtins.float top_p: Top P sampling parameter
-        :param _builtins.str uuid: uuid of the Agent Template
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Knowledge Base
+        :param pulumi.Input[_builtins.str] updated_at: Updated At timestamp for the Agent Template
+        :param pulumi.Input[_builtins.str] description: Description of the Agent Template
+        :param pulumi.Input[_builtins.str] instruction: Instruction for the Agent
+        :param pulumi.Input[_builtins.int] k: K value for the Agent Template
+        :param pulumi.Input[Sequence[pulumi.Input['GetGradientaiAgentTemplateKnowledgeBaseArgs']]] knowledge_bases: List of Knowledge Bases
+        :param pulumi.Input[_builtins.int] max_tokens: Maximum tokens allowed
+        :param pulumi.Input[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelArgs']]] models: Model of the Agent Template
+        :param pulumi.Input[_builtins.str] name: Name of the Agent Template
+        :param pulumi.Input[_builtins.float] temperature: Agent temperature setting
+        :param pulumi.Input[_builtins.float] top_p: Top P sampling parameter
+        :param pulumi.Input[_builtins.str] uuid: uuid of the Agent Template
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -38921,199 +38921,199 @@ class GetGradientaiAgentTemplateArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Knowledge Base
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Updated At timestamp for the Agent Template
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the Agent Template
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def instruction(self) -> Optional[_builtins.str]:
+    def instruction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Instruction for the Agent
         """
         return pulumi.get(self, "instruction")
 
     @instruction.setter
-    def instruction(self, value: Optional[_builtins.str]):
+    def instruction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "instruction", value)
 
     @_builtins.property
     @pulumi.getter
-    def k(self) -> Optional[_builtins.int]:
+    def k(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         K value for the Agent Template
         """
         return pulumi.get(self, "k")
 
     @k.setter
-    def k(self, value: Optional[_builtins.int]):
+    def k(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "k", value)
 
     @_builtins.property
     @pulumi.getter(name="knowledgeBases")
-    def knowledge_bases(self) -> Optional[Sequence['GetGradientaiAgentTemplateKnowledgeBaseArgs']]:
+    def knowledge_bases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateKnowledgeBaseArgs']]]]:
         """
         List of Knowledge Bases
         """
         return pulumi.get(self, "knowledge_bases")
 
     @knowledge_bases.setter
-    def knowledge_bases(self, value: Optional[Sequence['GetGradientaiAgentTemplateKnowledgeBaseArgs']]):
+    def knowledge_bases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateKnowledgeBaseArgs']]]]):
         pulumi.set(self, "knowledge_bases", value)
 
     @_builtins.property
     @pulumi.getter(name="maxTokens")
-    def max_tokens(self) -> Optional[_builtins.int]:
+    def max_tokens(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum tokens allowed
         """
         return pulumi.get(self, "max_tokens")
 
     @max_tokens.setter
-    def max_tokens(self, value: Optional[_builtins.int]):
+    def max_tokens(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_tokens", value)
 
     @_builtins.property
     @pulumi.getter
-    def models(self) -> Optional[Sequence['GetGradientaiAgentTemplateModelArgs']]:
+    def models(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelArgs']]]]:
         """
         Model of the Agent Template
         """
         return pulumi.get(self, "models")
 
     @models.setter
-    def models(self, value: Optional[Sequence['GetGradientaiAgentTemplateModelArgs']]):
+    def models(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelArgs']]]]):
         pulumi.set(self, "models", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Agent Template
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def temperature(self) -> Optional[_builtins.float]:
+    def temperature(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Agent temperature setting
         """
         return pulumi.get(self, "temperature")
 
     @temperature.setter
-    def temperature(self, value: Optional[_builtins.float]):
+    def temperature(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "temperature", value)
 
     @_builtins.property
     @pulumi.getter(name="topP")
-    def top_p(self) -> Optional[_builtins.float]:
+    def top_p(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Top P sampling parameter
         """
         return pulumi.get(self, "top_p")
 
     @top_p.setter
-    def top_p(self, value: Optional[_builtins.float]):
+    def top_p(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "top_p", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         uuid of the Agent Template
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetGradientaiAgentTemplateKnowledgeBaseArgsDict(TypedDict):
-    added_to_agent_at: _builtins.str
+    added_to_agent_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was added to the Agent
     """
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Knowledge Base
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was updated
     """
-    uuid: _builtins.str
+    uuid: pulumi.Input[_builtins.str]
     """
     UUID of the Knowledge Base
     """
-    database_id: NotRequired[_builtins.str]
+    database_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Database ID of the Knowledge Base
     """
-    embedding_model_uuid: NotRequired[_builtins.str]
+    embedding_model_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Embedding model UUID for the Knowledge Base
     """
-    is_public: NotRequired[_builtins.bool]
+    is_public: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Knowledge Base is public
     """
-    last_indexing_job: NotRequired['GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgsDict']
+    last_indexing_job: NotRequired[pulumi.Input[Optional['GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgsDict']]]
     """
     Last indexing job for the Knowledge Base
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Knowledge Base
     """
-    project_id: NotRequired[_builtins.str]
+    project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Project ID of the Knowledge Base
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Region of the Knowledge Base
     """
-    tags: NotRequired[Sequence[_builtins.str]]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of tags
     """
-    user_id: NotRequired[_builtins.str]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     User ID of the Knowledge Base
     """
@@ -39121,33 +39121,33 @@ class GetGradientaiAgentTemplateKnowledgeBaseArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentTemplateKnowledgeBaseArgs:
     def __init__(__self__, *,
-                 added_to_agent_at: _builtins.str,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 uuid: _builtins.str,
-                 database_id: Optional[_builtins.str] = None,
-                 embedding_model_uuid: Optional[_builtins.str] = None,
-                 is_public: Optional[_builtins.bool] = None,
-                 last_indexing_job: Optional['GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgs'] = None,
-                 name: Optional[_builtins.str] = None,
-                 project_id: Optional[_builtins.str] = None,
-                 region: Optional[_builtins.str] = None,
-                 tags: Optional[Sequence[_builtins.str]] = None,
-                 user_id: Optional[_builtins.str] = None):
+                 added_to_agent_at: pulumi.Input[_builtins.str],
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 uuid: pulumi.Input[_builtins.str],
+                 database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 embedding_model_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_public: pulumi.Input[Optional[_builtins.bool]] = None,
+                 last_indexing_job: pulumi.Input[Optional['GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgs']] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str added_to_agent_at: Timestamp when the Knowledge Base was added to the Agent
-        :param _builtins.str created_at: Created At timestamp for the Knowledge Base
-        :param _builtins.str updated_at: Timestamp when the Knowledge Base was updated
-        :param _builtins.str uuid: UUID of the Knowledge Base
-        :param _builtins.str database_id: Database ID of the Knowledge Base
-        :param _builtins.str embedding_model_uuid: Embedding model UUID for the Knowledge Base
-        :param _builtins.bool is_public: Indicates if the Knowledge Base is public
-        :param 'GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgs' last_indexing_job: Last indexing job for the Knowledge Base
-        :param _builtins.str name: Name of the Knowledge Base
-        :param _builtins.str project_id: Project ID of the Knowledge Base
-        :param _builtins.str region: Region of the Knowledge Base
-        :param Sequence[_builtins.str] tags: List of tags
-        :param _builtins.str user_id: User ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] added_to_agent_at: Timestamp when the Knowledge Base was added to the Agent
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Knowledge Base
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the Knowledge Base was updated
+        :param pulumi.Input[_builtins.str] uuid: UUID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] database_id: Database ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] embedding_model_uuid: Embedding model UUID for the Knowledge Base
+        :param pulumi.Input[_builtins.bool] is_public: Indicates if the Knowledge Base is public
+        :param pulumi.Input['GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgs'] last_indexing_job: Last indexing job for the Knowledge Base
+        :param pulumi.Input[_builtins.str] name: Name of the Knowledge Base
+        :param pulumi.Input[_builtins.str] project_id: Project ID of the Knowledge Base
+        :param pulumi.Input[_builtins.str] region: Region of the Knowledge Base
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags
+        :param pulumi.Input[_builtins.str] user_id: User ID of the Knowledge Base
         """
         pulumi.set(__self__, "added_to_agent_at", added_to_agent_at)
         pulumi.set(__self__, "created_at", created_at)
@@ -39174,203 +39174,203 @@ class GetGradientaiAgentTemplateKnowledgeBaseArgs:
 
     @_builtins.property
     @pulumi.getter(name="addedToAgentAt")
-    def added_to_agent_at(self) -> _builtins.str:
+    def added_to_agent_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was added to the Agent
         """
         return pulumi.get(self, "added_to_agent_at")
 
     @added_to_agent_at.setter
-    def added_to_agent_at(self, value: _builtins.str):
+    def added_to_agent_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "added_to_agent_at", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Knowledge Base
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> _builtins.str:
+    def uuid(self) -> pulumi.Input[_builtins.str]:
         """
         UUID of the Knowledge Base
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: _builtins.str):
+    def uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseId")
-    def database_id(self) -> Optional[_builtins.str]:
+    def database_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Database ID of the Knowledge Base
         """
         return pulumi.get(self, "database_id")
 
     @database_id.setter
-    def database_id(self, value: Optional[_builtins.str]):
+    def database_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_id", value)
 
     @_builtins.property
     @pulumi.getter(name="embeddingModelUuid")
-    def embedding_model_uuid(self) -> Optional[_builtins.str]:
+    def embedding_model_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Embedding model UUID for the Knowledge Base
         """
         return pulumi.get(self, "embedding_model_uuid")
 
     @embedding_model_uuid.setter
-    def embedding_model_uuid(self, value: Optional[_builtins.str]):
+    def embedding_model_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "embedding_model_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="isPublic")
-    def is_public(self) -> Optional[_builtins.bool]:
+    def is_public(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Knowledge Base is public
         """
         return pulumi.get(self, "is_public")
 
     @is_public.setter
-    def is_public(self, value: Optional[_builtins.bool]):
+    def is_public(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_public", value)
 
     @_builtins.property
     @pulumi.getter(name="lastIndexingJob")
-    def last_indexing_job(self) -> Optional['GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgs']:
+    def last_indexing_job(self) -> pulumi.Input[Optional['GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgs']]:
         """
         Last indexing job for the Knowledge Base
         """
         return pulumi.get(self, "last_indexing_job")
 
     @last_indexing_job.setter
-    def last_indexing_job(self, value: Optional['GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgs']):
+    def last_indexing_job(self, value: pulumi.Input[Optional['GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgs']]):
         pulumi.set(self, "last_indexing_job", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Knowledge Base
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[_builtins.str]:
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Project ID of the Knowledge Base
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: Optional[_builtins.str]):
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Region of the Knowledge Base
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence[_builtins.str]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of tags
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence[_builtins.str]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[_builtins.str]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         User ID of the Knowledge Base
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[_builtins.str]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 
 class GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the last indexing job
     """
-    finished_at: _builtins.str
+    finished_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job finished
     """
-    knowledge_base_uuid: _builtins.str
+    knowledge_base_uuid: pulumi.Input[_builtins.str]
     """
     UUID  of the Knowledge Base for the last indexing job
     """
-    started_at: _builtins.str
+    started_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job started
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job updated
     """
-    completed_datasources: NotRequired[_builtins.int]
+    completed_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of completed datasources in the last indexing job
     """
-    data_source_uuids: NotRequired[Sequence[_builtins.str]]
+    data_source_uuids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Datasource UUIDs for the last indexing job
     """
-    phase: NotRequired[_builtins.str]
+    phase: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Phase of the last indexing job
     """
-    tokens: NotRequired[_builtins.int]
+    tokens: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of tokens processed in the last indexing job
     """
-    total_datasources: NotRequired[_builtins.int]
+    total_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Total number of datasources in the last indexing job
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID  of the last indexing job
     """
@@ -39378,29 +39378,29 @@ class GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 finished_at: _builtins.str,
-                 knowledge_base_uuid: _builtins.str,
-                 started_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 completed_datasources: Optional[_builtins.int] = None,
-                 data_source_uuids: Optional[Sequence[_builtins.str]] = None,
-                 phase: Optional[_builtins.str] = None,
-                 tokens: Optional[_builtins.int] = None,
-                 total_datasources: Optional[_builtins.int] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 finished_at: pulumi.Input[_builtins.str],
+                 knowledge_base_uuid: pulumi.Input[_builtins.str],
+                 started_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 completed_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 data_source_uuids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 phase: pulumi.Input[Optional[_builtins.str]] = None,
+                 tokens: pulumi.Input[Optional[_builtins.int]] = None,
+                 total_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the last indexing job
-        :param _builtins.str finished_at: Timestamp when the last indexing job finished
-        :param _builtins.str knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
-        :param _builtins.str started_at: Timestamp when the last indexing job started
-        :param _builtins.str updated_at: Timestamp when the last indexing job updated
-        :param _builtins.int completed_datasources: Number of completed datasources in the last indexing job
-        :param Sequence[_builtins.str] data_source_uuids: Datasource UUIDs for the last indexing job
-        :param _builtins.str phase: Phase of the last indexing job
-        :param _builtins.int tokens: Number of tokens processed in the last indexing job
-        :param _builtins.int total_datasources: Total number of datasources in the last indexing job
-        :param _builtins.str uuid: UUID  of the last indexing job
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the last indexing job
+        :param pulumi.Input[_builtins.str] finished_at: Timestamp when the last indexing job finished
+        :param pulumi.Input[_builtins.str] knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
+        :param pulumi.Input[_builtins.str] started_at: Timestamp when the last indexing job started
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the last indexing job updated
+        :param pulumi.Input[_builtins.int] completed_datasources: Number of completed datasources in the last indexing job
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] data_source_uuids: Datasource UUIDs for the last indexing job
+        :param pulumi.Input[_builtins.str] phase: Phase of the last indexing job
+        :param pulumi.Input[_builtins.int] tokens: Number of tokens processed in the last indexing job
+        :param pulumi.Input[_builtins.int] total_datasources: Total number of datasources in the last indexing job
+        :param pulumi.Input[_builtins.str] uuid: UUID  of the last indexing job
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "finished_at", finished_at)
@@ -39422,187 +39422,187 @@ class GetGradientaiAgentTemplateKnowledgeBaseLastIndexingJobArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the last indexing job
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="finishedAt")
-    def finished_at(self) -> _builtins.str:
+    def finished_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job finished
         """
         return pulumi.get(self, "finished_at")
 
     @finished_at.setter
-    def finished_at(self, value: _builtins.str):
+    def finished_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "finished_at", value)
 
     @_builtins.property
     @pulumi.getter(name="knowledgeBaseUuid")
-    def knowledge_base_uuid(self) -> _builtins.str:
+    def knowledge_base_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         UUID  of the Knowledge Base for the last indexing job
         """
         return pulumi.get(self, "knowledge_base_uuid")
 
     @knowledge_base_uuid.setter
-    def knowledge_base_uuid(self, value: _builtins.str):
+    def knowledge_base_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "knowledge_base_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="startedAt")
-    def started_at(self) -> _builtins.str:
+    def started_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job started
         """
         return pulumi.get(self, "started_at")
 
     @started_at.setter
-    def started_at(self, value: _builtins.str):
+    def started_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "started_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="completedDatasources")
-    def completed_datasources(self) -> Optional[_builtins.int]:
+    def completed_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of completed datasources in the last indexing job
         """
         return pulumi.get(self, "completed_datasources")
 
     @completed_datasources.setter
-    def completed_datasources(self, value: Optional[_builtins.int]):
+    def completed_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "completed_datasources", value)
 
     @_builtins.property
     @pulumi.getter(name="dataSourceUuids")
-    def data_source_uuids(self) -> Optional[Sequence[_builtins.str]]:
+    def data_source_uuids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Datasource UUIDs for the last indexing job
         """
         return pulumi.get(self, "data_source_uuids")
 
     @data_source_uuids.setter
-    def data_source_uuids(self, value: Optional[Sequence[_builtins.str]]):
+    def data_source_uuids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "data_source_uuids", value)
 
     @_builtins.property
     @pulumi.getter
-    def phase(self) -> Optional[_builtins.str]:
+    def phase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Phase of the last indexing job
         """
         return pulumi.get(self, "phase")
 
     @phase.setter
-    def phase(self, value: Optional[_builtins.str]):
+    def phase(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "phase", value)
 
     @_builtins.property
     @pulumi.getter
-    def tokens(self) -> Optional[_builtins.int]:
+    def tokens(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of tokens processed in the last indexing job
         """
         return pulumi.get(self, "tokens")
 
     @tokens.setter
-    def tokens(self, value: Optional[_builtins.int]):
+    def tokens(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "tokens", value)
 
     @_builtins.property
     @pulumi.getter(name="totalDatasources")
-    def total_datasources(self) -> Optional[_builtins.int]:
+    def total_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Total number of datasources in the last indexing job
         """
         return pulumi.get(self, "total_datasources")
 
     @total_datasources.setter
-    def total_datasources(self, value: Optional[_builtins.int]):
+    def total_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "total_datasources", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID  of the last indexing job
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetGradientaiAgentTemplateModelArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the Knowledge Base
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the Knowledge Base was updated
     """
-    agreements: NotRequired[Sequence['GetGradientaiAgentTemplateModelAgreementArgsDict']]
+    agreements: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelAgreementArgsDict']]]]]
     """
     Agreement information for the model
     """
-    inference_name: NotRequired[_builtins.str]
+    inference_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Inference name of the model
     """
-    inference_version: NotRequired[_builtins.str]
+    inference_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Infernce version of the model
     """
-    is_foundational: NotRequired[_builtins.bool]
+    is_foundational: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Model Base is foundational
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Knowledge Base
     """
-    parent_uuid: NotRequired[_builtins.str]
+    parent_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Parent UUID of the Model
     """
-    provider: NotRequired[_builtins.str]
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Provider of the Model
     """
-    upload_complete: NotRequired[_builtins.bool]
+    upload_complete: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the Model upload is complete
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     URL of the Model
     """
-    usecases: NotRequired[Sequence[_builtins.str]]
+    usecases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of Usecases for the Model
     """
-    versions: NotRequired[Sequence['GetGradientaiAgentTemplateModelVersionArgsDict']]
+    versions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelVersionArgsDict']]]]]
     """
     URL of the Model
     """
@@ -39610,33 +39610,33 @@ class GetGradientaiAgentTemplateModelArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentTemplateModelArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 agreements: Optional[Sequence['GetGradientaiAgentTemplateModelAgreementArgs']] = None,
-                 inference_name: Optional[_builtins.str] = None,
-                 inference_version: Optional[_builtins.str] = None,
-                 is_foundational: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None,
-                 parent_uuid: Optional[_builtins.str] = None,
-                 provider: Optional[_builtins.str] = None,
-                 upload_complete: Optional[_builtins.bool] = None,
-                 url: Optional[_builtins.str] = None,
-                 usecases: Optional[Sequence[_builtins.str]] = None,
-                 versions: Optional[Sequence['GetGradientaiAgentTemplateModelVersionArgs']] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 agreements: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelAgreementArgs']]]] = None,
+                 inference_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 inference_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_foundational: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 parent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 upload_complete: pulumi.Input[Optional[_builtins.bool]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 usecases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 versions: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelVersionArgs']]]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the Knowledge Base
-        :param _builtins.str updated_at: Timestamp when the Knowledge Base was updated
-        :param Sequence['GetGradientaiAgentTemplateModelAgreementArgs'] agreements: Agreement information for the model
-        :param _builtins.str inference_name: Inference name of the model
-        :param _builtins.str inference_version: Infernce version of the model
-        :param _builtins.bool is_foundational: Indicates if the Model Base is foundational
-        :param _builtins.str name: Name of the Knowledge Base
-        :param _builtins.str parent_uuid: Parent UUID of the Model
-        :param _builtins.str provider: Provider of the Model
-        :param _builtins.bool upload_complete: Indicates if the Model upload is complete
-        :param _builtins.str url: URL of the Model
-        :param Sequence[_builtins.str] usecases: List of Usecases for the Model
-        :param Sequence['GetGradientaiAgentTemplateModelVersionArgs'] versions: URL of the Model
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the Knowledge Base
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the Knowledge Base was updated
+        :param pulumi.Input[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelAgreementArgs']]] agreements: Agreement information for the model
+        :param pulumi.Input[_builtins.str] inference_name: Inference name of the model
+        :param pulumi.Input[_builtins.str] inference_version: Infernce version of the model
+        :param pulumi.Input[_builtins.bool] is_foundational: Indicates if the Model Base is foundational
+        :param pulumi.Input[_builtins.str] name: Name of the Knowledge Base
+        :param pulumi.Input[_builtins.str] parent_uuid: Parent UUID of the Model
+        :param pulumi.Input[_builtins.str] provider: Provider of the Model
+        :param pulumi.Input[_builtins.bool] upload_complete: Indicates if the Model upload is complete
+        :param pulumi.Input[_builtins.str] url: URL of the Model
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] usecases: List of Usecases for the Model
+        :param pulumi.Input[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelVersionArgs']]] versions: URL of the Model
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "updated_at", updated_at)
@@ -39665,175 +39665,175 @@ class GetGradientaiAgentTemplateModelArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the Knowledge Base
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the Knowledge Base was updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def agreements(self) -> Optional[Sequence['GetGradientaiAgentTemplateModelAgreementArgs']]:
+    def agreements(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelAgreementArgs']]]]:
         """
         Agreement information for the model
         """
         return pulumi.get(self, "agreements")
 
     @agreements.setter
-    def agreements(self, value: Optional[Sequence['GetGradientaiAgentTemplateModelAgreementArgs']]):
+    def agreements(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelAgreementArgs']]]]):
         pulumi.set(self, "agreements", value)
 
     @_builtins.property
     @pulumi.getter(name="inferenceName")
-    def inference_name(self) -> Optional[_builtins.str]:
+    def inference_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Inference name of the model
         """
         return pulumi.get(self, "inference_name")
 
     @inference_name.setter
-    def inference_name(self, value: Optional[_builtins.str]):
+    def inference_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "inference_name", value)
 
     @_builtins.property
     @pulumi.getter(name="inferenceVersion")
-    def inference_version(self) -> Optional[_builtins.str]:
+    def inference_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Infernce version of the model
         """
         return pulumi.get(self, "inference_version")
 
     @inference_version.setter
-    def inference_version(self, value: Optional[_builtins.str]):
+    def inference_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "inference_version", value)
 
     @_builtins.property
     @pulumi.getter(name="isFoundational")
-    def is_foundational(self) -> Optional[_builtins.bool]:
+    def is_foundational(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Model Base is foundational
         """
         return pulumi.get(self, "is_foundational")
 
     @is_foundational.setter
-    def is_foundational(self, value: Optional[_builtins.bool]):
+    def is_foundational(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_foundational", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Knowledge Base
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="parentUuid")
-    def parent_uuid(self) -> Optional[_builtins.str]:
+    def parent_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Parent UUID of the Model
         """
         return pulumi.get(self, "parent_uuid")
 
     @parent_uuid.setter
-    def parent_uuid(self, value: Optional[_builtins.str]):
+    def parent_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def provider(self) -> Optional[_builtins.str]:
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Provider of the Model
         """
         return pulumi.get(self, "provider")
 
     @provider.setter
-    def provider(self, value: Optional[_builtins.str]):
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provider", value)
 
     @_builtins.property
     @pulumi.getter(name="uploadComplete")
-    def upload_complete(self) -> Optional[_builtins.bool]:
+    def upload_complete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the Model upload is complete
         """
         return pulumi.get(self, "upload_complete")
 
     @upload_complete.setter
-    def upload_complete(self, value: Optional[_builtins.bool]):
+    def upload_complete(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "upload_complete", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         URL of the Model
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def usecases(self) -> Optional[Sequence[_builtins.str]]:
+    def usecases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of Usecases for the Model
         """
         return pulumi.get(self, "usecases")
 
     @usecases.setter
-    def usecases(self, value: Optional[Sequence[_builtins.str]]):
+    def usecases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "usecases", value)
 
     @_builtins.property
     @pulumi.getter
-    def versions(self) -> Optional[Sequence['GetGradientaiAgentTemplateModelVersionArgs']]:
+    def versions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelVersionArgs']]]]:
         """
         URL of the Model
         """
         return pulumi.get(self, "versions")
 
     @versions.setter
-    def versions(self, value: Optional[Sequence['GetGradientaiAgentTemplateModelVersionArgs']]):
+    def versions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetGradientaiAgentTemplateModelVersionArgs']]]]):
         pulumi.set(self, "versions", value)
 
 
 class GetGradientaiAgentTemplateModelAgreementArgsDict(TypedDict):
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Description of the agreement
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the agreement
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     URL of the agreement
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID of the agreement
     """
@@ -39841,15 +39841,15 @@ class GetGradientaiAgentTemplateModelAgreementArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentTemplateModelAgreementArgs:
     def __init__(__self__, *,
-                 description: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 url: Optional[_builtins.str] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str description: Description of the agreement
-        :param _builtins.str name: Name of the agreement
-        :param _builtins.str url: URL of the agreement
-        :param _builtins.str uuid: UUID of the agreement
+        :param pulumi.Input[_builtins.str] description: Description of the agreement
+        :param pulumi.Input[_builtins.str] name: Name of the agreement
+        :param pulumi.Input[_builtins.str] url: URL of the agreement
+        :param pulumi.Input[_builtins.str] uuid: UUID of the agreement
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -39862,63 +39862,63 @@ class GetGradientaiAgentTemplateModelAgreementArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of the agreement
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the agreement
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         URL of the agreement
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the agreement
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetGradientaiAgentTemplateModelVersionArgsDict(TypedDict):
-    major: NotRequired[_builtins.int]
+    major: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Major version of the model
     """
-    minor: NotRequired[_builtins.int]
+    minor: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Minor version of the model
     """
-    patch: NotRequired[_builtins.int]
+    patch: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Patch version of the model
     """
@@ -39926,13 +39926,13 @@ class GetGradientaiAgentTemplateModelVersionArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiAgentTemplateModelVersionArgs:
     def __init__(__self__, *,
-                 major: Optional[_builtins.int] = None,
-                 minor: Optional[_builtins.int] = None,
-                 patch: Optional[_builtins.int] = None):
+                 major: pulumi.Input[Optional[_builtins.int]] = None,
+                 minor: pulumi.Input[Optional[_builtins.int]] = None,
+                 patch: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int major: Major version of the model
-        :param _builtins.int minor: Minor version of the model
-        :param _builtins.int patch: Patch version of the model
+        :param pulumi.Input[_builtins.int] major: Major version of the model
+        :param pulumi.Input[_builtins.int] minor: Minor version of the model
+        :param pulumi.Input[_builtins.int] patch: Patch version of the model
         """
         if major is not None:
             pulumi.set(__self__, "major", major)
@@ -39943,54 +39943,54 @@ class GetGradientaiAgentTemplateModelVersionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def major(self) -> Optional[_builtins.int]:
+    def major(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Major version of the model
         """
         return pulumi.get(self, "major")
 
     @major.setter
-    def major(self, value: Optional[_builtins.int]):
+    def major(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "major", value)
 
     @_builtins.property
     @pulumi.getter
-    def minor(self) -> Optional[_builtins.int]:
+    def minor(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Minor version of the model
         """
         return pulumi.get(self, "minor")
 
     @minor.setter
-    def minor(self, value: Optional[_builtins.int]):
+    def minor(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "minor", value)
 
     @_builtins.property
     @pulumi.getter
-    def patch(self) -> Optional[_builtins.int]:
+    def patch(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Patch version of the model
         """
         return pulumi.get(self, "patch")
 
     @patch.setter
-    def patch(self, value: Optional[_builtins.int]):
+    def patch(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "patch", value)
 
 
 class GetGradientaiAgentVersionsFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiAgentVersionsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -40000,86 +40000,86 @@ class GetGradientaiAgentVersionsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetGradientaiAgentVersionsSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiAgentVersionsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetGradientaiAgentsFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiAgentsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -40089,115 +40089,115 @@ class GetGradientaiAgentsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetGradientaiAgentsSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiAgentsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetGradientaiKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Created At timestamp for the last indexing job
     """
-    finished_at: _builtins.str
+    finished_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job finished
     """
-    knowledge_base_uuid: _builtins.str
+    knowledge_base_uuid: pulumi.Input[_builtins.str]
     """
     UUID  of the Knowledge Base for the last indexing job
     """
-    started_at: _builtins.str
+    started_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job started
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the last indexing job updated
     """
-    completed_datasources: NotRequired[_builtins.int]
+    completed_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of completed datasources in the last indexing job
     """
-    data_source_uuids: NotRequired[Sequence[_builtins.str]]
+    data_source_uuids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Datasource UUIDs for the last indexing job
     """
-    phase: NotRequired[_builtins.str]
+    phase: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Phase of the last indexing job
     """
-    tokens: NotRequired[_builtins.int]
+    tokens: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of tokens processed in the last indexing job
     """
-    total_datasources: NotRequired[_builtins.int]
+    total_datasources: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Total number of datasources in the last indexing job
     """
-    uuid: NotRequired[_builtins.str]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID  of the last indexing job
     """
@@ -40205,29 +40205,29 @@ class GetGradientaiKnowledgeBaseLastIndexingJobArgsDict(TypedDict):
 @pulumi.input_type
 class GetGradientaiKnowledgeBaseLastIndexingJobArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 finished_at: _builtins.str,
-                 knowledge_base_uuid: _builtins.str,
-                 started_at: _builtins.str,
-                 updated_at: _builtins.str,
-                 completed_datasources: Optional[_builtins.int] = None,
-                 data_source_uuids: Optional[Sequence[_builtins.str]] = None,
-                 phase: Optional[_builtins.str] = None,
-                 tokens: Optional[_builtins.int] = None,
-                 total_datasources: Optional[_builtins.int] = None,
-                 uuid: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 finished_at: pulumi.Input[_builtins.str],
+                 knowledge_base_uuid: pulumi.Input[_builtins.str],
+                 started_at: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 completed_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 data_source_uuids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 phase: pulumi.Input[Optional[_builtins.str]] = None,
+                 tokens: pulumi.Input[Optional[_builtins.int]] = None,
+                 total_datasources: pulumi.Input[Optional[_builtins.int]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Created At timestamp for the last indexing job
-        :param _builtins.str finished_at: Timestamp when the last indexing job finished
-        :param _builtins.str knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
-        :param _builtins.str started_at: Timestamp when the last indexing job started
-        :param _builtins.str updated_at: Timestamp when the last indexing job updated
-        :param _builtins.int completed_datasources: Number of completed datasources in the last indexing job
-        :param Sequence[_builtins.str] data_source_uuids: Datasource UUIDs for the last indexing job
-        :param _builtins.str phase: Phase of the last indexing job
-        :param _builtins.int tokens: Number of tokens processed in the last indexing job
-        :param _builtins.int total_datasources: Total number of datasources in the last indexing job
-        :param _builtins.str uuid: UUID  of the last indexing job
+        :param pulumi.Input[_builtins.str] created_at: Created At timestamp for the last indexing job
+        :param pulumi.Input[_builtins.str] finished_at: Timestamp when the last indexing job finished
+        :param pulumi.Input[_builtins.str] knowledge_base_uuid: UUID  of the Knowledge Base for the last indexing job
+        :param pulumi.Input[_builtins.str] started_at: Timestamp when the last indexing job started
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the last indexing job updated
+        :param pulumi.Input[_builtins.int] completed_datasources: Number of completed datasources in the last indexing job
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] data_source_uuids: Datasource UUIDs for the last indexing job
+        :param pulumi.Input[_builtins.str] phase: Phase of the last indexing job
+        :param pulumi.Input[_builtins.int] tokens: Number of tokens processed in the last indexing job
+        :param pulumi.Input[_builtins.int] total_datasources: Total number of datasources in the last indexing job
+        :param pulumi.Input[_builtins.str] uuid: UUID  of the last indexing job
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "finished_at", finished_at)
@@ -40249,150 +40249,150 @@ class GetGradientaiKnowledgeBaseLastIndexingJobArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Created At timestamp for the last indexing job
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="finishedAt")
-    def finished_at(self) -> _builtins.str:
+    def finished_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job finished
         """
         return pulumi.get(self, "finished_at")
 
     @finished_at.setter
-    def finished_at(self, value: _builtins.str):
+    def finished_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "finished_at", value)
 
     @_builtins.property
     @pulumi.getter(name="knowledgeBaseUuid")
-    def knowledge_base_uuid(self) -> _builtins.str:
+    def knowledge_base_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         UUID  of the Knowledge Base for the last indexing job
         """
         return pulumi.get(self, "knowledge_base_uuid")
 
     @knowledge_base_uuid.setter
-    def knowledge_base_uuid(self, value: _builtins.str):
+    def knowledge_base_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "knowledge_base_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="startedAt")
-    def started_at(self) -> _builtins.str:
+    def started_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job started
         """
         return pulumi.get(self, "started_at")
 
     @started_at.setter
-    def started_at(self, value: _builtins.str):
+    def started_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "started_at", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the last indexing job updated
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="completedDatasources")
-    def completed_datasources(self) -> Optional[_builtins.int]:
+    def completed_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of completed datasources in the last indexing job
         """
         return pulumi.get(self, "completed_datasources")
 
     @completed_datasources.setter
-    def completed_datasources(self, value: Optional[_builtins.int]):
+    def completed_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "completed_datasources", value)
 
     @_builtins.property
     @pulumi.getter(name="dataSourceUuids")
-    def data_source_uuids(self) -> Optional[Sequence[_builtins.str]]:
+    def data_source_uuids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Datasource UUIDs for the last indexing job
         """
         return pulumi.get(self, "data_source_uuids")
 
     @data_source_uuids.setter
-    def data_source_uuids(self, value: Optional[Sequence[_builtins.str]]):
+    def data_source_uuids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "data_source_uuids", value)
 
     @_builtins.property
     @pulumi.getter
-    def phase(self) -> Optional[_builtins.str]:
+    def phase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Phase of the last indexing job
         """
         return pulumi.get(self, "phase")
 
     @phase.setter
-    def phase(self, value: Optional[_builtins.str]):
+    def phase(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "phase", value)
 
     @_builtins.property
     @pulumi.getter
-    def tokens(self) -> Optional[_builtins.int]:
+    def tokens(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of tokens processed in the last indexing job
         """
         return pulumi.get(self, "tokens")
 
     @tokens.setter
-    def tokens(self, value: Optional[_builtins.int]):
+    def tokens(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "tokens", value)
 
     @_builtins.property
     @pulumi.getter(name="totalDatasources")
-    def total_datasources(self) -> Optional[_builtins.int]:
+    def total_datasources(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Total number of datasources in the last indexing job
         """
         return pulumi.get(self, "total_datasources")
 
     @total_datasources.setter
-    def total_datasources(self, value: Optional[_builtins.int]):
+    def total_datasources(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "total_datasources", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[_builtins.str]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID  of the last indexing job
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[_builtins.str]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
 class GetGradientaiKnowledgeBasesFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiKnowledgeBasesFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -40402,86 +40402,86 @@ class GetGradientaiKnowledgeBasesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetGradientaiKnowledgeBasesSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiKnowledgeBasesSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetGradientaiModelsFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiModelsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -40491,86 +40491,86 @@ class GetGradientaiModelsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetGradientaiModelsSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiModelsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetGradientaiOpenaiApiKeysFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiOpenaiApiKeysFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -40580,86 +40580,86 @@ class GetGradientaiOpenaiApiKeysFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetGradientaiOpenaiApiKeysSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiOpenaiApiKeysSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetGradientaiRegionsFilterArgsDict(TypedDict):
-    key: _builtins.str
-    values: Sequence[_builtins.str]
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiRegionsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
         if all is not None:
@@ -40669,92 +40669,92 @@ class GetGradientaiRegionsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetGradientaiRegionsSortArgsDict(TypedDict):
-    key: _builtins.str
-    direction: NotRequired[_builtins.str]
+    key: pulumi.Input[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetGradientaiRegionsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "key", key)
         if direction is not None:
             pulumi.set(__self__, "direction", direction)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetImagesFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the images by this key. This may be one of `distribution`, `error_message`,
     `id`, `image`, `min_disk_size`, `name`, `private`, `regions`, `size_gigabytes`, `slug`, `status`,
     `tags`, or `type`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field. Only retrieves images
     where the `key` field takes on one or more of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one or more of
     them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
     match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -40764,20 +40764,20 @@ class GetImagesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetImagesFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the images by this key. This may be one of `distribution`, `error_message`,
+        :param pulumi.Input[_builtins.str] key: Filter the images by this key. This may be one of `distribution`, `error_message`,
                `id`, `image`, `min_disk_size`, `name`, `private`, `regions`, `size_gigabytes`, `slug`, `status`,
                `tags`, or `type`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field. Only retrieves images
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field. Only retrieves images
                where the `key` field takes on one or more of the values provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one or more of
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one or more of
                them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
                match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
         """
@@ -40790,7 +40790,7 @@ class GetImagesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the images by this key. This may be one of `distribution`, `error_message`,
         `id`, `image`, `min_disk_size`, `name`, `private`, `regions`, `size_gigabytes`, `slug`, `status`,
@@ -40799,12 +40799,12 @@ class GetImagesFilterArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field. Only retrieves images
         where the `key` field takes on one or more of the values provided here.
@@ -40812,12 +40812,12 @@ class GetImagesFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one or more of
         them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
@@ -40826,12 +40826,12 @@ class GetImagesFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
         match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -40840,17 +40840,17 @@ class GetImagesFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetImagesSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the images by this key. This may be one of `distribution`, `error_message`, `id`,
     `image`, `min_disk_size`, `name`, `private`, `size_gigabytes`, `slug`, `status`, or `type`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -40858,12 +40858,12 @@ class GetImagesSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetImagesSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the images by this key. This may be one of `distribution`, `error_message`, `id`,
+        :param pulumi.Input[_builtins.str] key: Sort the images by this key. This may be one of `distribution`, `error_message`, `id`,
                `image`, `min_disk_size`, `name`, `private`, `size_gigabytes`, `slug`, `status`, or `type`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -40871,7 +40871,7 @@ class GetImagesSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the images by this key. This may be one of `distribution`, `error_message`, `id`,
         `image`, `min_disk_size`, `name`, `private`, `size_gigabytes`, `slug`, `status`, or `type`.
@@ -40879,90 +40879,90 @@ class GetImagesSortArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetKubernetesClusterAmdGpuDeviceMetricsExporterPluginArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterAmdGpuDeviceMetricsExporterPluginArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetKubernetesClusterAmdGpuDevicePluginArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterAmdGpuDevicePluginArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetKubernetesClusterAmdGpuDraDriverArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterAmdGpuDraDriverArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetKubernetesClusterClusterAutoscalerConfigurationArgsDict(TypedDict):
-    expanders: NotRequired[Sequence[_builtins.str]]
-    scale_down_unneeded_time: NotRequired[_builtins.str]
-    scale_down_utilization_threshold: NotRequired[_builtins.float]
+    expanders: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    scale_down_unneeded_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    scale_down_utilization_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
 
 @pulumi.input_type
 class GetKubernetesClusterClusterAutoscalerConfigurationArgs:
     def __init__(__self__, *,
-                 expanders: Optional[Sequence[_builtins.str]] = None,
-                 scale_down_unneeded_time: Optional[_builtins.str] = None,
-                 scale_down_utilization_threshold: Optional[_builtins.float] = None):
+                 expanders: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 scale_down_unneeded_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 scale_down_utilization_threshold: pulumi.Input[Optional[_builtins.float]] = None):
         if expanders is not None:
             pulumi.set(__self__, "expanders", expanders)
         if scale_down_unneeded_time is not None:
@@ -40972,178 +40972,178 @@ class GetKubernetesClusterClusterAutoscalerConfigurationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def expanders(self) -> Optional[Sequence[_builtins.str]]:
+    def expanders(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "expanders")
 
     @expanders.setter
-    def expanders(self, value: Optional[Sequence[_builtins.str]]):
+    def expanders(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "expanders", value)
 
     @_builtins.property
     @pulumi.getter(name="scaleDownUnneededTime")
-    def scale_down_unneeded_time(self) -> Optional[_builtins.str]:
+    def scale_down_unneeded_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "scale_down_unneeded_time")
 
     @scale_down_unneeded_time.setter
-    def scale_down_unneeded_time(self, value: Optional[_builtins.str]):
+    def scale_down_unneeded_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scale_down_unneeded_time", value)
 
     @_builtins.property
     @pulumi.getter(name="scaleDownUtilizationThreshold")
-    def scale_down_utilization_threshold(self) -> Optional[_builtins.float]:
+    def scale_down_utilization_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
         return pulumi.get(self, "scale_down_utilization_threshold")
 
     @scale_down_utilization_threshold.setter
-    def scale_down_utilization_threshold(self, value: Optional[_builtins.float]):
+    def scale_down_utilization_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "scale_down_utilization_threshold", value)
 
 
 class GetKubernetesClusterCorednsAutoscalerArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterCorednsAutoscalerArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetKubernetesClusterNfsCsiPluginArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterNfsCsiPluginArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetKubernetesClusterNvidiaGpuDevicePluginArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterNvidiaGpuDevicePluginArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetKubernetesClusterNvidiaGpuDraDriverArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterNvidiaGpuDraDriverArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetKubernetesClusterP2pOciRegistryPluginArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterP2pOciRegistryPluginArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetKubernetesClusterRdmaSharedDevicePluginArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterRdmaSharedDevicePluginArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetKubernetesClusterRoutingAgentArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterRoutingAgentArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool):
+                 enabled: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetKubernetesClusterSsoArgsDict(TypedDict):
-    client_id: _builtins.str
-    enabled: _builtins.bool
-    issuer_url: _builtins.str
-    required: _builtins.bool
+    client_id: pulumi.Input[_builtins.str]
+    enabled: pulumi.Input[_builtins.bool]
+    issuer_url: pulumi.Input[_builtins.str]
+    required: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetKubernetesClusterSsoArgs:
     def __init__(__self__, *,
-                 client_id: _builtins.str,
-                 enabled: _builtins.bool,
-                 issuer_url: _builtins.str,
-                 required: _builtins.bool):
+                 client_id: pulumi.Input[_builtins.str],
+                 enabled: pulumi.Input[_builtins.bool],
+                 issuer_url: pulumi.Input[_builtins.str],
+                 required: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "client_id", client_id)
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "issuer_url", issuer_url)
@@ -41151,58 +41151,58 @@ class GetKubernetesClusterSsoArgs:
 
     @_builtins.property
     @pulumi.getter(name="clientId")
-    def client_id(self) -> _builtins.str:
+    def client_id(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "client_id")
 
     @client_id.setter
-    def client_id(self, value: _builtins.str):
+    def client_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "client_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="issuerUrl")
-    def issuer_url(self) -> _builtins.str:
+    def issuer_url(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "issuer_url")
 
     @issuer_url.setter
-    def issuer_url(self, value: _builtins.str):
+    def issuer_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "issuer_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def required(self) -> _builtins.bool:
+    def required(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "required")
 
     @required.setter
-    def required(self, value: _builtins.bool):
+    def required(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "required", value)
 
 
 class GetMicrovmCheckpointsFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the checkpoints by this key. This may be one of
     `id`, `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
     `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the
     `values` instead of just one or more of them.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`.
     """
@@ -41210,18 +41210,18 @@ class GetMicrovmCheckpointsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMicrovmCheckpointsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the checkpoints by this key. This may be one of
+        :param pulumi.Input[_builtins.str] key: Filter the checkpoints by this key. This may be one of
                `id`, `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
                `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field.
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the
                `values` instead of just one or more of them.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`.
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
@@ -41232,7 +41232,7 @@ class GetMicrovmCheckpointsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the checkpoints by this key. This may be one of
         `id`, `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
@@ -41241,24 +41241,24 @@ class GetMicrovmCheckpointsFilterArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the
         `values` instead of just one or more of them.
@@ -41266,30 +41266,30 @@ class GetMicrovmCheckpointsFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`.
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetMicrovmCheckpointsSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the checkpoints by this key. This may be one of `id`,
     `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
     `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -41297,13 +41297,13 @@ class GetMicrovmCheckpointsSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetMicrovmCheckpointsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the checkpoints by this key. This may be one of `id`,
+        :param pulumi.Input[_builtins.str] key: Sort the checkpoints by this key. This may be one of `id`,
                `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
                `memory_bytes`, `disk_bytes`, `created_at`, or `failure_reason`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -41311,7 +41311,7 @@ class GetMicrovmCheckpointsSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the checkpoints by this key. This may be one of `id`,
         `name`, `microvm_id`, `microvm_name`, `oci_ref`, `region`, `status`,
@@ -41320,43 +41320,43 @@ class GetMicrovmCheckpointsSortArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetMicrovmsFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the MicroVMs by this key. This may be one of `id`,
     `name`, `region`, `networking`, `http_protocol`, `current_state`,
     `failure_reason`, `auto_resume`, `ports`, `tags`, `urn`, or `created_at`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field. Only
     retrieves MicroVMs where the `key` field takes on one or more of the values
     provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the
     `values` instead of just one or more of them. This is useful when matching
     against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For
     string-typed fields, specify `re` to match by using the `values` as regular
@@ -41367,22 +41367,22 @@ class GetMicrovmsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMicrovmsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the MicroVMs by this key. This may be one of `id`,
+        :param pulumi.Input[_builtins.str] key: Filter the MicroVMs by this key. This may be one of `id`,
                `name`, `region`, `networking`, `http_protocol`, `current_state`,
                `failure_reason`, `auto_resume`, `ports`, `tags`, `urn`, or `created_at`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field. Only
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field. Only
                retrieves MicroVMs where the `key` field takes on one or more of the values
                provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the
                `values` instead of just one or more of them. This is useful when matching
                against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For
                string-typed fields, specify `re` to match by using the `values` as regular
                expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
@@ -41396,7 +41396,7 @@ class GetMicrovmsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the MicroVMs by this key. This may be one of `id`,
         `name`, `region`, `networking`, `http_protocol`, `current_state`,
@@ -41405,12 +41405,12 @@ class GetMicrovmsFilterArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field. Only
         retrieves MicroVMs where the `key` field takes on one or more of the values
@@ -41419,12 +41419,12 @@ class GetMicrovmsFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the
         `values` instead of just one or more of them. This is useful when matching
@@ -41434,12 +41434,12 @@ class GetMicrovmsFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For
         string-typed fields, specify `re` to match by using the `values` as regular
@@ -41449,18 +41449,18 @@ class GetMicrovmsFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetMicrovmsSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the MicroVMs by this key. This may be one of `id`,
     `name`, `region`, `networking`, `http_protocol`, `current_state`,
     `auto_resume`, `urn`, or `created_at`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -41468,13 +41468,13 @@ class GetMicrovmsSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetMicrovmsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the MicroVMs by this key. This may be one of `id`,
+        :param pulumi.Input[_builtins.str] key: Sort the MicroVMs by this key. This may be one of `id`,
                `name`, `region`, `networking`, `http_protocol`, `current_state`,
                `auto_resume`, `urn`, or `created_at`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -41482,7 +41482,7 @@ class GetMicrovmsSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the MicroVMs by this key. This may be one of `id`,
         `name`, `region`, `networking`, `http_protocol`, `current_state`,
@@ -41491,33 +41491,33 @@ class GetMicrovmsSortArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetPartnerAttachmentBgpArgsDict(TypedDict):
-    local_router_ip: NotRequired[_builtins.str]
-    peer_router_asn: NotRequired[_builtins.int]
-    peer_router_ip: NotRequired[_builtins.str]
+    local_router_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    peer_router_asn: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    peer_router_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetPartnerAttachmentBgpArgs:
     def __init__(__self__, *,
-                 local_router_ip: Optional[_builtins.str] = None,
-                 peer_router_asn: Optional[_builtins.int] = None,
-                 peer_router_ip: Optional[_builtins.str] = None):
+                 local_router_ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 peer_router_asn: pulumi.Input[Optional[_builtins.int]] = None,
+                 peer_router_ip: pulumi.Input[Optional[_builtins.str]] = None):
         if local_router_ip is not None:
             pulumi.set(__self__, "local_router_ip", local_router_ip)
         if peer_router_asn is not None:
@@ -41527,50 +41527,50 @@ class GetPartnerAttachmentBgpArgs:
 
     @_builtins.property
     @pulumi.getter(name="localRouterIp")
-    def local_router_ip(self) -> Optional[_builtins.str]:
+    def local_router_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "local_router_ip")
 
     @local_router_ip.setter
-    def local_router_ip(self, value: Optional[_builtins.str]):
+    def local_router_ip(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "local_router_ip", value)
 
     @_builtins.property
     @pulumi.getter(name="peerRouterAsn")
-    def peer_router_asn(self) -> Optional[_builtins.int]:
+    def peer_router_asn(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "peer_router_asn")
 
     @peer_router_asn.setter
-    def peer_router_asn(self, value: Optional[_builtins.int]):
+    def peer_router_asn(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "peer_router_asn", value)
 
     @_builtins.property
     @pulumi.getter(name="peerRouterIp")
-    def peer_router_ip(self) -> Optional[_builtins.str]:
+    def peer_router_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "peer_router_ip")
 
     @peer_router_ip.setter
-    def peer_router_ip(self, value: Optional[_builtins.str]):
+    def peer_router_ip(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "peer_router_ip", value)
 
 
 class GetProjectsFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the projects by this key. This may be one of `name`,
     `purpose`, `description`, `environment`, or `is_default`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field. Only retrieves projects
     where the `key` field takes on one or more of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one or more of
     them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
     match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -41580,19 +41580,19 @@ class GetProjectsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetProjectsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the projects by this key. This may be one of `name`,
+        :param pulumi.Input[_builtins.str] key: Filter the projects by this key. This may be one of `name`,
                `purpose`, `description`, `environment`, or `is_default`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field. Only retrieves projects
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field. Only retrieves projects
                where the `key` field takes on one or more of the values provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one or more of
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one or more of
                them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
                match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
         """
@@ -41605,7 +41605,7 @@ class GetProjectsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the projects by this key. This may be one of `name`,
         `purpose`, `description`, `environment`, or `is_default`.
@@ -41613,12 +41613,12 @@ class GetProjectsFilterArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field. Only retrieves projects
         where the `key` field takes on one or more of the values provided here.
@@ -41626,12 +41626,12 @@ class GetProjectsFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one or more of
         them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
@@ -41640,12 +41640,12 @@ class GetProjectsFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
         match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -41654,17 +41654,17 @@ class GetProjectsFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetProjectsSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the projects by this key. This may be one of `name`,
     `purpose`, `description`, or `environment`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -41672,12 +41672,12 @@ class GetProjectsSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetProjectsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the projects by this key. This may be one of `name`,
+        :param pulumi.Input[_builtins.str] key: Sort the projects by this key. This may be one of `name`,
                `purpose`, `description`, or `environment`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -41685,7 +41685,7 @@ class GetProjectsSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the projects by this key. This may be one of `name`,
         `purpose`, `description`, or `environment`.
@@ -41693,40 +41693,40 @@ class GetProjectsSortArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetRecordsFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the DNS records by this key. This may be one of `domain`, `flags`, `name`, `port`,
     `priority`, `tag`, `ttl`, `type`, `value`, or `weight`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field. Only retrieves DNS records
     where the `key` field takes on one or more of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one or more of
     them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
     match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -41736,19 +41736,19 @@ class GetRecordsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetRecordsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the DNS records by this key. This may be one of `domain`, `flags`, `name`, `port`,
+        :param pulumi.Input[_builtins.str] key: Filter the DNS records by this key. This may be one of `domain`, `flags`, `name`, `port`,
                `priority`, `tag`, `ttl`, `type`, `value`, or `weight`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field. Only retrieves DNS records
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field. Only retrieves DNS records
                where the `key` field takes on one or more of the values provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one or more of
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one or more of
                them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
                match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
         """
@@ -41761,7 +41761,7 @@ class GetRecordsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the DNS records by this key. This may be one of `domain`, `flags`, `name`, `port`,
         `priority`, `tag`, `ttl`, `type`, `value`, or `weight`.
@@ -41769,12 +41769,12 @@ class GetRecordsFilterArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field. Only retrieves DNS records
         where the `key` field takes on one or more of the values provided here.
@@ -41782,12 +41782,12 @@ class GetRecordsFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one or more of
         them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
@@ -41796,12 +41796,12 @@ class GetRecordsFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
         match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -41810,17 +41810,17 @@ class GetRecordsFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetRecordsSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the DNS records by this key. This may be one of `domain`, `flags`, `name`, `port`,
     `priority`, `tag`, `ttl`, `type`, `value`, or `weight`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -41828,12 +41828,12 @@ class GetRecordsSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetRecordsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the DNS records by this key. This may be one of `domain`, `flags`, `name`, `port`,
+        :param pulumi.Input[_builtins.str] key: Sort the DNS records by this key. This may be one of `domain`, `flags`, `name`, `port`,
                `priority`, `tag`, `ttl`, `type`, `value`, or `weight`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -41841,7 +41841,7 @@ class GetRecordsSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the DNS records by this key. This may be one of `domain`, `flags`, `name`, `port`,
         `priority`, `tag`, `ttl`, `type`, `value`, or `weight`.
@@ -41849,40 +41849,40 @@ class GetRecordsSortArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetRegionsFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the regions by this key. This may be one of `slug`,
     `name`, `available`, `features`, or `sizes`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field. Only retrieves regions
     where the `key` field takes on one or more of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one or more of
     them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
     match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -41892,19 +41892,19 @@ class GetRegionsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetRegionsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the regions by this key. This may be one of `slug`,
+        :param pulumi.Input[_builtins.str] key: Filter the regions by this key. This may be one of `slug`,
                `name`, `available`, `features`, or `sizes`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field. Only retrieves regions
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field. Only retrieves regions
                where the `key` field takes on one or more of the values provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one or more of
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one or more of
                them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
                match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
         """
@@ -41917,7 +41917,7 @@ class GetRegionsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the regions by this key. This may be one of `slug`,
         `name`, `available`, `features`, or `sizes`.
@@ -41925,12 +41925,12 @@ class GetRegionsFilterArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field. Only retrieves regions
         where the `key` field takes on one or more of the values provided here.
@@ -41938,12 +41938,12 @@ class GetRegionsFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one or more of
         them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
@@ -41952,12 +41952,12 @@ class GetRegionsFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
         match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -41966,17 +41966,17 @@ class GetRegionsFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetRegionsSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the regions by this key. This may be one of `slug`,
     `name`, or `available`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -41984,12 +41984,12 @@ class GetRegionsSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetRegionsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the regions by this key. This may be one of `slug`,
+        :param pulumi.Input[_builtins.str] key: Sort the regions by this key. This may be one of `slug`,
                `name`, or `available`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -41997,7 +41997,7 @@ class GetRegionsSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the regions by this key. This may be one of `slug`,
         `name`, or `available`.
@@ -42005,41 +42005,41 @@ class GetRegionsSortArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetSizesFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the sizes by this key. This may be one of `slug`,
     `regions`, `memory`, `vcpus`, `disk`, `transfer`, `price_monthly`,
     `price_hourly`, or `available`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Only retrieves sizes which keys has value that matches
     one of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one or more of
     them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
     match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -42049,20 +42049,20 @@ class GetSizesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetSizesFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the sizes by this key. This may be one of `slug`,
+        :param pulumi.Input[_builtins.str] key: Filter the sizes by this key. This may be one of `slug`,
                `regions`, `memory`, `vcpus`, `disk`, `transfer`, `price_monthly`,
                `price_hourly`, or `available`.
-        :param Sequence[_builtins.str] values: Only retrieves sizes which keys has value that matches
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Only retrieves sizes which keys has value that matches
                one of the values provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one or more of
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one or more of
                them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
                match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
         """
@@ -42075,7 +42075,7 @@ class GetSizesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the sizes by this key. This may be one of `slug`,
         `regions`, `memory`, `vcpus`, `disk`, `transfer`, `price_monthly`,
@@ -42084,12 +42084,12 @@ class GetSizesFilterArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Only retrieves sizes which keys has value that matches
         one of the values provided here.
@@ -42097,12 +42097,12 @@ class GetSizesFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one or more of
         them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
@@ -42111,12 +42111,12 @@ class GetSizesFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
         match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -42125,17 +42125,17 @@ class GetSizesFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetSizesSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the sizes by this key. This may be one of `slug`,
     `memory`, `vcpus`, `disk`, `transfer`, `price_monthly`, or `price_hourly`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -42143,12 +42143,12 @@ class GetSizesSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetSizesSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the sizes by this key. This may be one of `slug`,
+        :param pulumi.Input[_builtins.str] key: Sort the sizes by this key. This may be one of `slug`,
                `memory`, `vcpus`, `disk`, `transfer`, `price_monthly`, or `price_hourly`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -42156,7 +42156,7 @@ class GetSizesSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the sizes by this key. This may be one of `slug`,
         `memory`, `vcpus`, `disk`, `transfer`, `price_monthly`, or `price_hourly`.
@@ -42164,39 +42164,39 @@ class GetSizesSortArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetSpacesBucketsFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the images by this key. This may be one of `bucket_domain_name`, `name`, `region`, or `urn`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the `key` field. Only retrieves Spaces buckets
     where the `key` field takes on one or more of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one or more of
     them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
     match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -42206,18 +42206,18 @@ class GetSpacesBucketsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetSpacesBucketsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the images by this key. This may be one of `bucket_domain_name`, `name`, `region`, or `urn`.
-        :param Sequence[_builtins.str] values: A list of values to match against the `key` field. Only retrieves Spaces buckets
+        :param pulumi.Input[_builtins.str] key: Filter the images by this key. This may be one of `bucket_domain_name`, `name`, `region`, or `urn`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the `key` field. Only retrieves Spaces buckets
                where the `key` field takes on one or more of the values provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one or more of
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one or more of
                them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
                match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
         """
@@ -42230,19 +42230,19 @@ class GetSpacesBucketsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the images by this key. This may be one of `bucket_domain_name`, `name`, `region`, or `urn`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the `key` field. Only retrieves Spaces buckets
         where the `key` field takes on one or more of the values provided here.
@@ -42250,12 +42250,12 @@ class GetSpacesBucketsFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one or more of
         them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
@@ -42264,12 +42264,12 @@ class GetSpacesBucketsFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
         match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -42278,16 +42278,16 @@ class GetSpacesBucketsFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetSpacesBucketsSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the images by this key. This may be one of `bucket_domain_name`, `name`, `region`, or `urn`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -42295,11 +42295,11 @@ class GetSpacesBucketsSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetSpacesBucketsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the images by this key. This may be one of `bucket_domain_name`, `name`, `region`, or `urn`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] key: Sort the images by this key. This may be one of `bucket_domain_name`, `name`, `region`, or `urn`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -42307,51 +42307,51 @@ class GetSpacesBucketsSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the images by this key. This may be one of `bucket_domain_name`, `name`, `region`, or `urn`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetSshKeysFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the SSH Keys by this key. This may be one of `name`, `public_key`, or `fingerprint`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values to match against the key field. Only retrieves SSH keys where the key field matches one or more of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
-    match_by: NotRequired[_builtins.str]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetSshKeysFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the SSH Keys by this key. This may be one of `name`, `public_key`, or `fingerprint`.
-        :param Sequence[_builtins.str] values: A list of values to match against the key field. Only retrieves SSH keys where the key field matches one or more of the values provided here.
+        :param pulumi.Input[_builtins.str] key: Filter the SSH Keys by this key. This may be one of `name`, `public_key`, or `fingerprint`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values to match against the key field. Only retrieves SSH keys where the key field matches one or more of the values provided here.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
@@ -42362,53 +42362,53 @@ class GetSshKeysFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the SSH Keys by this key. This may be one of `name`, `public_key`, or `fingerprint`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values to match against the key field. Only retrieves SSH keys where the key field matches one or more of the values provided here.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetSshKeysSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the SSH Keys by this key. This may be one of `name`, `public_key`, or `fingerprint`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -42416,11 +42416,11 @@ class GetSshKeysSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetSshKeysSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the SSH Keys by this key. This may be one of `name`, `public_key`, or `fingerprint`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] key: Sort the SSH Keys by this key. This may be one of `name`, `public_key`, or `fingerprint`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -42428,46 +42428,46 @@ class GetSshKeysSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the SSH Keys by this key. This may be one of `name`, `public_key`, or `fingerprint`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 
 class GetTagsFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Filter the tags by this key. This may be one of `name`, `total_resource_count`,  `droplets_count`, `images_count`, `volumes_count`, `volume_snapshots_count`, or `databases_count`.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Only retrieves tags which keys has value that matches
     one of the values provided here.
     """
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to `true` to require that a field match all of the `values` instead of just one or more of
     them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
     that all of the `values` are present in the list or set.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
     match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -42477,18 +42477,18 @@ class GetTagsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 all: Optional[_builtins.bool] = None,
-                 match_by: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Filter the tags by this key. This may be one of `name`, `total_resource_count`,  `droplets_count`, `images_count`, `volumes_count`, `volume_snapshots_count`, or `databases_count`.
-        :param Sequence[_builtins.str] values: Only retrieves tags which keys has value that matches
+        :param pulumi.Input[_builtins.str] key: Filter the tags by this key. This may be one of `name`, `total_resource_count`,  `droplets_count`, `images_count`, `volumes_count`, `volume_snapshots_count`, or `databases_count`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Only retrieves tags which keys has value that matches
                one of the values provided here.
-        :param _builtins.bool all: Set to `true` to require that a field match all of the `values` instead of just one or more of
+        :param pulumi.Input[_builtins.bool] all: Set to `true` to require that a field match all of the `values` instead of just one or more of
                them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
                that all of the `values` are present in the list or set.
-        :param _builtins.str match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
+        :param pulumi.Input[_builtins.str] match_by: One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
                match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
                substrings to find within the string field.
         """
@@ -42501,19 +42501,19 @@ class GetTagsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Filter the tags by this key. This may be one of `name`, `total_resource_count`,  `droplets_count`, `images_count`, `volumes_count`, `volume_snapshots_count`, or `databases_count`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Only retrieves tags which keys has value that matches
         one of the values provided here.
@@ -42521,12 +42521,12 @@ class GetTagsFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to require that a field match all of the `values` instead of just one or more of
         them. This is useful when matching against multi-valued fields such as lists or sets where you want to ensure
@@ -42535,12 +42535,12 @@ class GetTagsFilterArgs:
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         One of `exact` (default), `re`, or `substring`. For string-typed fields, specify `re` to
         match by using the `values` as regular expressions, or specify `substring` to match by treating the `values` as
@@ -42549,16 +42549,16 @@ class GetTagsFilterArgs:
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetTagsSortArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Sort the tags by this key. This may be one of `name`, `total_resource_count`,  `droplets_count`, `images_count`, `volumes_count`, `volume_snapshots_count`, or `databases_count`.
     """
-    direction: NotRequired[_builtins.str]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The sort direction. This may be either `asc` or `desc`.
     """
@@ -42566,11 +42566,11 @@ class GetTagsSortArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsSortArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 direction: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 direction: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Sort the tags by this key. This may be one of `name`, `total_resource_count`,  `droplets_count`, `images_count`, `volumes_count`, `volume_snapshots_count`, or `databases_count`.
-        :param _builtins.str direction: The sort direction. This may be either `asc` or `desc`.
+        :param pulumi.Input[_builtins.str] key: Sort the tags by this key. This may be one of `name`, `total_resource_count`,  `droplets_count`, `images_count`, `volumes_count`, `volume_snapshots_count`, or `databases_count`.
+        :param pulumi.Input[_builtins.str] direction: The sort direction. This may be either `asc` or `desc`.
         """
         pulumi.set(__self__, "key", key)
         if direction is not None:
@@ -42578,26 +42578,26 @@ class GetTagsSortArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Sort the tags by this key. This may be one of `name`, `total_resource_count`,  `droplets_count`, `images_count`, `volumes_count`, `volume_snapshots_count`, or `databases_count`.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> Optional[_builtins.str]:
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The sort direction. This may be either `asc` or `desc`.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: Optional[_builtins.str]):
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "direction", value)
 
 

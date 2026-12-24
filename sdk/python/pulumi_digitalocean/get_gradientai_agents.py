@@ -110,9 +110,9 @@ def get_gradientai_agents(filters: Optional[Sequence[Union['GetGradientaiAgentsF
         id=pulumi.get(__ret__, 'id'),
         only_deployed=pulumi.get(__ret__, 'only_deployed'),
         sorts=pulumi.get(__ret__, 'sorts'))
-def get_gradientai_agents_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetGradientaiAgentsFilterArgs', 'GetGradientaiAgentsFilterArgsDict', 'outputs.GetGradientaiAgentsFilterResult']]]]] = None,
-                                 only_deployed: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 sorts: pulumi.Input[Optional[Optional[Sequence[Union['GetGradientaiAgentsSortArgs', 'GetGradientaiAgentsSortArgsDict', 'outputs.GetGradientaiAgentsSortResult']]]]] = None,
+def get_gradientai_agents_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGradientaiAgentsFilterArgs', 'GetGradientaiAgentsFilterArgsDict', 'outputs.GetGradientaiAgentsFilterResult']]]]] = None,
+                                 only_deployed: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 sorts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGradientaiAgentsSortArgs', 'GetGradientaiAgentsSortArgsDict', 'outputs.GetGradientaiAgentsSortResult']]]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGradientaiAgentsResult]:
     """
     Use this data source to access information about an existing resource.
