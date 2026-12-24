@@ -34,7 +34,7 @@ namespace Pulumi.DigitalOcean.Inputs
         private Input<string>? _value;
 
         /// <summary>
-        /// The value of the environment variable.
+        /// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `SecretEnv` to avoid that.
         /// </summary>
         public Input<string>? Value
         {

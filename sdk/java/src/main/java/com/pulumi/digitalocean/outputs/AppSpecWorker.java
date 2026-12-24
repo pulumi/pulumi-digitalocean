@@ -15,6 +15,7 @@ import com.pulumi.digitalocean.outputs.AppSpecWorkerImage;
 import com.pulumi.digitalocean.outputs.AppSpecWorkerInsights;
 import com.pulumi.digitalocean.outputs.AppSpecWorkerLivenessHealthCheck;
 import com.pulumi.digitalocean.outputs.AppSpecWorkerLogDestination;
+import com.pulumi.digitalocean.outputs.AppSpecWorkerSecretEnv;
 import com.pulumi.digitalocean.outputs.AppSpecWorkerTermination;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
@@ -116,6 +117,11 @@ public final class AppSpecWorker {
      * 
      */
     private @Nullable String runCommand;
+    /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    private @Nullable List<AppSpecWorkerSecretEnv> secretEnvs;
     /**
      * @return An optional path to the working directory to use for the build.
      * 
@@ -255,6 +261,13 @@ public final class AppSpecWorker {
         return Optional.ofNullable(this.runCommand);
     }
     /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    public List<AppSpecWorkerSecretEnv> secretEnvs() {
+        return this.secretEnvs == null ? List.of() : this.secretEnvs;
+    }
+    /**
      * @return An optional path to the working directory to use for the build.
      * 
      */
@@ -296,6 +309,7 @@ public final class AppSpecWorker {
         private @Nullable List<AppSpecWorkerLogDestination> logDestinations;
         private String name;
         private @Nullable String runCommand;
+        private @Nullable List<AppSpecWorkerSecretEnv> secretEnvs;
         private @Nullable String sourceDir;
         private @Nullable AppSpecWorkerTermination termination;
         public Builder() {}
@@ -319,6 +333,7 @@ public final class AppSpecWorker {
     	      this.logDestinations = defaults.logDestinations;
     	      this.name = defaults.name;
     	      this.runCommand = defaults.runCommand;
+    	      this.secretEnvs = defaults.secretEnvs;
     	      this.sourceDir = defaults.sourceDir;
     	      this.termination = defaults.termination;
         }
@@ -443,6 +458,15 @@ public final class AppSpecWorker {
             return this;
         }
         @CustomType.Setter
+        public Builder secretEnvs(@Nullable List<AppSpecWorkerSecretEnv> secretEnvs) {
+
+            this.secretEnvs = secretEnvs;
+            return this;
+        }
+        public Builder secretEnvs(AppSpecWorkerSecretEnv... secretEnvs) {
+            return secretEnvs(List.of(secretEnvs));
+        }
+        @CustomType.Setter
         public Builder sourceDir(@Nullable String sourceDir) {
 
             this.sourceDir = sourceDir;
@@ -474,6 +498,7 @@ public final class AppSpecWorker {
             _resultValue.logDestinations = logDestinations;
             _resultValue.name = name;
             _resultValue.runCommand = runCommand;
+            _resultValue.secretEnvs = secretEnvs;
             _resultValue.sourceDir = sourceDir;
             _resultValue.termination = termination;
             return _resultValue;

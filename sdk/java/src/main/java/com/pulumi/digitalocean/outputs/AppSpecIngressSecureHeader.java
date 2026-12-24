@@ -11,18 +11,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class AppSpecIngressSecureHeader {
-    /**
-     * @return The name of the environment variable.
-     * 
-     */
     private @Nullable String key;
     private @Nullable String value;
 
     private AppSpecIngressSecureHeader() {}
-    /**
-     * @return The name of the environment variable.
-     * 
-     */
     public Optional<String> key() {
         return Optional.ofNullable(this.key);
     }

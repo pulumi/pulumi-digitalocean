@@ -147,6 +147,18 @@ namespace Pulumi.DigitalOcean.Inputs
         [Input("region")]
         public Input<string>? Region { get; set; }
 
+        [Input("secretEnvs")]
+        private InputList<Inputs.AppSpecSecretEnvArgs>? _secretEnvs;
+
+        /// <summary>
+        /// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        /// </summary>
+        public InputList<Inputs.AppSpecSecretEnvArgs> SecretEnvs
+        {
+            get => _secretEnvs ?? (_secretEnvs = new InputList<Inputs.AppSpecSecretEnvArgs>());
+            set => _secretEnvs = value;
+        }
+
         [Input("services")]
         private InputList<Inputs.AppSpecServiceArgs>? _services;
         public InputList<Inputs.AppSpecServiceArgs> Services

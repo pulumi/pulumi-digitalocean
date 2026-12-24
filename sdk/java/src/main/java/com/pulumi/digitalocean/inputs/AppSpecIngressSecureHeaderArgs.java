@@ -15,17 +15,9 @@ public final class AppSpecIngressSecureHeaderArgs extends com.pulumi.resources.R
 
     public static final AppSpecIngressSecureHeaderArgs Empty = new AppSpecIngressSecureHeaderArgs();
 
-    /**
-     * The name of the environment variable.
-     * 
-     */
     @Import(name="key")
     private @Nullable Output<String> key;
 
-    /**
-     * @return The name of the environment variable.
-     * 
-     */
     public Optional<Output<String>> key() {
         return Optional.ofNullable(this.key);
     }
@@ -62,23 +54,11 @@ public final class AppSpecIngressSecureHeaderArgs extends com.pulumi.resources.R
             $ = new AppSpecIngressSecureHeaderArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param key The name of the environment variable.
-         * 
-         * @return builder
-         * 
-         */
         public Builder key(@Nullable Output<String> key) {
             $.key = key;
             return this;
         }
 
-        /**
-         * @param key The name of the environment variable.
-         * 
-         * @return builder
-         * 
-         */
         public Builder key(String key) {
             return key(Output.of(key));
         }

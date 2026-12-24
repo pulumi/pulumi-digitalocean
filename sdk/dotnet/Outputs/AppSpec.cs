@@ -66,6 +66,10 @@ namespace Pulumi.DigitalOcean.Outputs
         /// The slug for the DigitalOcean data center region hosting the app.
         /// </summary>
         public readonly string? Region;
+        /// <summary>
+        /// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.AppSpecSecretEnv> SecretEnvs;
         public readonly ImmutableArray<Outputs.AppSpecService> Services;
         public readonly ImmutableArray<Outputs.AppSpecStaticSite> StaticSites;
         /// <summary>
@@ -108,6 +112,8 @@ namespace Pulumi.DigitalOcean.Outputs
 
             string? region,
 
+            ImmutableArray<Outputs.AppSpecSecretEnv> secretEnvs,
+
             ImmutableArray<Outputs.AppSpecService> services,
 
             ImmutableArray<Outputs.AppSpecStaticSite> staticSites,
@@ -134,6 +140,7 @@ namespace Pulumi.DigitalOcean.Outputs
             Maintenance = maintenance;
             Name = name;
             Region = region;
+            SecretEnvs = secretEnvs;
             Services = services;
             StaticSites = staticSites;
             Vpcs = vpcs;

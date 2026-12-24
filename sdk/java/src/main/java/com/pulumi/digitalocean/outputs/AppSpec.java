@@ -13,6 +13,7 @@ import com.pulumi.digitalocean.outputs.AppSpecFunction;
 import com.pulumi.digitalocean.outputs.AppSpecIngress;
 import com.pulumi.digitalocean.outputs.AppSpecJob;
 import com.pulumi.digitalocean.outputs.AppSpecMaintenance;
+import com.pulumi.digitalocean.outputs.AppSpecSecretEnv;
 import com.pulumi.digitalocean.outputs.AppSpecService;
 import com.pulumi.digitalocean.outputs.AppSpecStaticSite;
 import com.pulumi.digitalocean.outputs.AppSpecVpc;
@@ -96,6 +97,11 @@ public final class AppSpec {
      * 
      */
     private @Nullable String region;
+    /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    private @Nullable List<AppSpecSecretEnv> secretEnvs;
     private @Nullable List<AppSpecService> services;
     private @Nullable List<AppSpecStaticSite> staticSites;
     /**
@@ -207,6 +213,13 @@ public final class AppSpec {
     public Optional<String> region() {
         return Optional.ofNullable(this.region);
     }
+    /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    public List<AppSpecSecretEnv> secretEnvs() {
+        return this.secretEnvs == null ? List.of() : this.secretEnvs;
+    }
     public List<AppSpecService> services() {
         return this.services == null ? List.of() : this.services;
     }
@@ -249,6 +262,7 @@ public final class AppSpec {
         private @Nullable AppSpecMaintenance maintenance;
         private String name;
         private @Nullable String region;
+        private @Nullable List<AppSpecSecretEnv> secretEnvs;
         private @Nullable List<AppSpecService> services;
         private @Nullable List<AppSpecStaticSite> staticSites;
         private @Nullable List<AppSpecVpc> vpcs;
@@ -272,6 +286,7 @@ public final class AppSpec {
     	      this.maintenance = defaults.maintenance;
     	      this.name = defaults.name;
     	      this.region = defaults.region;
+    	      this.secretEnvs = defaults.secretEnvs;
     	      this.services = defaults.services;
     	      this.staticSites = defaults.staticSites;
     	      this.vpcs = defaults.vpcs;
@@ -404,6 +419,15 @@ public final class AppSpec {
             return this;
         }
         @CustomType.Setter
+        public Builder secretEnvs(@Nullable List<AppSpecSecretEnv> secretEnvs) {
+
+            this.secretEnvs = secretEnvs;
+            return this;
+        }
+        public Builder secretEnvs(AppSpecSecretEnv... secretEnvs) {
+            return secretEnvs(List.of(secretEnvs));
+        }
+        @CustomType.Setter
         public Builder services(@Nullable List<AppSpecService> services) {
 
             this.services = services;
@@ -457,6 +481,7 @@ public final class AppSpec {
             _resultValue.maintenance = maintenance;
             _resultValue.name = name;
             _resultValue.region = region;
+            _resultValue.secretEnvs = secretEnvs;
             _resultValue.services = services;
             _resultValue.staticSites = staticSites;
             _resultValue.vpcs = vpcs;

@@ -180,6 +180,8 @@ __all__ = [
     'AppSpecFunctionLogDestinationPapertrailArgsDict',
     'AppSpecFunctionRouteArgs',
     'AppSpecFunctionRouteArgsDict',
+    'AppSpecFunctionSecretEnvArgs',
+    'AppSpecFunctionSecretEnvArgsDict',
     'AppSpecIngressArgs',
     'AppSpecIngressArgsDict',
     'AppSpecIngressRuleArgs',
@@ -238,10 +240,14 @@ __all__ = [
     'AppSpecJobLogDestinationOpenSearchBasicAuthArgsDict',
     'AppSpecJobLogDestinationPapertrailArgs',
     'AppSpecJobLogDestinationPapertrailArgsDict',
+    'AppSpecJobSecretEnvArgs',
+    'AppSpecJobSecretEnvArgsDict',
     'AppSpecJobTerminationArgs',
     'AppSpecJobTerminationArgsDict',
     'AppSpecMaintenanceArgs',
     'AppSpecMaintenanceArgsDict',
+    'AppSpecSecretEnvArgs',
+    'AppSpecSecretEnvArgsDict',
     'AppSpecServiceArgs',
     'AppSpecServiceArgsDict',
     'AppSpecServiceAlertArgs',
@@ -296,6 +302,8 @@ __all__ = [
     'AppSpecServiceLogDestinationPapertrailArgsDict',
     'AppSpecServiceRouteArgs',
     'AppSpecServiceRouteArgsDict',
+    'AppSpecServiceSecretEnvArgs',
+    'AppSpecServiceSecretEnvArgsDict',
     'AppSpecServiceTerminationArgs',
     'AppSpecServiceTerminationArgsDict',
     'AppSpecStaticSiteArgs',
@@ -316,6 +324,8 @@ __all__ = [
     'AppSpecStaticSiteGitlabArgsDict',
     'AppSpecStaticSiteRouteArgs',
     'AppSpecStaticSiteRouteArgsDict',
+    'AppSpecStaticSiteSecretEnvArgs',
+    'AppSpecStaticSiteSecretEnvArgsDict',
     'AppSpecVpcArgs',
     'AppSpecVpcArgsDict',
     'AppSpecWorkerArgs',
@@ -364,6 +374,8 @@ __all__ = [
     'AppSpecWorkerLogDestinationOpenSearchBasicAuthArgsDict',
     'AppSpecWorkerLogDestinationPapertrailArgs',
     'AppSpecWorkerLogDestinationPapertrailArgsDict',
+    'AppSpecWorkerSecretEnvArgs',
+    'AppSpecWorkerSecretEnvArgsDict',
     'AppSpecWorkerTerminationArgs',
     'AppSpecWorkerTerminationArgsDict',
     'DatabaseClusterBackupRestoreArgs',
@@ -8336,6 +8348,10 @@ class AppSpecArgsDict(TypedDict):
     """
     The slug for the DigitalOcean data center region hosting the app.
     """
+    secret_envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecSecretEnvArgsDict']]]]]
+    """
+    Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+    """
     services: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecServiceArgsDict']]]]]
     static_sites: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecStaticSiteArgsDict']]]]]
     vpcs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecVpcArgsDict']]]]]
@@ -8363,6 +8379,7 @@ class AppSpecArgs:
                  jobs: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecJobArgs']]]] = None,
                  maintenance: pulumi.Input[Optional['AppSpecMaintenanceArgs']] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecSecretEnvArgs']]]] = None,
                  services: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecServiceArgs']]]] = None,
                  static_sites: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecStaticSiteArgs']]]] = None,
                  vpcs: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecVpcArgs']]]] = None,
@@ -8380,6 +8397,7 @@ class AppSpecArgs:
         :param pulumi.Input['AppSpecIngressArgs'] ingress: Specification for component routing, rewrites, and redirects.
         :param pulumi.Input['AppSpecMaintenanceArgs'] maintenance: Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
         :param pulumi.Input[_builtins.str] region: The slug for the DigitalOcean data center region hosting the app.
+        :param pulumi.Input[Sequence[pulumi.Input['AppSpecSecretEnvArgs']]] secret_envs: Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
         :param pulumi.Input[Sequence[pulumi.Input['AppSpecVpcArgs']]] vpcs: Specification for VPC.
         """
         pulumi.set(__self__, "name", name)
@@ -8416,6 +8434,8 @@ class AppSpecArgs:
             pulumi.set(__self__, "maintenance", maintenance)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if secret_envs is not None:
+            pulumi.set(__self__, "secret_envs", secret_envs)
         if services is not None:
             pulumi.set(__self__, "services", services)
         if static_sites is not None:
@@ -8605,6 +8625,18 @@ class AppSpecArgs:
     @region.setter
     def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretEnvs")
+    def secret_envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecSecretEnvArgs']]]]:
+        """
+        Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "secret_envs")
+
+    @secret_envs.setter
+    def secret_envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecSecretEnvArgs']]]]):
+        pulumi.set(self, "secret_envs", value)
 
     @_builtins.property
     @pulumi.getter
@@ -9106,7 +9138,7 @@ class AppSpecEnvArgsDict(TypedDict):
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The value of the environment variable.
+    The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
     """
 
 @pulumi.input_type
@@ -9120,7 +9152,7 @@ class AppSpecEnvArgs:
         :param pulumi.Input[_builtins.str] key: The name of the environment variable.
         :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
         :param pulumi.Input[_builtins.str] type: The type of the environment variable, `GENERAL` or `SECRET`.
-        :param pulumi.Input[_builtins.str] value: The value of the environment variable.
+        :param pulumi.Input[_builtins.str] value: The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -9171,7 +9203,7 @@ class AppSpecEnvArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The value of the environment variable.
+        The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         return pulumi.get(self, "value")
 
@@ -9221,6 +9253,10 @@ class AppSpecFunctionArgsDict(TypedDict):
     """
     An HTTP paths that should be routed to this component.
     """
+    secret_envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecFunctionSecretEnvArgsDict']]]]]
+    """
+    Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+    """
     source_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to the working directory to use for the build.
@@ -9239,6 +9275,7 @@ class AppSpecFunctionArgs:
                  gitlab: pulumi.Input[Optional['AppSpecFunctionGitlabArgs']] = None,
                  log_destinations: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecFunctionLogDestinationArgs']]]] = None,
                  routes: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecFunctionRouteArgs']]]] = None,
+                 secret_envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecFunctionSecretEnvArgs']]]] = None,
                  source_dir: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] name: The name of the component.
@@ -9251,6 +9288,7 @@ class AppSpecFunctionArgs:
         :param pulumi.Input['AppSpecFunctionGitlabArgs'] gitlab: A Gitlab repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/gitlab/install). Only one of `git`, `github`, `gitlab`, or `image` may be set.
         :param pulumi.Input[Sequence[pulumi.Input['AppSpecFunctionLogDestinationArgs']]] log_destinations: Describes a log forwarding destination.
         :param pulumi.Input[Sequence[pulumi.Input['AppSpecFunctionRouteArgs']]] routes: An HTTP paths that should be routed to this component.
+        :param pulumi.Input[Sequence[pulumi.Input['AppSpecFunctionSecretEnvArgs']]] secret_envs: Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.str] source_dir: An optional path to the working directory to use for the build.
         """
         pulumi.set(__self__, "name", name)
@@ -9278,6 +9316,8 @@ class AppSpecFunctionArgs:
             pulumi.log.warn("""routes is deprecated: Service level routes are deprecated in favor of ingresses""")
         if routes is not None:
             pulumi.set(__self__, "routes", routes)
+        if secret_envs is not None:
+            pulumi.set(__self__, "secret_envs", secret_envs)
         if source_dir is not None:
             pulumi.set(__self__, "source_dir", source_dir)
 
@@ -9402,6 +9442,18 @@ class AppSpecFunctionArgs:
     @routes.setter
     def routes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecFunctionRouteArgs']]]]):
         pulumi.set(self, "routes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretEnvs")
+    def secret_envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecFunctionSecretEnvArgs']]]]:
+        """
+        Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "secret_envs")
+
+    @secret_envs.setter
+    def secret_envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecFunctionSecretEnvArgs']]]]):
+        pulumi.set(self, "secret_envs", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDir")
@@ -9923,7 +9975,7 @@ class AppSpecFunctionEnvArgsDict(TypedDict):
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The value of the environment variable.
+    The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
     """
 
 @pulumi.input_type
@@ -9937,7 +9989,7 @@ class AppSpecFunctionEnvArgs:
         :param pulumi.Input[_builtins.str] key: The name of the environment variable.
         :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
         :param pulumi.Input[_builtins.str] type: The type of the environment variable, `GENERAL` or `SECRET`.
-        :param pulumi.Input[_builtins.str] value: The value of the environment variable.
+        :param pulumi.Input[_builtins.str] value: The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -9988,7 +10040,7 @@ class AppSpecFunctionEnvArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The value of the environment variable.
+        The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         return pulumi.get(self, "value")
 
@@ -10713,6 +10765,95 @@ class AppSpecFunctionRouteArgs:
         pulumi.set(self, "preserve_path_prefix", value)
 
 
+class AppSpecFunctionSecretEnvArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The name of the environment variable. It can't also be set in `env`.
+    """
+    value_wo: pulumi.Input[_builtins.str]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+    """
+    value_wo_version: pulumi.Input[_builtins.int]
+    """
+    An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+    """
+
+@pulumi.input_type
+class AppSpecFunctionSecretEnvArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value_wo: pulumi.Input[_builtins.str],
+                 value_wo_version: pulumi.Input[_builtins.int],
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The name of the environment variable. It can't also be set in `env`.
+        :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        :param pulumi.Input[_builtins.int] value_wo_version: An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value_wo", value_wo)
+        pulumi.set(__self__, "value_wo_version", value_wo_version)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the environment variable. It can't also be set in `env`.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWo")
+    def value_wo(self) -> pulumi.Input[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        """
+        return pulumi.get(self, "value_wo")
+
+    @value_wo.setter
+    def value_wo(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWoVersion")
+    def value_wo_version(self) -> pulumi.Input[_builtins.int]:
+        """
+        An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "value_wo_version")
+
+    @value_wo_version.setter
+    def value_wo_version(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "value_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
+
+
 class AppSpecIngressArgsDict(TypedDict):
     rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecIngressRuleArgsDict']]]]]
     """
@@ -11333,9 +11474,6 @@ class AppSpecIngressRuleRedirectArgs:
 
 class AppSpecIngressSecureHeaderArgsDict(TypedDict):
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The name of the environment variable.
-    """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
@@ -11343,9 +11481,6 @@ class AppSpecIngressSecureHeaderArgs:
     def __init__(__self__, *,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] key: The name of the environment variable.
-        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -11354,9 +11489,6 @@ class AppSpecIngressSecureHeaderArgs:
     @_builtins.property
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The name of the environment variable.
-        """
         return pulumi.get(self, "key")
 
     @key.setter
@@ -11446,6 +11578,10 @@ class AppSpecJobArgsDict(TypedDict):
     """
     An optional run command to override the component's default.
     """
+    secret_envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecJobSecretEnvArgsDict']]]]]
+    """
+    Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+    """
     source_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to the working directory to use for the build.
@@ -11475,6 +11611,7 @@ class AppSpecJobArgs:
                  kind: pulumi.Input[Optional[_builtins.str]] = None,
                  log_destinations: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecJobLogDestinationArgs']]]] = None,
                  run_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecJobSecretEnvArgs']]]] = None,
                  source_dir: pulumi.Input[Optional[_builtins.str]] = None,
                  termination: pulumi.Input[Optional['AppSpecJobTerminationArgs']] = None):
         """
@@ -11499,6 +11636,7 @@ class AppSpecJobArgs:
                - `FAILED_DEPLOY`: Indicates a job that runs after a component fails to deploy.
         :param pulumi.Input[Sequence[pulumi.Input['AppSpecJobLogDestinationArgs']]] log_destinations: Describes a log forwarding destination.
         :param pulumi.Input[_builtins.str] run_command: An optional run command to override the component's default.
+        :param pulumi.Input[Sequence[pulumi.Input['AppSpecJobSecretEnvArgs']]] secret_envs: Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.str] source_dir: An optional path to the working directory to use for the build.
         :param pulumi.Input['AppSpecJobTerminationArgs'] termination: Contains a component's termination parameters.
         """
@@ -11535,6 +11673,8 @@ class AppSpecJobArgs:
             pulumi.set(__self__, "log_destinations", log_destinations)
         if run_command is not None:
             pulumi.set(__self__, "run_command", run_command)
+        if secret_envs is not None:
+            pulumi.set(__self__, "secret_envs", secret_envs)
         if source_dir is not None:
             pulumi.set(__self__, "source_dir", source_dir)
         if termination is not None:
@@ -11747,6 +11887,18 @@ class AppSpecJobArgs:
     @run_command.setter
     def run_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "run_command", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretEnvs")
+    def secret_envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecJobSecretEnvArgs']]]]:
+        """
+        Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "secret_envs")
+
+    @secret_envs.setter
+    def secret_envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecJobSecretEnvArgs']]]]):
+        pulumi.set(self, "secret_envs", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDir")
@@ -12078,7 +12230,7 @@ class AppSpecJobEnvArgsDict(TypedDict):
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The value of the environment variable.
+    The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
     """
 
 @pulumi.input_type
@@ -12092,7 +12244,7 @@ class AppSpecJobEnvArgs:
         :param pulumi.Input[_builtins.str] key: The name of the environment variable.
         :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
         :param pulumi.Input[_builtins.str] type: The type of the environment variable, `GENERAL` or `SECRET`.
-        :param pulumi.Input[_builtins.str] value: The value of the environment variable.
+        :param pulumi.Input[_builtins.str] value: The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -12143,7 +12295,7 @@ class AppSpecJobEnvArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The value of the environment variable.
+        The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         return pulumi.get(self, "value")
 
@@ -13053,6 +13205,95 @@ class AppSpecJobLogDestinationPapertrailArgs:
         pulumi.set(self, "endpoint", value)
 
 
+class AppSpecJobSecretEnvArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The name of the environment variable. It can't also be set in `env`.
+    """
+    value_wo: pulumi.Input[_builtins.str]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+    """
+    value_wo_version: pulumi.Input[_builtins.int]
+    """
+    An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+    """
+
+@pulumi.input_type
+class AppSpecJobSecretEnvArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value_wo: pulumi.Input[_builtins.str],
+                 value_wo_version: pulumi.Input[_builtins.int],
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The name of the environment variable. It can't also be set in `env`.
+        :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        :param pulumi.Input[_builtins.int] value_wo_version: An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value_wo", value_wo)
+        pulumi.set(__self__, "value_wo_version", value_wo_version)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the environment variable. It can't also be set in `env`.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWo")
+    def value_wo(self) -> pulumi.Input[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        """
+        return pulumi.get(self, "value_wo")
+
+    @value_wo.setter
+    def value_wo(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWoVersion")
+    def value_wo_version(self) -> pulumi.Input[_builtins.int]:
+        """
+        An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "value_wo_version")
+
+    @value_wo_version.setter
+    def value_wo_version(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "value_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
+
+
 class AppSpecJobTerminationArgsDict(TypedDict):
     grace_period_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -13157,6 +13398,95 @@ class AppSpecMaintenanceArgs:
         pulumi.set(self, "offline_page_url", value)
 
 
+class AppSpecSecretEnvArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The name of the environment variable. It can't also be set in `env`.
+    """
+    value_wo: pulumi.Input[_builtins.str]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+    """
+    value_wo_version: pulumi.Input[_builtins.int]
+    """
+    An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+    """
+
+@pulumi.input_type
+class AppSpecSecretEnvArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value_wo: pulumi.Input[_builtins.str],
+                 value_wo_version: pulumi.Input[_builtins.int],
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The name of the environment variable. It can't also be set in `env`.
+        :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        :param pulumi.Input[_builtins.int] value_wo_version: An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value_wo", value_wo)
+        pulumi.set(__self__, "value_wo_version", value_wo_version)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the environment variable. It can't also be set in `env`.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWo")
+    def value_wo(self) -> pulumi.Input[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        """
+        return pulumi.get(self, "value_wo")
+
+    @value_wo.setter
+    def value_wo(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWoVersion")
+    def value_wo_version(self) -> pulumi.Input[_builtins.int]:
+        """
+        An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "value_wo_version")
+
+    @value_wo_version.setter
+    def value_wo_version(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "value_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
+
+
 class AppSpecServiceArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     """
@@ -13250,6 +13580,10 @@ class AppSpecServiceArgsDict(TypedDict):
     """
     An optional run command to override the component's default.
     """
+    secret_envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecServiceSecretEnvArgsDict']]]]]
+    """
+    Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+    """
     source_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to the working directory to use for the build.
@@ -13285,6 +13619,7 @@ class AppSpecServiceArgs:
                  log_destinations: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecServiceLogDestinationArgs']]]] = None,
                  routes: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecServiceRouteArgs']]]] = None,
                  run_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecServiceSecretEnvArgs']]]] = None,
                  source_dir: pulumi.Input[Optional[_builtins.str]] = None,
                  termination: pulumi.Input[Optional['AppSpecServiceTerminationArgs']] = None):
         """
@@ -13311,6 +13646,7 @@ class AppSpecServiceArgs:
         :param pulumi.Input[Sequence[pulumi.Input['AppSpecServiceLogDestinationArgs']]] log_destinations: Describes a log forwarding destination.
         :param pulumi.Input[Sequence[pulumi.Input['AppSpecServiceRouteArgs']]] routes: An HTTP paths that should be routed to this component.
         :param pulumi.Input[_builtins.str] run_command: An optional run command to override the component's default.
+        :param pulumi.Input[Sequence[pulumi.Input['AppSpecServiceSecretEnvArgs']]] secret_envs: Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.str] source_dir: An optional path to the working directory to use for the build.
         :param pulumi.Input['AppSpecServiceTerminationArgs'] termination: Contains a component's termination parameters.
         """
@@ -13365,6 +13701,8 @@ class AppSpecServiceArgs:
             pulumi.set(__self__, "routes", routes)
         if run_command is not None:
             pulumi.set(__self__, "run_command", run_command)
+        if secret_envs is not None:
+            pulumi.set(__self__, "secret_envs", secret_envs)
         if source_dir is not None:
             pulumi.set(__self__, "source_dir", source_dir)
         if termination is not None:
@@ -13647,6 +13985,18 @@ class AppSpecServiceArgs:
     @run_command.setter
     def run_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "run_command", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretEnvs")
+    def secret_envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecServiceSecretEnvArgs']]]]:
+        """
+        Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "secret_envs")
+
+    @secret_envs.setter
+    def secret_envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecServiceSecretEnvArgs']]]]):
+        pulumi.set(self, "secret_envs", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDir")
@@ -14303,7 +14653,7 @@ class AppSpecServiceEnvArgsDict(TypedDict):
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The value of the environment variable.
+    The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
     """
 
 @pulumi.input_type
@@ -14317,7 +14667,7 @@ class AppSpecServiceEnvArgs:
         :param pulumi.Input[_builtins.str] key: The name of the environment variable.
         :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
         :param pulumi.Input[_builtins.str] type: The type of the environment variable, `GENERAL` or `SECRET`.
-        :param pulumi.Input[_builtins.str] value: The value of the environment variable.
+        :param pulumi.Input[_builtins.str] value: The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -14368,7 +14718,7 @@ class AppSpecServiceEnvArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The value of the environment variable.
+        The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         return pulumi.get(self, "value")
 
@@ -15625,6 +15975,95 @@ class AppSpecServiceRouteArgs:
         pulumi.set(self, "preserve_path_prefix", value)
 
 
+class AppSpecServiceSecretEnvArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The name of the environment variable. It can't also be set in `env`.
+    """
+    value_wo: pulumi.Input[_builtins.str]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+    """
+    value_wo_version: pulumi.Input[_builtins.int]
+    """
+    An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+    """
+
+@pulumi.input_type
+class AppSpecServiceSecretEnvArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value_wo: pulumi.Input[_builtins.str],
+                 value_wo_version: pulumi.Input[_builtins.int],
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The name of the environment variable. It can't also be set in `env`.
+        :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        :param pulumi.Input[_builtins.int] value_wo_version: An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value_wo", value_wo)
+        pulumi.set(__self__, "value_wo_version", value_wo_version)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the environment variable. It can't also be set in `env`.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWo")
+    def value_wo(self) -> pulumi.Input[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        """
+        return pulumi.get(self, "value_wo")
+
+    @value_wo.setter
+    def value_wo(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWoVersion")
+    def value_wo_version(self) -> pulumi.Input[_builtins.int]:
+        """
+        An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "value_wo_version")
+
+    @value_wo_version.setter
+    def value_wo_version(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "value_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
+
+
 class AppSpecServiceTerminationArgsDict(TypedDict):
     drain_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -15747,6 +16186,10 @@ class AppSpecStaticSiteArgsDict(TypedDict):
     """
     An HTTP paths that should be routed to this component.
     """
+    secret_envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecStaticSiteSecretEnvArgsDict']]]]]
+    """
+    Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+    """
     source_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to the working directory to use for the build.
@@ -15770,6 +16213,7 @@ class AppSpecStaticSiteArgs:
                  index_document: pulumi.Input[Optional[_builtins.str]] = None,
                  output_dir: pulumi.Input[Optional[_builtins.str]] = None,
                  routes: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecStaticSiteRouteArgs']]]] = None,
+                 secret_envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecStaticSiteSecretEnvArgs']]]] = None,
                  source_dir: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] name: The name of the component.
@@ -15787,6 +16231,7 @@ class AppSpecStaticSiteArgs:
         :param pulumi.Input[_builtins.str] index_document: The name of the index document to use when serving this static site.
         :param pulumi.Input[_builtins.str] output_dir: An optional path to where the built assets will be located, relative to the build context. If not set, App Platform will automatically scan for these directory names: `_static`, `dist`, `public`.
         :param pulumi.Input[Sequence[pulumi.Input['AppSpecStaticSiteRouteArgs']]] routes: An HTTP paths that should be routed to this component.
+        :param pulumi.Input[Sequence[pulumi.Input['AppSpecStaticSiteSecretEnvArgs']]] secret_envs: Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.str] source_dir: An optional path to the working directory to use for the build.
         """
         pulumi.set(__self__, "name", name)
@@ -15824,6 +16269,8 @@ class AppSpecStaticSiteArgs:
             pulumi.log.warn("""routes is deprecated: Service level routes are deprecated in favor of ingresses""")
         if routes is not None:
             pulumi.set(__self__, "routes", routes)
+        if secret_envs is not None:
+            pulumi.set(__self__, "secret_envs", secret_envs)
         if source_dir is not None:
             pulumi.set(__self__, "source_dir", source_dir)
 
@@ -16008,6 +16455,18 @@ class AppSpecStaticSiteArgs:
     @routes.setter
     def routes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecStaticSiteRouteArgs']]]]):
         pulumi.set(self, "routes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretEnvs")
+    def secret_envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecStaticSiteSecretEnvArgs']]]]:
+        """
+        Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "secret_envs")
+
+    @secret_envs.setter
+    def secret_envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecStaticSiteSecretEnvArgs']]]]):
+        pulumi.set(self, "secret_envs", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDir")
@@ -16308,7 +16767,7 @@ class AppSpecStaticSiteEnvArgsDict(TypedDict):
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The value of the environment variable.
+    The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
     """
 
 @pulumi.input_type
@@ -16322,7 +16781,7 @@ class AppSpecStaticSiteEnvArgs:
         :param pulumi.Input[_builtins.str] key: The name of the environment variable.
         :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
         :param pulumi.Input[_builtins.str] type: The type of the environment variable, `GENERAL` or `SECRET`.
-        :param pulumi.Input[_builtins.str] value: The value of the environment variable.
+        :param pulumi.Input[_builtins.str] value: The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -16373,7 +16832,7 @@ class AppSpecStaticSiteEnvArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The value of the environment variable.
+        The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         return pulumi.get(self, "value")
 
@@ -16618,6 +17077,95 @@ class AppSpecStaticSiteRouteArgs:
         pulumi.set(self, "preserve_path_prefix", value)
 
 
+class AppSpecStaticSiteSecretEnvArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The name of the environment variable. It can't also be set in `env`.
+    """
+    value_wo: pulumi.Input[_builtins.str]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+    """
+    value_wo_version: pulumi.Input[_builtins.int]
+    """
+    An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+    """
+
+@pulumi.input_type
+class AppSpecStaticSiteSecretEnvArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value_wo: pulumi.Input[_builtins.str],
+                 value_wo_version: pulumi.Input[_builtins.int],
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The name of the environment variable. It can't also be set in `env`.
+        :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        :param pulumi.Input[_builtins.int] value_wo_version: An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value_wo", value_wo)
+        pulumi.set(__self__, "value_wo_version", value_wo_version)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the environment variable. It can't also be set in `env`.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWo")
+    def value_wo(self) -> pulumi.Input[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        """
+        return pulumi.get(self, "value_wo")
+
+    @value_wo.setter
+    def value_wo(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWoVersion")
+    def value_wo_version(self) -> pulumi.Input[_builtins.int]:
+        """
+        An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "value_wo_version")
+
+    @value_wo_version.setter
+    def value_wo_version(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "value_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
+
+
 class AppSpecVpcArgsDict(TypedDict):
     id: pulumi.Input[_builtins.str]
     """
@@ -16719,6 +17267,10 @@ class AppSpecWorkerArgsDict(TypedDict):
     """
     An optional run command to override the component's default.
     """
+    secret_envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecWorkerSecretEnvArgsDict']]]]]
+    """
+    Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+    """
     source_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to the working directory to use for the build.
@@ -16749,6 +17301,7 @@ class AppSpecWorkerArgs:
                  liveness_health_check: pulumi.Input[Optional['AppSpecWorkerLivenessHealthCheckArgs']] = None,
                  log_destinations: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecWorkerLogDestinationArgs']]]] = None,
                  run_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecWorkerSecretEnvArgs']]]] = None,
                  source_dir: pulumi.Input[Optional[_builtins.str]] = None,
                  termination: pulumi.Input[Optional['AppSpecWorkerTerminationArgs']] = None):
         """
@@ -16770,6 +17323,7 @@ class AppSpecWorkerArgs:
         :param pulumi.Input['AppSpecWorkerLivenessHealthCheckArgs'] liveness_health_check: A liveness health check to determine if the worker should be restarted. Workers do not accept inbound traffic, so only HTTP liveness probes are supported (TCP is not).
         :param pulumi.Input[Sequence[pulumi.Input['AppSpecWorkerLogDestinationArgs']]] log_destinations: Describes a log forwarding destination.
         :param pulumi.Input[_builtins.str] run_command: An optional run command to override the component's default.
+        :param pulumi.Input[Sequence[pulumi.Input['AppSpecWorkerSecretEnvArgs']]] secret_envs: Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.str] source_dir: An optional path to the working directory to use for the build.
         :param pulumi.Input['AppSpecWorkerTerminationArgs'] termination: Contains a component's termination parameters.
         """
@@ -16808,6 +17362,8 @@ class AppSpecWorkerArgs:
             pulumi.set(__self__, "log_destinations", log_destinations)
         if run_command is not None:
             pulumi.set(__self__, "run_command", run_command)
+        if secret_envs is not None:
+            pulumi.set(__self__, "secret_envs", secret_envs)
         if source_dir is not None:
             pulumi.set(__self__, "source_dir", source_dir)
         if termination is not None:
@@ -17028,6 +17584,18 @@ class AppSpecWorkerArgs:
     @run_command.setter
     def run_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "run_command", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretEnvs")
+    def secret_envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecWorkerSecretEnvArgs']]]]:
+        """
+        Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "secret_envs")
+
+    @secret_envs.setter
+    def secret_envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppSpecWorkerSecretEnvArgs']]]]):
+        pulumi.set(self, "secret_envs", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDir")
@@ -17482,7 +18050,7 @@ class AppSpecWorkerEnvArgsDict(TypedDict):
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The value of the environment variable.
+    The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
     """
 
 @pulumi.input_type
@@ -17496,7 +18064,7 @@ class AppSpecWorkerEnvArgs:
         :param pulumi.Input[_builtins.str] key: The name of the environment variable.
         :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
         :param pulumi.Input[_builtins.str] type: The type of the environment variable, `GENERAL` or `SECRET`.
-        :param pulumi.Input[_builtins.str] value: The value of the environment variable.
+        :param pulumi.Input[_builtins.str] value: The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -17547,7 +18115,7 @@ class AppSpecWorkerEnvArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The value of the environment variable.
+        The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secret_env` to avoid that.
         """
         return pulumi.get(self, "value")
 
@@ -18604,6 +19172,95 @@ class AppSpecWorkerLogDestinationPapertrailArgs:
     @endpoint.setter
     def endpoint(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "endpoint", value)
+
+
+class AppSpecWorkerSecretEnvArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The name of the environment variable. It can't also be set in `env`.
+    """
+    value_wo: pulumi.Input[_builtins.str]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+    """
+    value_wo_version: pulumi.Input[_builtins.int]
+    """
+    An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+    """
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+    """
+
+@pulumi.input_type
+class AppSpecWorkerSecretEnvArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value_wo: pulumi.Input[_builtins.str],
+                 value_wo_version: pulumi.Input[_builtins.int],
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The name of the environment variable. It can't also be set in `env`.
+        :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        :param pulumi.Input[_builtins.int] value_wo_version: An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        :param pulumi.Input[_builtins.str] scope: The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value_wo", value_wo)
+        pulumi.set(__self__, "value_wo_version", value_wo_version)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the environment variable. It can't also be set in `env`.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWo")
+    def value_wo(self) -> pulumi.Input[_builtins.str]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+        """
+        return pulumi.get(self, "value_wo")
+
+    @value_wo.setter
+    def value_wo(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valueWoVersion")
+    def value_wo_version(self) -> pulumi.Input[_builtins.int]:
+        """
+        An integer version of `value_wo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+        """
+        return pulumi.get(self, "value_wo_version")
+
+    @value_wo_version.setter
+    def value_wo_version(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "value_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+        """
+        return pulumi.get(self, "scope")
+
+    @scope.setter
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scope", value)
 
 
 class AppSpecWorkerTerminationArgsDict(TypedDict):

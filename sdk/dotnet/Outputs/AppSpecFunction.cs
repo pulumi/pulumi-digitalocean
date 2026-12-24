@@ -56,6 +56,10 @@ namespace Pulumi.DigitalOcean.Outputs
         [Obsolete(@"Service level routes are deprecated in favor of ingresses")]
         public readonly ImmutableArray<Outputs.AppSpecFunctionRoute> Routes;
         /// <summary>
+        /// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.AppSpecFunctionSecretEnv> SecretEnvs;
+        /// <summary>
         /// An optional path to the working directory to use for the build.
         /// </summary>
         public readonly string? SourceDir;
@@ -82,6 +86,8 @@ namespace Pulumi.DigitalOcean.Outputs
 
             ImmutableArray<Outputs.AppSpecFunctionRoute> routes,
 
+            ImmutableArray<Outputs.AppSpecFunctionSecretEnv> secretEnvs,
+
             string? sourceDir)
         {
             Alerts = alerts;
@@ -98,6 +104,7 @@ namespace Pulumi.DigitalOcean.Outputs
 #pragma warning disable CS0618
             Routes = routes;
 #pragma warning restore CS0618
+            SecretEnvs = secretEnvs;
             SourceDir = sourceDir;
         }
     }

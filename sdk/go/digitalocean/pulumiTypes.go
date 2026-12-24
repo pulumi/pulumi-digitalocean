@@ -9093,7 +9093,9 @@ type AppSpec struct {
 	// The name of the component.
 	Name string `pulumi:"name"`
 	// The slug for the DigitalOcean data center region hosting the app.
-	Region      *string             `pulumi:"region"`
+	Region *string `pulumi:"region"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs  []AppSpecSecretEnv  `pulumi:"secretEnvs"`
 	Services    []AppSpecService    `pulumi:"services"`
 	StaticSites []AppSpecStaticSite `pulumi:"staticSites"`
 	// Specification for VPC.
@@ -9141,7 +9143,9 @@ type AppSpecArgs struct {
 	// The name of the component.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The slug for the DigitalOcean data center region hosting the app.
-	Region      pulumi.StringPtrInput       `pulumi:"region"`
+	Region pulumi.StringPtrInput `pulumi:"region"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs  AppSpecSecretEnvArrayInput  `pulumi:"secretEnvs"`
 	Services    AppSpecServiceArrayInput    `pulumi:"services"`
 	StaticSites AppSpecStaticSiteArrayInput `pulumi:"staticSites"`
 	// Specification for VPC.
@@ -9301,6 +9305,11 @@ func (o AppSpecOutput) Name() pulumi.StringOutput {
 // The slug for the DigitalOcean data center region hosting the app.
 func (o AppSpecOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpec) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+func (o AppSpecOutput) SecretEnvs() AppSpecSecretEnvArrayOutput {
+	return o.ApplyT(func(v AppSpec) []AppSpecSecretEnv { return v.SecretEnvs }).(AppSpecSecretEnvArrayOutput)
 }
 
 func (o AppSpecOutput) Services() AppSpecServiceArrayOutput {
@@ -9499,6 +9508,16 @@ func (o AppSpecPtrOutput) Region() pulumi.StringPtrOutput {
 		}
 		return v.Region
 	}).(pulumi.StringPtrOutput)
+}
+
+// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+func (o AppSpecPtrOutput) SecretEnvs() AppSpecSecretEnvArrayOutput {
+	return o.ApplyT(func(v *AppSpec) []AppSpecSecretEnv {
+		if v == nil {
+			return nil
+		}
+		return v.SecretEnvs
+	}).(AppSpecSecretEnvArrayOutput)
 }
 
 func (o AppSpecPtrOutput) Services() AppSpecServiceArrayOutput {
@@ -10309,7 +10328,7 @@ type AppSpecEnv struct {
 	Scope *string `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type *string `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value *string `pulumi:"value"`
 }
 
@@ -10331,7 +10350,7 @@ type AppSpecEnvArgs struct {
 	Scope pulumi.StringPtrInput `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -10401,7 +10420,7 @@ func (o AppSpecEnvOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecEnv) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// The value of the environment variable.
+// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 func (o AppSpecEnvOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -10451,6 +10470,8 @@ type AppSpecFunction struct {
 	//
 	// Deprecated: Service level routes are deprecated in favor of ingresses
 	Routes []AppSpecFunctionRoute `pulumi:"routes"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs []AppSpecFunctionSecretEnv `pulumi:"secretEnvs"`
 	// An optional path to the working directory to use for the build.
 	SourceDir *string `pulumi:"sourceDir"`
 }
@@ -10491,6 +10512,8 @@ type AppSpecFunctionArgs struct {
 	//
 	// Deprecated: Service level routes are deprecated in favor of ingresses
 	Routes AppSpecFunctionRouteArrayInput `pulumi:"routes"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs AppSpecFunctionSecretEnvArrayInput `pulumi:"secretEnvs"`
 	// An optional path to the working directory to use for the build.
 	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
 }
@@ -10598,6 +10621,11 @@ func (o AppSpecFunctionOutput) Name() pulumi.StringOutput {
 // Deprecated: Service level routes are deprecated in favor of ingresses
 func (o AppSpecFunctionOutput) Routes() AppSpecFunctionRouteArrayOutput {
 	return o.ApplyT(func(v AppSpecFunction) []AppSpecFunctionRoute { return v.Routes }).(AppSpecFunctionRouteArrayOutput)
+}
+
+// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+func (o AppSpecFunctionOutput) SecretEnvs() AppSpecFunctionSecretEnvArrayOutput {
+	return o.ApplyT(func(v AppSpecFunction) []AppSpecFunctionSecretEnv { return v.SecretEnvs }).(AppSpecFunctionSecretEnvArrayOutput)
 }
 
 // An optional path to the working directory to use for the build.
@@ -11628,7 +11656,7 @@ type AppSpecFunctionEnv struct {
 	Scope *string `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type *string `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value *string `pulumi:"value"`
 }
 
@@ -11650,7 +11678,7 @@ type AppSpecFunctionEnvArgs struct {
 	Scope pulumi.StringPtrInput `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -11720,7 +11748,7 @@ func (o AppSpecFunctionEnvOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecFunctionEnv) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// The value of the environment variable.
+// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 func (o AppSpecFunctionEnvOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecFunctionEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -13398,6 +13426,133 @@ func (o AppSpecFunctionRouteArrayOutput) Index(i pulumi.IntInput) AppSpecFunctio
 	}).(AppSpecFunctionRouteOutput)
 }
 
+type AppSpecFunctionSecretEnv struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key string `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope *string `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo string `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion int `pulumi:"valueWoVersion"`
+}
+
+// AppSpecFunctionSecretEnvInput is an input type that accepts AppSpecFunctionSecretEnvArgs and AppSpecFunctionSecretEnvOutput values.
+// You can construct a concrete instance of `AppSpecFunctionSecretEnvInput` via:
+//
+//	AppSpecFunctionSecretEnvArgs{...}
+type AppSpecFunctionSecretEnvInput interface {
+	pulumi.Input
+
+	ToAppSpecFunctionSecretEnvOutput() AppSpecFunctionSecretEnvOutput
+	ToAppSpecFunctionSecretEnvOutputWithContext(context.Context) AppSpecFunctionSecretEnvOutput
+}
+
+type AppSpecFunctionSecretEnvArgs struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope pulumi.StringPtrInput `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo pulumi.StringInput `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion pulumi.IntInput `pulumi:"valueWoVersion"`
+}
+
+func (AppSpecFunctionSecretEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecFunctionSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecFunctionSecretEnvArgs) ToAppSpecFunctionSecretEnvOutput() AppSpecFunctionSecretEnvOutput {
+	return i.ToAppSpecFunctionSecretEnvOutputWithContext(context.Background())
+}
+
+func (i AppSpecFunctionSecretEnvArgs) ToAppSpecFunctionSecretEnvOutputWithContext(ctx context.Context) AppSpecFunctionSecretEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecFunctionSecretEnvOutput)
+}
+
+// AppSpecFunctionSecretEnvArrayInput is an input type that accepts AppSpecFunctionSecretEnvArray and AppSpecFunctionSecretEnvArrayOutput values.
+// You can construct a concrete instance of `AppSpecFunctionSecretEnvArrayInput` via:
+//
+//	AppSpecFunctionSecretEnvArray{ AppSpecFunctionSecretEnvArgs{...} }
+type AppSpecFunctionSecretEnvArrayInput interface {
+	pulumi.Input
+
+	ToAppSpecFunctionSecretEnvArrayOutput() AppSpecFunctionSecretEnvArrayOutput
+	ToAppSpecFunctionSecretEnvArrayOutputWithContext(context.Context) AppSpecFunctionSecretEnvArrayOutput
+}
+
+type AppSpecFunctionSecretEnvArray []AppSpecFunctionSecretEnvInput
+
+func (AppSpecFunctionSecretEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecFunctionSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecFunctionSecretEnvArray) ToAppSpecFunctionSecretEnvArrayOutput() AppSpecFunctionSecretEnvArrayOutput {
+	return i.ToAppSpecFunctionSecretEnvArrayOutputWithContext(context.Background())
+}
+
+func (i AppSpecFunctionSecretEnvArray) ToAppSpecFunctionSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecFunctionSecretEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecFunctionSecretEnvArrayOutput)
+}
+
+type AppSpecFunctionSecretEnvOutput struct{ *pulumi.OutputState }
+
+func (AppSpecFunctionSecretEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecFunctionSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecFunctionSecretEnvOutput) ToAppSpecFunctionSecretEnvOutput() AppSpecFunctionSecretEnvOutput {
+	return o
+}
+
+func (o AppSpecFunctionSecretEnvOutput) ToAppSpecFunctionSecretEnvOutputWithContext(ctx context.Context) AppSpecFunctionSecretEnvOutput {
+	return o
+}
+
+// The name of the environment variable. It can't also be set in `env`.
+func (o AppSpecFunctionSecretEnvOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecFunctionSecretEnv) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+func (o AppSpecFunctionSecretEnvOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecFunctionSecretEnv) *string { return v.Scope }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+func (o AppSpecFunctionSecretEnvOutput) ValueWo() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecFunctionSecretEnv) string { return v.ValueWo }).(pulumi.StringOutput)
+}
+
+// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecFunctionSecretEnvOutput) ValueWoVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v AppSpecFunctionSecretEnv) int { return v.ValueWoVersion }).(pulumi.IntOutput)
+}
+
+type AppSpecFunctionSecretEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (AppSpecFunctionSecretEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecFunctionSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecFunctionSecretEnvArrayOutput) ToAppSpecFunctionSecretEnvArrayOutput() AppSpecFunctionSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecFunctionSecretEnvArrayOutput) ToAppSpecFunctionSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecFunctionSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecFunctionSecretEnvArrayOutput) Index(i pulumi.IntInput) AppSpecFunctionSecretEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppSpecFunctionSecretEnv {
+		return vs[0].([]AppSpecFunctionSecretEnv)[vs[1].(int)]
+	}).(AppSpecFunctionSecretEnvOutput)
+}
+
 type AppSpecIngress struct {
 	// Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
 	Rules        []AppSpecIngressRule        `pulumi:"rules"`
@@ -14908,7 +15063,6 @@ func (o AppSpecIngressRuleRedirectPtrOutput) Uri() pulumi.StringPtrOutput {
 }
 
 type AppSpecIngressSecureHeader struct {
-	// The name of the environment variable.
 	Key   *string `pulumi:"key"`
 	Value *string `pulumi:"value"`
 }
@@ -14925,7 +15079,6 @@ type AppSpecIngressSecureHeaderInput interface {
 }
 
 type AppSpecIngressSecureHeaderArgs struct {
-	// The name of the environment variable.
 	Key   pulumi.StringPtrInput `pulumi:"key"`
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
@@ -15007,7 +15160,6 @@ func (o AppSpecIngressSecureHeaderOutput) ToAppSpecIngressSecureHeaderPtrOutputW
 	}).(AppSpecIngressSecureHeaderPtrOutput)
 }
 
-// The name of the environment variable.
 func (o AppSpecIngressSecureHeaderOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecIngressSecureHeader) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
@@ -15040,7 +15192,6 @@ func (o AppSpecIngressSecureHeaderPtrOutput) Elem() AppSpecIngressSecureHeaderOu
 	}).(AppSpecIngressSecureHeaderOutput)
 }
 
-// The name of the environment variable.
 func (o AppSpecIngressSecureHeaderPtrOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppSpecIngressSecureHeader) *string {
 		if v == nil {
@@ -15098,6 +15249,8 @@ type AppSpecJob struct {
 	Name string `pulumi:"name"`
 	// An optional run command to override the component's default.
 	RunCommand *string `pulumi:"runCommand"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs []AppSpecJobSecretEnv `pulumi:"secretEnvs"`
 	// An optional path to the working directory to use for the build.
 	SourceDir *string `pulumi:"sourceDir"`
 	// Contains a component's termination parameters.
@@ -15154,6 +15307,8 @@ type AppSpecJobArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// An optional run command to override the component's default.
 	RunCommand pulumi.StringPtrInput `pulumi:"runCommand"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs AppSpecJobSecretEnvArrayInput `pulumi:"secretEnvs"`
 	// An optional path to the working directory to use for the build.
 	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
 	// Contains a component's termination parameters.
@@ -15298,6 +15453,11 @@ func (o AppSpecJobOutput) Name() pulumi.StringOutput {
 // An optional run command to override the component's default.
 func (o AppSpecJobOutput) RunCommand() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecJob) *string { return v.RunCommand }).(pulumi.StringPtrOutput)
+}
+
+// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+func (o AppSpecJobOutput) SecretEnvs() AppSpecJobSecretEnvArrayOutput {
+	return o.ApplyT(func(v AppSpecJob) []AppSpecJobSecretEnv { return v.SecretEnvs }).(AppSpecJobSecretEnvArrayOutput)
 }
 
 // An optional path to the working directory to use for the build.
@@ -15916,7 +16076,7 @@ type AppSpecJobEnv struct {
 	Scope *string `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type *string `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value *string `pulumi:"value"`
 }
 
@@ -15938,7 +16098,7 @@ type AppSpecJobEnvArgs struct {
 	Scope pulumi.StringPtrInput `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -16008,7 +16168,7 @@ func (o AppSpecJobEnvOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecJobEnv) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// The value of the environment variable.
+// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 func (o AppSpecJobEnvOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecJobEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -18202,6 +18362,133 @@ func (o AppSpecJobLogDestinationPapertrailPtrOutput) Endpoint() pulumi.StringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
+type AppSpecJobSecretEnv struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key string `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope *string `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo string `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion int `pulumi:"valueWoVersion"`
+}
+
+// AppSpecJobSecretEnvInput is an input type that accepts AppSpecJobSecretEnvArgs and AppSpecJobSecretEnvOutput values.
+// You can construct a concrete instance of `AppSpecJobSecretEnvInput` via:
+//
+//	AppSpecJobSecretEnvArgs{...}
+type AppSpecJobSecretEnvInput interface {
+	pulumi.Input
+
+	ToAppSpecJobSecretEnvOutput() AppSpecJobSecretEnvOutput
+	ToAppSpecJobSecretEnvOutputWithContext(context.Context) AppSpecJobSecretEnvOutput
+}
+
+type AppSpecJobSecretEnvArgs struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope pulumi.StringPtrInput `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo pulumi.StringInput `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion pulumi.IntInput `pulumi:"valueWoVersion"`
+}
+
+func (AppSpecJobSecretEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecJobSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecJobSecretEnvArgs) ToAppSpecJobSecretEnvOutput() AppSpecJobSecretEnvOutput {
+	return i.ToAppSpecJobSecretEnvOutputWithContext(context.Background())
+}
+
+func (i AppSpecJobSecretEnvArgs) ToAppSpecJobSecretEnvOutputWithContext(ctx context.Context) AppSpecJobSecretEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecJobSecretEnvOutput)
+}
+
+// AppSpecJobSecretEnvArrayInput is an input type that accepts AppSpecJobSecretEnvArray and AppSpecJobSecretEnvArrayOutput values.
+// You can construct a concrete instance of `AppSpecJobSecretEnvArrayInput` via:
+//
+//	AppSpecJobSecretEnvArray{ AppSpecJobSecretEnvArgs{...} }
+type AppSpecJobSecretEnvArrayInput interface {
+	pulumi.Input
+
+	ToAppSpecJobSecretEnvArrayOutput() AppSpecJobSecretEnvArrayOutput
+	ToAppSpecJobSecretEnvArrayOutputWithContext(context.Context) AppSpecJobSecretEnvArrayOutput
+}
+
+type AppSpecJobSecretEnvArray []AppSpecJobSecretEnvInput
+
+func (AppSpecJobSecretEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecJobSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecJobSecretEnvArray) ToAppSpecJobSecretEnvArrayOutput() AppSpecJobSecretEnvArrayOutput {
+	return i.ToAppSpecJobSecretEnvArrayOutputWithContext(context.Background())
+}
+
+func (i AppSpecJobSecretEnvArray) ToAppSpecJobSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecJobSecretEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecJobSecretEnvArrayOutput)
+}
+
+type AppSpecJobSecretEnvOutput struct{ *pulumi.OutputState }
+
+func (AppSpecJobSecretEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecJobSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecJobSecretEnvOutput) ToAppSpecJobSecretEnvOutput() AppSpecJobSecretEnvOutput {
+	return o
+}
+
+func (o AppSpecJobSecretEnvOutput) ToAppSpecJobSecretEnvOutputWithContext(ctx context.Context) AppSpecJobSecretEnvOutput {
+	return o
+}
+
+// The name of the environment variable. It can't also be set in `env`.
+func (o AppSpecJobSecretEnvOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecJobSecretEnv) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+func (o AppSpecJobSecretEnvOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecJobSecretEnv) *string { return v.Scope }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+func (o AppSpecJobSecretEnvOutput) ValueWo() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecJobSecretEnv) string { return v.ValueWo }).(pulumi.StringOutput)
+}
+
+// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecJobSecretEnvOutput) ValueWoVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v AppSpecJobSecretEnv) int { return v.ValueWoVersion }).(pulumi.IntOutput)
+}
+
+type AppSpecJobSecretEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (AppSpecJobSecretEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecJobSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecJobSecretEnvArrayOutput) ToAppSpecJobSecretEnvArrayOutput() AppSpecJobSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecJobSecretEnvArrayOutput) ToAppSpecJobSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecJobSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecJobSecretEnvArrayOutput) Index(i pulumi.IntInput) AppSpecJobSecretEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppSpecJobSecretEnv {
+		return vs[0].([]AppSpecJobSecretEnv)[vs[1].(int)]
+	}).(AppSpecJobSecretEnvOutput)
+}
+
 type AppSpecJobTermination struct {
 	// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. Default: 120, Minimum 1, Maximum 600.
 	//
@@ -18522,6 +18809,133 @@ func (o AppSpecMaintenancePtrOutput) OfflinePageUrl() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type AppSpecSecretEnv struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key string `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope *string `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo string `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion int `pulumi:"valueWoVersion"`
+}
+
+// AppSpecSecretEnvInput is an input type that accepts AppSpecSecretEnvArgs and AppSpecSecretEnvOutput values.
+// You can construct a concrete instance of `AppSpecSecretEnvInput` via:
+//
+//	AppSpecSecretEnvArgs{...}
+type AppSpecSecretEnvInput interface {
+	pulumi.Input
+
+	ToAppSpecSecretEnvOutput() AppSpecSecretEnvOutput
+	ToAppSpecSecretEnvOutputWithContext(context.Context) AppSpecSecretEnvOutput
+}
+
+type AppSpecSecretEnvArgs struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope pulumi.StringPtrInput `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo pulumi.StringInput `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion pulumi.IntInput `pulumi:"valueWoVersion"`
+}
+
+func (AppSpecSecretEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecSecretEnvArgs) ToAppSpecSecretEnvOutput() AppSpecSecretEnvOutput {
+	return i.ToAppSpecSecretEnvOutputWithContext(context.Background())
+}
+
+func (i AppSpecSecretEnvArgs) ToAppSpecSecretEnvOutputWithContext(ctx context.Context) AppSpecSecretEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecSecretEnvOutput)
+}
+
+// AppSpecSecretEnvArrayInput is an input type that accepts AppSpecSecretEnvArray and AppSpecSecretEnvArrayOutput values.
+// You can construct a concrete instance of `AppSpecSecretEnvArrayInput` via:
+//
+//	AppSpecSecretEnvArray{ AppSpecSecretEnvArgs{...} }
+type AppSpecSecretEnvArrayInput interface {
+	pulumi.Input
+
+	ToAppSpecSecretEnvArrayOutput() AppSpecSecretEnvArrayOutput
+	ToAppSpecSecretEnvArrayOutputWithContext(context.Context) AppSpecSecretEnvArrayOutput
+}
+
+type AppSpecSecretEnvArray []AppSpecSecretEnvInput
+
+func (AppSpecSecretEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecSecretEnvArray) ToAppSpecSecretEnvArrayOutput() AppSpecSecretEnvArrayOutput {
+	return i.ToAppSpecSecretEnvArrayOutputWithContext(context.Background())
+}
+
+func (i AppSpecSecretEnvArray) ToAppSpecSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecSecretEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecSecretEnvArrayOutput)
+}
+
+type AppSpecSecretEnvOutput struct{ *pulumi.OutputState }
+
+func (AppSpecSecretEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecSecretEnvOutput) ToAppSpecSecretEnvOutput() AppSpecSecretEnvOutput {
+	return o
+}
+
+func (o AppSpecSecretEnvOutput) ToAppSpecSecretEnvOutputWithContext(ctx context.Context) AppSpecSecretEnvOutput {
+	return o
+}
+
+// The name of the environment variable. It can't also be set in `env`.
+func (o AppSpecSecretEnvOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecSecretEnv) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+func (o AppSpecSecretEnvOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecSecretEnv) *string { return v.Scope }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+func (o AppSpecSecretEnvOutput) ValueWo() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecSecretEnv) string { return v.ValueWo }).(pulumi.StringOutput)
+}
+
+// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecSecretEnvOutput) ValueWoVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v AppSpecSecretEnv) int { return v.ValueWoVersion }).(pulumi.IntOutput)
+}
+
+type AppSpecSecretEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (AppSpecSecretEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecSecretEnvArrayOutput) ToAppSpecSecretEnvArrayOutput() AppSpecSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecSecretEnvArrayOutput) ToAppSpecSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecSecretEnvArrayOutput) Index(i pulumi.IntInput) AppSpecSecretEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppSpecSecretEnv {
+		return vs[0].([]AppSpecSecretEnv)[vs[1].(int)]
+	}).(AppSpecSecretEnvOutput)
+}
+
 type AppSpecService struct {
 	// Describes an alert policy for the component.
 	Alerts []AppSpecServiceAlert `pulumi:"alerts"`
@@ -18573,6 +18987,8 @@ type AppSpecService struct {
 	Routes []AppSpecServiceRoute `pulumi:"routes"`
 	// An optional run command to override the component's default.
 	RunCommand *string `pulumi:"runCommand"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs []AppSpecServiceSecretEnv `pulumi:"secretEnvs"`
 	// An optional path to the working directory to use for the build.
 	SourceDir *string `pulumi:"sourceDir"`
 	// Contains a component's termination parameters.
@@ -18641,6 +19057,8 @@ type AppSpecServiceArgs struct {
 	Routes AppSpecServiceRouteArrayInput `pulumi:"routes"`
 	// An optional run command to override the component's default.
 	RunCommand pulumi.StringPtrInput `pulumi:"runCommand"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs AppSpecServiceSecretEnvArrayInput `pulumi:"secretEnvs"`
 	// An optional path to the working directory to use for the build.
 	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
 	// Contains a component's termination parameters.
@@ -18815,6 +19233,11 @@ func (o AppSpecServiceOutput) Routes() AppSpecServiceRouteArrayOutput {
 // An optional run command to override the component's default.
 func (o AppSpecServiceOutput) RunCommand() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecService) *string { return v.RunCommand }).(pulumi.StringPtrOutput)
+}
+
+// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+func (o AppSpecServiceOutput) SecretEnvs() AppSpecServiceSecretEnvArrayOutput {
+	return o.ApplyT(func(v AppSpecService) []AppSpecServiceSecretEnv { return v.SecretEnvs }).(AppSpecServiceSecretEnvArrayOutput)
 }
 
 // An optional path to the working directory to use for the build.
@@ -20299,7 +20722,7 @@ type AppSpecServiceEnv struct {
 	Scope *string `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type *string `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value *string `pulumi:"value"`
 }
 
@@ -20321,7 +20744,7 @@ type AppSpecServiceEnvArgs struct {
 	Scope pulumi.StringPtrInput `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -20391,7 +20814,7 @@ func (o AppSpecServiceEnvOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecServiceEnv) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// The value of the environment variable.
+// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 func (o AppSpecServiceEnvOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecServiceEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -23193,6 +23616,133 @@ func (o AppSpecServiceRouteArrayOutput) Index(i pulumi.IntInput) AppSpecServiceR
 	}).(AppSpecServiceRouteOutput)
 }
 
+type AppSpecServiceSecretEnv struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key string `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope *string `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo string `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion int `pulumi:"valueWoVersion"`
+}
+
+// AppSpecServiceSecretEnvInput is an input type that accepts AppSpecServiceSecretEnvArgs and AppSpecServiceSecretEnvOutput values.
+// You can construct a concrete instance of `AppSpecServiceSecretEnvInput` via:
+//
+//	AppSpecServiceSecretEnvArgs{...}
+type AppSpecServiceSecretEnvInput interface {
+	pulumi.Input
+
+	ToAppSpecServiceSecretEnvOutput() AppSpecServiceSecretEnvOutput
+	ToAppSpecServiceSecretEnvOutputWithContext(context.Context) AppSpecServiceSecretEnvOutput
+}
+
+type AppSpecServiceSecretEnvArgs struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope pulumi.StringPtrInput `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo pulumi.StringInput `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion pulumi.IntInput `pulumi:"valueWoVersion"`
+}
+
+func (AppSpecServiceSecretEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecServiceSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecServiceSecretEnvArgs) ToAppSpecServiceSecretEnvOutput() AppSpecServiceSecretEnvOutput {
+	return i.ToAppSpecServiceSecretEnvOutputWithContext(context.Background())
+}
+
+func (i AppSpecServiceSecretEnvArgs) ToAppSpecServiceSecretEnvOutputWithContext(ctx context.Context) AppSpecServiceSecretEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecServiceSecretEnvOutput)
+}
+
+// AppSpecServiceSecretEnvArrayInput is an input type that accepts AppSpecServiceSecretEnvArray and AppSpecServiceSecretEnvArrayOutput values.
+// You can construct a concrete instance of `AppSpecServiceSecretEnvArrayInput` via:
+//
+//	AppSpecServiceSecretEnvArray{ AppSpecServiceSecretEnvArgs{...} }
+type AppSpecServiceSecretEnvArrayInput interface {
+	pulumi.Input
+
+	ToAppSpecServiceSecretEnvArrayOutput() AppSpecServiceSecretEnvArrayOutput
+	ToAppSpecServiceSecretEnvArrayOutputWithContext(context.Context) AppSpecServiceSecretEnvArrayOutput
+}
+
+type AppSpecServiceSecretEnvArray []AppSpecServiceSecretEnvInput
+
+func (AppSpecServiceSecretEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecServiceSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecServiceSecretEnvArray) ToAppSpecServiceSecretEnvArrayOutput() AppSpecServiceSecretEnvArrayOutput {
+	return i.ToAppSpecServiceSecretEnvArrayOutputWithContext(context.Background())
+}
+
+func (i AppSpecServiceSecretEnvArray) ToAppSpecServiceSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecServiceSecretEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecServiceSecretEnvArrayOutput)
+}
+
+type AppSpecServiceSecretEnvOutput struct{ *pulumi.OutputState }
+
+func (AppSpecServiceSecretEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecServiceSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecServiceSecretEnvOutput) ToAppSpecServiceSecretEnvOutput() AppSpecServiceSecretEnvOutput {
+	return o
+}
+
+func (o AppSpecServiceSecretEnvOutput) ToAppSpecServiceSecretEnvOutputWithContext(ctx context.Context) AppSpecServiceSecretEnvOutput {
+	return o
+}
+
+// The name of the environment variable. It can't also be set in `env`.
+func (o AppSpecServiceSecretEnvOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecServiceSecretEnv) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+func (o AppSpecServiceSecretEnvOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecServiceSecretEnv) *string { return v.Scope }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+func (o AppSpecServiceSecretEnvOutput) ValueWo() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecServiceSecretEnv) string { return v.ValueWo }).(pulumi.StringOutput)
+}
+
+// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecServiceSecretEnvOutput) ValueWoVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v AppSpecServiceSecretEnv) int { return v.ValueWoVersion }).(pulumi.IntOutput)
+}
+
+type AppSpecServiceSecretEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (AppSpecServiceSecretEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecServiceSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecServiceSecretEnvArrayOutput) ToAppSpecServiceSecretEnvArrayOutput() AppSpecServiceSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecServiceSecretEnvArrayOutput) ToAppSpecServiceSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecServiceSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecServiceSecretEnvArrayOutput) Index(i pulumi.IntInput) AppSpecServiceSecretEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppSpecServiceSecretEnv {
+		return vs[0].([]AppSpecServiceSecretEnv)[vs[1].(int)]
+	}).(AppSpecServiceSecretEnvOutput)
+}
+
 type AppSpecServiceTermination struct {
 	// The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. Default: 15 seconds, Minimum 1, Maximum 110.
 	//
@@ -23400,6 +23950,8 @@ type AppSpecStaticSite struct {
 	//
 	// Deprecated: Service level routes are deprecated in favor of ingresses
 	Routes []AppSpecStaticSiteRoute `pulumi:"routes"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs []AppSpecStaticSiteSecretEnv `pulumi:"secretEnvs"`
 	// An optional path to the working directory to use for the build.
 	SourceDir *string `pulumi:"sourceDir"`
 }
@@ -23450,6 +24002,8 @@ type AppSpecStaticSiteArgs struct {
 	//
 	// Deprecated: Service level routes are deprecated in favor of ingresses
 	Routes AppSpecStaticSiteRouteArrayInput `pulumi:"routes"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs AppSpecStaticSiteSecretEnvArrayInput `pulumi:"secretEnvs"`
 	// An optional path to the working directory to use for the build.
 	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
 }
@@ -23582,6 +24136,11 @@ func (o AppSpecStaticSiteOutput) OutputDir() pulumi.StringPtrOutput {
 // Deprecated: Service level routes are deprecated in favor of ingresses
 func (o AppSpecStaticSiteOutput) Routes() AppSpecStaticSiteRouteArrayOutput {
 	return o.ApplyT(func(v AppSpecStaticSite) []AppSpecStaticSiteRoute { return v.Routes }).(AppSpecStaticSiteRouteArrayOutput)
+}
+
+// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+func (o AppSpecStaticSiteOutput) SecretEnvs() AppSpecStaticSiteSecretEnvArrayOutput {
+	return o.ApplyT(func(v AppSpecStaticSite) []AppSpecStaticSiteSecretEnv { return v.SecretEnvs }).(AppSpecStaticSiteSecretEnvArrayOutput)
 }
 
 // An optional path to the working directory to use for the build.
@@ -24206,7 +24765,7 @@ type AppSpecStaticSiteEnv struct {
 	Scope *string `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type *string `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value *string `pulumi:"value"`
 }
 
@@ -24228,7 +24787,7 @@ type AppSpecStaticSiteEnvArgs struct {
 	Scope pulumi.StringPtrInput `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -24298,7 +24857,7 @@ func (o AppSpecStaticSiteEnvOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecStaticSiteEnv) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// The value of the environment variable.
+// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 func (o AppSpecStaticSiteEnvOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecStaticSiteEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -24935,6 +25494,133 @@ func (o AppSpecStaticSiteRouteArrayOutput) Index(i pulumi.IntInput) AppSpecStati
 	}).(AppSpecStaticSiteRouteOutput)
 }
 
+type AppSpecStaticSiteSecretEnv struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key string `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope *string `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo string `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion int `pulumi:"valueWoVersion"`
+}
+
+// AppSpecStaticSiteSecretEnvInput is an input type that accepts AppSpecStaticSiteSecretEnvArgs and AppSpecStaticSiteSecretEnvOutput values.
+// You can construct a concrete instance of `AppSpecStaticSiteSecretEnvInput` via:
+//
+//	AppSpecStaticSiteSecretEnvArgs{...}
+type AppSpecStaticSiteSecretEnvInput interface {
+	pulumi.Input
+
+	ToAppSpecStaticSiteSecretEnvOutput() AppSpecStaticSiteSecretEnvOutput
+	ToAppSpecStaticSiteSecretEnvOutputWithContext(context.Context) AppSpecStaticSiteSecretEnvOutput
+}
+
+type AppSpecStaticSiteSecretEnvArgs struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope pulumi.StringPtrInput `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo pulumi.StringInput `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion pulumi.IntInput `pulumi:"valueWoVersion"`
+}
+
+func (AppSpecStaticSiteSecretEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecStaticSiteSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecStaticSiteSecretEnvArgs) ToAppSpecStaticSiteSecretEnvOutput() AppSpecStaticSiteSecretEnvOutput {
+	return i.ToAppSpecStaticSiteSecretEnvOutputWithContext(context.Background())
+}
+
+func (i AppSpecStaticSiteSecretEnvArgs) ToAppSpecStaticSiteSecretEnvOutputWithContext(ctx context.Context) AppSpecStaticSiteSecretEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecStaticSiteSecretEnvOutput)
+}
+
+// AppSpecStaticSiteSecretEnvArrayInput is an input type that accepts AppSpecStaticSiteSecretEnvArray and AppSpecStaticSiteSecretEnvArrayOutput values.
+// You can construct a concrete instance of `AppSpecStaticSiteSecretEnvArrayInput` via:
+//
+//	AppSpecStaticSiteSecretEnvArray{ AppSpecStaticSiteSecretEnvArgs{...} }
+type AppSpecStaticSiteSecretEnvArrayInput interface {
+	pulumi.Input
+
+	ToAppSpecStaticSiteSecretEnvArrayOutput() AppSpecStaticSiteSecretEnvArrayOutput
+	ToAppSpecStaticSiteSecretEnvArrayOutputWithContext(context.Context) AppSpecStaticSiteSecretEnvArrayOutput
+}
+
+type AppSpecStaticSiteSecretEnvArray []AppSpecStaticSiteSecretEnvInput
+
+func (AppSpecStaticSiteSecretEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecStaticSiteSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecStaticSiteSecretEnvArray) ToAppSpecStaticSiteSecretEnvArrayOutput() AppSpecStaticSiteSecretEnvArrayOutput {
+	return i.ToAppSpecStaticSiteSecretEnvArrayOutputWithContext(context.Background())
+}
+
+func (i AppSpecStaticSiteSecretEnvArray) ToAppSpecStaticSiteSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecStaticSiteSecretEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecStaticSiteSecretEnvArrayOutput)
+}
+
+type AppSpecStaticSiteSecretEnvOutput struct{ *pulumi.OutputState }
+
+func (AppSpecStaticSiteSecretEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecStaticSiteSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecStaticSiteSecretEnvOutput) ToAppSpecStaticSiteSecretEnvOutput() AppSpecStaticSiteSecretEnvOutput {
+	return o
+}
+
+func (o AppSpecStaticSiteSecretEnvOutput) ToAppSpecStaticSiteSecretEnvOutputWithContext(ctx context.Context) AppSpecStaticSiteSecretEnvOutput {
+	return o
+}
+
+// The name of the environment variable. It can't also be set in `env`.
+func (o AppSpecStaticSiteSecretEnvOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecStaticSiteSecretEnv) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+func (o AppSpecStaticSiteSecretEnvOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecStaticSiteSecretEnv) *string { return v.Scope }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+func (o AppSpecStaticSiteSecretEnvOutput) ValueWo() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecStaticSiteSecretEnv) string { return v.ValueWo }).(pulumi.StringOutput)
+}
+
+// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecStaticSiteSecretEnvOutput) ValueWoVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v AppSpecStaticSiteSecretEnv) int { return v.ValueWoVersion }).(pulumi.IntOutput)
+}
+
+type AppSpecStaticSiteSecretEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (AppSpecStaticSiteSecretEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecStaticSiteSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecStaticSiteSecretEnvArrayOutput) ToAppSpecStaticSiteSecretEnvArrayOutput() AppSpecStaticSiteSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecStaticSiteSecretEnvArrayOutput) ToAppSpecStaticSiteSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecStaticSiteSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecStaticSiteSecretEnvArrayOutput) Index(i pulumi.IntInput) AppSpecStaticSiteSecretEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppSpecStaticSiteSecretEnv {
+		return vs[0].([]AppSpecStaticSiteSecretEnv)[vs[1].(int)]
+	}).(AppSpecStaticSiteSecretEnvOutput)
+}
+
 type AppSpecVpc struct {
 	// The ID of the VPC.
 	Id string `pulumi:"id"`
@@ -25069,6 +25755,8 @@ type AppSpecWorker struct {
 	Name string `pulumi:"name"`
 	// An optional run command to override the component's default.
 	RunCommand *string `pulumi:"runCommand"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs []AppSpecWorkerSecretEnv `pulumi:"secretEnvs"`
 	// An optional path to the working directory to use for the build.
 	SourceDir *string `pulumi:"sourceDir"`
 	// Contains a component's termination parameters.
@@ -25123,6 +25811,8 @@ type AppSpecWorkerArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// An optional run command to override the component's default.
 	RunCommand pulumi.StringPtrInput `pulumi:"runCommand"`
+	// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+	SecretEnvs AppSpecWorkerSecretEnvArrayInput `pulumi:"secretEnvs"`
 	// An optional path to the working directory to use for the build.
 	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
 	// Contains a component's termination parameters.
@@ -25268,6 +25958,11 @@ func (o AppSpecWorkerOutput) Name() pulumi.StringOutput {
 // An optional run command to override the component's default.
 func (o AppSpecWorkerOutput) RunCommand() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecWorker) *string { return v.RunCommand }).(pulumi.StringPtrOutput)
+}
+
+// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+func (o AppSpecWorkerOutput) SecretEnvs() AppSpecWorkerSecretEnvArrayOutput {
+	return o.ApplyT(func(v AppSpecWorker) []AppSpecWorkerSecretEnv { return v.SecretEnvs }).(AppSpecWorkerSecretEnvArrayOutput)
 }
 
 // An optional path to the working directory to use for the build.
@@ -26337,7 +27032,7 @@ type AppSpecWorkerEnv struct {
 	Scope *string `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type *string `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value *string `pulumi:"value"`
 }
 
@@ -26359,7 +27054,7 @@ type AppSpecWorkerEnvArgs struct {
 	Scope pulumi.StringPtrInput `pulumi:"scope"`
 	// The type of the environment variable, `GENERAL` or `SECRET`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// The value of the environment variable.
+	// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -26429,7 +27124,7 @@ func (o AppSpecWorkerEnvOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecWorkerEnv) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// The value of the environment variable.
+// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
 func (o AppSpecWorkerEnvOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppSpecWorkerEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -28872,6 +29567,133 @@ func (o AppSpecWorkerLogDestinationPapertrailPtrOutput) Endpoint() pulumi.String
 		}
 		return &v.Endpoint
 	}).(pulumi.StringPtrOutput)
+}
+
+type AppSpecWorkerSecretEnv struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key string `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope *string `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo string `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion int `pulumi:"valueWoVersion"`
+}
+
+// AppSpecWorkerSecretEnvInput is an input type that accepts AppSpecWorkerSecretEnvArgs and AppSpecWorkerSecretEnvOutput values.
+// You can construct a concrete instance of `AppSpecWorkerSecretEnvInput` via:
+//
+//	AppSpecWorkerSecretEnvArgs{...}
+type AppSpecWorkerSecretEnvInput interface {
+	pulumi.Input
+
+	ToAppSpecWorkerSecretEnvOutput() AppSpecWorkerSecretEnvOutput
+	ToAppSpecWorkerSecretEnvOutputWithContext(context.Context) AppSpecWorkerSecretEnvOutput
+}
+
+type AppSpecWorkerSecretEnvArgs struct {
+	// The name of the environment variable. It can't also be set in `env`.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope pulumi.StringPtrInput `pulumi:"scope"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+	ValueWo pulumi.StringInput `pulumi:"valueWo"`
+	// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+	ValueWoVersion pulumi.IntInput `pulumi:"valueWoVersion"`
+}
+
+func (AppSpecWorkerSecretEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecWorkerSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecWorkerSecretEnvArgs) ToAppSpecWorkerSecretEnvOutput() AppSpecWorkerSecretEnvOutput {
+	return i.ToAppSpecWorkerSecretEnvOutputWithContext(context.Background())
+}
+
+func (i AppSpecWorkerSecretEnvArgs) ToAppSpecWorkerSecretEnvOutputWithContext(ctx context.Context) AppSpecWorkerSecretEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecWorkerSecretEnvOutput)
+}
+
+// AppSpecWorkerSecretEnvArrayInput is an input type that accepts AppSpecWorkerSecretEnvArray and AppSpecWorkerSecretEnvArrayOutput values.
+// You can construct a concrete instance of `AppSpecWorkerSecretEnvArrayInput` via:
+//
+//	AppSpecWorkerSecretEnvArray{ AppSpecWorkerSecretEnvArgs{...} }
+type AppSpecWorkerSecretEnvArrayInput interface {
+	pulumi.Input
+
+	ToAppSpecWorkerSecretEnvArrayOutput() AppSpecWorkerSecretEnvArrayOutput
+	ToAppSpecWorkerSecretEnvArrayOutputWithContext(context.Context) AppSpecWorkerSecretEnvArrayOutput
+}
+
+type AppSpecWorkerSecretEnvArray []AppSpecWorkerSecretEnvInput
+
+func (AppSpecWorkerSecretEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecWorkerSecretEnv)(nil)).Elem()
+}
+
+func (i AppSpecWorkerSecretEnvArray) ToAppSpecWorkerSecretEnvArrayOutput() AppSpecWorkerSecretEnvArrayOutput {
+	return i.ToAppSpecWorkerSecretEnvArrayOutputWithContext(context.Background())
+}
+
+func (i AppSpecWorkerSecretEnvArray) ToAppSpecWorkerSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecWorkerSecretEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppSpecWorkerSecretEnvArrayOutput)
+}
+
+type AppSpecWorkerSecretEnvOutput struct{ *pulumi.OutputState }
+
+func (AppSpecWorkerSecretEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppSpecWorkerSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecWorkerSecretEnvOutput) ToAppSpecWorkerSecretEnvOutput() AppSpecWorkerSecretEnvOutput {
+	return o
+}
+
+func (o AppSpecWorkerSecretEnvOutput) ToAppSpecWorkerSecretEnvOutputWithContext(ctx context.Context) AppSpecWorkerSecretEnvOutput {
+	return o
+}
+
+// The name of the environment variable. It can't also be set in `env`.
+func (o AppSpecWorkerSecretEnvOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecWorkerSecretEnv) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+func (o AppSpecWorkerSecretEnvOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppSpecWorkerSecretEnv) *string { return v.Scope }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+func (o AppSpecWorkerSecretEnvOutput) ValueWo() pulumi.StringOutput {
+	return o.ApplyT(func(v AppSpecWorkerSecretEnv) string { return v.ValueWo }).(pulumi.StringOutput)
+}
+
+// An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+func (o AppSpecWorkerSecretEnvOutput) ValueWoVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v AppSpecWorkerSecretEnv) int { return v.ValueWoVersion }).(pulumi.IntOutput)
+}
+
+type AppSpecWorkerSecretEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (AppSpecWorkerSecretEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppSpecWorkerSecretEnv)(nil)).Elem()
+}
+
+func (o AppSpecWorkerSecretEnvArrayOutput) ToAppSpecWorkerSecretEnvArrayOutput() AppSpecWorkerSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecWorkerSecretEnvArrayOutput) ToAppSpecWorkerSecretEnvArrayOutputWithContext(ctx context.Context) AppSpecWorkerSecretEnvArrayOutput {
+	return o
+}
+
+func (o AppSpecWorkerSecretEnvArrayOutput) Index(i pulumi.IntInput) AppSpecWorkerSecretEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppSpecWorkerSecretEnv {
+		return vs[0].([]AppSpecWorkerSecretEnv)[vs[1].(int)]
+	}).(AppSpecWorkerSecretEnvOutput)
 }
 
 type AppSpecWorkerTermination struct {
@@ -78267,971 +79089,6 @@ func (o GetAppSpecIngressSecureHeaderPtrOutput) Value() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-type GetAppSpecJob struct {
-	// Describes an alert policy for the component.
-	Alerts []GetAppSpecJobAlert `pulumi:"alerts"`
-	// A Bitbucket repo to use as component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set. To read your repo, App Platform must be authorized to access your Bitbucket account. Go to this URL to link App Platform to your Bitbucket account: `https://cloud.digitalocean.com/apps/bitbucket/install`.
-	Bitbucket *GetAppSpecJobBitbucket `pulumi:"bitbucket"`
-	// An optional build command to run while building this component from source.
-	BuildCommand *string `pulumi:"buildCommand"`
-	// The path to a Dockerfile relative to the root of the repo. If set, overrides usage of buildpacks.
-	DockerfilePath *string `pulumi:"dockerfilePath"`
-	// An environment slug describing the type of this app.
-	EnvironmentSlug *string `pulumi:"environmentSlug"`
-	// Describes an environment variable made available to an app competent.
-	Envs []GetAppSpecJobEnv `pulumi:"envs"`
-	// A Git repo to use as the component's source. The repository must be able to be cloned without authentication.  Only one of `git`, `github` or `gitlab`  may be set.
-	Git *GetAppSpecJobGit `pulumi:"git"`
-	// A GitHub repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/github/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
-	Github *GetAppSpecJobGithub `pulumi:"github"`
-	// A Gitlab repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/gitlab/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
-	Gitlab *GetAppSpecJobGitlab `pulumi:"gitlab"`
-	// An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
-	Image *GetAppSpecJobImage `pulumi:"image"`
-	// Insights configuration for the component
-	Insights *GetAppSpecJobInsights `pulumi:"insights"`
-	// The amount of instances that this component should be scaled to.
-	InstanceCount *int `pulumi:"instanceCount"`
-	// The instance size to use for this component.
-	InstanceSizeSlug *string `pulumi:"instanceSizeSlug"`
-	// The type of job and when it will be run during the deployment process. It may be one of:
-	// - `UNSPECIFIED`: Default job type, will auto-complete to POST_DEPLOY kind.
-	// - `PRE_DEPLOY`: Indicates a job that runs before an app deployment.
-	// - `POST_DEPLOY`: Indicates a job that runs after an app deployment.
-	// - `FAILED_DEPLOY`: Indicates a job that runs after a component fails to deploy.
-	Kind *string `pulumi:"kind"`
-	// Describes a log forwarding destination.
-	LogDestinations []GetAppSpecJobLogDestination `pulumi:"logDestinations"`
-	// The name of the component.
-	Name string `pulumi:"name"`
-	// An optional run command to override the component's default.
-	RunCommand *string `pulumi:"runCommand"`
-	// An optional path to the working directory to use for the build.
-	SourceDir *string `pulumi:"sourceDir"`
-	// Contains a component's termination parameters.
-	Termination *GetAppSpecJobTermination `pulumi:"termination"`
-}
-
-// GetAppSpecJobInput is an input type that accepts GetAppSpecJobArgs and GetAppSpecJobOutput values.
-// You can construct a concrete instance of `GetAppSpecJobInput` via:
-//
-//	GetAppSpecJobArgs{...}
-type GetAppSpecJobInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobOutput() GetAppSpecJobOutput
-	ToGetAppSpecJobOutputWithContext(context.Context) GetAppSpecJobOutput
-}
-
-type GetAppSpecJobArgs struct {
-	// Describes an alert policy for the component.
-	Alerts GetAppSpecJobAlertArrayInput `pulumi:"alerts"`
-	// A Bitbucket repo to use as component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set. To read your repo, App Platform must be authorized to access your Bitbucket account. Go to this URL to link App Platform to your Bitbucket account: `https://cloud.digitalocean.com/apps/bitbucket/install`.
-	Bitbucket GetAppSpecJobBitbucketPtrInput `pulumi:"bitbucket"`
-	// An optional build command to run while building this component from source.
-	BuildCommand pulumi.StringPtrInput `pulumi:"buildCommand"`
-	// The path to a Dockerfile relative to the root of the repo. If set, overrides usage of buildpacks.
-	DockerfilePath pulumi.StringPtrInput `pulumi:"dockerfilePath"`
-	// An environment slug describing the type of this app.
-	EnvironmentSlug pulumi.StringPtrInput `pulumi:"environmentSlug"`
-	// Describes an environment variable made available to an app competent.
-	Envs GetAppSpecJobEnvArrayInput `pulumi:"envs"`
-	// A Git repo to use as the component's source. The repository must be able to be cloned without authentication.  Only one of `git`, `github` or `gitlab`  may be set.
-	Git GetAppSpecJobGitPtrInput `pulumi:"git"`
-	// A GitHub repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/github/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
-	Github GetAppSpecJobGithubPtrInput `pulumi:"github"`
-	// A Gitlab repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/gitlab/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
-	Gitlab GetAppSpecJobGitlabPtrInput `pulumi:"gitlab"`
-	// An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
-	Image GetAppSpecJobImagePtrInput `pulumi:"image"`
-	// Insights configuration for the component
-	Insights GetAppSpecJobInsightsPtrInput `pulumi:"insights"`
-	// The amount of instances that this component should be scaled to.
-	InstanceCount pulumi.IntPtrInput `pulumi:"instanceCount"`
-	// The instance size to use for this component.
-	InstanceSizeSlug pulumi.StringPtrInput `pulumi:"instanceSizeSlug"`
-	// The type of job and when it will be run during the deployment process. It may be one of:
-	// - `UNSPECIFIED`: Default job type, will auto-complete to POST_DEPLOY kind.
-	// - `PRE_DEPLOY`: Indicates a job that runs before an app deployment.
-	// - `POST_DEPLOY`: Indicates a job that runs after an app deployment.
-	// - `FAILED_DEPLOY`: Indicates a job that runs after a component fails to deploy.
-	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Describes a log forwarding destination.
-	LogDestinations GetAppSpecJobLogDestinationArrayInput `pulumi:"logDestinations"`
-	// The name of the component.
-	Name pulumi.StringInput `pulumi:"name"`
-	// An optional run command to override the component's default.
-	RunCommand pulumi.StringPtrInput `pulumi:"runCommand"`
-	// An optional path to the working directory to use for the build.
-	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
-	// Contains a component's termination parameters.
-	Termination GetAppSpecJobTerminationPtrInput `pulumi:"termination"`
-}
-
-func (GetAppSpecJobArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJob)(nil)).Elem()
-}
-
-func (i GetAppSpecJobArgs) ToGetAppSpecJobOutput() GetAppSpecJobOutput {
-	return i.ToGetAppSpecJobOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobArgs) ToGetAppSpecJobOutputWithContext(ctx context.Context) GetAppSpecJobOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobOutput)
-}
-
-// GetAppSpecJobArrayInput is an input type that accepts GetAppSpecJobArray and GetAppSpecJobArrayOutput values.
-// You can construct a concrete instance of `GetAppSpecJobArrayInput` via:
-//
-//	GetAppSpecJobArray{ GetAppSpecJobArgs{...} }
-type GetAppSpecJobArrayInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobArrayOutput() GetAppSpecJobArrayOutput
-	ToGetAppSpecJobArrayOutputWithContext(context.Context) GetAppSpecJobArrayOutput
-}
-
-type GetAppSpecJobArray []GetAppSpecJobInput
-
-func (GetAppSpecJobArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAppSpecJob)(nil)).Elem()
-}
-
-func (i GetAppSpecJobArray) ToGetAppSpecJobArrayOutput() GetAppSpecJobArrayOutput {
-	return i.ToGetAppSpecJobArrayOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobArray) ToGetAppSpecJobArrayOutputWithContext(ctx context.Context) GetAppSpecJobArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobArrayOutput)
-}
-
-type GetAppSpecJobOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJob)(nil)).Elem()
-}
-
-func (o GetAppSpecJobOutput) ToGetAppSpecJobOutput() GetAppSpecJobOutput {
-	return o
-}
-
-func (o GetAppSpecJobOutput) ToGetAppSpecJobOutputWithContext(ctx context.Context) GetAppSpecJobOutput {
-	return o
-}
-
-// Describes an alert policy for the component.
-func (o GetAppSpecJobOutput) Alerts() GetAppSpecJobAlertArrayOutput {
-	return o.ApplyT(func(v GetAppSpecJob) []GetAppSpecJobAlert { return v.Alerts }).(GetAppSpecJobAlertArrayOutput)
-}
-
-// A Bitbucket repo to use as component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set. To read your repo, App Platform must be authorized to access your Bitbucket account. Go to this URL to link App Platform to your Bitbucket account: `https://cloud.digitalocean.com/apps/bitbucket/install`.
-func (o GetAppSpecJobOutput) Bitbucket() GetAppSpecJobBitbucketPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobBitbucket { return v.Bitbucket }).(GetAppSpecJobBitbucketPtrOutput)
-}
-
-// An optional build command to run while building this component from source.
-func (o GetAppSpecJobOutput) BuildCommand() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *string { return v.BuildCommand }).(pulumi.StringPtrOutput)
-}
-
-// The path to a Dockerfile relative to the root of the repo. If set, overrides usage of buildpacks.
-func (o GetAppSpecJobOutput) DockerfilePath() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *string { return v.DockerfilePath }).(pulumi.StringPtrOutput)
-}
-
-// An environment slug describing the type of this app.
-func (o GetAppSpecJobOutput) EnvironmentSlug() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *string { return v.EnvironmentSlug }).(pulumi.StringPtrOutput)
-}
-
-// Describes an environment variable made available to an app competent.
-func (o GetAppSpecJobOutput) Envs() GetAppSpecJobEnvArrayOutput {
-	return o.ApplyT(func(v GetAppSpecJob) []GetAppSpecJobEnv { return v.Envs }).(GetAppSpecJobEnvArrayOutput)
-}
-
-// A Git repo to use as the component's source. The repository must be able to be cloned without authentication.  Only one of `git`, `github` or `gitlab`  may be set.
-func (o GetAppSpecJobOutput) Git() GetAppSpecJobGitPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobGit { return v.Git }).(GetAppSpecJobGitPtrOutput)
-}
-
-// A GitHub repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/github/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
-func (o GetAppSpecJobOutput) Github() GetAppSpecJobGithubPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobGithub { return v.Github }).(GetAppSpecJobGithubPtrOutput)
-}
-
-// A Gitlab repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/gitlab/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
-func (o GetAppSpecJobOutput) Gitlab() GetAppSpecJobGitlabPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobGitlab { return v.Gitlab }).(GetAppSpecJobGitlabPtrOutput)
-}
-
-// An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
-func (o GetAppSpecJobOutput) Image() GetAppSpecJobImagePtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobImage { return v.Image }).(GetAppSpecJobImagePtrOutput)
-}
-
-// Insights configuration for the component
-func (o GetAppSpecJobOutput) Insights() GetAppSpecJobInsightsPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobInsights { return v.Insights }).(GetAppSpecJobInsightsPtrOutput)
-}
-
-// The amount of instances that this component should be scaled to.
-func (o GetAppSpecJobOutput) InstanceCount() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *int { return v.InstanceCount }).(pulumi.IntPtrOutput)
-}
-
-// The instance size to use for this component.
-func (o GetAppSpecJobOutput) InstanceSizeSlug() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *string { return v.InstanceSizeSlug }).(pulumi.StringPtrOutput)
-}
-
-// The type of job and when it will be run during the deployment process. It may be one of:
-// - `UNSPECIFIED`: Default job type, will auto-complete to POST_DEPLOY kind.
-// - `PRE_DEPLOY`: Indicates a job that runs before an app deployment.
-// - `POST_DEPLOY`: Indicates a job that runs after an app deployment.
-// - `FAILED_DEPLOY`: Indicates a job that runs after a component fails to deploy.
-func (o GetAppSpecJobOutput) Kind() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *string { return v.Kind }).(pulumi.StringPtrOutput)
-}
-
-// Describes a log forwarding destination.
-func (o GetAppSpecJobOutput) LogDestinations() GetAppSpecJobLogDestinationArrayOutput {
-	return o.ApplyT(func(v GetAppSpecJob) []GetAppSpecJobLogDestination { return v.LogDestinations }).(GetAppSpecJobLogDestinationArrayOutput)
-}
-
-// The name of the component.
-func (o GetAppSpecJobOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAppSpecJob) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// An optional run command to override the component's default.
-func (o GetAppSpecJobOutput) RunCommand() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *string { return v.RunCommand }).(pulumi.StringPtrOutput)
-}
-
-// An optional path to the working directory to use for the build.
-func (o GetAppSpecJobOutput) SourceDir() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *string { return v.SourceDir }).(pulumi.StringPtrOutput)
-}
-
-// Contains a component's termination parameters.
-func (o GetAppSpecJobOutput) Termination() GetAppSpecJobTerminationPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobTermination { return v.Termination }).(GetAppSpecJobTerminationPtrOutput)
-}
-
-type GetAppSpecJobArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAppSpecJob)(nil)).Elem()
-}
-
-func (o GetAppSpecJobArrayOutput) ToGetAppSpecJobArrayOutput() GetAppSpecJobArrayOutput {
-	return o
-}
-
-func (o GetAppSpecJobArrayOutput) ToGetAppSpecJobArrayOutputWithContext(ctx context.Context) GetAppSpecJobArrayOutput {
-	return o
-}
-
-func (o GetAppSpecJobArrayOutput) Index(i pulumi.IntInput) GetAppSpecJobOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecJob {
-		return vs[0].([]GetAppSpecJob)[vs[1].(int)]
-	}).(GetAppSpecJobOutput)
-}
-
-type GetAppSpecJobAlert struct {
-	Destinations *GetAppSpecJobAlertDestinations `pulumi:"destinations"`
-	// Determines whether or not the alert is disabled (default: `false`).
-	Disabled *bool `pulumi:"disabled"`
-	// The operator to use. This is either of `GREATER_THAN` or `LESS_THAN`.
-	Operator string `pulumi:"operator"`
-	// The type of the alert to configure. Component app alert policies can be: `CPU_UTILIZATION`, `MEM_UTILIZATION`, or `RESTART_COUNT`.
-	Rule string `pulumi:"rule"`
-	// The threshold for the type of the warning.
-	Value float64 `pulumi:"value"`
-	// The time before alerts should be triggered. This is may be one of: `FIVE_MINUTES`, `TEN_MINUTES`, `THIRTY_MINUTES`, `ONE_HOUR`.
-	Window string `pulumi:"window"`
-}
-
-// GetAppSpecJobAlertInput is an input type that accepts GetAppSpecJobAlertArgs and GetAppSpecJobAlertOutput values.
-// You can construct a concrete instance of `GetAppSpecJobAlertInput` via:
-//
-//	GetAppSpecJobAlertArgs{...}
-type GetAppSpecJobAlertInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobAlertOutput() GetAppSpecJobAlertOutput
-	ToGetAppSpecJobAlertOutputWithContext(context.Context) GetAppSpecJobAlertOutput
-}
-
-type GetAppSpecJobAlertArgs struct {
-	Destinations GetAppSpecJobAlertDestinationsPtrInput `pulumi:"destinations"`
-	// Determines whether or not the alert is disabled (default: `false`).
-	Disabled pulumi.BoolPtrInput `pulumi:"disabled"`
-	// The operator to use. This is either of `GREATER_THAN` or `LESS_THAN`.
-	Operator pulumi.StringInput `pulumi:"operator"`
-	// The type of the alert to configure. Component app alert policies can be: `CPU_UTILIZATION`, `MEM_UTILIZATION`, or `RESTART_COUNT`.
-	Rule pulumi.StringInput `pulumi:"rule"`
-	// The threshold for the type of the warning.
-	Value pulumi.Float64Input `pulumi:"value"`
-	// The time before alerts should be triggered. This is may be one of: `FIVE_MINUTES`, `TEN_MINUTES`, `THIRTY_MINUTES`, `ONE_HOUR`.
-	Window pulumi.StringInput `pulumi:"window"`
-}
-
-func (GetAppSpecJobAlertArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobAlert)(nil)).Elem()
-}
-
-func (i GetAppSpecJobAlertArgs) ToGetAppSpecJobAlertOutput() GetAppSpecJobAlertOutput {
-	return i.ToGetAppSpecJobAlertOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobAlertArgs) ToGetAppSpecJobAlertOutputWithContext(ctx context.Context) GetAppSpecJobAlertOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertOutput)
-}
-
-// GetAppSpecJobAlertArrayInput is an input type that accepts GetAppSpecJobAlertArray and GetAppSpecJobAlertArrayOutput values.
-// You can construct a concrete instance of `GetAppSpecJobAlertArrayInput` via:
-//
-//	GetAppSpecJobAlertArray{ GetAppSpecJobAlertArgs{...} }
-type GetAppSpecJobAlertArrayInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobAlertArrayOutput() GetAppSpecJobAlertArrayOutput
-	ToGetAppSpecJobAlertArrayOutputWithContext(context.Context) GetAppSpecJobAlertArrayOutput
-}
-
-type GetAppSpecJobAlertArray []GetAppSpecJobAlertInput
-
-func (GetAppSpecJobAlertArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAppSpecJobAlert)(nil)).Elem()
-}
-
-func (i GetAppSpecJobAlertArray) ToGetAppSpecJobAlertArrayOutput() GetAppSpecJobAlertArrayOutput {
-	return i.ToGetAppSpecJobAlertArrayOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobAlertArray) ToGetAppSpecJobAlertArrayOutputWithContext(ctx context.Context) GetAppSpecJobAlertArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertArrayOutput)
-}
-
-type GetAppSpecJobAlertOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobAlertOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobAlert)(nil)).Elem()
-}
-
-func (o GetAppSpecJobAlertOutput) ToGetAppSpecJobAlertOutput() GetAppSpecJobAlertOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertOutput) ToGetAppSpecJobAlertOutputWithContext(ctx context.Context) GetAppSpecJobAlertOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertOutput) Destinations() GetAppSpecJobAlertDestinationsPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobAlert) *GetAppSpecJobAlertDestinations { return v.Destinations }).(GetAppSpecJobAlertDestinationsPtrOutput)
-}
-
-// Determines whether or not the alert is disabled (default: `false`).
-func (o GetAppSpecJobAlertOutput) Disabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobAlert) *bool { return v.Disabled }).(pulumi.BoolPtrOutput)
-}
-
-// The operator to use. This is either of `GREATER_THAN` or `LESS_THAN`.
-func (o GetAppSpecJobAlertOutput) Operator() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAppSpecJobAlert) string { return v.Operator }).(pulumi.StringOutput)
-}
-
-// The type of the alert to configure. Component app alert policies can be: `CPU_UTILIZATION`, `MEM_UTILIZATION`, or `RESTART_COUNT`.
-func (o GetAppSpecJobAlertOutput) Rule() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAppSpecJobAlert) string { return v.Rule }).(pulumi.StringOutput)
-}
-
-// The threshold for the type of the warning.
-func (o GetAppSpecJobAlertOutput) Value() pulumi.Float64Output {
-	return o.ApplyT(func(v GetAppSpecJobAlert) float64 { return v.Value }).(pulumi.Float64Output)
-}
-
-// The time before alerts should be triggered. This is may be one of: `FIVE_MINUTES`, `TEN_MINUTES`, `THIRTY_MINUTES`, `ONE_HOUR`.
-func (o GetAppSpecJobAlertOutput) Window() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAppSpecJobAlert) string { return v.Window }).(pulumi.StringOutput)
-}
-
-type GetAppSpecJobAlertArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobAlertArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAppSpecJobAlert)(nil)).Elem()
-}
-
-func (o GetAppSpecJobAlertArrayOutput) ToGetAppSpecJobAlertArrayOutput() GetAppSpecJobAlertArrayOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertArrayOutput) ToGetAppSpecJobAlertArrayOutputWithContext(ctx context.Context) GetAppSpecJobAlertArrayOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertArrayOutput) Index(i pulumi.IntInput) GetAppSpecJobAlertOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecJobAlert {
-		return vs[0].([]GetAppSpecJobAlert)[vs[1].(int)]
-	}).(GetAppSpecJobAlertOutput)
-}
-
-type GetAppSpecJobAlertDestinations struct {
-	Emails        []string                                     `pulumi:"emails"`
-	SlackWebhooks []GetAppSpecJobAlertDestinationsSlackWebhook `pulumi:"slackWebhooks"`
-}
-
-// GetAppSpecJobAlertDestinationsInput is an input type that accepts GetAppSpecJobAlertDestinationsArgs and GetAppSpecJobAlertDestinationsOutput values.
-// You can construct a concrete instance of `GetAppSpecJobAlertDestinationsInput` via:
-//
-//	GetAppSpecJobAlertDestinationsArgs{...}
-type GetAppSpecJobAlertDestinationsInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobAlertDestinationsOutput() GetAppSpecJobAlertDestinationsOutput
-	ToGetAppSpecJobAlertDestinationsOutputWithContext(context.Context) GetAppSpecJobAlertDestinationsOutput
-}
-
-type GetAppSpecJobAlertDestinationsArgs struct {
-	Emails        pulumi.StringArrayInput                              `pulumi:"emails"`
-	SlackWebhooks GetAppSpecJobAlertDestinationsSlackWebhookArrayInput `pulumi:"slackWebhooks"`
-}
-
-func (GetAppSpecJobAlertDestinationsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobAlertDestinations)(nil)).Elem()
-}
-
-func (i GetAppSpecJobAlertDestinationsArgs) ToGetAppSpecJobAlertDestinationsOutput() GetAppSpecJobAlertDestinationsOutput {
-	return i.ToGetAppSpecJobAlertDestinationsOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobAlertDestinationsArgs) ToGetAppSpecJobAlertDestinationsOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertDestinationsOutput)
-}
-
-func (i GetAppSpecJobAlertDestinationsArgs) ToGetAppSpecJobAlertDestinationsPtrOutput() GetAppSpecJobAlertDestinationsPtrOutput {
-	return i.ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobAlertDestinationsArgs) ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertDestinationsOutput).ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(ctx)
-}
-
-// GetAppSpecJobAlertDestinationsPtrInput is an input type that accepts GetAppSpecJobAlertDestinationsArgs, GetAppSpecJobAlertDestinationsPtr and GetAppSpecJobAlertDestinationsPtrOutput values.
-// You can construct a concrete instance of `GetAppSpecJobAlertDestinationsPtrInput` via:
-//
-//	        GetAppSpecJobAlertDestinationsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetAppSpecJobAlertDestinationsPtrInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobAlertDestinationsPtrOutput() GetAppSpecJobAlertDestinationsPtrOutput
-	ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(context.Context) GetAppSpecJobAlertDestinationsPtrOutput
-}
-
-type getAppSpecJobAlertDestinationsPtrType GetAppSpecJobAlertDestinationsArgs
-
-func GetAppSpecJobAlertDestinationsPtr(v *GetAppSpecJobAlertDestinationsArgs) GetAppSpecJobAlertDestinationsPtrInput {
-	return (*getAppSpecJobAlertDestinationsPtrType)(v)
-}
-
-func (*getAppSpecJobAlertDestinationsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppSpecJobAlertDestinations)(nil)).Elem()
-}
-
-func (i *getAppSpecJobAlertDestinationsPtrType) ToGetAppSpecJobAlertDestinationsPtrOutput() GetAppSpecJobAlertDestinationsPtrOutput {
-	return i.ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(context.Background())
-}
-
-func (i *getAppSpecJobAlertDestinationsPtrType) ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertDestinationsPtrOutput)
-}
-
-type GetAppSpecJobAlertDestinationsOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobAlertDestinationsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobAlertDestinations)(nil)).Elem()
-}
-
-func (o GetAppSpecJobAlertDestinationsOutput) ToGetAppSpecJobAlertDestinationsOutput() GetAppSpecJobAlertDestinationsOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertDestinationsOutput) ToGetAppSpecJobAlertDestinationsOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertDestinationsOutput) ToGetAppSpecJobAlertDestinationsPtrOutput() GetAppSpecJobAlertDestinationsPtrOutput {
-	return o.ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(context.Background())
-}
-
-func (o GetAppSpecJobAlertDestinationsOutput) ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobAlertDestinations) *GetAppSpecJobAlertDestinations {
-		return &v
-	}).(GetAppSpecJobAlertDestinationsPtrOutput)
-}
-
-func (o GetAppSpecJobAlertDestinationsOutput) Emails() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetAppSpecJobAlertDestinations) []string { return v.Emails }).(pulumi.StringArrayOutput)
-}
-
-func (o GetAppSpecJobAlertDestinationsOutput) SlackWebhooks() GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
-	return o.ApplyT(func(v GetAppSpecJobAlertDestinations) []GetAppSpecJobAlertDestinationsSlackWebhook {
-		return v.SlackWebhooks
-	}).(GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput)
-}
-
-type GetAppSpecJobAlertDestinationsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobAlertDestinationsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppSpecJobAlertDestinations)(nil)).Elem()
-}
-
-func (o GetAppSpecJobAlertDestinationsPtrOutput) ToGetAppSpecJobAlertDestinationsPtrOutput() GetAppSpecJobAlertDestinationsPtrOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertDestinationsPtrOutput) ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsPtrOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertDestinationsPtrOutput) Elem() GetAppSpecJobAlertDestinationsOutput {
-	return o.ApplyT(func(v *GetAppSpecJobAlertDestinations) GetAppSpecJobAlertDestinations {
-		if v != nil {
-			return *v
-		}
-		var ret GetAppSpecJobAlertDestinations
-		return ret
-	}).(GetAppSpecJobAlertDestinationsOutput)
-}
-
-func (o GetAppSpecJobAlertDestinationsPtrOutput) Emails() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *GetAppSpecJobAlertDestinations) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Emails
-	}).(pulumi.StringArrayOutput)
-}
-
-func (o GetAppSpecJobAlertDestinationsPtrOutput) SlackWebhooks() GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
-	return o.ApplyT(func(v *GetAppSpecJobAlertDestinations) []GetAppSpecJobAlertDestinationsSlackWebhook {
-		if v == nil {
-			return nil
-		}
-		return v.SlackWebhooks
-	}).(GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput)
-}
-
-type GetAppSpecJobAlertDestinationsSlackWebhook struct {
-	// The Slack channel to send notifications to.
-	Channel string `pulumi:"channel"`
-	// The Slack webhook URL.
-	Url string `pulumi:"url"`
-}
-
-// GetAppSpecJobAlertDestinationsSlackWebhookInput is an input type that accepts GetAppSpecJobAlertDestinationsSlackWebhookArgs and GetAppSpecJobAlertDestinationsSlackWebhookOutput values.
-// You can construct a concrete instance of `GetAppSpecJobAlertDestinationsSlackWebhookInput` via:
-//
-//	GetAppSpecJobAlertDestinationsSlackWebhookArgs{...}
-type GetAppSpecJobAlertDestinationsSlackWebhookInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobAlertDestinationsSlackWebhookOutput() GetAppSpecJobAlertDestinationsSlackWebhookOutput
-	ToGetAppSpecJobAlertDestinationsSlackWebhookOutputWithContext(context.Context) GetAppSpecJobAlertDestinationsSlackWebhookOutput
-}
-
-type GetAppSpecJobAlertDestinationsSlackWebhookArgs struct {
-	// The Slack channel to send notifications to.
-	Channel pulumi.StringInput `pulumi:"channel"`
-	// The Slack webhook URL.
-	Url pulumi.StringInput `pulumi:"url"`
-}
-
-func (GetAppSpecJobAlertDestinationsSlackWebhookArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobAlertDestinationsSlackWebhook)(nil)).Elem()
-}
-
-func (i GetAppSpecJobAlertDestinationsSlackWebhookArgs) ToGetAppSpecJobAlertDestinationsSlackWebhookOutput() GetAppSpecJobAlertDestinationsSlackWebhookOutput {
-	return i.ToGetAppSpecJobAlertDestinationsSlackWebhookOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobAlertDestinationsSlackWebhookArgs) ToGetAppSpecJobAlertDestinationsSlackWebhookOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsSlackWebhookOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertDestinationsSlackWebhookOutput)
-}
-
-// GetAppSpecJobAlertDestinationsSlackWebhookArrayInput is an input type that accepts GetAppSpecJobAlertDestinationsSlackWebhookArray and GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput values.
-// You can construct a concrete instance of `GetAppSpecJobAlertDestinationsSlackWebhookArrayInput` via:
-//
-//	GetAppSpecJobAlertDestinationsSlackWebhookArray{ GetAppSpecJobAlertDestinationsSlackWebhookArgs{...} }
-type GetAppSpecJobAlertDestinationsSlackWebhookArrayInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutput() GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput
-	ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutputWithContext(context.Context) GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput
-}
-
-type GetAppSpecJobAlertDestinationsSlackWebhookArray []GetAppSpecJobAlertDestinationsSlackWebhookInput
-
-func (GetAppSpecJobAlertDestinationsSlackWebhookArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAppSpecJobAlertDestinationsSlackWebhook)(nil)).Elem()
-}
-
-func (i GetAppSpecJobAlertDestinationsSlackWebhookArray) ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutput() GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
-	return i.ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobAlertDestinationsSlackWebhookArray) ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput)
-}
-
-type GetAppSpecJobAlertDestinationsSlackWebhookOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobAlertDestinationsSlackWebhookOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobAlertDestinationsSlackWebhook)(nil)).Elem()
-}
-
-func (o GetAppSpecJobAlertDestinationsSlackWebhookOutput) ToGetAppSpecJobAlertDestinationsSlackWebhookOutput() GetAppSpecJobAlertDestinationsSlackWebhookOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertDestinationsSlackWebhookOutput) ToGetAppSpecJobAlertDestinationsSlackWebhookOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsSlackWebhookOutput {
-	return o
-}
-
-// The Slack channel to send notifications to.
-func (o GetAppSpecJobAlertDestinationsSlackWebhookOutput) Channel() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAppSpecJobAlertDestinationsSlackWebhook) string { return v.Channel }).(pulumi.StringOutput)
-}
-
-// The Slack webhook URL.
-func (o GetAppSpecJobAlertDestinationsSlackWebhookOutput) Url() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAppSpecJobAlertDestinationsSlackWebhook) string { return v.Url }).(pulumi.StringOutput)
-}
-
-type GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAppSpecJobAlertDestinationsSlackWebhook)(nil)).Elem()
-}
-
-func (o GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput) ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutput() GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput) ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
-	return o
-}
-
-func (o GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput) Index(i pulumi.IntInput) GetAppSpecJobAlertDestinationsSlackWebhookOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecJobAlertDestinationsSlackWebhook {
-		return vs[0].([]GetAppSpecJobAlertDestinationsSlackWebhook)[vs[1].(int)]
-	}).(GetAppSpecJobAlertDestinationsSlackWebhookOutput)
-}
-
-type GetAppSpecJobBitbucket struct {
-	// The name of the branch to use.
-	Branch *string `pulumi:"branch"`
-	// Whether to automatically deploy new commits made to the repo.
-	DeployOnPush *bool `pulumi:"deployOnPush"`
-	// The name of the repo in the format `owner/repo`.
-	Repo *string `pulumi:"repo"`
-}
-
-// GetAppSpecJobBitbucketInput is an input type that accepts GetAppSpecJobBitbucketArgs and GetAppSpecJobBitbucketOutput values.
-// You can construct a concrete instance of `GetAppSpecJobBitbucketInput` via:
-//
-//	GetAppSpecJobBitbucketArgs{...}
-type GetAppSpecJobBitbucketInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobBitbucketOutput() GetAppSpecJobBitbucketOutput
-	ToGetAppSpecJobBitbucketOutputWithContext(context.Context) GetAppSpecJobBitbucketOutput
-}
-
-type GetAppSpecJobBitbucketArgs struct {
-	// The name of the branch to use.
-	Branch pulumi.StringPtrInput `pulumi:"branch"`
-	// Whether to automatically deploy new commits made to the repo.
-	DeployOnPush pulumi.BoolPtrInput `pulumi:"deployOnPush"`
-	// The name of the repo in the format `owner/repo`.
-	Repo pulumi.StringPtrInput `pulumi:"repo"`
-}
-
-func (GetAppSpecJobBitbucketArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobBitbucket)(nil)).Elem()
-}
-
-func (i GetAppSpecJobBitbucketArgs) ToGetAppSpecJobBitbucketOutput() GetAppSpecJobBitbucketOutput {
-	return i.ToGetAppSpecJobBitbucketOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobBitbucketArgs) ToGetAppSpecJobBitbucketOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobBitbucketOutput)
-}
-
-func (i GetAppSpecJobBitbucketArgs) ToGetAppSpecJobBitbucketPtrOutput() GetAppSpecJobBitbucketPtrOutput {
-	return i.ToGetAppSpecJobBitbucketPtrOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobBitbucketArgs) ToGetAppSpecJobBitbucketPtrOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobBitbucketOutput).ToGetAppSpecJobBitbucketPtrOutputWithContext(ctx)
-}
-
-// GetAppSpecJobBitbucketPtrInput is an input type that accepts GetAppSpecJobBitbucketArgs, GetAppSpecJobBitbucketPtr and GetAppSpecJobBitbucketPtrOutput values.
-// You can construct a concrete instance of `GetAppSpecJobBitbucketPtrInput` via:
-//
-//	        GetAppSpecJobBitbucketArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetAppSpecJobBitbucketPtrInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobBitbucketPtrOutput() GetAppSpecJobBitbucketPtrOutput
-	ToGetAppSpecJobBitbucketPtrOutputWithContext(context.Context) GetAppSpecJobBitbucketPtrOutput
-}
-
-type getAppSpecJobBitbucketPtrType GetAppSpecJobBitbucketArgs
-
-func GetAppSpecJobBitbucketPtr(v *GetAppSpecJobBitbucketArgs) GetAppSpecJobBitbucketPtrInput {
-	return (*getAppSpecJobBitbucketPtrType)(v)
-}
-
-func (*getAppSpecJobBitbucketPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppSpecJobBitbucket)(nil)).Elem()
-}
-
-func (i *getAppSpecJobBitbucketPtrType) ToGetAppSpecJobBitbucketPtrOutput() GetAppSpecJobBitbucketPtrOutput {
-	return i.ToGetAppSpecJobBitbucketPtrOutputWithContext(context.Background())
-}
-
-func (i *getAppSpecJobBitbucketPtrType) ToGetAppSpecJobBitbucketPtrOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobBitbucketPtrOutput)
-}
-
-type GetAppSpecJobBitbucketOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobBitbucketOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobBitbucket)(nil)).Elem()
-}
-
-func (o GetAppSpecJobBitbucketOutput) ToGetAppSpecJobBitbucketOutput() GetAppSpecJobBitbucketOutput {
-	return o
-}
-
-func (o GetAppSpecJobBitbucketOutput) ToGetAppSpecJobBitbucketOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketOutput {
-	return o
-}
-
-func (o GetAppSpecJobBitbucketOutput) ToGetAppSpecJobBitbucketPtrOutput() GetAppSpecJobBitbucketPtrOutput {
-	return o.ToGetAppSpecJobBitbucketPtrOutputWithContext(context.Background())
-}
-
-func (o GetAppSpecJobBitbucketOutput) ToGetAppSpecJobBitbucketPtrOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobBitbucket) *GetAppSpecJobBitbucket {
-		return &v
-	}).(GetAppSpecJobBitbucketPtrOutput)
-}
-
-// The name of the branch to use.
-func (o GetAppSpecJobBitbucketOutput) Branch() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobBitbucket) *string { return v.Branch }).(pulumi.StringPtrOutput)
-}
-
-// Whether to automatically deploy new commits made to the repo.
-func (o GetAppSpecJobBitbucketOutput) DeployOnPush() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobBitbucket) *bool { return v.DeployOnPush }).(pulumi.BoolPtrOutput)
-}
-
-// The name of the repo in the format `owner/repo`.
-func (o GetAppSpecJobBitbucketOutput) Repo() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobBitbucket) *string { return v.Repo }).(pulumi.StringPtrOutput)
-}
-
-type GetAppSpecJobBitbucketPtrOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobBitbucketPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppSpecJobBitbucket)(nil)).Elem()
-}
-
-func (o GetAppSpecJobBitbucketPtrOutput) ToGetAppSpecJobBitbucketPtrOutput() GetAppSpecJobBitbucketPtrOutput {
-	return o
-}
-
-func (o GetAppSpecJobBitbucketPtrOutput) ToGetAppSpecJobBitbucketPtrOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketPtrOutput {
-	return o
-}
-
-func (o GetAppSpecJobBitbucketPtrOutput) Elem() GetAppSpecJobBitbucketOutput {
-	return o.ApplyT(func(v *GetAppSpecJobBitbucket) GetAppSpecJobBitbucket {
-		if v != nil {
-			return *v
-		}
-		var ret GetAppSpecJobBitbucket
-		return ret
-	}).(GetAppSpecJobBitbucketOutput)
-}
-
-// The name of the branch to use.
-func (o GetAppSpecJobBitbucketPtrOutput) Branch() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetAppSpecJobBitbucket) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Branch
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether to automatically deploy new commits made to the repo.
-func (o GetAppSpecJobBitbucketPtrOutput) DeployOnPush() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetAppSpecJobBitbucket) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.DeployOnPush
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The name of the repo in the format `owner/repo`.
-func (o GetAppSpecJobBitbucketPtrOutput) Repo() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetAppSpecJobBitbucket) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Repo
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetAppSpecJobEnv struct {
-	// The name of the environment variable.
-	Key *string `pulumi:"key"`
-	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
-	Scope *string `pulumi:"scope"`
-	// The type of the environment variable, `GENERAL` or `SECRET`.
-	Type string `pulumi:"type"`
-	// The threshold for the type of the warning.
-	Value *string `pulumi:"value"`
-}
-
-// GetAppSpecJobEnvInput is an input type that accepts GetAppSpecJobEnvArgs and GetAppSpecJobEnvOutput values.
-// You can construct a concrete instance of `GetAppSpecJobEnvInput` via:
-//
-//	GetAppSpecJobEnvArgs{...}
-type GetAppSpecJobEnvInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobEnvOutput() GetAppSpecJobEnvOutput
-	ToGetAppSpecJobEnvOutputWithContext(context.Context) GetAppSpecJobEnvOutput
-}
-
-type GetAppSpecJobEnvArgs struct {
-	// The name of the environment variable.
-	Key pulumi.StringPtrInput `pulumi:"key"`
-	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
-	Scope pulumi.StringPtrInput `pulumi:"scope"`
-	// The type of the environment variable, `GENERAL` or `SECRET`.
-	Type pulumi.StringInput `pulumi:"type"`
-	// The threshold for the type of the warning.
-	Value pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (GetAppSpecJobEnvArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobEnv)(nil)).Elem()
-}
-
-func (i GetAppSpecJobEnvArgs) ToGetAppSpecJobEnvOutput() GetAppSpecJobEnvOutput {
-	return i.ToGetAppSpecJobEnvOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobEnvArgs) ToGetAppSpecJobEnvOutputWithContext(ctx context.Context) GetAppSpecJobEnvOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobEnvOutput)
-}
-
-// GetAppSpecJobEnvArrayInput is an input type that accepts GetAppSpecJobEnvArray and GetAppSpecJobEnvArrayOutput values.
-// You can construct a concrete instance of `GetAppSpecJobEnvArrayInput` via:
-//
-//	GetAppSpecJobEnvArray{ GetAppSpecJobEnvArgs{...} }
-type GetAppSpecJobEnvArrayInput interface {
-	pulumi.Input
-
-	ToGetAppSpecJobEnvArrayOutput() GetAppSpecJobEnvArrayOutput
-	ToGetAppSpecJobEnvArrayOutputWithContext(context.Context) GetAppSpecJobEnvArrayOutput
-}
-
-type GetAppSpecJobEnvArray []GetAppSpecJobEnvInput
-
-func (GetAppSpecJobEnvArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAppSpecJobEnv)(nil)).Elem()
-}
-
-func (i GetAppSpecJobEnvArray) ToGetAppSpecJobEnvArrayOutput() GetAppSpecJobEnvArrayOutput {
-	return i.ToGetAppSpecJobEnvArrayOutputWithContext(context.Background())
-}
-
-func (i GetAppSpecJobEnvArray) ToGetAppSpecJobEnvArrayOutputWithContext(ctx context.Context) GetAppSpecJobEnvArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobEnvArrayOutput)
-}
-
-type GetAppSpecJobEnvOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobEnvOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppSpecJobEnv)(nil)).Elem()
-}
-
-func (o GetAppSpecJobEnvOutput) ToGetAppSpecJobEnvOutput() GetAppSpecJobEnvOutput {
-	return o
-}
-
-func (o GetAppSpecJobEnvOutput) ToGetAppSpecJobEnvOutputWithContext(ctx context.Context) GetAppSpecJobEnvOutput {
-	return o
-}
-
-// The name of the environment variable.
-func (o GetAppSpecJobEnvOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobEnv) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
-func (o GetAppSpecJobEnvOutput) Scope() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobEnv) *string { return v.Scope }).(pulumi.StringPtrOutput)
-}
-
-// The type of the environment variable, `GENERAL` or `SECRET`.
-func (o GetAppSpecJobEnvOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAppSpecJobEnv) string { return v.Type }).(pulumi.StringOutput)
-}
-
-// The threshold for the type of the warning.
-func (o GetAppSpecJobEnvOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetAppSpecJobEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type GetAppSpecJobEnvArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAppSpecJobEnvArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAppSpecJobEnv)(nil)).Elem()
-}
-
-func (o GetAppSpecJobEnvArrayOutput) ToGetAppSpecJobEnvArrayOutput() GetAppSpecJobEnvArrayOutput {
-	return o
-}
-
-func (o GetAppSpecJobEnvArrayOutput) ToGetAppSpecJobEnvArrayOutputWithContext(ctx context.Context) GetAppSpecJobEnvArrayOutput {
-	return o
-}
-
-func (o GetAppSpecJobEnvArrayOutput) Index(i pulumi.IntInput) GetAppSpecJobEnvOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecJobEnv {
-		return vs[0].([]GetAppSpecJobEnv)[vs[1].(int)]
-	}).(GetAppSpecJobEnvOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionGatewayConnectionAuthorizationInput)(nil)).Elem(), ActionGatewayConnectionAuthorizationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionGatewayConnectionAuthorizationArrayInput)(nil)).Elem(), ActionGatewayConnectionAuthorizationArray{})
@@ -79399,6 +79256,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecFunctionLogDestinationPapertrailPtrInput)(nil)).Elem(), AppSpecFunctionLogDestinationPapertrailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecFunctionRouteInput)(nil)).Elem(), AppSpecFunctionRouteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecFunctionRouteArrayInput)(nil)).Elem(), AppSpecFunctionRouteArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecFunctionSecretEnvInput)(nil)).Elem(), AppSpecFunctionSecretEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecFunctionSecretEnvArrayInput)(nil)).Elem(), AppSpecFunctionSecretEnvArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecIngressInput)(nil)).Elem(), AppSpecIngressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecIngressPtrInput)(nil)).Elem(), AppSpecIngressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecIngressRuleInput)(nil)).Elem(), AppSpecIngressRuleArgs{})
@@ -79457,10 +79316,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecJobLogDestinationOpenSearchBasicAuthPtrInput)(nil)).Elem(), AppSpecJobLogDestinationOpenSearchBasicAuthArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecJobLogDestinationPapertrailInput)(nil)).Elem(), AppSpecJobLogDestinationPapertrailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecJobLogDestinationPapertrailPtrInput)(nil)).Elem(), AppSpecJobLogDestinationPapertrailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecJobSecretEnvInput)(nil)).Elem(), AppSpecJobSecretEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecJobSecretEnvArrayInput)(nil)).Elem(), AppSpecJobSecretEnvArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecJobTerminationInput)(nil)).Elem(), AppSpecJobTerminationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecJobTerminationPtrInput)(nil)).Elem(), AppSpecJobTerminationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecMaintenanceInput)(nil)).Elem(), AppSpecMaintenanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecMaintenancePtrInput)(nil)).Elem(), AppSpecMaintenanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecSecretEnvInput)(nil)).Elem(), AppSpecSecretEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecSecretEnvArrayInput)(nil)).Elem(), AppSpecSecretEnvArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecServiceInput)(nil)).Elem(), AppSpecServiceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecServiceArrayInput)(nil)).Elem(), AppSpecServiceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecServiceAlertInput)(nil)).Elem(), AppSpecServiceAlertArgs{})
@@ -79515,6 +79378,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecServiceLogDestinationPapertrailPtrInput)(nil)).Elem(), AppSpecServiceLogDestinationPapertrailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecServiceRouteInput)(nil)).Elem(), AppSpecServiceRouteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecServiceRouteArrayInput)(nil)).Elem(), AppSpecServiceRouteArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecServiceSecretEnvInput)(nil)).Elem(), AppSpecServiceSecretEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecServiceSecretEnvArrayInput)(nil)).Elem(), AppSpecServiceSecretEnvArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecServiceTerminationInput)(nil)).Elem(), AppSpecServiceTerminationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecServiceTerminationPtrInput)(nil)).Elem(), AppSpecServiceTerminationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecStaticSiteInput)(nil)).Elem(), AppSpecStaticSiteArgs{})
@@ -79535,6 +79400,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecStaticSiteGitlabPtrInput)(nil)).Elem(), AppSpecStaticSiteGitlabArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecStaticSiteRouteInput)(nil)).Elem(), AppSpecStaticSiteRouteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecStaticSiteRouteArrayInput)(nil)).Elem(), AppSpecStaticSiteRouteArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecStaticSiteSecretEnvInput)(nil)).Elem(), AppSpecStaticSiteSecretEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecStaticSiteSecretEnvArrayInput)(nil)).Elem(), AppSpecStaticSiteSecretEnvArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecVpcInput)(nil)).Elem(), AppSpecVpcArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecVpcArrayInput)(nil)).Elem(), AppSpecVpcArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecWorkerInput)(nil)).Elem(), AppSpecWorkerArgs{})
@@ -79583,6 +79450,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecWorkerLogDestinationOpenSearchBasicAuthPtrInput)(nil)).Elem(), AppSpecWorkerLogDestinationOpenSearchBasicAuthArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecWorkerLogDestinationPapertrailInput)(nil)).Elem(), AppSpecWorkerLogDestinationPapertrailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecWorkerLogDestinationPapertrailPtrInput)(nil)).Elem(), AppSpecWorkerLogDestinationPapertrailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecWorkerSecretEnvInput)(nil)).Elem(), AppSpecWorkerSecretEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecWorkerSecretEnvArrayInput)(nil)).Elem(), AppSpecWorkerSecretEnvArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecWorkerTerminationInput)(nil)).Elem(), AppSpecWorkerTerminationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecWorkerTerminationPtrInput)(nil)).Elem(), AppSpecWorkerTerminationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseClusterBackupRestoreInput)(nil)).Elem(), DatabaseClusterBackupRestoreArgs{})
@@ -80222,18 +80091,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecIngressRuleRedirectPtrInput)(nil)).Elem(), GetAppSpecIngressRuleRedirectArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecIngressSecureHeaderInput)(nil)).Elem(), GetAppSpecIngressSecureHeaderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecIngressSecureHeaderPtrInput)(nil)).Elem(), GetAppSpecIngressSecureHeaderArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobInput)(nil)).Elem(), GetAppSpecJobArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobArrayInput)(nil)).Elem(), GetAppSpecJobArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertInput)(nil)).Elem(), GetAppSpecJobAlertArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertArrayInput)(nil)).Elem(), GetAppSpecJobAlertArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertDestinationsInput)(nil)).Elem(), GetAppSpecJobAlertDestinationsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertDestinationsPtrInput)(nil)).Elem(), GetAppSpecJobAlertDestinationsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertDestinationsSlackWebhookInput)(nil)).Elem(), GetAppSpecJobAlertDestinationsSlackWebhookArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertDestinationsSlackWebhookArrayInput)(nil)).Elem(), GetAppSpecJobAlertDestinationsSlackWebhookArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobBitbucketInput)(nil)).Elem(), GetAppSpecJobBitbucketArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobBitbucketPtrInput)(nil)).Elem(), GetAppSpecJobBitbucketArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobEnvInput)(nil)).Elem(), GetAppSpecJobEnvArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobEnvArrayInput)(nil)).Elem(), GetAppSpecJobEnvArray{})
 	pulumi.RegisterOutputType(ActionGatewayConnectionAuthorizationOutput{})
 	pulumi.RegisterOutputType(ActionGatewayConnectionAuthorizationArrayOutput{})
 	pulumi.RegisterOutputType(ActionGatewayConnectionVpcOutput{})
@@ -80400,6 +80257,8 @@ func init() {
 	pulumi.RegisterOutputType(AppSpecFunctionLogDestinationPapertrailPtrOutput{})
 	pulumi.RegisterOutputType(AppSpecFunctionRouteOutput{})
 	pulumi.RegisterOutputType(AppSpecFunctionRouteArrayOutput{})
+	pulumi.RegisterOutputType(AppSpecFunctionSecretEnvOutput{})
+	pulumi.RegisterOutputType(AppSpecFunctionSecretEnvArrayOutput{})
 	pulumi.RegisterOutputType(AppSpecIngressOutput{})
 	pulumi.RegisterOutputType(AppSpecIngressPtrOutput{})
 	pulumi.RegisterOutputType(AppSpecIngressRuleOutput{})
@@ -80458,10 +80317,14 @@ func init() {
 	pulumi.RegisterOutputType(AppSpecJobLogDestinationOpenSearchBasicAuthPtrOutput{})
 	pulumi.RegisterOutputType(AppSpecJobLogDestinationPapertrailOutput{})
 	pulumi.RegisterOutputType(AppSpecJobLogDestinationPapertrailPtrOutput{})
+	pulumi.RegisterOutputType(AppSpecJobSecretEnvOutput{})
+	pulumi.RegisterOutputType(AppSpecJobSecretEnvArrayOutput{})
 	pulumi.RegisterOutputType(AppSpecJobTerminationOutput{})
 	pulumi.RegisterOutputType(AppSpecJobTerminationPtrOutput{})
 	pulumi.RegisterOutputType(AppSpecMaintenanceOutput{})
 	pulumi.RegisterOutputType(AppSpecMaintenancePtrOutput{})
+	pulumi.RegisterOutputType(AppSpecSecretEnvOutput{})
+	pulumi.RegisterOutputType(AppSpecSecretEnvArrayOutput{})
 	pulumi.RegisterOutputType(AppSpecServiceOutput{})
 	pulumi.RegisterOutputType(AppSpecServiceArrayOutput{})
 	pulumi.RegisterOutputType(AppSpecServiceAlertOutput{})
@@ -80516,6 +80379,8 @@ func init() {
 	pulumi.RegisterOutputType(AppSpecServiceLogDestinationPapertrailPtrOutput{})
 	pulumi.RegisterOutputType(AppSpecServiceRouteOutput{})
 	pulumi.RegisterOutputType(AppSpecServiceRouteArrayOutput{})
+	pulumi.RegisterOutputType(AppSpecServiceSecretEnvOutput{})
+	pulumi.RegisterOutputType(AppSpecServiceSecretEnvArrayOutput{})
 	pulumi.RegisterOutputType(AppSpecServiceTerminationOutput{})
 	pulumi.RegisterOutputType(AppSpecServiceTerminationPtrOutput{})
 	pulumi.RegisterOutputType(AppSpecStaticSiteOutput{})
@@ -80536,6 +80401,8 @@ func init() {
 	pulumi.RegisterOutputType(AppSpecStaticSiteGitlabPtrOutput{})
 	pulumi.RegisterOutputType(AppSpecStaticSiteRouteOutput{})
 	pulumi.RegisterOutputType(AppSpecStaticSiteRouteArrayOutput{})
+	pulumi.RegisterOutputType(AppSpecStaticSiteSecretEnvOutput{})
+	pulumi.RegisterOutputType(AppSpecStaticSiteSecretEnvArrayOutput{})
 	pulumi.RegisterOutputType(AppSpecVpcOutput{})
 	pulumi.RegisterOutputType(AppSpecVpcArrayOutput{})
 	pulumi.RegisterOutputType(AppSpecWorkerOutput{})
@@ -80584,6 +80451,8 @@ func init() {
 	pulumi.RegisterOutputType(AppSpecWorkerLogDestinationOpenSearchBasicAuthPtrOutput{})
 	pulumi.RegisterOutputType(AppSpecWorkerLogDestinationPapertrailOutput{})
 	pulumi.RegisterOutputType(AppSpecWorkerLogDestinationPapertrailPtrOutput{})
+	pulumi.RegisterOutputType(AppSpecWorkerSecretEnvOutput{})
+	pulumi.RegisterOutputType(AppSpecWorkerSecretEnvArrayOutput{})
 	pulumi.RegisterOutputType(AppSpecWorkerTerminationOutput{})
 	pulumi.RegisterOutputType(AppSpecWorkerTerminationPtrOutput{})
 	pulumi.RegisterOutputType(DatabaseClusterBackupRestoreOutput{})
@@ -81223,16 +81092,4 @@ func init() {
 	pulumi.RegisterOutputType(GetAppSpecIngressRuleRedirectPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecIngressSecureHeaderOutput{})
 	pulumi.RegisterOutputType(GetAppSpecIngressSecureHeaderPtrOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobArrayOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobAlertOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobAlertArrayOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobAlertDestinationsOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobAlertDestinationsPtrOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobAlertDestinationsSlackWebhookOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobBitbucketOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobBitbucketPtrOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobEnvOutput{})
-	pulumi.RegisterOutputType(GetAppSpecJobEnvArrayOutput{})
 }

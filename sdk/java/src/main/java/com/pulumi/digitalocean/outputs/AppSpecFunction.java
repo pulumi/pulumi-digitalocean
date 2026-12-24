@@ -13,6 +13,7 @@ import com.pulumi.digitalocean.outputs.AppSpecFunctionGithub;
 import com.pulumi.digitalocean.outputs.AppSpecFunctionGitlab;
 import com.pulumi.digitalocean.outputs.AppSpecFunctionLogDestination;
 import com.pulumi.digitalocean.outputs.AppSpecFunctionRoute;
+import com.pulumi.digitalocean.outputs.AppSpecFunctionSecretEnv;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
@@ -78,6 +79,11 @@ public final class AppSpecFunction {
      */
     @Deprecated
     private @Nullable List<AppSpecFunctionRoute> routes;
+    /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    private @Nullable List<AppSpecFunctionSecretEnv> secretEnvs;
     /**
      * @return An optional path to the working directory to use for the build.
      * 
@@ -162,6 +168,13 @@ public final class AppSpecFunction {
         return this.routes == null ? List.of() : this.routes;
     }
     /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    public List<AppSpecFunctionSecretEnv> secretEnvs() {
+        return this.secretEnvs == null ? List.of() : this.secretEnvs;
+    }
+    /**
      * @return An optional path to the working directory to use for the build.
      * 
      */
@@ -188,6 +201,7 @@ public final class AppSpecFunction {
         private @Nullable List<AppSpecFunctionLogDestination> logDestinations;
         private String name;
         private @Nullable List<AppSpecFunctionRoute> routes;
+        private @Nullable List<AppSpecFunctionSecretEnv> secretEnvs;
         private @Nullable String sourceDir;
         public Builder() {}
         public Builder(AppSpecFunction defaults) {
@@ -202,6 +216,7 @@ public final class AppSpecFunction {
     	      this.logDestinations = defaults.logDestinations;
     	      this.name = defaults.name;
     	      this.routes = defaults.routes;
+    	      this.secretEnvs = defaults.secretEnvs;
     	      this.sourceDir = defaults.sourceDir;
         }
 
@@ -280,6 +295,15 @@ public final class AppSpecFunction {
             return routes(List.of(routes));
         }
         @CustomType.Setter
+        public Builder secretEnvs(@Nullable List<AppSpecFunctionSecretEnv> secretEnvs) {
+
+            this.secretEnvs = secretEnvs;
+            return this;
+        }
+        public Builder secretEnvs(AppSpecFunctionSecretEnv... secretEnvs) {
+            return secretEnvs(List.of(secretEnvs));
+        }
+        @CustomType.Setter
         public Builder sourceDir(@Nullable String sourceDir) {
 
             this.sourceDir = sourceDir;
@@ -297,6 +321,7 @@ public final class AppSpecFunction {
             _resultValue.logDestinations = logDestinations;
             _resultValue.name = name;
             _resultValue.routes = routes;
+            _resultValue.secretEnvs = secretEnvs;
             _resultValue.sourceDir = sourceDir;
             return _resultValue;
         }

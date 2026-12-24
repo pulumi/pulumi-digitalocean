@@ -1622,6 +1622,10 @@ export interface AppSpec {
      * The slug for the DigitalOcean data center region hosting the app.
      */
     region?: string;
+    /**
+     * Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     */
+    secretEnvs?: outputs.AppSpecSecretEnv[];
     services?: outputs.AppSpecService[];
     staticSites?: outputs.AppSpecStaticSite[];
     /**
@@ -1744,7 +1748,7 @@ export interface AppSpecEnv {
      */
     type: string;
     /**
-     * The value of the environment variable.
+     * The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
      */
     value?: string;
 }
@@ -1794,6 +1798,10 @@ export interface AppSpecFunction {
      * @deprecated Service level routes are deprecated in favor of ingresses
      */
     routes: outputs.AppSpecFunctionRoute[];
+    /**
+     * Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     */
+    secretEnvs?: outputs.AppSpecFunctionSecretEnv[];
     /**
      * An optional path to the working directory to use for the build.
      */
@@ -1922,7 +1930,7 @@ export interface AppSpecFunctionEnv {
      */
     type: string;
     /**
-     * The value of the environment variable.
+     * The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
      */
     value?: string;
 }
@@ -2084,6 +2092,26 @@ export interface AppSpecFunctionRoute {
     preservePathPrefix?: boolean;
 }
 
+export interface AppSpecFunctionSecretEnv {
+    /**
+     * The name of the environment variable. It can't also be set in `env`.
+     */
+    key: string;
+    /**
+     * The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+     */
+    scope?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+     */
+    valueWo: string;
+    /**
+     * An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    valueWoVersion: number;
+}
+
 export interface AppSpecIngress {
     /**
      * Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
@@ -2219,9 +2247,6 @@ export interface AppSpecIngressRuleRedirect {
 }
 
 export interface AppSpecIngressSecureHeader {
-    /**
-     * The name of the environment variable.
-     */
     key?: string;
     value?: string;
 }
@@ -2299,6 +2324,10 @@ export interface AppSpecJob {
      * An optional run command to override the component's default.
      */
     runCommand?: string;
+    /**
+     * Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     */
+    secretEnvs?: outputs.AppSpecJobSecretEnv[];
     /**
      * An optional path to the working directory to use for the build.
      */
@@ -2387,7 +2416,7 @@ export interface AppSpecJobEnv {
      */
     type: string;
     /**
-     * The value of the environment variable.
+     * The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
      */
     value?: string;
 }
@@ -2590,6 +2619,26 @@ export interface AppSpecJobLogDestinationPapertrail {
     endpoint: string;
 }
 
+export interface AppSpecJobSecretEnv {
+    /**
+     * The name of the environment variable. It can't also be set in `env`.
+     */
+    key: string;
+    /**
+     * The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+     */
+    scope?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+     */
+    valueWo: string;
+    /**
+     * An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    valueWoVersion: number;
+}
+
 export interface AppSpecJobTermination {
     /**
      * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. Default: 120, Minimum 1, Maximum 600.
@@ -2612,6 +2661,26 @@ export interface AppSpecMaintenance {
      * A custom offline page to display when maintenance mode is enabled or the app is archived.
      */
     offlinePageUrl?: string;
+}
+
+export interface AppSpecSecretEnv {
+    /**
+     * The name of the environment variable. It can't also be set in `env`.
+     */
+    key: string;
+    /**
+     * The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+     */
+    scope?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+     */
+    valueWo: string;
+    /**
+     * An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    valueWoVersion: number;
 }
 
 export interface AppSpecService {
@@ -2711,6 +2780,10 @@ export interface AppSpecService {
      * An optional run command to override the component's default.
      */
     runCommand?: string;
+    /**
+     * Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     */
+    secretEnvs?: outputs.AppSpecServiceSecretEnv[];
     /**
      * An optional path to the working directory to use for the build.
      */
@@ -2872,7 +2945,7 @@ export interface AppSpecServiceEnv {
      */
     type: string;
     /**
-     * The value of the environment variable.
+     * The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
      */
     value?: string;
 }
@@ -3148,6 +3221,26 @@ export interface AppSpecServiceRoute {
     preservePathPrefix?: boolean;
 }
 
+export interface AppSpecServiceSecretEnv {
+    /**
+     * The name of the environment variable. It can't also be set in `env`.
+     */
+    key: string;
+    /**
+     * The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+     */
+    scope?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+     */
+    valueWo: string;
+    /**
+     * An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    valueWoVersion: number;
+}
+
 export interface AppSpecServiceTermination {
     /**
      * The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. Default: 15 seconds, Minimum 1, Maximum 110.
@@ -3229,6 +3322,10 @@ export interface AppSpecStaticSite {
      */
     routes: outputs.AppSpecStaticSiteRoute[];
     /**
+     * Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     */
+    secretEnvs?: outputs.AppSpecStaticSiteSecretEnv[];
+    /**
      * An optional path to the working directory to use for the build.
      */
     sourceDir?: string;
@@ -3307,7 +3404,7 @@ export interface AppSpecStaticSiteEnv {
      */
     type: string;
     /**
-     * The value of the environment variable.
+     * The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
      */
     value?: string;
 }
@@ -3362,6 +3459,26 @@ export interface AppSpecStaticSiteRoute {
      * An optional flag to preserve the path that is forwarded to the backend service.
      */
     preservePathPrefix?: boolean;
+}
+
+export interface AppSpecStaticSiteSecretEnv {
+    /**
+     * The name of the environment variable. It can't also be set in `env`.
+     */
+    key: string;
+    /**
+     * The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+     */
+    scope?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+     */
+    valueWo: string;
+    /**
+     * An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    valueWoVersion: number;
 }
 
 export interface AppSpecVpc {
@@ -3444,6 +3561,10 @@ export interface AppSpecWorker {
      * An optional run command to override the component's default.
      */
     runCommand?: string;
+    /**
+     * Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     */
+    secretEnvs?: outputs.AppSpecWorkerSecretEnv[];
     /**
      * An optional path to the working directory to use for the build.
      */
@@ -3561,7 +3682,7 @@ export interface AppSpecWorkerEnv {
      */
     type: string;
     /**
-     * The value of the environment variable.
+     * The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
      */
     value?: string;
 }
@@ -3793,6 +3914,26 @@ export interface AppSpecWorkerLogDestinationPapertrail {
      * Papertrail syslog endpoint.
      */
     endpoint: string;
+}
+
+export interface AppSpecWorkerSecretEnv {
+    /**
+     * The name of the environment variable. It can't also be set in `env`.
+     */
+    key: string;
+    /**
+     * The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+     */
+    scope?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The value of the environment variable, as a write-only argument that is never stored in the Terraform state.
+     */
+    valueWo: string;
+    /**
+     * An integer version of `valueWo`. Terraform cannot detect changes to write-only values, so change this value to send a new one.
+     */
+    valueWoVersion: number;
 }
 
 export interface AppSpecWorkerTermination {

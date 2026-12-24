@@ -11,6 +11,7 @@ import com.pulumi.digitalocean.outputs.AppSpecStaticSiteGit;
 import com.pulumi.digitalocean.outputs.AppSpecStaticSiteGithub;
 import com.pulumi.digitalocean.outputs.AppSpecStaticSiteGitlab;
 import com.pulumi.digitalocean.outputs.AppSpecStaticSiteRoute;
+import com.pulumi.digitalocean.outputs.AppSpecStaticSiteSecretEnv;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
@@ -101,6 +102,11 @@ public final class AppSpecStaticSite {
      */
     @Deprecated
     private @Nullable List<AppSpecStaticSiteRoute> routes;
+    /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    private @Nullable List<AppSpecStaticSiteSecretEnv> secretEnvs;
     /**
      * @return An optional path to the working directory to use for the build.
      * 
@@ -220,6 +226,13 @@ public final class AppSpecStaticSite {
         return this.routes == null ? List.of() : this.routes;
     }
     /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    public List<AppSpecStaticSiteSecretEnv> secretEnvs() {
+        return this.secretEnvs == null ? List.of() : this.secretEnvs;
+    }
+    /**
      * @return An optional path to the working directory to use for the build.
      * 
      */
@@ -251,6 +264,7 @@ public final class AppSpecStaticSite {
         private String name;
         private @Nullable String outputDir;
         private @Nullable List<AppSpecStaticSiteRoute> routes;
+        private @Nullable List<AppSpecStaticSiteSecretEnv> secretEnvs;
         private @Nullable String sourceDir;
         public Builder() {}
         public Builder(AppSpecStaticSite defaults) {
@@ -270,6 +284,7 @@ public final class AppSpecStaticSite {
     	      this.name = defaults.name;
     	      this.outputDir = defaults.outputDir;
     	      this.routes = defaults.routes;
+    	      this.secretEnvs = defaults.secretEnvs;
     	      this.sourceDir = defaults.sourceDir;
         }
 
@@ -372,6 +387,15 @@ public final class AppSpecStaticSite {
             return routes(List.of(routes));
         }
         @CustomType.Setter
+        public Builder secretEnvs(@Nullable List<AppSpecStaticSiteSecretEnv> secretEnvs) {
+
+            this.secretEnvs = secretEnvs;
+            return this;
+        }
+        public Builder secretEnvs(AppSpecStaticSiteSecretEnv... secretEnvs) {
+            return secretEnvs(List.of(secretEnvs));
+        }
+        @CustomType.Setter
         public Builder sourceDir(@Nullable String sourceDir) {
 
             this.sourceDir = sourceDir;
@@ -394,6 +418,7 @@ public final class AppSpecStaticSite {
             _resultValue.name = name;
             _resultValue.outputDir = outputDir;
             _resultValue.routes = routes;
+            _resultValue.secretEnvs = secretEnvs;
             _resultValue.sourceDir = sourceDir;
             return _resultValue;
         }
