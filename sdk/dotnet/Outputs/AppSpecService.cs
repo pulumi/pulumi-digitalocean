@@ -108,6 +108,10 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly string? RunCommand;
         /// <summary>
+        /// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.AppSpecServiceSecretEnv> SecretEnvs;
+        /// <summary>
         /// An optional path to the working directory to use for the build.
         /// </summary>
         public readonly string? SourceDir;
@@ -164,6 +168,8 @@ namespace Pulumi.DigitalOcean.Outputs
 
             string? runCommand,
 
+            ImmutableArray<Outputs.AppSpecServiceSecretEnv> secretEnvs,
+
             string? sourceDir,
 
             Outputs.AppSpecServiceTermination? termination)
@@ -195,6 +201,7 @@ namespace Pulumi.DigitalOcean.Outputs
             Routes = routes;
 #pragma warning restore CS0618
             RunCommand = runCommand;
+            SecretEnvs = secretEnvs;
             SourceDir = sourceDir;
             Termination = termination;
         }

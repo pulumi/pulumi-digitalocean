@@ -27,7 +27,7 @@ public final class AppSpecEnv {
      */
     private @Nullable String type;
     /**
-     * @return The value of the environment variable.
+     * @return The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
      * 
      */
     private @Nullable String value;
@@ -55,7 +55,7 @@ public final class AppSpecEnv {
         return Optional.ofNullable(this.type);
     }
     /**
-     * @return The value of the environment variable.
+     * @return The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
      * 
      */
     public Optional<String> value() {

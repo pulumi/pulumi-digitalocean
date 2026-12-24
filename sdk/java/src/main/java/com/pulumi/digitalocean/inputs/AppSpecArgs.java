@@ -14,6 +14,7 @@ import com.pulumi.digitalocean.inputs.AppSpecFunctionArgs;
 import com.pulumi.digitalocean.inputs.AppSpecIngressArgs;
 import com.pulumi.digitalocean.inputs.AppSpecJobArgs;
 import com.pulumi.digitalocean.inputs.AppSpecMaintenanceArgs;
+import com.pulumi.digitalocean.inputs.AppSpecSecretEnvArgs;
 import com.pulumi.digitalocean.inputs.AppSpecServiceArgs;
 import com.pulumi.digitalocean.inputs.AppSpecStaticSiteArgs;
 import com.pulumi.digitalocean.inputs.AppSpecVpcArgs;
@@ -249,6 +250,21 @@ public final class AppSpecArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.region);
     }
 
+    /**
+     * Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    @Import(name="secretEnvs")
+    private @Nullable Output<List<AppSpecSecretEnvArgs>> secretEnvs;
+
+    /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Optional<Output<List<AppSpecSecretEnvArgs>>> secretEnvs() {
+        return Optional.ofNullable(this.secretEnvs);
+    }
+
     @Import(name="services")
     private @Nullable Output<List<AppSpecServiceArgs>> services;
 
@@ -304,6 +320,7 @@ public final class AppSpecArgs extends com.pulumi.resources.ResourceArgs {
         this.maintenance = $.maintenance;
         this.name = $.name;
         this.region = $.region;
+        this.secretEnvs = $.secretEnvs;
         this.services = $.services;
         this.staticSites = $.staticSites;
         this.vpcs = $.vpcs;
@@ -701,6 +718,37 @@ public final class AppSpecArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder region(String region) {
             return region(Output.of(region));
+        }
+
+        /**
+         * @param secretEnvs Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretEnvs(@Nullable Output<List<AppSpecSecretEnvArgs>> secretEnvs) {
+            $.secretEnvs = secretEnvs;
+            return this;
+        }
+
+        /**
+         * @param secretEnvs Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretEnvs(List<AppSpecSecretEnvArgs> secretEnvs) {
+            return secretEnvs(Output.of(secretEnvs));
+        }
+
+        /**
+         * @param secretEnvs Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretEnvs(AppSpecSecretEnvArgs... secretEnvs) {
+            return secretEnvs(List.of(secretEnvs));
         }
 
         public Builder services(@Nullable Output<List<AppSpecServiceArgs>> services) {

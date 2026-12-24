@@ -26,7 +26,7 @@ namespace Pulumi.DigitalOcean.Outputs
         /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// The value of the environment variable.
+        /// The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `SecretEnv` to avoid that.
         /// </summary>
         public readonly string? Value;
 

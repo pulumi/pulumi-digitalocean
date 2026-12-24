@@ -14,6 +14,7 @@ import com.pulumi.digitalocean.inputs.AppSpecJobGitlabArgs;
 import com.pulumi.digitalocean.inputs.AppSpecJobImageArgs;
 import com.pulumi.digitalocean.inputs.AppSpecJobInsightsArgs;
 import com.pulumi.digitalocean.inputs.AppSpecJobLogDestinationArgs;
+import com.pulumi.digitalocean.inputs.AppSpecJobSecretEnvArgs;
 import com.pulumi.digitalocean.inputs.AppSpecJobTerminationArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
@@ -292,6 +293,21 @@ public final class AppSpecJobArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    @Import(name="secretEnvs")
+    private @Nullable Output<List<AppSpecJobSecretEnvArgs>> secretEnvs;
+
+    /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    public Optional<Output<List<AppSpecJobSecretEnvArgs>>> secretEnvs() {
+        return Optional.ofNullable(this.secretEnvs);
+    }
+
+    /**
      * An optional path to the working directory to use for the build.
      * 
      */
@@ -341,6 +357,7 @@ public final class AppSpecJobArgs extends com.pulumi.resources.ResourceArgs {
         this.logDestinations = $.logDestinations;
         this.name = $.name;
         this.runCommand = $.runCommand;
+        this.secretEnvs = $.secretEnvs;
         this.sourceDir = $.sourceDir;
         this.termination = $.termination;
     }
@@ -756,6 +773,37 @@ public final class AppSpecJobArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder runCommand(String runCommand) {
             return runCommand(Output.of(runCommand));
+        }
+
+        /**
+         * @param secretEnvs Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretEnvs(@Nullable Output<List<AppSpecJobSecretEnvArgs>> secretEnvs) {
+            $.secretEnvs = secretEnvs;
+            return this;
+        }
+
+        /**
+         * @param secretEnvs Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretEnvs(List<AppSpecJobSecretEnvArgs> secretEnvs) {
+            return secretEnvs(Output.of(secretEnvs));
+        }
+
+        /**
+         * @param secretEnvs Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretEnvs(AppSpecJobSecretEnvArgs... secretEnvs) {
+            return secretEnvs(List.of(secretEnvs));
         }
 
         /**

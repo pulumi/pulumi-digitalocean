@@ -116,6 +116,18 @@ namespace Pulumi.DigitalOcean.Inputs
             set => _routes = value;
         }
 
+        [Input("secretEnvs")]
+        private InputList<Inputs.AppSpecStaticSiteSecretEnvArgs>? _secretEnvs;
+
+        /// <summary>
+        /// Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+        /// </summary>
+        public InputList<Inputs.AppSpecStaticSiteSecretEnvArgs> SecretEnvs
+        {
+            get => _secretEnvs ?? (_secretEnvs = new InputList<Inputs.AppSpecStaticSiteSecretEnvArgs>());
+            set => _secretEnvs = value;
+        }
+
         /// <summary>
         /// An optional path to the working directory to use for the build.
         /// </summary>

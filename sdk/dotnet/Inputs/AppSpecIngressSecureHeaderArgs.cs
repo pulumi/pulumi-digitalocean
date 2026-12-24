@@ -12,9 +12,6 @@ namespace Pulumi.DigitalOcean.Inputs
 
     public sealed class AppSpecIngressSecureHeaderArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// The name of the environment variable.
-        /// </summary>
         [Input("key")]
         public Input<string>? Key { get; set; }
 

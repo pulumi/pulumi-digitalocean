@@ -61,14 +61,14 @@ public final class AppSpecJobEnvArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The value of the environment variable.
+     * The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return The value of the environment variable.
+     * @return The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
      * 
      */
     public Optional<Output<String>> value() {
@@ -166,7 +166,7 @@ public final class AppSpecJobEnvArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The value of the environment variable.
+         * @param value The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class AppSpecJobEnvArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The value of the environment variable.
+         * @param value The value of the environment variable. Stored in the Terraform state, also for `SECRET` variables; use `secretEnv` to avoid that.
          * 
          * @return builder
          * 

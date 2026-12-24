@@ -18,6 +18,7 @@ import com.pulumi.digitalocean.outputs.AppSpecServiceInsights;
 import com.pulumi.digitalocean.outputs.AppSpecServiceLivenessHealthCheck;
 import com.pulumi.digitalocean.outputs.AppSpecServiceLogDestination;
 import com.pulumi.digitalocean.outputs.AppSpecServiceRoute;
+import com.pulumi.digitalocean.outputs.AppSpecServiceSecretEnv;
 import com.pulumi.digitalocean.outputs.AppSpecServiceTermination;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
@@ -150,6 +151,11 @@ public final class AppSpecService {
      * 
      */
     private @Nullable String runCommand;
+    /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    private @Nullable List<AppSpecServiceSecretEnv> secretEnvs;
     /**
      * @return An optional path to the working directory to use for the build.
      * 
@@ -330,6 +336,13 @@ public final class AppSpecService {
         return Optional.ofNullable(this.runCommand);
     }
     /**
+     * @return Describes a secret environment variable whose value is never stored in the Terraform state. It is sent to App Platform as a `SECRET` variable. Requires Terraform 1.11 or later.
+     * 
+     */
+    public List<AppSpecServiceSecretEnv> secretEnvs() {
+        return this.secretEnvs == null ? List.of() : this.secretEnvs;
+    }
+    /**
      * @return An optional path to the working directory to use for the build.
      * 
      */
@@ -376,6 +389,7 @@ public final class AppSpecService {
         private String name;
         private @Nullable List<AppSpecServiceRoute> routes;
         private @Nullable String runCommand;
+        private @Nullable List<AppSpecServiceSecretEnv> secretEnvs;
         private @Nullable String sourceDir;
         private @Nullable AppSpecServiceTermination termination;
         public Builder() {}
@@ -404,6 +418,7 @@ public final class AppSpecService {
     	      this.name = defaults.name;
     	      this.routes = defaults.routes;
     	      this.runCommand = defaults.runCommand;
+    	      this.secretEnvs = defaults.secretEnvs;
     	      this.sourceDir = defaults.sourceDir;
     	      this.termination = defaults.termination;
         }
@@ -564,6 +579,15 @@ public final class AppSpecService {
             return this;
         }
         @CustomType.Setter
+        public Builder secretEnvs(@Nullable List<AppSpecServiceSecretEnv> secretEnvs) {
+
+            this.secretEnvs = secretEnvs;
+            return this;
+        }
+        public Builder secretEnvs(AppSpecServiceSecretEnv... secretEnvs) {
+            return secretEnvs(List.of(secretEnvs));
+        }
+        @CustomType.Setter
         public Builder sourceDir(@Nullable String sourceDir) {
 
             this.sourceDir = sourceDir;
@@ -600,6 +624,7 @@ public final class AppSpecService {
             _resultValue.name = name;
             _resultValue.routes = routes;
             _resultValue.runCommand = runCommand;
+            _resultValue.secretEnvs = secretEnvs;
             _resultValue.sourceDir = sourceDir;
             _resultValue.termination = termination;
             return _resultValue;

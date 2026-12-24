@@ -13,9 +13,6 @@ namespace Pulumi.DigitalOcean.Outputs
     [OutputType]
     public sealed class AppSpecIngressSecureHeader
     {
-        /// <summary>
-        /// The name of the environment variable.
-        /// </summary>
         public readonly string? Key;
         public readonly string? Value;
 

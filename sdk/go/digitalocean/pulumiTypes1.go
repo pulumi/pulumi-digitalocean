@@ -13,6 +13,971 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetAppSpecJob struct {
+	// Describes an alert policy for the component.
+	Alerts []GetAppSpecJobAlert `pulumi:"alerts"`
+	// A Bitbucket repo to use as component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set. To read your repo, App Platform must be authorized to access your Bitbucket account. Go to this URL to link App Platform to your Bitbucket account: `https://cloud.digitalocean.com/apps/bitbucket/install`.
+	Bitbucket *GetAppSpecJobBitbucket `pulumi:"bitbucket"`
+	// An optional build command to run while building this component from source.
+	BuildCommand *string `pulumi:"buildCommand"`
+	// The path to a Dockerfile relative to the root of the repo. If set, overrides usage of buildpacks.
+	DockerfilePath *string `pulumi:"dockerfilePath"`
+	// An environment slug describing the type of this app.
+	EnvironmentSlug *string `pulumi:"environmentSlug"`
+	// Describes an environment variable made available to an app competent.
+	Envs []GetAppSpecJobEnv `pulumi:"envs"`
+	// A Git repo to use as the component's source. The repository must be able to be cloned without authentication.  Only one of `git`, `github` or `gitlab`  may be set.
+	Git *GetAppSpecJobGit `pulumi:"git"`
+	// A GitHub repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/github/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
+	Github *GetAppSpecJobGithub `pulumi:"github"`
+	// A Gitlab repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/gitlab/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
+	Gitlab *GetAppSpecJobGitlab `pulumi:"gitlab"`
+	// An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
+	Image *GetAppSpecJobImage `pulumi:"image"`
+	// Insights configuration for the component
+	Insights *GetAppSpecJobInsights `pulumi:"insights"`
+	// The amount of instances that this component should be scaled to.
+	InstanceCount *int `pulumi:"instanceCount"`
+	// The instance size to use for this component.
+	InstanceSizeSlug *string `pulumi:"instanceSizeSlug"`
+	// The type of job and when it will be run during the deployment process. It may be one of:
+	// - `UNSPECIFIED`: Default job type, will auto-complete to POST_DEPLOY kind.
+	// - `PRE_DEPLOY`: Indicates a job that runs before an app deployment.
+	// - `POST_DEPLOY`: Indicates a job that runs after an app deployment.
+	// - `FAILED_DEPLOY`: Indicates a job that runs after a component fails to deploy.
+	Kind *string `pulumi:"kind"`
+	// Describes a log forwarding destination.
+	LogDestinations []GetAppSpecJobLogDestination `pulumi:"logDestinations"`
+	// The name of the component.
+	Name string `pulumi:"name"`
+	// An optional run command to override the component's default.
+	RunCommand *string `pulumi:"runCommand"`
+	// An optional path to the working directory to use for the build.
+	SourceDir *string `pulumi:"sourceDir"`
+	// Contains a component's termination parameters.
+	Termination *GetAppSpecJobTermination `pulumi:"termination"`
+}
+
+// GetAppSpecJobInput is an input type that accepts GetAppSpecJobArgs and GetAppSpecJobOutput values.
+// You can construct a concrete instance of `GetAppSpecJobInput` via:
+//
+//	GetAppSpecJobArgs{...}
+type GetAppSpecJobInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobOutput() GetAppSpecJobOutput
+	ToGetAppSpecJobOutputWithContext(context.Context) GetAppSpecJobOutput
+}
+
+type GetAppSpecJobArgs struct {
+	// Describes an alert policy for the component.
+	Alerts GetAppSpecJobAlertArrayInput `pulumi:"alerts"`
+	// A Bitbucket repo to use as component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set. To read your repo, App Platform must be authorized to access your Bitbucket account. Go to this URL to link App Platform to your Bitbucket account: `https://cloud.digitalocean.com/apps/bitbucket/install`.
+	Bitbucket GetAppSpecJobBitbucketPtrInput `pulumi:"bitbucket"`
+	// An optional build command to run while building this component from source.
+	BuildCommand pulumi.StringPtrInput `pulumi:"buildCommand"`
+	// The path to a Dockerfile relative to the root of the repo. If set, overrides usage of buildpacks.
+	DockerfilePath pulumi.StringPtrInput `pulumi:"dockerfilePath"`
+	// An environment slug describing the type of this app.
+	EnvironmentSlug pulumi.StringPtrInput `pulumi:"environmentSlug"`
+	// Describes an environment variable made available to an app competent.
+	Envs GetAppSpecJobEnvArrayInput `pulumi:"envs"`
+	// A Git repo to use as the component's source. The repository must be able to be cloned without authentication.  Only one of `git`, `github` or `gitlab`  may be set.
+	Git GetAppSpecJobGitPtrInput `pulumi:"git"`
+	// A GitHub repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/github/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
+	Github GetAppSpecJobGithubPtrInput `pulumi:"github"`
+	// A Gitlab repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/gitlab/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
+	Gitlab GetAppSpecJobGitlabPtrInput `pulumi:"gitlab"`
+	// An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
+	Image GetAppSpecJobImagePtrInput `pulumi:"image"`
+	// Insights configuration for the component
+	Insights GetAppSpecJobInsightsPtrInput `pulumi:"insights"`
+	// The amount of instances that this component should be scaled to.
+	InstanceCount pulumi.IntPtrInput `pulumi:"instanceCount"`
+	// The instance size to use for this component.
+	InstanceSizeSlug pulumi.StringPtrInput `pulumi:"instanceSizeSlug"`
+	// The type of job and when it will be run during the deployment process. It may be one of:
+	// - `UNSPECIFIED`: Default job type, will auto-complete to POST_DEPLOY kind.
+	// - `PRE_DEPLOY`: Indicates a job that runs before an app deployment.
+	// - `POST_DEPLOY`: Indicates a job that runs after an app deployment.
+	// - `FAILED_DEPLOY`: Indicates a job that runs after a component fails to deploy.
+	Kind pulumi.StringPtrInput `pulumi:"kind"`
+	// Describes a log forwarding destination.
+	LogDestinations GetAppSpecJobLogDestinationArrayInput `pulumi:"logDestinations"`
+	// The name of the component.
+	Name pulumi.StringInput `pulumi:"name"`
+	// An optional run command to override the component's default.
+	RunCommand pulumi.StringPtrInput `pulumi:"runCommand"`
+	// An optional path to the working directory to use for the build.
+	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
+	// Contains a component's termination parameters.
+	Termination GetAppSpecJobTerminationPtrInput `pulumi:"termination"`
+}
+
+func (GetAppSpecJobArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJob)(nil)).Elem()
+}
+
+func (i GetAppSpecJobArgs) ToGetAppSpecJobOutput() GetAppSpecJobOutput {
+	return i.ToGetAppSpecJobOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobArgs) ToGetAppSpecJobOutputWithContext(ctx context.Context) GetAppSpecJobOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobOutput)
+}
+
+// GetAppSpecJobArrayInput is an input type that accepts GetAppSpecJobArray and GetAppSpecJobArrayOutput values.
+// You can construct a concrete instance of `GetAppSpecJobArrayInput` via:
+//
+//	GetAppSpecJobArray{ GetAppSpecJobArgs{...} }
+type GetAppSpecJobArrayInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobArrayOutput() GetAppSpecJobArrayOutput
+	ToGetAppSpecJobArrayOutputWithContext(context.Context) GetAppSpecJobArrayOutput
+}
+
+type GetAppSpecJobArray []GetAppSpecJobInput
+
+func (GetAppSpecJobArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJob)(nil)).Elem()
+}
+
+func (i GetAppSpecJobArray) ToGetAppSpecJobArrayOutput() GetAppSpecJobArrayOutput {
+	return i.ToGetAppSpecJobArrayOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobArray) ToGetAppSpecJobArrayOutputWithContext(ctx context.Context) GetAppSpecJobArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobArrayOutput)
+}
+
+type GetAppSpecJobOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJob)(nil)).Elem()
+}
+
+func (o GetAppSpecJobOutput) ToGetAppSpecJobOutput() GetAppSpecJobOutput {
+	return o
+}
+
+func (o GetAppSpecJobOutput) ToGetAppSpecJobOutputWithContext(ctx context.Context) GetAppSpecJobOutput {
+	return o
+}
+
+// Describes an alert policy for the component.
+func (o GetAppSpecJobOutput) Alerts() GetAppSpecJobAlertArrayOutput {
+	return o.ApplyT(func(v GetAppSpecJob) []GetAppSpecJobAlert { return v.Alerts }).(GetAppSpecJobAlertArrayOutput)
+}
+
+// A Bitbucket repo to use as component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set. To read your repo, App Platform must be authorized to access your Bitbucket account. Go to this URL to link App Platform to your Bitbucket account: `https://cloud.digitalocean.com/apps/bitbucket/install`.
+func (o GetAppSpecJobOutput) Bitbucket() GetAppSpecJobBitbucketPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobBitbucket { return v.Bitbucket }).(GetAppSpecJobBitbucketPtrOutput)
+}
+
+// An optional build command to run while building this component from source.
+func (o GetAppSpecJobOutput) BuildCommand() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *string { return v.BuildCommand }).(pulumi.StringPtrOutput)
+}
+
+// The path to a Dockerfile relative to the root of the repo. If set, overrides usage of buildpacks.
+func (o GetAppSpecJobOutput) DockerfilePath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *string { return v.DockerfilePath }).(pulumi.StringPtrOutput)
+}
+
+// An environment slug describing the type of this app.
+func (o GetAppSpecJobOutput) EnvironmentSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *string { return v.EnvironmentSlug }).(pulumi.StringPtrOutput)
+}
+
+// Describes an environment variable made available to an app competent.
+func (o GetAppSpecJobOutput) Envs() GetAppSpecJobEnvArrayOutput {
+	return o.ApplyT(func(v GetAppSpecJob) []GetAppSpecJobEnv { return v.Envs }).(GetAppSpecJobEnvArrayOutput)
+}
+
+// A Git repo to use as the component's source. The repository must be able to be cloned without authentication.  Only one of `git`, `github` or `gitlab`  may be set.
+func (o GetAppSpecJobOutput) Git() GetAppSpecJobGitPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobGit { return v.Git }).(GetAppSpecJobGitPtrOutput)
+}
+
+// A GitHub repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/github/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
+func (o GetAppSpecJobOutput) Github() GetAppSpecJobGithubPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobGithub { return v.Github }).(GetAppSpecJobGithubPtrOutput)
+}
+
+// A Gitlab repo to use as the component's source. DigitalOcean App Platform must have [access to the repository](https://cloud.digitalocean.com/apps/gitlab/install). Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
+func (o GetAppSpecJobOutput) Gitlab() GetAppSpecJobGitlabPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobGitlab { return v.Gitlab }).(GetAppSpecJobGitlabPtrOutput)
+}
+
+// An image to use as the component's source. Only one of `git`, `github`, `bitbucket`, `gitlab`, or `image` may be set.
+func (o GetAppSpecJobOutput) Image() GetAppSpecJobImagePtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobImage { return v.Image }).(GetAppSpecJobImagePtrOutput)
+}
+
+// Insights configuration for the component
+func (o GetAppSpecJobOutput) Insights() GetAppSpecJobInsightsPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobInsights { return v.Insights }).(GetAppSpecJobInsightsPtrOutput)
+}
+
+// The amount of instances that this component should be scaled to.
+func (o GetAppSpecJobOutput) InstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *int { return v.InstanceCount }).(pulumi.IntPtrOutput)
+}
+
+// The instance size to use for this component.
+func (o GetAppSpecJobOutput) InstanceSizeSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *string { return v.InstanceSizeSlug }).(pulumi.StringPtrOutput)
+}
+
+// The type of job and when it will be run during the deployment process. It may be one of:
+// - `UNSPECIFIED`: Default job type, will auto-complete to POST_DEPLOY kind.
+// - `PRE_DEPLOY`: Indicates a job that runs before an app deployment.
+// - `POST_DEPLOY`: Indicates a job that runs after an app deployment.
+// - `FAILED_DEPLOY`: Indicates a job that runs after a component fails to deploy.
+func (o GetAppSpecJobOutput) Kind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *string { return v.Kind }).(pulumi.StringPtrOutput)
+}
+
+// Describes a log forwarding destination.
+func (o GetAppSpecJobOutput) LogDestinations() GetAppSpecJobLogDestinationArrayOutput {
+	return o.ApplyT(func(v GetAppSpecJob) []GetAppSpecJobLogDestination { return v.LogDestinations }).(GetAppSpecJobLogDestinationArrayOutput)
+}
+
+// The name of the component.
+func (o GetAppSpecJobOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJob) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// An optional run command to override the component's default.
+func (o GetAppSpecJobOutput) RunCommand() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *string { return v.RunCommand }).(pulumi.StringPtrOutput)
+}
+
+// An optional path to the working directory to use for the build.
+func (o GetAppSpecJobOutput) SourceDir() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *string { return v.SourceDir }).(pulumi.StringPtrOutput)
+}
+
+// Contains a component's termination parameters.
+func (o GetAppSpecJobOutput) Termination() GetAppSpecJobTerminationPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJob) *GetAppSpecJobTermination { return v.Termination }).(GetAppSpecJobTerminationPtrOutput)
+}
+
+type GetAppSpecJobArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJob)(nil)).Elem()
+}
+
+func (o GetAppSpecJobArrayOutput) ToGetAppSpecJobArrayOutput() GetAppSpecJobArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobArrayOutput) ToGetAppSpecJobArrayOutputWithContext(ctx context.Context) GetAppSpecJobArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobArrayOutput) Index(i pulumi.IntInput) GetAppSpecJobOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecJob {
+		return vs[0].([]GetAppSpecJob)[vs[1].(int)]
+	}).(GetAppSpecJobOutput)
+}
+
+type GetAppSpecJobAlert struct {
+	Destinations *GetAppSpecJobAlertDestinations `pulumi:"destinations"`
+	// Determines whether or not the alert is disabled (default: `false`).
+	Disabled *bool `pulumi:"disabled"`
+	// The operator to use. This is either of `GREATER_THAN` or `LESS_THAN`.
+	Operator string `pulumi:"operator"`
+	// The type of the alert to configure. Component app alert policies can be: `CPU_UTILIZATION`, `MEM_UTILIZATION`, or `RESTART_COUNT`.
+	Rule string `pulumi:"rule"`
+	// The threshold for the type of the warning.
+	Value float64 `pulumi:"value"`
+	// The time before alerts should be triggered. This is may be one of: `FIVE_MINUTES`, `TEN_MINUTES`, `THIRTY_MINUTES`, `ONE_HOUR`.
+	Window string `pulumi:"window"`
+}
+
+// GetAppSpecJobAlertInput is an input type that accepts GetAppSpecJobAlertArgs and GetAppSpecJobAlertOutput values.
+// You can construct a concrete instance of `GetAppSpecJobAlertInput` via:
+//
+//	GetAppSpecJobAlertArgs{...}
+type GetAppSpecJobAlertInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobAlertOutput() GetAppSpecJobAlertOutput
+	ToGetAppSpecJobAlertOutputWithContext(context.Context) GetAppSpecJobAlertOutput
+}
+
+type GetAppSpecJobAlertArgs struct {
+	Destinations GetAppSpecJobAlertDestinationsPtrInput `pulumi:"destinations"`
+	// Determines whether or not the alert is disabled (default: `false`).
+	Disabled pulumi.BoolPtrInput `pulumi:"disabled"`
+	// The operator to use. This is either of `GREATER_THAN` or `LESS_THAN`.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The type of the alert to configure. Component app alert policies can be: `CPU_UTILIZATION`, `MEM_UTILIZATION`, or `RESTART_COUNT`.
+	Rule pulumi.StringInput `pulumi:"rule"`
+	// The threshold for the type of the warning.
+	Value pulumi.Float64Input `pulumi:"value"`
+	// The time before alerts should be triggered. This is may be one of: `FIVE_MINUTES`, `TEN_MINUTES`, `THIRTY_MINUTES`, `ONE_HOUR`.
+	Window pulumi.StringInput `pulumi:"window"`
+}
+
+func (GetAppSpecJobAlertArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobAlert)(nil)).Elem()
+}
+
+func (i GetAppSpecJobAlertArgs) ToGetAppSpecJobAlertOutput() GetAppSpecJobAlertOutput {
+	return i.ToGetAppSpecJobAlertOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobAlertArgs) ToGetAppSpecJobAlertOutputWithContext(ctx context.Context) GetAppSpecJobAlertOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertOutput)
+}
+
+// GetAppSpecJobAlertArrayInput is an input type that accepts GetAppSpecJobAlertArray and GetAppSpecJobAlertArrayOutput values.
+// You can construct a concrete instance of `GetAppSpecJobAlertArrayInput` via:
+//
+//	GetAppSpecJobAlertArray{ GetAppSpecJobAlertArgs{...} }
+type GetAppSpecJobAlertArrayInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobAlertArrayOutput() GetAppSpecJobAlertArrayOutput
+	ToGetAppSpecJobAlertArrayOutputWithContext(context.Context) GetAppSpecJobAlertArrayOutput
+}
+
+type GetAppSpecJobAlertArray []GetAppSpecJobAlertInput
+
+func (GetAppSpecJobAlertArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJobAlert)(nil)).Elem()
+}
+
+func (i GetAppSpecJobAlertArray) ToGetAppSpecJobAlertArrayOutput() GetAppSpecJobAlertArrayOutput {
+	return i.ToGetAppSpecJobAlertArrayOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobAlertArray) ToGetAppSpecJobAlertArrayOutputWithContext(ctx context.Context) GetAppSpecJobAlertArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertArrayOutput)
+}
+
+type GetAppSpecJobAlertOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobAlertOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobAlert)(nil)).Elem()
+}
+
+func (o GetAppSpecJobAlertOutput) ToGetAppSpecJobAlertOutput() GetAppSpecJobAlertOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertOutput) ToGetAppSpecJobAlertOutputWithContext(ctx context.Context) GetAppSpecJobAlertOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertOutput) Destinations() GetAppSpecJobAlertDestinationsPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobAlert) *GetAppSpecJobAlertDestinations { return v.Destinations }).(GetAppSpecJobAlertDestinationsPtrOutput)
+}
+
+// Determines whether or not the alert is disabled (default: `false`).
+func (o GetAppSpecJobAlertOutput) Disabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobAlert) *bool { return v.Disabled }).(pulumi.BoolPtrOutput)
+}
+
+// The operator to use. This is either of `GREATER_THAN` or `LESS_THAN`.
+func (o GetAppSpecJobAlertOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobAlert) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// The type of the alert to configure. Component app alert policies can be: `CPU_UTILIZATION`, `MEM_UTILIZATION`, or `RESTART_COUNT`.
+func (o GetAppSpecJobAlertOutput) Rule() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobAlert) string { return v.Rule }).(pulumi.StringOutput)
+}
+
+// The threshold for the type of the warning.
+func (o GetAppSpecJobAlertOutput) Value() pulumi.Float64Output {
+	return o.ApplyT(func(v GetAppSpecJobAlert) float64 { return v.Value }).(pulumi.Float64Output)
+}
+
+// The time before alerts should be triggered. This is may be one of: `FIVE_MINUTES`, `TEN_MINUTES`, `THIRTY_MINUTES`, `ONE_HOUR`.
+func (o GetAppSpecJobAlertOutput) Window() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobAlert) string { return v.Window }).(pulumi.StringOutput)
+}
+
+type GetAppSpecJobAlertArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobAlertArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJobAlert)(nil)).Elem()
+}
+
+func (o GetAppSpecJobAlertArrayOutput) ToGetAppSpecJobAlertArrayOutput() GetAppSpecJobAlertArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertArrayOutput) ToGetAppSpecJobAlertArrayOutputWithContext(ctx context.Context) GetAppSpecJobAlertArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertArrayOutput) Index(i pulumi.IntInput) GetAppSpecJobAlertOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecJobAlert {
+		return vs[0].([]GetAppSpecJobAlert)[vs[1].(int)]
+	}).(GetAppSpecJobAlertOutput)
+}
+
+type GetAppSpecJobAlertDestinations struct {
+	Emails        []string                                     `pulumi:"emails"`
+	SlackWebhooks []GetAppSpecJobAlertDestinationsSlackWebhook `pulumi:"slackWebhooks"`
+}
+
+// GetAppSpecJobAlertDestinationsInput is an input type that accepts GetAppSpecJobAlertDestinationsArgs and GetAppSpecJobAlertDestinationsOutput values.
+// You can construct a concrete instance of `GetAppSpecJobAlertDestinationsInput` via:
+//
+//	GetAppSpecJobAlertDestinationsArgs{...}
+type GetAppSpecJobAlertDestinationsInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobAlertDestinationsOutput() GetAppSpecJobAlertDestinationsOutput
+	ToGetAppSpecJobAlertDestinationsOutputWithContext(context.Context) GetAppSpecJobAlertDestinationsOutput
+}
+
+type GetAppSpecJobAlertDestinationsArgs struct {
+	Emails        pulumi.StringArrayInput                              `pulumi:"emails"`
+	SlackWebhooks GetAppSpecJobAlertDestinationsSlackWebhookArrayInput `pulumi:"slackWebhooks"`
+}
+
+func (GetAppSpecJobAlertDestinationsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobAlertDestinations)(nil)).Elem()
+}
+
+func (i GetAppSpecJobAlertDestinationsArgs) ToGetAppSpecJobAlertDestinationsOutput() GetAppSpecJobAlertDestinationsOutput {
+	return i.ToGetAppSpecJobAlertDestinationsOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobAlertDestinationsArgs) ToGetAppSpecJobAlertDestinationsOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertDestinationsOutput)
+}
+
+func (i GetAppSpecJobAlertDestinationsArgs) ToGetAppSpecJobAlertDestinationsPtrOutput() GetAppSpecJobAlertDestinationsPtrOutput {
+	return i.ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobAlertDestinationsArgs) ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertDestinationsOutput).ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobAlertDestinationsPtrInput is an input type that accepts GetAppSpecJobAlertDestinationsArgs, GetAppSpecJobAlertDestinationsPtr and GetAppSpecJobAlertDestinationsPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobAlertDestinationsPtrInput` via:
+//
+//	        GetAppSpecJobAlertDestinationsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobAlertDestinationsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobAlertDestinationsPtrOutput() GetAppSpecJobAlertDestinationsPtrOutput
+	ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(context.Context) GetAppSpecJobAlertDestinationsPtrOutput
+}
+
+type getAppSpecJobAlertDestinationsPtrType GetAppSpecJobAlertDestinationsArgs
+
+func GetAppSpecJobAlertDestinationsPtr(v *GetAppSpecJobAlertDestinationsArgs) GetAppSpecJobAlertDestinationsPtrInput {
+	return (*getAppSpecJobAlertDestinationsPtrType)(v)
+}
+
+func (*getAppSpecJobAlertDestinationsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobAlertDestinations)(nil)).Elem()
+}
+
+func (i *getAppSpecJobAlertDestinationsPtrType) ToGetAppSpecJobAlertDestinationsPtrOutput() GetAppSpecJobAlertDestinationsPtrOutput {
+	return i.ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobAlertDestinationsPtrType) ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertDestinationsPtrOutput)
+}
+
+type GetAppSpecJobAlertDestinationsOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobAlertDestinationsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobAlertDestinations)(nil)).Elem()
+}
+
+func (o GetAppSpecJobAlertDestinationsOutput) ToGetAppSpecJobAlertDestinationsOutput() GetAppSpecJobAlertDestinationsOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertDestinationsOutput) ToGetAppSpecJobAlertDestinationsOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertDestinationsOutput) ToGetAppSpecJobAlertDestinationsPtrOutput() GetAppSpecJobAlertDestinationsPtrOutput {
+	return o.ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobAlertDestinationsOutput) ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobAlertDestinations) *GetAppSpecJobAlertDestinations {
+		return &v
+	}).(GetAppSpecJobAlertDestinationsPtrOutput)
+}
+
+func (o GetAppSpecJobAlertDestinationsOutput) Emails() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAppSpecJobAlertDestinations) []string { return v.Emails }).(pulumi.StringArrayOutput)
+}
+
+func (o GetAppSpecJobAlertDestinationsOutput) SlackWebhooks() GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
+	return o.ApplyT(func(v GetAppSpecJobAlertDestinations) []GetAppSpecJobAlertDestinationsSlackWebhook {
+		return v.SlackWebhooks
+	}).(GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput)
+}
+
+type GetAppSpecJobAlertDestinationsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobAlertDestinationsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobAlertDestinations)(nil)).Elem()
+}
+
+func (o GetAppSpecJobAlertDestinationsPtrOutput) ToGetAppSpecJobAlertDestinationsPtrOutput() GetAppSpecJobAlertDestinationsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertDestinationsPtrOutput) ToGetAppSpecJobAlertDestinationsPtrOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertDestinationsPtrOutput) Elem() GetAppSpecJobAlertDestinationsOutput {
+	return o.ApplyT(func(v *GetAppSpecJobAlertDestinations) GetAppSpecJobAlertDestinations {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobAlertDestinations
+		return ret
+	}).(GetAppSpecJobAlertDestinationsOutput)
+}
+
+func (o GetAppSpecJobAlertDestinationsPtrOutput) Emails() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetAppSpecJobAlertDestinations) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Emails
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GetAppSpecJobAlertDestinationsPtrOutput) SlackWebhooks() GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
+	return o.ApplyT(func(v *GetAppSpecJobAlertDestinations) []GetAppSpecJobAlertDestinationsSlackWebhook {
+		if v == nil {
+			return nil
+		}
+		return v.SlackWebhooks
+	}).(GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput)
+}
+
+type GetAppSpecJobAlertDestinationsSlackWebhook struct {
+	// The Slack channel to send notifications to.
+	Channel string `pulumi:"channel"`
+	// The Slack webhook URL.
+	Url string `pulumi:"url"`
+}
+
+// GetAppSpecJobAlertDestinationsSlackWebhookInput is an input type that accepts GetAppSpecJobAlertDestinationsSlackWebhookArgs and GetAppSpecJobAlertDestinationsSlackWebhookOutput values.
+// You can construct a concrete instance of `GetAppSpecJobAlertDestinationsSlackWebhookInput` via:
+//
+//	GetAppSpecJobAlertDestinationsSlackWebhookArgs{...}
+type GetAppSpecJobAlertDestinationsSlackWebhookInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobAlertDestinationsSlackWebhookOutput() GetAppSpecJobAlertDestinationsSlackWebhookOutput
+	ToGetAppSpecJobAlertDestinationsSlackWebhookOutputWithContext(context.Context) GetAppSpecJobAlertDestinationsSlackWebhookOutput
+}
+
+type GetAppSpecJobAlertDestinationsSlackWebhookArgs struct {
+	// The Slack channel to send notifications to.
+	Channel pulumi.StringInput `pulumi:"channel"`
+	// The Slack webhook URL.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetAppSpecJobAlertDestinationsSlackWebhookArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobAlertDestinationsSlackWebhook)(nil)).Elem()
+}
+
+func (i GetAppSpecJobAlertDestinationsSlackWebhookArgs) ToGetAppSpecJobAlertDestinationsSlackWebhookOutput() GetAppSpecJobAlertDestinationsSlackWebhookOutput {
+	return i.ToGetAppSpecJobAlertDestinationsSlackWebhookOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobAlertDestinationsSlackWebhookArgs) ToGetAppSpecJobAlertDestinationsSlackWebhookOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsSlackWebhookOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertDestinationsSlackWebhookOutput)
+}
+
+// GetAppSpecJobAlertDestinationsSlackWebhookArrayInput is an input type that accepts GetAppSpecJobAlertDestinationsSlackWebhookArray and GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput values.
+// You can construct a concrete instance of `GetAppSpecJobAlertDestinationsSlackWebhookArrayInput` via:
+//
+//	GetAppSpecJobAlertDestinationsSlackWebhookArray{ GetAppSpecJobAlertDestinationsSlackWebhookArgs{...} }
+type GetAppSpecJobAlertDestinationsSlackWebhookArrayInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutput() GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput
+	ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutputWithContext(context.Context) GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput
+}
+
+type GetAppSpecJobAlertDestinationsSlackWebhookArray []GetAppSpecJobAlertDestinationsSlackWebhookInput
+
+func (GetAppSpecJobAlertDestinationsSlackWebhookArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJobAlertDestinationsSlackWebhook)(nil)).Elem()
+}
+
+func (i GetAppSpecJobAlertDestinationsSlackWebhookArray) ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutput() GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
+	return i.ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobAlertDestinationsSlackWebhookArray) ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput)
+}
+
+type GetAppSpecJobAlertDestinationsSlackWebhookOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobAlertDestinationsSlackWebhookOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobAlertDestinationsSlackWebhook)(nil)).Elem()
+}
+
+func (o GetAppSpecJobAlertDestinationsSlackWebhookOutput) ToGetAppSpecJobAlertDestinationsSlackWebhookOutput() GetAppSpecJobAlertDestinationsSlackWebhookOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertDestinationsSlackWebhookOutput) ToGetAppSpecJobAlertDestinationsSlackWebhookOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsSlackWebhookOutput {
+	return o
+}
+
+// The Slack channel to send notifications to.
+func (o GetAppSpecJobAlertDestinationsSlackWebhookOutput) Channel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobAlertDestinationsSlackWebhook) string { return v.Channel }).(pulumi.StringOutput)
+}
+
+// The Slack webhook URL.
+func (o GetAppSpecJobAlertDestinationsSlackWebhookOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobAlertDestinationsSlackWebhook) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJobAlertDestinationsSlackWebhook)(nil)).Elem()
+}
+
+func (o GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput) ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutput() GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput) ToGetAppSpecJobAlertDestinationsSlackWebhookArrayOutputWithContext(ctx context.Context) GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput) Index(i pulumi.IntInput) GetAppSpecJobAlertDestinationsSlackWebhookOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecJobAlertDestinationsSlackWebhook {
+		return vs[0].([]GetAppSpecJobAlertDestinationsSlackWebhook)[vs[1].(int)]
+	}).(GetAppSpecJobAlertDestinationsSlackWebhookOutput)
+}
+
+type GetAppSpecJobBitbucket struct {
+	// The name of the branch to use.
+	Branch *string `pulumi:"branch"`
+	// Whether to automatically deploy new commits made to the repo.
+	DeployOnPush *bool `pulumi:"deployOnPush"`
+	// The name of the repo in the format `owner/repo`.
+	Repo *string `pulumi:"repo"`
+}
+
+// GetAppSpecJobBitbucketInput is an input type that accepts GetAppSpecJobBitbucketArgs and GetAppSpecJobBitbucketOutput values.
+// You can construct a concrete instance of `GetAppSpecJobBitbucketInput` via:
+//
+//	GetAppSpecJobBitbucketArgs{...}
+type GetAppSpecJobBitbucketInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobBitbucketOutput() GetAppSpecJobBitbucketOutput
+	ToGetAppSpecJobBitbucketOutputWithContext(context.Context) GetAppSpecJobBitbucketOutput
+}
+
+type GetAppSpecJobBitbucketArgs struct {
+	// The name of the branch to use.
+	Branch pulumi.StringPtrInput `pulumi:"branch"`
+	// Whether to automatically deploy new commits made to the repo.
+	DeployOnPush pulumi.BoolPtrInput `pulumi:"deployOnPush"`
+	// The name of the repo in the format `owner/repo`.
+	Repo pulumi.StringPtrInput `pulumi:"repo"`
+}
+
+func (GetAppSpecJobBitbucketArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobBitbucket)(nil)).Elem()
+}
+
+func (i GetAppSpecJobBitbucketArgs) ToGetAppSpecJobBitbucketOutput() GetAppSpecJobBitbucketOutput {
+	return i.ToGetAppSpecJobBitbucketOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobBitbucketArgs) ToGetAppSpecJobBitbucketOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobBitbucketOutput)
+}
+
+func (i GetAppSpecJobBitbucketArgs) ToGetAppSpecJobBitbucketPtrOutput() GetAppSpecJobBitbucketPtrOutput {
+	return i.ToGetAppSpecJobBitbucketPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobBitbucketArgs) ToGetAppSpecJobBitbucketPtrOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobBitbucketOutput).ToGetAppSpecJobBitbucketPtrOutputWithContext(ctx)
+}
+
+// GetAppSpecJobBitbucketPtrInput is an input type that accepts GetAppSpecJobBitbucketArgs, GetAppSpecJobBitbucketPtr and GetAppSpecJobBitbucketPtrOutput values.
+// You can construct a concrete instance of `GetAppSpecJobBitbucketPtrInput` via:
+//
+//	        GetAppSpecJobBitbucketArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppSpecJobBitbucketPtrInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobBitbucketPtrOutput() GetAppSpecJobBitbucketPtrOutput
+	ToGetAppSpecJobBitbucketPtrOutputWithContext(context.Context) GetAppSpecJobBitbucketPtrOutput
+}
+
+type getAppSpecJobBitbucketPtrType GetAppSpecJobBitbucketArgs
+
+func GetAppSpecJobBitbucketPtr(v *GetAppSpecJobBitbucketArgs) GetAppSpecJobBitbucketPtrInput {
+	return (*getAppSpecJobBitbucketPtrType)(v)
+}
+
+func (*getAppSpecJobBitbucketPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobBitbucket)(nil)).Elem()
+}
+
+func (i *getAppSpecJobBitbucketPtrType) ToGetAppSpecJobBitbucketPtrOutput() GetAppSpecJobBitbucketPtrOutput {
+	return i.ToGetAppSpecJobBitbucketPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppSpecJobBitbucketPtrType) ToGetAppSpecJobBitbucketPtrOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobBitbucketPtrOutput)
+}
+
+type GetAppSpecJobBitbucketOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobBitbucketOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobBitbucket)(nil)).Elem()
+}
+
+func (o GetAppSpecJobBitbucketOutput) ToGetAppSpecJobBitbucketOutput() GetAppSpecJobBitbucketOutput {
+	return o
+}
+
+func (o GetAppSpecJobBitbucketOutput) ToGetAppSpecJobBitbucketOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketOutput {
+	return o
+}
+
+func (o GetAppSpecJobBitbucketOutput) ToGetAppSpecJobBitbucketPtrOutput() GetAppSpecJobBitbucketPtrOutput {
+	return o.ToGetAppSpecJobBitbucketPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppSpecJobBitbucketOutput) ToGetAppSpecJobBitbucketPtrOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppSpecJobBitbucket) *GetAppSpecJobBitbucket {
+		return &v
+	}).(GetAppSpecJobBitbucketPtrOutput)
+}
+
+// The name of the branch to use.
+func (o GetAppSpecJobBitbucketOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobBitbucket) *string { return v.Branch }).(pulumi.StringPtrOutput)
+}
+
+// Whether to automatically deploy new commits made to the repo.
+func (o GetAppSpecJobBitbucketOutput) DeployOnPush() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobBitbucket) *bool { return v.DeployOnPush }).(pulumi.BoolPtrOutput)
+}
+
+// The name of the repo in the format `owner/repo`.
+func (o GetAppSpecJobBitbucketOutput) Repo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobBitbucket) *string { return v.Repo }).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobBitbucketPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobBitbucketPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppSpecJobBitbucket)(nil)).Elem()
+}
+
+func (o GetAppSpecJobBitbucketPtrOutput) ToGetAppSpecJobBitbucketPtrOutput() GetAppSpecJobBitbucketPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobBitbucketPtrOutput) ToGetAppSpecJobBitbucketPtrOutputWithContext(ctx context.Context) GetAppSpecJobBitbucketPtrOutput {
+	return o
+}
+
+func (o GetAppSpecJobBitbucketPtrOutput) Elem() GetAppSpecJobBitbucketOutput {
+	return o.ApplyT(func(v *GetAppSpecJobBitbucket) GetAppSpecJobBitbucket {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppSpecJobBitbucket
+		return ret
+	}).(GetAppSpecJobBitbucketOutput)
+}
+
+// The name of the branch to use.
+func (o GetAppSpecJobBitbucketPtrOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobBitbucket) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Branch
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to automatically deploy new commits made to the repo.
+func (o GetAppSpecJobBitbucketPtrOutput) DeployOnPush() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobBitbucket) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DeployOnPush
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The name of the repo in the format `owner/repo`.
+func (o GetAppSpecJobBitbucketPtrOutput) Repo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppSpecJobBitbucket) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Repo
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobEnv struct {
+	// The name of the environment variable.
+	Key *string `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope *string `pulumi:"scope"`
+	// The type of the environment variable, `GENERAL` or `SECRET`.
+	Type string `pulumi:"type"`
+	// The threshold for the type of the warning.
+	Value *string `pulumi:"value"`
+}
+
+// GetAppSpecJobEnvInput is an input type that accepts GetAppSpecJobEnvArgs and GetAppSpecJobEnvOutput values.
+// You can construct a concrete instance of `GetAppSpecJobEnvInput` via:
+//
+//	GetAppSpecJobEnvArgs{...}
+type GetAppSpecJobEnvInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobEnvOutput() GetAppSpecJobEnvOutput
+	ToGetAppSpecJobEnvOutputWithContext(context.Context) GetAppSpecJobEnvOutput
+}
+
+type GetAppSpecJobEnvArgs struct {
+	// The name of the environment variable.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+	Scope pulumi.StringPtrInput `pulumi:"scope"`
+	// The type of the environment variable, `GENERAL` or `SECRET`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The threshold for the type of the warning.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (GetAppSpecJobEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobEnv)(nil)).Elem()
+}
+
+func (i GetAppSpecJobEnvArgs) ToGetAppSpecJobEnvOutput() GetAppSpecJobEnvOutput {
+	return i.ToGetAppSpecJobEnvOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobEnvArgs) ToGetAppSpecJobEnvOutputWithContext(ctx context.Context) GetAppSpecJobEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobEnvOutput)
+}
+
+// GetAppSpecJobEnvArrayInput is an input type that accepts GetAppSpecJobEnvArray and GetAppSpecJobEnvArrayOutput values.
+// You can construct a concrete instance of `GetAppSpecJobEnvArrayInput` via:
+//
+//	GetAppSpecJobEnvArray{ GetAppSpecJobEnvArgs{...} }
+type GetAppSpecJobEnvArrayInput interface {
+	pulumi.Input
+
+	ToGetAppSpecJobEnvArrayOutput() GetAppSpecJobEnvArrayOutput
+	ToGetAppSpecJobEnvArrayOutputWithContext(context.Context) GetAppSpecJobEnvArrayOutput
+}
+
+type GetAppSpecJobEnvArray []GetAppSpecJobEnvInput
+
+func (GetAppSpecJobEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJobEnv)(nil)).Elem()
+}
+
+func (i GetAppSpecJobEnvArray) ToGetAppSpecJobEnvArrayOutput() GetAppSpecJobEnvArrayOutput {
+	return i.ToGetAppSpecJobEnvArrayOutputWithContext(context.Background())
+}
+
+func (i GetAppSpecJobEnvArray) ToGetAppSpecJobEnvArrayOutputWithContext(ctx context.Context) GetAppSpecJobEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppSpecJobEnvArrayOutput)
+}
+
+type GetAppSpecJobEnvOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppSpecJobEnv)(nil)).Elem()
+}
+
+func (o GetAppSpecJobEnvOutput) ToGetAppSpecJobEnvOutput() GetAppSpecJobEnvOutput {
+	return o
+}
+
+func (o GetAppSpecJobEnvOutput) ToGetAppSpecJobEnvOutputWithContext(ctx context.Context) GetAppSpecJobEnvOutput {
+	return o
+}
+
+// The name of the environment variable.
+func (o GetAppSpecJobEnvOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobEnv) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// The visibility scope of the environment variable. One of `RUN_TIME`, `BUILD_TIME`, or `RUN_AND_BUILD_TIME` (default).
+func (o GetAppSpecJobEnvOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobEnv) *string { return v.Scope }).(pulumi.StringPtrOutput)
+}
+
+// The type of the environment variable, `GENERAL` or `SECRET`.
+func (o GetAppSpecJobEnvOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAppSpecJobEnv) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The threshold for the type of the warning.
+func (o GetAppSpecJobEnvOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppSpecJobEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type GetAppSpecJobEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAppSpecJobEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAppSpecJobEnv)(nil)).Elem()
+}
+
+func (o GetAppSpecJobEnvArrayOutput) ToGetAppSpecJobEnvArrayOutput() GetAppSpecJobEnvArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobEnvArrayOutput) ToGetAppSpecJobEnvArrayOutputWithContext(ctx context.Context) GetAppSpecJobEnvArrayOutput {
+	return o
+}
+
+func (o GetAppSpecJobEnvArrayOutput) Index(i pulumi.IntInput) GetAppSpecJobEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAppSpecJobEnv {
+		return vs[0].([]GetAppSpecJobEnv)[vs[1].(int)]
+	}).(GetAppSpecJobEnvOutput)
+}
+
 type GetAppSpecJobGit struct {
 	// The name of the branch to use.
 	Branch *string `pulumi:"branch"`
@@ -49784,6 +50749,18 @@ func (o GetVpcNatGatewayVpcArrayOutput) Index(i pulumi.IntInput) GetVpcNatGatewa
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobInput)(nil)).Elem(), GetAppSpecJobArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobArrayInput)(nil)).Elem(), GetAppSpecJobArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertInput)(nil)).Elem(), GetAppSpecJobAlertArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertArrayInput)(nil)).Elem(), GetAppSpecJobAlertArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertDestinationsInput)(nil)).Elem(), GetAppSpecJobAlertDestinationsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertDestinationsPtrInput)(nil)).Elem(), GetAppSpecJobAlertDestinationsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertDestinationsSlackWebhookInput)(nil)).Elem(), GetAppSpecJobAlertDestinationsSlackWebhookArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobAlertDestinationsSlackWebhookArrayInput)(nil)).Elem(), GetAppSpecJobAlertDestinationsSlackWebhookArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobBitbucketInput)(nil)).Elem(), GetAppSpecJobBitbucketArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobBitbucketPtrInput)(nil)).Elem(), GetAppSpecJobBitbucketArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobEnvInput)(nil)).Elem(), GetAppSpecJobEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobEnvArrayInput)(nil)).Elem(), GetAppSpecJobEnvArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobGitInput)(nil)).Elem(), GetAppSpecJobGitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobGitPtrInput)(nil)).Elem(), GetAppSpecJobGitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppSpecJobGithubInput)(nil)).Elem(), GetAppSpecJobGithubArgs{})
@@ -50448,6 +51425,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcNatGatewayEgressPublicGatewayArrayInput)(nil)).Elem(), GetVpcNatGatewayEgressPublicGatewayArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcNatGatewayVpcInput)(nil)).Elem(), GetVpcNatGatewayVpcArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcNatGatewayVpcArrayInput)(nil)).Elem(), GetVpcNatGatewayVpcArray{})
+	pulumi.RegisterOutputType(GetAppSpecJobOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobArrayOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobAlertOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobAlertArrayOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobAlertDestinationsOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobAlertDestinationsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobAlertDestinationsSlackWebhookOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobAlertDestinationsSlackWebhookArrayOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobBitbucketOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobBitbucketPtrOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobEnvOutput{})
+	pulumi.RegisterOutputType(GetAppSpecJobEnvArrayOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobGitOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobGitPtrOutput{})
 	pulumi.RegisterOutputType(GetAppSpecJobGithubOutput{})
